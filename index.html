@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluewing Strategies — South Texas Political Strategy & Public Affairs</title>
+<meta name="description" content="Affordable, scalable campaign services for local and regional candidates, organizations, advocacy groups, and PACs across the Rio Grande Valley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0B0D10;            /* charcoal */
+  --bg-2:#0F1216;
+  --panel:#14181D;
+  --panel-2:#1A2026;
+  --volt:#17A6FF;          /* electric blue */
+  --volt-deep:#0E7DD1;
+  --volt-soft:#7FCBFF;
+  --text:#E9EEF3;
+  --muted:#94A3B0;
+  --line:rgba(151,176,199,.14);
+  --line-soft:rgba(151,176,199,.07);
+
+  --disp:'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --body:'Public Sans', 'Helvetica Neue', sans-serif;
+  --mono:'Spline Sans Mono', 'Courier New', monospace;
+
+  --maxw:1180px;
+  --r-lg:20px;
+  --glow:0 0 0 1px rgba(23,166,255,.35), 0 18px 50px -16px rgba(23,166,255,.25);
+  --lift:0 22px 50px -20px rgba(0,0,0,.7);
+}
+
+/* ============ RESET / BASE ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  font-family:var(--body);
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--volt);color:#06131D}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px;border-radius:4px}
+
+h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.015em;color:#fff}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;position:relative;z-index:2}
+
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--volt);
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--volt);flex:none}
+
+.accent{color:var(--volt)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ SOUTH TEXAS MAP (fixed background) ============ */
+#stxMap{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+#stxMap text{font-family:var(--mono)}
+.map-city{fill:rgba(127,203,255,.35);transition:fill .5s}
+.map-city-halo{fill:none;stroke:var(--volt);stroke-width:1;opacity:0;transition:opacity .5s}
+.map-city.lit{fill:var(--volt)}
+.map-city-halo.lit{opacity:.55}
+.map-city-label{fill:rgba(170,200,225,.30);font-size:11px;letter-spacing:.08em;transition:fill .5s}
+.map-city-label.lit{fill:rgba(127,203,255,.8)}
+
+/* ============ THE ROUTE (scroll-drawn line) ============ */
+#flyway{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none}
+#flyway svg{position:absolute;top:0;left:0;overflow:visible}
+#dashPath{stroke:var(--volt);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:.5 9;opacity:.9}
+#birdG path{fill:var(--volt);filter:drop-shadow(0 0 7px rgba(23,166,255,.85))}
+.fly-node circle.dot{fill:var(--bg);stroke:var(--volt);stroke-width:2;transition:fill .4s,transform .4s;transform-origin:center;transform-box:fill-box}
+.fly-node circle.halo{fill:none;stroke:var(--volt);stroke-width:1;opacity:.18;transition:opacity .4s}
+.fly-node.lit circle.dot{fill:var(--volt);transform:scale(1.25)}
+.fly-node.lit circle.halo{opacity:.5}
+.fly-label{
+  position:absolute;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  color:var(--volt-soft);white-space:nowrap;transform:translateY(-50%);
+  opacity:0;transition:opacity .6s .15s;
+}
+.fly-label .num{color:var(--volt);font-weight:600}
+.fly-label .coords{display:block;opacity:.55;font-size:.6rem;letter-spacing:.1em}
+.fly-label.lit{opacity:1}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(11,13,16,.55);
+  border-bottom:1px solid var(--line-soft);
+  transition:background .4s;
+}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo-word{font-family:var(--disp);font-weight:800;font-size:1.06rem;letter-spacing:.04em}
+.logo-word em{font-style:normal;color:var(--volt)}
+.nav-links{display:flex;gap:28px;margin-left:auto;list-style:none}
+.nav-links a{
+  color:rgba(233,238,243,.72);text-decoration:none;font-size:.86rem;font-weight:500;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--volt)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:700;font-size:.92rem;text-decoration:none;
+  padding:13px 24px;border-radius:999px;
+  transition:transform .25s cubic-bezier(.22,.7,.3,1),box-shadow .25s,background .25s,color .25s,border-color .25s;
+  will-change:transform;
+}
+.btn-volt{background:var(--volt);color:#06131D;box-shadow:0 8px 28px -8px rgba(23,166,255,.6)}
+.btn-volt:hover{background:var(--volt-soft);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(23,166,255,.45);color:var(--volt-soft)}
+.btn-ghost:hover{border-color:var(--volt);background:rgba(23,166,255,.08);color:#fff}
+.btn-dark{background:var(--panel-2);color:#fff;border:1px solid var(--line)}
+.btn-dark:hover{border-color:rgba(23,166,255,.5);transform:translateY(-2px)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.nav .btn{padding:10px 20px;font-size:.84rem}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 0 110px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(90% 55% at 75% 110%, rgba(23,166,255,.13) 0%, rgba(23,166,255,0) 60%),
+    radial-gradient(70% 45% at 15% -5%, rgba(23,166,255,.08) 0%, rgba(23,166,255,0) 60%);
+}
+.hero .wrap{display:grid;gap:34px}
+.hero h1{
+  font-size:clamp(2.9rem,7.4vw,5.9rem);
+  font-weight:800;max-width:13ch;
+}
+.hero h1 .row{display:block}
+.hero h1 .win{position:relative;white-space:nowrap}
+.hero h1 .win svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.32em;overflow:visible}
+.hero h1 .win svg path{stroke:var(--volt);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:underline 1s .9s cubic-bezier(.22,.7,.3,1) forwards}
+@keyframes underline{to{stroke-dashoffset:0}}
+.hero p.lede{max-width:56ch;font-size:1.13rem;color:var(--muted)}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hero-meta{
+  display:flex;gap:34px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:22px;margin-top:14px;
+}
+.hero-meta b{color:var(--volt-soft);font-weight:500}
+.hero-meta .pip{color:var(--volt)}
+
+/* staggered load-in */
+.hl{opacity:0;transform:translateY(26px);animation:rise .85s cubic-bezier(.22,.7,.3,1) forwards}
+.hl-1{animation-delay:.05s}.hl-2{animation-delay:.18s}.hl-3{animation-delay:.32s}.hl-4{animation-delay:.46s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;
+}
+.scroll-cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--volt),transparent)}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:rgba(10,12,14,.85);color:var(--volt-soft);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  overflow:hidden;padding:15px 0;position:relative;z-index:2;
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 36s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;
+  padding:0 26px;white-space:nowrap;
+}
+.marquee span i{font-style:normal;color:var(--volt);padding-right:52px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ SECTION SHELL ============ */
+section{position:relative}
+.sec{padding:120px 0;border-top:1px solid var(--line-soft)}
+.sec-head{display:grid;gap:18px;max-width:760px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:58ch}
+
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px 28px 32px;display:grid;gap:14px;align-content:start;
+  transition:transform .35s cubic-bezier(.22,.7,.3,1),box-shadow .35s,border-color .35s;
+  position:relative;overflow:hidden;
+}
+.svc::after{
+  content:"";position:absolute;left:28px;right:28px;bottom:0;height:3px;
+  background:var(--volt);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,.7,.3,1);border-radius:3px 3px 0 0;
+}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--lift);border-color:rgba(23,166,255,.4)}
+.svc:hover::after{transform:scaleX(1)}
+.svc-ico{
+  width:46px;height:46px;border-radius:12px;background:rgba(23,166,255,.1);
+  display:grid;place-items:center;color:var(--volt);
+  transition:background .35s,color .35s;
+}
+.svc:hover .svc-ico{background:var(--volt);color:#06131D}
+.svc h3{font-size:1.18rem;font-weight:700}
+.svc p{font-size:.92rem;color:var(--muted)}
+.svc .tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:var(--volt);
+  text-transform:uppercase;
+}
+
+/* numbers strip */
+.numbers{
+  margin-top:74px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.num{padding:34px 26px;display:grid;gap:6px;border-left:1px solid var(--line)}
+.num:first-child{border-left:none}
+.num b{font-family:var(--disp);font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;color:#fff;line-height:1}
+.num b i{font-style:normal;color:var(--volt)}
+.num span{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ============ PACKAGES ============ */
+.tiers{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:stretch}
+.tier{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:36px 32px;display:flex;flex-direction:column;
+  transition:transform .35s cubic-bezier(.22,.7,.3,1),box-shadow .35s,border-color .35s;
+}
+.tier:hover{transform:translateY(-6px);box-shadow:var(--lift);border-color:rgba(23,166,255,.35)}
+.tier-kicker{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--volt);font-weight:600}
+.tier h3{font-size:1.7rem;font-weight:800;margin:10px 0 4px}
+.tier .for{font-size:.88rem;color:var(--muted);min-height:3.4em}
+.tier-note{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--volt-soft);margin:16px 0 4px;line-height:1.8}
+.tier ul{list-style:none;display:grid;gap:11px;padding:22px 0;border-top:1px solid var(--line);margin:14px 0 26px}
+.tier li{display:flex;gap:11px;font-size:.9rem;color:var(--text);align-items:flex-start}
+.tier li svg{flex:none;margin-top:4px;color:var(--volt)}
+.tier li.dim{color:var(--muted)}
+.tier li.dim svg{color:rgba(23,166,255,.45)}
+.tier .btn{margin-top:auto;justify-content:center}
+
+.tier-featured{
+  background:linear-gradient(180deg,var(--panel-2) 0%,var(--panel) 100%);
+  border:1px solid rgba(23,166,255,.45);position:relative;
+  box-shadow:var(--glow);
+}
+.tier-featured:hover{border-color:var(--volt)}
+.tier-featured .ribbon{
+  position:absolute;top:-13px;left:32px;background:var(--volt);color:#06131D;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:6px 14px;border-radius:999px;font-weight:600;
+}
+
+.fine{
+  margin-top:34px;display:flex;gap:30px;flex-wrap:wrap;
+  font-size:.82rem;color:var(--muted);
+}
+.fine b{color:#fff;font-weight:600}
+.fine div{display:flex;gap:10px;align-items:flex-start;max-width:340px}
+.fine svg{flex:none;margin-top:3px;color:var(--volt)}
+
+/* ============ TESTIMONIALS ============ */
+#results .sec-head{margin-bottom:48px}
+.t-stage{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(30px,5vw,58px);position:relative;overflow:hidden;
+}
+.t-stage::before{
+  content:"\201C";position:absolute;top:-30px;right:26px;
+  font-family:var(--disp);font-weight:800;font-size:13rem;color:var(--panel-2);
+  line-height:1;pointer-events:none;
+}
+.t-quote{position:relative;z-index:1;min-height:170px}
+.t-quote blockquote{
+  font-family:var(--disp);font-weight:600;letter-spacing:-.01em;
+  font-size:clamp(1.25rem,2.6vw,1.85rem);line-height:1.3;color:#fff;
+  max-width:30ch;transition:opacity .3s,transform .3s;
+}
+.t-quote .who{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:opacity .3s .05s,transform .3s .05s}
+.t-quote .who b{font-size:.95rem;color:#fff}
+.t-quote .who span{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--volt-soft);text-transform:uppercase}
+.t-quote .who .race{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  background:rgba(23,166,255,.12);color:var(--volt-soft);padding:5px 11px;border-radius:999px;
+}
+.t-quote.swap blockquote,.t-quote.swap .who{opacity:0;transform:translateY(12px)}
+
+.t-pins{display:flex;gap:18px;margin-top:42px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.t-pin{
+  --p:0;
+  position:relative;border-radius:50%;padding:4px;flex:none;
+  background:conic-gradient(var(--volt) calc(var(--p)*1%), var(--line) 0);
+  transition:transform .35s cubic-bezier(.34,1.56,.5,1);
+}
+.t-pin:hover{transform:translateY(-5px) rotate(-3deg)}
+.t-pin.active{transform:scale(1.16)}
+.t-pin.active:hover{transform:scale(1.16) translateY(-3px)}
+.t-pin .ring{display:block;border-radius:50%;padding:3px;background:var(--panel)}
+.t-pin svg{width:62px;height:62px;border-radius:50%}
+.t-pin .pin-name{
+  position:absolute;left:50%;bottom:-26px;transform:translateX(-50%) translateY(4px);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--volt-soft);
+  white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
+}
+.t-pin:hover .pin-name,.t-pin.active .pin-name{opacity:1;transform:translateX(-50%)}
+.t-arrows{margin-left:auto;display:flex;gap:10px}
+.t-arrow{
+  width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;color:#fff;
+  transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.t-arrow:hover{background:var(--volt);color:#06131D;border-color:var(--volt);transform:translateY(-2px)}
+
+/* ============ CTA ============ */
+.cta{
+  padding:130px 0 120px;overflow:hidden;position:relative;
+  border-top:1px solid var(--line-soft);
+}
+.cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(110% 80% at 50% 115%, rgba(23,166,255,.16) 0%, rgba(23,166,255,0) 60%);
+}
+.cta .wrap{display:grid;gap:26px;justify-items:center;text-align:center}
+.cta h2{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:800;max-width:18ch}
+.cta p{max-width:52ch;color:var(--muted);font-size:1.08rem}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.cta .micro{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:var(--muted);margin-top:18px}
+.cta .micro i{font-style:normal;color:var(--volt)}
+
+/* ============ FOOTER ============ */
+footer{background:rgba(9,11,13,.9);color:var(--muted);padding:54px 0;border-top:1px solid var(--line-soft);position:relative;z-index:2}
+.foot{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.foot .logo-word{font-size:.95rem;color:#fff}
+.foot nav{display:flex;gap:24px}
+.foot nav a{font-size:.82rem;text-decoration:none;color:var(--muted);transition:color .25s}
+.foot nav a:hover{color:var(--volt)}
+.foot .made{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em}
+.foot .made i{font-style:normal;color:var(--volt)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .numbers{grid-template-columns:1fr 1fr}
+  .num:nth-child(3){border-left:none}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .fly-label{display:none}
+  .hero{padding-top:120px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 22px}
+  .svc-grid{grid-template-columns:1fr}
+  .numbers{grid-template-columns:1fr 1fr}
+  .num{padding:24px 18px}
+  .sec{padding:84px 0}
+  .t-arrows{margin-left:0;width:100%;justify-content:flex-end}
+  .t-pin svg{width:52px;height:52px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .marquee-track{animation:none}
+  .rv{opacity:1;transform:none}
+  .hl{opacity:1;transform:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SOUTH TEXAS MAP (fixed background) ================= -->
+<svg id="stxMap" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <!-- lat / long grid -->
+  <g stroke="rgba(151,176,199,.05)" stroke-width="1">
+    <line x1="0" y1="257" x2="1200" y2="257"/>
+    <line x1="0" y1="543" x2="1200" y2="543"/>
+    <line x1="192" y1="0" x2="192" y2="800"/>
+    <line x1="432" y1="0" x2="432" y2="800"/>
+    <line x1="672" y1="0" x2="672" y2="800"/>
+    <line x1="912" y1="0" x2="912" y2="800"/>
+  </g>
+  <g fill="rgba(151,176,199,.14)" font-size="9" letter-spacing="1">
+    <text x="8" y="252">26°30'N</text>
+    <text x="8" y="538">26°00'N</text>
+    <text x="437" y="14">98°30'W</text>
+    <text x="677" y="14">98°00'W</text>
+    <text x="917" y="14">97°30'W</text>
+  </g>
+
+  <!-- county boundaries -->
+  <g stroke="rgba(151,176,199,.10)" stroke-width="1.2" fill="none" stroke-dasharray="2 5">
+    <path d="M389 60 L394 250 L400 440"/>
+    <path d="M739 130 L735 330 L730 525"/>
+    <path d="M739 371 L1035 371"/>
+    <path d="M140 97 L739 97"/>
+  </g>
+  <g fill="rgba(151,176,199,.13)" font-size="12" letter-spacing="4">
+    <text x="250" y="220">STARR</text>
+    <text x="520" y="250">HIDALGO</text>
+    <text x="800" y="290">WILLACY</text>
+    <text x="800" y="470">CAMERON</text>
+    <text x="430" y="660">MEXICO</text>
+  </g>
+
+  <!-- Rio Grande -->
+  <path d="M90 235 C130 270 160 300 182 314 C220 330 250 322 278 326 C330 335 370 390 410 430 C422 442 432 452 444 462 C480 492 520 478 547 486 C590 500 615 512 640 505 C668 498 682 520 696 514 C730 502 760 545 790 560 C825 578 850 588 880 600 C895 607 905 612 920 608 C960 598 1010 590 1052 575"
+        fill="none" stroke="rgba(23,166,255,.16)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="300" y="372" fill="rgba(23,166,255,.22)" font-size="10" letter-spacing="2" transform="rotate(8 300 372)">RIO GRANDE</text>
+
+  <!-- Gulf coast + Padre Island + Laguna Madre -->
+  <path d="M1104 800 C1090 720 1072 640 1052 575 C1056 530 1058 500 1060 470 C1050 400 1044 320 1030 240 C1026 160 1022 80 1020 0"
+        fill="none" stroke="rgba(151,176,199,.16)" stroke-width="1.6"/>
+  <path d="M1086 560 C1076 480 1068 400 1062 300 C1058 200 1056 100 1054 0"
+        fill="none" stroke="rgba(151,176,199,.22)" stroke-width="3" stroke-linecap="round"/>
+  <text x="1109" y="330" fill="rgba(151,176,199,.16)" font-size="12" letter-spacing="5" transform="rotate(90 1109 330)">GULF OF MEXICO</text>
+  <text x="1042" y="250" fill="rgba(151,176,199,.14)" font-size="8" letter-spacing="2" transform="rotate(85 1042 250)">SOUTH PADRE IS.</text>
+  <text x="1014" y="430" fill="rgba(151,176,199,.12)" font-size="8" letter-spacing="2" transform="rotate(80 1014 430)">LAGUNA MADRE</text>
+
+  <!-- highway corridor: La Joya → Mission → Edinburg → McAllen → Weslaco → Harlingen → Brownsville -->
+  <path d="M441 402 C465 408 492 414 516 419 C545 405 570 385 594 371 C585 392 572 412 562 427 C600 437 640 446 676 452 C724 446 772 440 818 434 C852 488 884 545 913 599"
+        fill="none" stroke="rgba(23,166,255,.22)" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round"/>
+
+  <!-- context towns -->
+  <g>
+    <circle cx="182" cy="314" r="3" fill="rgba(151,176,199,.22)"/>
+    <text x="160" y="300" fill="rgba(151,176,199,.2)" font-size="10" letter-spacing="1">ROMA</text>
+    <circle cx="278" cy="326" r="3" fill="rgba(151,176,199,.22)"/>
+    <text x="218" y="352" fill="rgba(151,176,199,.2)" font-size="10" letter-spacing="1">RIO GRANDE CITY</text>
+    <circle cx="778" cy="269" r="3" fill="rgba(151,176,199,.22)"/>
+    <text x="792" y="264" fill="rgba(151,176,199,.2)" font-size="10" letter-spacing="1">RAYMONDVILLE</text>
+    <circle cx="1042" cy="503" r="3" fill="rgba(151,176,199,.22)"/>
+    <text x="952" y="498" fill="rgba(151,176,199,.2)" font-size="10" letter-spacing="1">PORT ISABEL</text>
+  </g>
+
+  <!-- route cities (light up as the line reaches each stop) -->
+  <g>
+    <circle class="map-city-halo" data-city="lajoya" cx="441" cy="402" r="10"/>
+    <circle class="map-city" data-city="lajoya" cx="441" cy="402" r="4.5"/>
+    <text class="map-city-label" data-city="lajoya" x="398" y="390">LA JOYA</text>
+
+    <circle class="map-city-halo" data-city="mission" cx="516" cy="419" r="10"/>
+    <circle class="map-city" data-city="mission" cx="516" cy="419" r="4.5"/>
+    <text class="map-city-label" data-city="mission" x="488" y="444">MISSION</text>
+
+    <circle class="map-city-halo" data-city="edinburg" cx="594" cy="371" r="10"/>
+    <circle class="map-city" data-city="edinburg" cx="594" cy="371" r="4.5"/>
+    <text class="map-city-label" data-city="edinburg" x="606" y="362">EDINBURG</text>
+
+    <circle class="map-city-halo" data-city="mcallen" cx="562" cy="427" r="10"/>
+    <circle class="map-city" data-city="mcallen" cx="562" cy="427" r="4.5"/>
+    <text class="map-city-label" data-city="mcallen" x="540" y="452">McALLEN</text>
+
+    <circle class="map-city-halo" data-city="weslaco" cx="676" cy="452" r="10"/>
+    <circle class="map-city" data-city="weslaco" cx="676" cy="452" r="4.5"/>
+    <text class="map-city-label" data-city="weslaco" x="650" y="478">WESLACO</text>
+
+    <circle class="map-city-halo" data-city="harlingen" cx="818" cy="434" r="10"/>
+    <circle class="map-city" data-city="harlingen" cx="818" cy="434" r="4.5"/>
+    <text class="map-city-label" data-city="harlingen" x="832" y="428">HARLINGEN</text>
+
+    <circle class="map-city-halo" data-city="brownsville" cx="913" cy="599" r="10"/>
+    <circle class="map-city" data-city="brownsville" cx="913" cy="599" r="4.5"/>
+    <text class="map-city-label" data-city="brownsville" x="826" y="626">BROWNSVILLE</text>
+  </g>
+
+  <!-- compass + scale -->
+  <g transform="translate(80,90)" stroke="rgba(151,176,199,.25)" fill="rgba(151,176,199,.25)">
+    <line x1="0" y1="14" x2="0" y2="-14" stroke-width="1.4"/>
+    <path d="M0 -14 L-5 -4 L0 -7 L5 -4 Z" stroke="none"/>
+    <text x="-4" y="-20" font-size="11" stroke="none">N</text>
+  </g>
+  <g transform="translate(70,740)" stroke="rgba(151,176,199,.22)" fill="rgba(151,176,199,.22)">
+    <line x1="0" y1="0" x2="194" y2="0" stroke-width="1.4"/>
+    <line x1="0" y1="-5" x2="0" y2="5" stroke-width="1.4"/>
+    <line x1="194" y1="-5" x2="194" y2="5" stroke-width="1.4"/>
+    <text x="78" y="-8" font-size="9" letter-spacing="2" stroke="none">25 MI</text>
+  </g>
+</svg>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Bluewing Strategies — home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 26 C12 14 24 8 37 7 C30 13 28 18 27 22 C22 21 16 22 12 25 C16 24 21 24 25 25 C23 30 19 33 13 34 C17 31 19 28 19.5 26.5 C14 25.5 8 25.5 4 26 Z" fill="#7FCBFF"/>
+        <path d="M4 26 C12 14 24 8 37 7 C32 11 29.5 15 28.2 18.6 C19 17 9 21 4 26 Z" fill="#17A6FF"/>
+      </svg>
+      <span class="logo-word">BLUE<em>WING</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-volt magnet" href="#contact">Free consult</a>
+  </div>
+</header>
+
+<!-- ================= THE ROUTE (scroll-drawn line) ================= -->
+<div id="flyway" aria-hidden="true">
+  <svg id="flywaySvg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="flyMask">
+        <path id="maskPath" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </mask>
+    </defs>
+    <path id="dashPath" mask="url(#flyMask)" d=""/>
+    <g id="nodesG"></g>
+    <g id="birdG">
+      <path d="M18 0
+               C 14 -2.6 9.5 -3.1 5 -3
+               C 0.6 -7.6 -4.2 -11.4 -10.5 -15.2
+               C -7.6 -9.6 -5.8 -5.6 -4.6 -2.6
+               C -7.2 -2.3 -9.6 -1.9 -12 -1.4
+               L -17.5 -3.4 L -13.6 0 L -17.5 3.4 L -12 1.4
+               C -9.6 1.9 -7.2 2.3 -4.6 2.6
+               C -5.8 5.6 -7.6 9.6 -10.5 15.2
+               C -4.2 11.4 0.6 7.6 5 3
+               C 9.5 3.1 14 2.6 18 0 Z"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow hl hl-1">Edinburg, TX — Political strategy &amp; public affairs</div>
+    <h1>
+      <span class="row hl hl-2">Built in the <span class="accent">Valley</span>.</span>
+      <span class="row hl hl-2">Built to <span class="win">win.<svg viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M3 10 C 30 4 70 3 117 8" pathLength="1"/></svg></span></span>
+    </h1>
+    <p class="lede hl hl-3">Bluewing Strategies gives local candidates, organizations, advocacy groups, and PACs the campaign firepower of a big-city firm — grassroots organizing, digital outreach, and message strategy rooted in South Texas.</p>
+    <div class="hero-cta hl hl-4">
+      <a class="btn btn-volt magnet" href="#packages">Start with Campaign Foundations <span class="arr">→</span></a>
+      <a class="btn btn-ghost magnet" href="#services">See what we do</a>
+    </div>
+    <div class="hero-meta hl hl-4">
+      <span><b>HIDALGO</b> <span class="pip">·</span> <b>CAMERON</b> <span class="pip">·</span> <b>WILLACY</b> <span class="pip">·</span> <b>STARR</b></span>
+      <span><b>LA JOYA</b> <span class="pip">→</span> <b>BROWNSVILLE</b></span>
+      <span><b>0%</b> MARKUP ON AD SPEND</span>
+    </div>
+  </div>
+  <div class="scroll-cue">FOLLOW THE LINE</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>School Board <i>★</i></span><span>City Commission <i>★</i></span><span>County Races <i>★</i></span><span>ISD Bonds <i>★</i></span><span>Advocacy Groups <i>★</i></span><span>PACs <i>★</i></span><span>Nonprofits <i>★</i></span><span>Special Districts <i>★</i></span>
+    <span>School Board <i>★</i></span><span>City Commission <i>★</i></span><span>County Races <i>★</i></span><span>ISD Bonds <i>★</i></span><span>Advocacy Groups <i>★</i></span><span>PACs <i>★</i></span><span>Nonprofits <i>★</i></span><span>Special Districts <i>★</i></span>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">What we do</div>
+      <h2 class="rv">Every tool a modern campaign needs. <span class="accent">Nothing it doesn't.</span></h2>
+      <p class="rv">Traditional organizing meets modern digital strategy. We scale each service to your race — so a school-board campaign gets professional work without a congressional invoice.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc rv" style="transition-delay:.0s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg></div>
+        <span class="tag">Strategy</span>
+        <h3>Campaign Strategy</h3>
+        <p>Win plans, message frameworks, and monthly opposition research that tell you exactly where the votes are — and how to earn them.</p>
+      </article>
+
+      <article class="svc rv" style="transition-delay:.06s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v5"/><path d="M4 12h9l6-4v13l-6-4H6"/><path d="M9 17v4"/></svg></div>
+        <span class="tag">Field</span>
+        <h3>Grassroots Organizing</h3>
+        <p>Block-walking universes, phone banks, and volunteer operations built for Valley neighborhoods — colonias included.</p>
+      </article>
+
+      <article class="svc rv" style="transition-delay:.12s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M6 12a6 6 0 0 1 12 0"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/></svg></div>
+        <span class="tag">Digital</span>
+        <h3>Digital Outreach</h3>
+        <p>Targeted ads on the platforms your voters actually use — set up, managed, measured, and billed at cost. No markup, ever.</p>
+      </article>
+
+      <article class="svc rv" style="transition-delay:.0s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.3 4.9 5.2.7-3.8 3.7.9 5.3L12 15l-4.6 2.6.9-5.3-3.8-3.7 5.2-.7z"/></svg></div>
+        <span class="tag">Creative</span>
+        <h3>Branding &amp; Design</h3>
+        <p>A campaign identity voters recognize at 40 mph — logo, colors, yard signs, push cards, and every asset in between.</p>
+      </article>
+
+      <article class="svc rv" style="transition-delay:.06s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="m3 11 9 5 9-5"/><path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg></div>
+        <span class="tag">Voters</span>
+        <h3>Voter Engagement</h3>
+        <p>Direct mail, texting, and GOTV programs that move low-propensity voters from "maybe" to the ballot box.</p>
+      </article>
+
+      <article class="svc rv" style="transition-delay:.12s">
+        <div class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/></svg></div>
+        <span class="tag">Year-round</span>
+        <h3>Advocacy &amp; Public Affairs</h3>
+        <p>Strategy for nonprofits, advocacy groups, and PACs that need to move policy and public opinion — not just elections.</p>
+      </article>
+    </div>
+
+    <div class="numbers rv">
+      <div class="num"><b>7</b><span>Stops, La Joya to Brownsville</span></div>
+      <div class="num"><b>4</b><span>Counties deep in South Texas</span></div>
+      <div class="num"><b>0<i>%</i></b><span>Markup on ad spend</span></div>
+      <div class="num"><b>1</b><span>Team for the whole Valley</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="sec" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Packages</div>
+      <h2 class="rv">Start small. <span class="accent">Scale when the race does.</span></h2>
+      <p class="rv">Every candidate starts with a real conversation. When you're ready to launch, our packages grow with your campaign — from first donor call to election night.</p>
+    </div>
+
+    <div class="tiers">
+      <!-- STARTER -->
+      <article class="tier rv">
+        <span class="tier-kicker">Starter</span>
+        <h3>Campaign Foundations</h3>
+        <p class="for">For candidates at the very beginning — get clarity on your race and get financially ready to compete.</p>
+        <div class="tier-note">NO COMMITMENT · TWO-MONTH ENGAGEMENT</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>1–2 hour initial consultation on your race, goals &amp; budget</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Comprehensive campaign fundraising guide</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Weekly check-in call to track progress</li>
+          <li class="dim"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add-on: Call-Time Management — donor scripts, coached call sessions &amp; a personalized contact tracker</li>
+        </ul>
+        <a class="btn btn-dark magnet" href="#contact">Book your consult</a>
+      </article>
+
+      <!-- GROWTH (featured) -->
+      <article class="tier tier-featured rv" style="transition-delay:.08s">
+        <span class="ribbon">Most popular</span>
+        <span class="tier-kicker">Growth</span>
+        <h3>Digital Campaign Package</h3>
+        <p class="for">For candidates ready to launch — a digital-first package built for school board, city commission, and local races.</p>
+        <div class="tier-note">MONTHLY ENGAGEMENT · FIRST MONTH INCLUDES YOUR KICKOFF EVENT</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Campaign kickoff event — yard signs, backdrop &amp; business cards</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Social media management — 3–5 posts per week</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Monthly content calendar aligned to your timeline</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Graphic design, branding kit &amp; campaign landing page</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Digital ads management — spend passed through at cost</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Messaging consultation + weekly strategy call</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Monthly shoot day — 15 edited photos &amp; 15 video clips</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Monthly opposition research report</li>
+        </ul>
+        <a class="btn btn-volt magnet" href="#contact">Launch with Growth <span class="arr">→</span></a>
+      </article>
+
+      <!-- FIELD -->
+      <article class="tier rv" style="transition-delay:.16s">
+        <span class="tier-kicker">Field</span>
+        <h3>Ground Game</h3>
+        <p class="for">For campaigns that win on doorsteps — full field operations scoped to your voter universe and budget.</p>
+        <div class="tier-note">CUSTOM SCOPE · PAIRS WITH GROWTH OR STANDS ALONE</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Door-to-door canvassing programs</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Phone banking — scripts, training &amp; tracking</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Direct mail design &amp; delivery</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Voter file targeting &amp; turf cutting</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 7"/></svg>Get-out-the-vote operations through election night</li>
+        </ul>
+        <a class="btn btn-dark magnet" href="#contact">Scope your field plan</a>
+      </article>
+    </div>
+
+    <div class="fine rv">
+      <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span><b>Pass-through costs.</b> Digital ad spend is billed separately at cost. Bluewing never marks up your ad dollars.</span></div>
+      <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>After Starter.</b> At the end of two months we talk next steps — Growth, Field, or ongoing Call-Time Management on its own.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Results</div>
+      <h2 class="rv">Word travels down the Valley.</h2>
+      <p class="rv">From kitchen-table launches to county-wide wins — what candidates and organizers across South Texas say about working with Bluewing.</p>
+    </div>
+
+    <div class="t-stage rv" id="tStage">
+      <div class="t-quote" id="tQuote">
+        <blockquote id="tText"></blockquote>
+        <div class="who">
+          <b id="tName"></b>
+          <span id="tRole"></span>
+          <span class="race" id="tRace"></span>
+        </div>
+      </div>
+
+      <div class="t-pins" id="tPins" role="tablist" aria-label="Testimonials"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv" style="justify-content:center">Journey's end</div>
+    <h2 class="rv">Your campaign <span class="accent">starts here</span>.</h2>
+    <p class="rv">Book a consultation — no commitment, no pressure. Just a real conversation about your race, your goals, and what it takes to win in the Valley.</p>
+    <div class="cta-row rv">
+      <a class="btn btn-volt magnet" href="mailto:hello@bluewingstrategies.com">Book your consult <span class="arr">→</span></a>
+      <a class="btn btn-ghost magnet" href="#packages">Compare packages</a>
+    </div>
+    <div class="micro rv">LA JOYA <i>→</i> MISSION <i>→</i> EDINBURG <i>→</i> McALLEN <i>→</i> WESLACO <i>→</i> HARLINGEN <i>→</i> BROWNSVILLE</div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top" aria-label="Back to top">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="width:26px;height:26px">
+        <path d="M4 26 C12 14 24 8 37 7 C30 13 28 18 27 22 C22 21 16 22 12 25 C16 24 21 24 25 25 C23 30 19 33 13 34 C17 31 19 28 19.5 26.5 C14 25.5 8 25.5 4 26 Z" fill="#7FCBFF"/>
+        <path d="M4 26 C12 14 24 8 37 7 C32 11 29.5 15 28.2 18.6 C19 17 9 21 4 26 Z" fill="#17A6FF"/>
+      </svg>
+      <span class="logo-word">BLUE<em>WING</em> STRATEGIES</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="made">PROUDLY BUILT IN THE RIO GRANDE VALLEY <i>★</i> EDINBURG, TX</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   BLUEWING — page behavior
+   1. The Route: a line drawn down the page as you scroll, with
+      a bird flying the tip. Seven stops, La Joya → Brownsville.
+      Each stop lights its waypoint AND its city on the map.
+   2. Scroll reveals, testimonial pin deck, magnetic buttons.
+============================================================ */
+(function(){
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- the seven stops ---------- */
+  const WAYPOINTS = [
+    { sel:'#top',      y:0.42, side:'right', num:'01', city:'LA JOYA',     coords:'26.25\u00B0N 98.48\u00B0W \u00B7 START', key:'lajoya' },
+    { sel:'#services', y:0.10, side:'left',  num:'02', city:'MISSION',     coords:'26.22\u00B0N 98.33\u00B0W', key:'mission' },
+    { sel:'#services', y:0.58, side:'right', num:'03', city:'EDINBURG',    coords:'26.30\u00B0N 98.16\u00B0W', key:'edinburg' },
+    { sel:'#packages', y:0.16, side:'left',  num:'04', city:'McALLEN',     coords:'26.20\u00B0N 98.23\u00B0W', key:'mcallen' },
+    { sel:'#packages', y:0.66, side:'right', num:'05', city:'WESLACO',     coords:'26.16\u00B0N 97.99\u00B0W', key:'weslaco' },
+    { sel:'#results',  y:0.48, side:'left',  num:'06', city:'HARLINGEN',   coords:'26.19\u00B0N 97.70\u00B0W', key:'harlingen' },
+    { sel:'#contact',  y:0.60, side:'right', num:'07', city:'BROWNSVILLE', coords:'25.90\u00B0N 97.50\u00B0W \u00B7 END', key:'brownsville' }
+  ];
+
+  const flyway   = document.getElementById('flyway');
+  const svg      = document.getElementById('flywaySvg');
+  const maskPath = document.getElementById('maskPath');
+  const dashPath = document.getElementById('dashPath');
+  const nodesG   = document.getElementById('nodesG');
+  const birdG    = document.getElementById('birdG');
+  const stxMap   = document.getElementById('stxMap');
+
+  let samples = [];
+  let totalLen = 0;
+  let nodeMeta = [];
+  let progress = 0;
+  let target = 0;
+
+  function gutterX(side, vw){
+    if (vw < 860) return 26;
+    const inset = Math.max(46, (vw - 1180) / 2 - 30);
+    return side === 'left' ? Math.min(inset, 110) : vw - Math.min(inset, 110);
+  }
+
+  function splineD(pts){
+    if (pts.length < 2) return '';
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++){
+      const p0 = pts[Math.max(0, i-1)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(pts.length-1, i+2)];
+      const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function buildFlyway(){
+    const vw   = document.documentElement.clientWidth;
+    const docH = document.documentElement.scrollHeight;
+    flyway.style.height = docH + 'px';
+    svg.setAttribute('width', vw);
+    svg.setAttribute('height', docH);
+    svg.setAttribute('viewBox', `0 0 ${vw} ${docH}`);
+
+    const wpPts = WAYPOINTS.map(wp => {
+      const sec = document.querySelector(wp.sel);
+      const r = sec.getBoundingClientRect();
+      const top = r.top + window.scrollY;
+      return { x: gutterX(wp.side, vw), y: top + r.height * wp.y, wp };
+    });
+
+    const pts = [{ x: wpPts[0].x - (vw < 860 ? 0 : 140), y: -60 }, ...wpPts];
+
+    const woven = [pts[0]];
+    for (let i = 1; i < pts.length; i++){
+      const a = pts[i-1], b = pts[i];
+      if (i > 1){
+        const midY = (a.y + b.y) / 2;
+        const drift = vw < 860 ? 10 : Math.min(160, Math.abs(b.x - a.x) * .22 + 70);
+        const midX = (a.x + b.x) / 2 + (i % 2 ? -drift : drift) * .35;
+        woven.push({ x: midX, y: midY });
+      }
+      woven.push(b);
+    }
+
+    const d = splineD(woven);
+    maskPath.setAttribute('d', d);
+    dashPath.setAttribute('d', d);
+
+    totalLen = maskPath.getTotalLength();
+    maskPath.style.strokeDasharray = totalLen;
+
+    const N = 800;
+    samples = [];
+    for (let i = 0; i <= N; i++){
+      const p = maskPath.getPointAtLength(totalLen * i / N);
+      samples.push({ x: p.x, y: p.y, len: totalLen * i / N });
+    }
+
+    nodesG.innerHTML = '';
+    flyway.querySelectorAll('.fly-label').forEach(el => el.remove());
+    nodeMeta = wpPts.map(p => {
+      let best = samples[0];
+      for (const s of samples){ if (Math.abs(s.y - p.y) < Math.abs(best.y - p.y)) best = s; }
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('class','fly-node');
+      g.innerHTML = `<circle class="halo" cx="${p.x}" cy="${p.y}" r="11"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="5"/>`;
+      nodesG.appendChild(g);
+
+      const label = document.createElement('div');
+      label.className = 'fly-label';
+      label.innerHTML = `<span class="num">STOP ${p.wp.num}</span> ${p.wp.city}<span class="coords">${p.wp.coords}</span>`;
+      label.style.top = p.y + 'px';
+      if (p.wp.side === 'left'){ label.style.left = (p.x + 22) + 'px'; }
+      else { label.style.right = (document.documentElement.clientWidth - p.x + 22) + 'px'; label.style.textAlign = 'right'; }
+      flyway.appendChild(label);
+
+      const mapEls = stxMap.querySelectorAll(`[data-city="${p.wp.key}"]`);
+      return { len: best.len, dot: g, label, mapEls };
+    });
+
+    computeTarget();
+    if (reduceMotion){ progress = totalLen; }
+    paint();
+  }
+
+  function computeTarget(){
+    const focusY = window.scrollY + window.innerHeight * 0.58;
+    let best = samples[0];
+    for (const s of samples){ if (Math.abs(s.y - focusY) < Math.abs(best.y - focusY)) best = s; }
+    target = Math.max(best.len, totalLen * 0.015);
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) target = totalLen;
+  }
+
+  function pointAt(len){
+    len = Math.max(0, Math.min(totalLen, len));
+    const idx = Math.min(samples.length - 1, Math.round(len / totalLen * (samples.length - 1)));
+    return samples[idx];
+  }
+
+  function paint(){
+    if (reduceMotion) progress = target = totalLen;
+    maskPath.style.strokeDashoffset = Math.max(0, totalLen - progress);
+
+    const tip  = pointAt(progress);
+    const ahead = pointAt(progress + 14);
+    const ang = Math.atan2(ahead.y - tip.y, ahead.x - tip.x) * 180 / Math.PI;
+
+    birdG.setAttribute('transform', `translate(${tip.x} ${tip.y}) rotate(${ang})`);
+    birdG.style.opacity = reduceMotion ? 0 : 1;
+
+    nodeMeta.forEach(n => {
+      const lit = progress >= n.len - 6;
+      n.dot.classList.toggle('lit', lit);
+      n.label.classList.toggle('lit', lit);
+      n.mapEls.forEach(el => el.classList.toggle('lit', lit));
+    });
+  }
+
+  function loop(){
+    progress += (target - progress) * 0.085;
+    if (Math.abs(target - progress) < 0.5) progress = target;
+    paint();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('scroll', computeTarget, { passive:true });
+
+  let rsT;
+  window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(buildFlyway, 180); });
+
+  window.addEventListener('load', buildFlyway);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildFlyway);
+  buildFlyway();
+  if (!reduceMotion) requestAnimationFrame(loop);
+
+  let lastH = document.documentElement.scrollHeight;
+  setInterval(() => {
+    const h = document.documentElement.scrollHeight;
+    if (Math.abs(h - lastH) > 4){ lastH = h; buildFlyway(); }
+  }, 1200);
+
+  /* ---------- subtle map parallax ---------- */
+  if (!reduceMotion){
+    window.addEventListener('scroll', () => {
+      stxMap.style.transform = `translateY(${window.scrollY * -0.03}px)`;
+    }, { passive:true });
+  }
+
+  /* ---------- scroll reveals ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------- testimonial pin deck ---------- */
+  const PEOPLE = [
+    {
+      name:'Marisol Garza', role:'Trustee-elect', race:'Edinburg CISD',
+      quote:'They ran our digital like a congressional race on a school-board budget. We out-raised every opponent — from my kitchen table.',
+      skin:'#B3795A', hair:'#2A1B14', shirt:'#17A6FF', bg:'#22303C', hairStyle:'long'
+    },
+    {
+      name:'Rey Villarreal', role:'City Commissioner', race:'Pharr, TX',
+      quote:'Call-time used to terrify me. Two coached sessions in, I had a script that sounded like me and my best fundraising month ever.',
+      skin:'#9C6644', hair:'#171717', shirt:'#33455A', bg:'#1E3A4D', hairStyle:'short'
+    },
+    {
+      name:'Dr. Ana Cavazos', role:'County candidate', race:'Hidalgo County',
+      quote:'The monthly opposition research alone was worth it. We saw every attack coming before it landed — and had the answer ready.',
+      skin:'#C68863', hair:'#3D2817', shirt:'#0E7DD1', bg:'#2A3340', hairStyle:'bun'
+    },
+    {
+      name:'Luis Treviño', role:'Executive director', race:'Advocacy coalition',
+      quote:'Bluewing knows the colonias because they are from here. Our turnout program reached doors no outside vendor ever walked.',
+      skin:'#8D5524', hair:'#1F1A17', shirt:'#46586B', bg:'#203545', hairStyle:'short'
+    },
+    {
+      name:'Selena Ríos', role:'PAC chair', race:'South Texas',
+      quote:'Zero markup on ad spend and every report transparent. It is the first firm I have never had to audit.',
+      skin:'#D9A47E', hair:'#4A2C1A', shirt:'#17A6FF', bg:'#263241', hairStyle:'long'
+    }
+  ];
+
+  function avatarSVG(p){
+    const hair = {
+      short:`<path d="M27 42 Q26 22 48 21 Q70 22 69 42 Q69 30 60 28 Q50 26 40 29 Q29 32 27 42Z" fill="${p.hair}"/>`,
+      long:`<path d="M26 44 Q24 20 48 19 Q72 20 70 44 L70 64 Q66 58 64 48 Q64 32 48 30 Q32 32 32 48 Q30 58 26 64 Z" fill="${p.hair}"/>`,
+      bun:`<circle cx="48" cy="18" r="8" fill="${p.hair}"/><path d="M28 42 Q27 23 48 22 Q69 23 68 42 Q68 31 59 29 Q49 27 39 30 Q30 33 28 42Z" fill="${p.hair}"/>`
+    }[p.hairStyle];
+    return `<svg viewBox="0 0 96 96" role="img" aria-hidden="true">
+      <circle cx="48" cy="48" r="48" fill="${p.bg}"/>
+      <path d="M16 96 Q16 70 48 70 Q80 70 80 96 Z" fill="${p.shirt}"/>
+      <rect x="42" y="56" width="12" height="14" rx="5" fill="${p.skin}"/>
+      <circle cx="48" cy="44" r="17" fill="${p.skin}"/>
+      ${hair}
+      <circle cx="42" cy="45" r="1.7" fill="#10100f"/><circle cx="54" cy="45" r="1.7" fill="#10100f"/>
+      <path d="M44 53 Q48 56 52 53" stroke="#10100f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  const tText = document.getElementById('tText');
+  const tName = document.getElementById('tName');
+  const tRole = document.getElementById('tRole');
+  const tRace = document.getElementById('tRace');
+  const tQuote = document.getElementById('tQuote');
+  const tPins = document.getElementById('tPins');
+  const tStage = document.getElementById('tStage');
+
+  let active = 0, autoP = 0, paused = false;
+  const AUTO_MS = 7000, TICK = 50;
+
+  PEOPLE.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 't-pin';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label', `${p.name} — ${p.role}, ${p.race}`);
+    b.innerHTML = `<span class="ring">${avatarSVG(p)}</span><span class="pin-name">${p.name.split(' ')[0].toUpperCase()}</span>`;
+    b.addEventListener('click', () => select(i, true));
+    tPins.appendChild(b);
+  });
+
+  const arrows = document.createElement('div');
+  arrows.className = 't-arrows';
+  arrows.innerHTML = `
+    <button class="t-arrow" aria-label="Previous testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="t-arrow" aria-label="Next testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  tPins.appendChild(arrows);
+  const [prevBtn, nextBtn] = arrows.querySelectorAll('button');
+  prevBtn.addEventListener('click', () => select((active + PEOPLE.length - 1) % PEOPLE.length, true));
+  nextBtn.addEventListener('click', () => select((active + 1) % PEOPLE.length, true));
+
+  const pinEls = [...tPins.querySelectorAll('.t-pin')];
+
+  function render(i){
+    const p = PEOPLE[i];
+    tText.textContent = '\u201C' + p.quote + '\u201D';
+    tName.textContent = p.name;
+    tRole.textContent = p.role;
+    tRace.textContent = p.race;
+    pinEls.forEach((el, j) => {
+      el.classList.toggle('active', j === i);
+      el.setAttribute('aria-selected', j === i ? 'true' : 'false');
+      if (j !== i) el.style.setProperty('--p', 0);
+    });
+  }
+
+  function select(i, user){
+    if (i === active && tText.textContent) { autoP = 0; return; }
+    active = i; autoP = 0;
+    tQuote.classList.add('swap');
+    setTimeout(() => { render(i); tQuote.classList.remove('swap'); }, 280);
+    if (user) autoP = -40;
+  }
+
+  function tick(){
+    if (paused || reduceMotion) return;
+    autoP += (TICK / AUTO_MS) * 100;
+    if (autoP >= 100){ select((active + 1) % PEOPLE.length, false); return; }
+    if (autoP > 0) pinEls[active].style.setProperty('--p', autoP);
+  }
+
+  render(0);
+  if (!reduceMotion) setInterval(tick, TICK);
+  tStage.addEventListener('mouseenter', () => paused = true);
+  tStage.addEventListener('mouseleave', () => paused = false);
+  tStage.addEventListener('focusin',  () => paused = true);
+  tStage.addEventListener('focusout', () => paused = false);
+
+  /* ---------- magnetic buttons ---------- */
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.magnet').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width/2) / r.width;
+        const dy = (e.clientY - r.top - r.height/2) / r.height;
+        btn.style.transform = `translate(${dx*7}px, ${dy*5 - 2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---------- nav tint on scroll ---------- */
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 40 ? 'rgba(11,13,16,.88)' : 'rgba(11,13,16,.55)';
+  }, { passive:true });
+})();
+</script>
+</body>
+</html>
