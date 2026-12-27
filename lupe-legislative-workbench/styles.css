@@ -1229,6 +1229,16 @@ html, body {
   }
   .lupe-wordmark-sub {
     font-size: 9.5px;
+    white-space: normal;
+  }
+  .topbar-title-grp,
+  .topbar-title-grp h1,
+  .topbar-title-grp p,
+  .cross-portal-callout,
+  .cumbre-hero-ribbon {
+    max-width: 100%;
+    min-width: 0;
+    word-break: break-word;
   }
   .portal-switcher {
     width: 100%;
