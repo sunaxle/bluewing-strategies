@@ -1,8 +1,8 @@
-/* Auto-synced by scripts/auto_sync_legislative_and_legal.py at 2026-12-27T18:15:16Z */
+/* Auto-synced by scripts/auto_sync_legislative_and_legal.py at 2026-12-27T18:31:14Z */
 window.LUPE_IMMIGRATION_BUNDLE = {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_utc": "2026-12-27T18:15:16Z",
+    "generated_utc": "2026-12-27T18:31:14Z",
     "brief_date": "2026-12-27",
     "mode": "offline_seeded",
     "researchers": {

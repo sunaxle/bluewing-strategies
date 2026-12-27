@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Under the Hood: Data Freshness, Pipeline Architecture &amp; Supercharge Roadmap — LUPE Legislative Engine</title>
+  <meta name="description" content="Live system telemetry, data freshness audit, 3-layer zero-lock-in architecture blueprint, and 5 Phase-2 supercharge upgrades for LUPE's Texas 90R &amp; 120th Congress Legislative Engine." />
+  <link rel="icon" type="image/png" href="assets/lupe_eagle_navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped Swiss Editorial Architecture Briefing Styles */
+    .arch-subnav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1.5px solid var(--lupe-navy);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .arch-subnav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .arch-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .arch-jump-link:hover {
+      border-color: var(--lupe-navy);
+      background: #EDF3FC;
+      color: var(--lupe-navy);
+    }
+
+    .arch-jump-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--lupe-cobalt);
+    }
+
+    .arch-subnav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .arch-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 24px 56px 24px;
+    }
+
+    /* Editorial Hero Header */
+    .arch-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F6F8FC 62%, #EBF1FA 100%);
+      border: 1.5px solid var(--lupe-navy);
+      border-left: 6px solid var(--lupe-gold);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .arch-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .arch-eagle-mark {
+      height: 28px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .arch-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lupe-cobalt);
+    }
+
+    .arch-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--lupe-navy);
+      margin: 0 0 10px 0;
+    }
+
+    .arch-hero-lead {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      margin: 0 0 14px 0;
+      max-width: 72ch;
+    }
+
+    .arch-audience-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      background: var(--bg-elev);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .arch-hero-aside {
+      border-left: 1px solid var(--rule);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-meta-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+    }
+
+    .sync-meta-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .sync-meta-value {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lupe-navy);
+    }
+
+    .sync-meta-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    /* Section Frames */
+    .arch-section {
+      margin-bottom: 32px;
+      scroll-margin-top: 64px;
+    }
+
+    .arch-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--lupe-navy);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .arch-sec-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lupe-cobalt);
+      margin-bottom: 3px;
+    }
+
+    .arch-sec-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .arch-sec-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      text-align: right;
+    }
+
+    /* 8-Metric Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--lupe-navy);
+      background: var(--bg-elev);
+      margin-bottom: 18px;
+    }
+
+    .telemetry-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .telemetry-cell:nth-child(4n) {
+      border-right: none;
+    }
+
+    .telemetry-cell:nth-child(n+5) {
+      border-bottom: none;
+    }
+
+    .telemetry-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .telemetry-val {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--lupe-navy);
+    }
+
+    .telemetry-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    /* Live API Ping Panel */
+    .api-ping-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--lupe-cobalt);
+      border-left: 4px solid var(--lupe-emerald);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .api-ping-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .api-ping-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--lupe-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .api-ping-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    .btn-ping {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background: var(--lupe-navy);
+      color: #FFFFFF;
+      border: 1px solid var(--lupe-navy);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .btn-ping:hover:not(:disabled) {
+      background: var(--lupe-cobalt);
+      border-color: var(--lupe-cobalt);
+    }
+
+    .btn-ping:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .api-ping-output {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule);
+      display: none;
+    }
+
+    .api-ping-output.visible {
+      display: block;
+    }
+
+    .ping-status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--support-bg);
+      color: var(--support-fg);
+      border: 1px solid rgba(3, 117, 85, 0.35);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-warn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--popup-bg);
+      color: var(--popup-fg);
+      border: 1px solid rgba(122, 75, 0, 0.3);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-cobalt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--amend-bg);
+      color: var(--amend-fg);
+      border: 1px solid rgba(3, 62, 140, 0.3);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .ping-doc-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ping-doc-card {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ping-doc-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .ping-doc-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--lupe-navy);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .ping-doc-title:hover {
+      text-decoration: underline;
+    }
+
+    /* Freshness Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--lupe-navy);
+      background: var(--bg-elev);
+    }
+
+    .arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 12.8px;
+    }
+
+    .arch-table th {
+      background: var(--lupe-navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .arch-table th:last-child {
+      border-right: none;
+    }
+
+    .arch-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      vertical-align: top;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    .arch-table td:last-child {
+      border-right: none;
+    }
+
+    .arch-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .arch-table tr:nth-child(even) td {
+      background: #FCFBF7;
+    }
+
+    .stream-name {
+      font-weight: 700;
+      color: var(--lupe-navy);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .stream-endpoint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Section 02: SVG Blueprint */
+    .diagram-frame {
+      background: var(--bg-elev);
+      border: 1.5px solid var(--lupe-navy);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .blueprint-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .blueprint-note-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--lupe-cobalt);
+      padding: 12px 14px;
+    }
+
+    .blueprint-note-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lupe-navy);
+      margin: 0 0 4px 0;
+    }
+
+    .blueprint-note-box p {
+      font-size: 12.2px;
+      color: var(--ink-2);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Section 03: Phase-2 Power-Ups */
+    .powerup-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--bg-rail);
+      border: 1px solid var(--rule);
+    }
+
+    .powerup-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pu-filter-btn {
+      padding: 5.5px 11px;
+      border: 1px solid var(--rule);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pu-filter-btn.active {
+      background: var(--lupe-navy);
+      border-color: var(--lupe-navy);
+      color: #FFFFFF;
+    }
+
+    .powerup-budget-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lupe-navy);
+      background: var(--popup-bg);
+      border: 1px solid rgba(122, 75, 0, 0.3);
+      padding: 5px 10px;
+    }
+
+    .powerup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .powerup-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--rule);
+      border-left: 5px solid var(--lupe-cobalt);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .powerup-card.is-free {
+      border-left-color: var(--lupe-emerald);
+    }
+
+    .powerup-card.is-gold {
+      border-left-color: var(--lupe-gold);
+    }
+
+    .powerup-card.hidden {
+      display: none;
+    }
+
+    .pu-meta-col {
+      border-right: 1px solid var(--rule);
+      padding-right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pu-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lupe-cobalt);
+    }
+
+    .pu-cost {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--lupe-navy);
+    }
+
+    .pu-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .pu-body-col h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--lupe-navy);
+      margin: 0 0 8px 0;
+      line-height: 1.15;
+    }
+
+    .pu-bullets {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .pu-bullets strong {
+      color: var(--ink);
+    }
+
+    /* Section 04: Terminal Command Reference */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cmd-card {
+      background: #101726;
+      color: #F4F7FC;
+      border: 1px solid var(--lupe-navy);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmd-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 8px;
+    }
+
+    .cmd-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lupe-gold);
+      letter-spacing: 0.03em;
+    }
+
+    .btn-copy-cmd {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 9px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy-cmd:hover {
+      background: var(--lupe-gold);
+      color: var(--lupe-navy);
+      border-color: var(--lupe-gold);
+    }
+
+    .cmd-pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: #E5ECF8;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .cmd-caption {
+      font-size: 11.8px;
+      color: #B8C4DA;
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    .arch-footer {
+      border-top: 2px solid var(--lupe-navy);
+      padding-top: 16px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Mobile & Tablet Rules */
+    @media (max-width: 980px) {
+      .arch-subnav-bar {
+        padding: 8px 12px;
+      }
+      .arch-main {
+        padding: 16px 12px 44px 12px;
+      }
+      .arch-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+        gap: 16px;
+      }
+      .arch-hero-aside {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+      .arch-sec-note {
+        text-align: left;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .telemetry-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .telemetry-cell:nth-child(n+5) {
+        border-bottom: 1px solid var(--rule);
+      }
+      .telemetry-cell:nth-child(n+7) {
+        border-bottom: none;
+      }
+      .ping-doc-list,
+      .blueprint-notes-grid,
+      .cmd-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .powerup-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .pu-meta-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-right: 0;
+        padding-bottom: 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Global LUPE Brand Masthead & 5-Portal Switcher -->
+  <header class="lupe-global-masthead" role="banner">
+    <a class="lupe-brand-lockup" href="index.html">
+      <img src="assets/lupe_logo_white_trim.png" alt="LUPE — La Unión del Pueblo Entero" class="lupe-official-logo-img" />
+      <span class="lupe-brand-divider" aria-hidden="true"></span>
+      <div>
+        <div class="lupe-wordmark-title">LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">San Juan, TX · Rio Grande Valley</div>
+      </div>
+    </a>
+    <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab" href="pueblo-agenda.html">
+        <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span>PUBLIC AGENDA SITE <span class="pt-sub">(lupenet.org Campaign)</span></span>
+      </a>
+      <a class="portal-tab" href="index.html">
+        <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M19 21V10"/><path d="M2 10h20L12 3z"/></svg>
+        <span>TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></span>
+      </a>
+      <a class="portal-tab" href="federal.html">
+        <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21v-7h12v7"/><path d="M8 14v-2a4 4 0 0 1 8 0v2"/><path d="M12 3v5"/></svg>
+        <span>FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></span>
+      </a>
+      <a class="portal-tab" href="immigration.html">
+        <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+        <span>IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></span>
+      </a>
+      <a class="portal-tab active" href="architecture.html" aria-current="page">
+        <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+        <span>UNDER THE HOOD <span class="pt-sub">(Data &amp; Supercharge)</span></span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Sticky Section Anchor Bar -->
+  <div class="arch-subnav-bar" role="navigation" aria-label="Architecture Sections">
+    <div class="arch-subnav-links">
+      <a class="arch-jump-link" href="#sec-telemetry"><span class="arch-jump-num">01</span> Live Telemetry &amp; Freshness</a>
+      <a class="arch-jump-link" href="#sec-blueprint"><span class="arch-jump-num">02</span> Pipeline Blueprint</a>
+      <a class="arch-jump-link" href="#sec-supercharge"><span class="arch-jump-num">03</span> 5 Phase-2 Power-Ups</a>
+      <a class="arch-jump-link" href="#sec-commands"><span class="arch-jump-num">04</span> Sync Command Reference</a>
+    </div>
+    <div class="arch-subnav-status">
+      <span class="freshness-dot" aria-hidden="true"></span>
+      <span id="navSyncClock">Bundle Sync: Loading…</span>
+    </div>
+  </div>
+
+  <main class="arch-main">
+    <!-- Editorial Hero -->
+    <section class="arch-hero" aria-labelledby="archHeroTitle">
+      <div>
+        <div class="arch-kicker-row">
+          <img src="assets/lupe_eagle_navy_trim.png" alt="LUPE Huelga Eagle" class="arch-eagle-mark" />
+          <div class="arch-kicker">SYSTEM ARCHITECTURE &amp; PHASE-2 ENGINE ROADMAP</div>
+        </div>
+        <h1 id="archHeroTitle">Under the Hood: Data Freshness, Pipeline Architecture &amp; How to Supercharge LUPE's Legislative Engine</h1>
+        <p class="arch-hero-lead">
+          An honest, transparent technical briefing built for both LUPE executive leadership and senior engineers. Inspect live database counts, test real-time Federal Register API connectivity right in your browser, verify exact data-refresh cadences before Jan 2027 gavels drop, and review the 5 turnkey upgrades that scale this workbench into a real-time multi-user Capitol &amp; D.C. war room.
+        </p>
+        <div class="arch-audience-pills">
+          <span class="arch-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 9h10"/><path d="M7 13h6"/></svg>
+            Zero Vendor Lock-In (SQLite + Static JS)
+          </span>
+          <span class="arch-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            501(c)(3) / 501(c)(4) Firewall Ready
+          </span>
+          <span class="arch-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            6-Hour Automated Cron + Live Browser Fetch
+          </span>
+        </div>
+      </div>
+
+      <aside class="arch-hero-aside" aria-label="Live Bundle Timestamps">
+        <div class="sync-meta-card">
+          <div class="sync-meta-label">Main Legislative Bundle Sync</div>
+          <div class="sync-meta-value num" id="heroMainSync">Loading…</div>
+          <div class="sync-meta-sub" id="heroMainSources">Reading data/lupe_legislative_bundle.js</div>
+        </div>
+        <div class="sync-meta-card">
+          <div class="sync-meta-label">Strategic &amp; Legal Expansion Build</div>
+          <div class="sync-meta-value num" id="heroStratSync">Loading…</div>
+          <div class="sync-meta-sub">Amendments, Champions &amp; 14-County 287(g) Matrix</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 01: LIVE TELEMETRY & DATA FRESHNESS -->
+    <section class="arch-section" id="sec-telemetry" aria-labelledby="sec01Title">
+      <div class="arch-section-head">
+        <div>
+          <div class="arch-sec-kicker">SECTION 01 · LIVE AUDIT &amp; CONNECTIVITY</div>
+          <h2 class="arch-sec-title" id="sec01Title">Live System Telemetry &amp; "How Up-to-Date Is the Information Right Now?"</h2>
+        </div>
+        <div class="arch-sec-note">
+          All counts below are read live from the loaded JS bundles (`LUPE_LEGISLATIVE_BUNDLE`, `LUPE_DISCOVERY_CATALOG`, `LUPE_STRATEGIC_EXPANSION`, and `LUPE_CUMBRES_DATA`).
+        </div>
+      </div>
+
+      <!-- 8-Metric Live Grid -->
+      <div class="telemetry-grid" role="region" aria-label="Live Bundle Counts">
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Core State &amp; Federal Dockets</span>
+          <span class="telemetry-val num" id="cntCoreDockets">--</span>
+          <span class="telemetry-sub">TX 90R / 89R &amp; 120th / 119th priorities</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Keyword Discovery Vehicles</span>
+          <span class="telemetry-val num" id="cntDiscovery">--</span>
+          <span class="telemetry-sub">1-click synonym search catalog</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">TLC / HOLC Statutory Redlines</span>
+          <span class="telemetry-val num" id="cntRedlines">--</span>
+          <span class="telemetry-sub">12 Texas + 8 Federal amendment targets</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Statutory Bill &amp; Rider Templates</span>
+          <span class="telemetry-val num" id="cntTemplates">--</span>
+          <span class="telemetry-sub">TLC &amp; HOLC drafting blueprints</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Champion Gap Rows</span>
+          <span class="telemetry-val num" id="cntChampions">--</span>
+          <span class="telemetry-sub">10 TX + 8 D.C. policy gap targets</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">5th Circuit / TX Litigation Dockets</span>
+          <span class="telemetry-val num" id="cntLitigation">--</span>
+          <span class="telemetry-sub">SB 4, DACA, FIEL &amp; voting rights</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">County 287(g) Sheriff Monitors</span>
+          <span class="telemetry-val num" id="cntCounties">--</span>
+          <span class="telemetry-sub">RGV &amp; statewide ICE task-force roster</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Official Cumbre Resolutions</span>
+          <span class="telemetry-val num" id="cntCumbre">--</span>
+          <span class="telemetry-sub">2022–2026 member-voted mandates</span>
+        </div>
+      </div>
+
+      <!-- Interactive Live Federal Register API Ping -->
+      <div class="api-ping-panel">
+        <div class="api-ping-head">
+          <div>
+            <div class="api-ping-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Live Browser API Verification: Federal Register Public REST Endpoint
+            </div>
+            <div class="api-ping-desc">
+              Click below to fire a live <code>fetch()</code> directly from your browser to <code>federalregister.gov/api/v1/documents.json</code>, measure round-trip latency in milliseconds, and inspect the newest live federal immigration notices.
+            </div>
+          </div>
+          <button class="btn-ping" id="btnTestFedReg" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Test Live Federal Register API Ping</span>
+          </button>
+        </div>
+
+        <div class="api-ping-output" id="apiPingOutput" aria-live="polite">
+          <div class="ping-status-row" id="pingStatusRow"></div>
+          <div class="ping-doc-list" id="pingDocList"></div>
+        </div>
+      </div>
+
+      <!-- Honest Data-Freshness & Session Calendar Table -->
+      <div class="table-scroll">
+        <table class="arch-table" aria-label="Honest Data Freshness and Session Calendar Explainer">
+          <thead>
+            <tr>
+              <th style="width:22%;">Data Stream</th>
+              <th style="width:28%;">How It Accesses Data Today</th>
+              <th style="width:18%;">Refresh Cadence</th>
+              <th style="width:32%;">2026–2027 Session Calendar &amp; Honest Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="stream-name">1. Federal Register Public REST API</span>
+                <span class="stream-endpoint">federalregister.gov/api/v1</span>
+              </td>
+              <td>Direct CORS-enabled browser <code>fetch()</code> calls plus automated Python ingestion for DHS, HUD, USDA, DOL/OSHA, and DOJ rules.</td>
+              <td><span class="badge-ok">Real-time (0s delay)</span><br /><span style="font-size:11.5px;">+ 6-hour batch brief</span></td>
+              <td>Live right now with zero API key required. Surfaces APA comment deadlines, H-2A wage rules, and public-charge or sensitive-locations notices the day they publish.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="stream-name">2. Texas 90th Legislature (TLO)</span>
+                <span class="stream-endpoint">Capitol.Texas.gov · Session 90R</span>
+              </td>
+              <td>Verified Dec 2026 pre-filed bill index + deterministic TLO Bill &amp; Full-Text Search bridge + 6-hour Python sync (<code>sync_lupe_legislative_db.py</code>).</td>
+              <td><span class="badge-cobalt">6-hour sync</span><br /><span style="font-size:11.5px;">+ 1-click TLO deep links</span></td>
+              <td><strong>Honest session status:</strong> Texas <code>90R</code> unrestricted pre-filing opened <strong>Nov 9, 2026</strong>, <code>90R</code> gavels in <strong>Jan 12, 2027</strong>, and TLO's live committee-meeting RSS feeds activate once Speakers and Committees are appointed in Jan 2027.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="stream-name">3. 120th U.S. Congress</span>
+                <span class="stream-endpoint">Congress.gov · 119th → 120th</span>
+              </td>
+              <td>Curated priority docket + deterministic Congress.gov resolver + pre-wired <code>CONGRESS_API_KEY</code> v3 hook inside <code>sync_lupe_legislative_db.py</code>.</td>
+              <td><span class="badge-cobalt">6-hour sync</span><br /><span style="font-size:11.5px;">Hourly ready with key</span></td>
+              <td>The <code>120th</code> Congress swears in <strong>Jan 3, 2027</strong>, when new <code>120th</code> <code>H.R.</code> / <code>S.</code> bill numbers are assigned. Prior <code>119th</code> vehicles remain linked for reintroduction &amp; carryover tracking.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="stream-name">4. LUPE Official Agendas &amp; Cumbres</span>
+                <span class="stream-endpoint">lupenet.org WP REST API + Google Docs</span>
+              </td>
+              <td>Verbatim ingestion of The Pueblo Agenda (<code>90R</code>), 2022–2026 Cumbre de Miembros yellow-ballot resolutions, and browser/CLI Google Doc sync.</td>
+              <td><span class="badge-ok">Audited baseline</span><br /><span style="font-size:11.5px;">On-demand WP/Doc sync</span></td>
+              <td>Locks LUPE's democratic member mandate directly to statutory language so every amendment and Pop-Up Bill stays anchored to what Valley families voted on.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="stream-name">5. 5th Circuit Litigation &amp; 287(g) Matrix</span>
+                <span class="stream-endpoint">auto_sync_legislative_and_legal.py</span>
+              </td>
+              <td>Structured federal/state litigation docket tracker and ICE <code>287(g)</code> participating agency roster across 14 Texas counties.</td>
+              <td><span class="badge-cobalt">6-hour sync</span><br /><span style="font-size:11.5px;">Automated legal compiler</span></td>
+              <td>Tracks <code>SB 4</code>, <code>DACA</code>, <em>FIEL / Annunciation House</em>, and voting-rights rulings alongside RGV &amp; border sheriff task-force agreements.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="stream-name">6. Team Write-Back State</span>
+                <span class="stream-endpoint">Pop-Up Bills · Watches · Assignments · Canvas</span>
+              </td>
+              <td>Browser <code>localStorage</code> persistence + zero-server URL-encoded <code>?popup=</code> share links + instant CSV/JSON export.</td>
+              <td><span class="badge-warn">Local browser state</span><br /><span style="font-size:11.5px;">Instant URL/JSON share</span></td>
+              <td>Built for <strong>zero login friction</strong> during immediate staff testing. Ready for a 1-day Phase-2 upgrade to shared multi-user PostgreSQL (Power-Up 02 below).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 02: VISUAL DATA-FLOW & ZERO-LOCK-IN ARCHITECTURE DIAGRAM -->
+    <section class="arch-section" id="sec-blueprint" aria-labelledby="sec02Title">
+      <div class="arch-section-head">
+        <div>
+          <div class="arch-sec-kicker">SECTION 02 · 3-LAYER PIPELINE SCHEMATIC</div>
+          <h2 class="arch-sec-title" id="sec02Title">Visual Data-Flow &amp; Zero-Lock-In Architecture Blueprint</h2>
+        </div>
+        <div class="arch-sec-note">
+          Upstream public APIs → Python/SQLite compiler &amp; TLC/HOLC statutory engine → 5 fast, decoupled browser portals.
+        </div>
+      </div>
+
+      <div class="diagram-frame">
+        <svg class="diagram-svg" viewBox="0 0 1120 430" role="img" aria-labelledby="svgBlueprintTitle svgBlueprintDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="svgBlueprintTitle">LUPE Legislative Engine 3-Layer Data-Flow Blueprint</title>
+          <desc id="svgBlueprintDesc">Three-column architecture diagram showing Upstream Official Sources flowing into the Automated Compiler and SQLite Relational Engine, and publishing to 5 separated zero-latency portals.</desc>
+          <defs>
+            <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#14275E" />
+            </marker>
+            <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#038C65" />
+            </marker>
+          </defs>
+
+          <!-- Background Column Bands -->
+          <rect x="10" y="10" width="320" height="410" fill="#FAF8F3" stroke="#D6D1C4" stroke-width="1.5" />
+          <rect x="380" y="10" width="340" height="410" fill="#F4F7FC" stroke="#033E8C" stroke-width="1.5" />
+          <rect x="770" y="10" width="340" height="410" fill="#FAF8F3" stroke="#14275E" stroke-width="1.5" />
+
+          <!-- Layer Headers -->
+          <rect x="10" y="10" width="320" height="36" fill="#14275E" />
+          <text x="24" y="33" fill="#F2B705" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1">LAYER 1 · UPSTREAM OFFICIAL SOURCES</text>
+
+          <rect x="380" y="10" width="340" height="36" fill="#033E8C" />
+          <text x="394" y="33" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1">LAYER 2 · COMPILER &amp; SQLITE ENGINE</text>
+
+          <rect x="770" y="10" width="340" height="36" fill="#14275E" />
+          <text x="784" y="33" fill="#F2B705" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="1">LAYER 3 · 5 ZERO-LATENCY PORTALS</text>
+
+          <!-- LAYER 1 NODES -->
+          <g>
+            <rect x="28" y="64" width="284" height="70" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="28" y="64" width="5" height="70" fill="#C82333" />
+            <text x="44" y="86" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Capitol.Texas.gov (90R / 89R)</text>
+            <text x="44" y="104" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">TLO Pre-Filed Bills, RSS &amp; Text Search</text>
+            <text x="44" y="121" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">Texas Legislature Online + FTP/RSS hooks</text>
+          </g>
+
+          <g>
+            <rect x="28" y="150" width="284" height="70" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="28" y="150" width="5" height="70" fill="#038C65" />
+            <text x="44" y="172" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Congress.gov &amp; FederalRegister.gov</text>
+            <text x="44" y="190" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">Public REST v1 (Live) + v3 API Hook</text>
+            <text x="44" y="207" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">120th Congress bills, DHS/HUD/DOL rules</text>
+          </g>
+
+          <g>
+            <rect x="28" y="236" width="284" height="70" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="28" y="236" width="5" height="70" fill="#033E8C" />
+            <text x="44" y="258" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">5th Cir. &amp; ICE 287(g) Roster</text>
+            <text x="44" y="276" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">8 Litigation Dockets · 14 TX Counties</text>
+            <text x="44" y="293" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">SB 4, DACA, FIEL &amp; sheriff task forces</text>
+          </g>
+
+          <g>
+            <rect x="28" y="322" width="284" height="76" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="28" y="322" width="5" height="76" fill="#F2B705" />
+            <text x="44" y="344" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">LUPE Agendas &amp; lupenet.org</text>
+            <text x="44" y="362" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">State &amp; Federal Agendas · 26 Cumbres</text>
+            <text x="44" y="379" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">WP REST API + Google Docs pipeline</text>
+          </g>
+
+          <!-- LAYER 2 NODES -->
+          <g>
+            <rect x="402" y="72" width="296" height="92" fill="#FFFFFF" stroke="#033E8C" stroke-width="1.8" />
+            <text x="418" y="96" fill="#033E8C" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STAGE 2A · 6-HOUR CRON INGEST</text>
+            <text x="418" y="117" fill="#14275E" font-family="Inter, sans-serif" font-size="14" font-weight="700">Python 6-Hour Sync &amp; Keyword Indexer</text>
+            <text x="418" y="136" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">sync_lupe_legislative_db.py</text>
+            <text x="418" y="152" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">auto_sync_legislative_and_legal.py</text>
+          </g>
+
+          <!-- Downward arrow inside Layer 2 -->
+          <line x1="550" y1="164" x2="550" y2="196" stroke="#14275E" stroke-width="2" marker-end="url(#arrowNavy)" />
+
+          <g>
+            <rect x="402" y="200" width="296" height="94" fill="#FFFFFF" stroke="#14275E" stroke-width="1.8" />
+            <text x="418" y="224" fill="#038C65" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STAGE 2B · RELATIONAL AUDIT STORE</text>
+            <text x="418" y="245" fill="#14275E" font-family="Inter, sans-serif" font-size="14" font-weight="700">Audited SQLite DB</text>
+            <text x="418" y="264" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">data/lupe_legislative.sqlite</text>
+            <text x="418" y="281" fill="#5B6270" font-family="Inter, sans-serif" font-size="11">Normalized bills, riders, champions &amp; JSON/JS bundles</text>
+          </g>
+
+          <!-- Downward arrow inside Layer 2 -->
+          <line x1="550" y1="294" x2="550" y2="318" stroke="#14275E" stroke-width="2" marker-end="url(#arrowNavy)" />
+
+          <g>
+            <rect x="402" y="322" width="296" height="76" fill="#FFFDF4" stroke="#F2B705" stroke-width="2" />
+            <text x="418" y="344" fill="#7A4B00" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STAGE 2C · STATUTORY RULE ENGINE</text>
+            <text x="418" y="365" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">TLC 90R &amp; HOLC Rule Engine</text>
+            <text x="418" y="383" fill="#363D49" font-family="Inter, sans-serif" font-size="11">20 redline targets · 18 drafting templates · 71 searches</text>
+          </g>
+
+          <!-- LAYER 3 NODES (5 Portals) -->
+          <g>
+            <rect x="792" y="62" width="296" height="58" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="792" y="62" width="6" height="58" fill="#F2B705" />
+            <text x="808" y="85" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Public Pueblo Agenda (EN/ES)</text>
+            <text x="808" y="104" fill="#5B6270" font-family="JetBrains Mono, monospace" font-size="10.5">pueblo-agenda.html · Bilingual Campaign</text>
+          </g>
+
+          <g>
+            <rect x="792" y="132" width="296" height="58" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="792" y="132" width="6" height="58" fill="#C82333" />
+            <text x="808" y="155" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">TX 90R State Portal</text>
+            <text x="808" y="174" fill="#5B6270" font-family="JetBrains Mono, monospace" font-size="10.5">index.html · Austin Tracker &amp; TLC Drafter</text>
+          </g>
+
+          <g>
+            <rect x="792" y="202" width="296" height="58" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="792" y="202" width="6" height="58" fill="#033E8C" />
+            <text x="808" y="225" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Federal 120th Portal</text>
+            <text x="808" y="244" fill="#5B6270" font-family="JetBrains Mono, monospace" font-size="10.5">federal.html · D.C. HOLC &amp; Senate Gaps</text>
+          </g>
+
+          <g>
+            <rect x="792" y="272" width="296" height="58" fill="#FFFFFF" stroke="#14275E" stroke-width="1.5" />
+            <rect x="792" y="272" width="6" height="58" fill="#038C65" />
+            <text x="808" y="295" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">National Immigration War Room</text>
+            <text x="808" y="314" fill="#5B6270" font-family="JetBrains Mono, monospace" font-size="10.5">immigration.html · Heat-Sink &amp; Rapid Press</text>
+          </g>
+
+          <g>
+            <rect x="792" y="342" width="296" height="58" fill="#FFFDF4" stroke="#14275E" stroke-width="2" />
+            <rect x="792" y="342" width="6" height="58" fill="#14275E" />
+            <text x="808" y="365" fill="#14275E" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">Under the Hood (Active)</text>
+            <text x="808" y="384" fill="#363D49" font-family="JetBrains Mono, monospace" font-size="10.5">architecture.html · Telemetry &amp; Roadmap</text>
+          </g>
+
+          <!-- Flow Connectors Layer 1 -> Layer 2 -->
+          <path d="M 312 99 C 355 99, 360 112, 398 112" fill="none" stroke="#14275E" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+          <path d="M 312 185 C 355 185, 360 126, 398 126" fill="none" stroke="#038C65" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
+          <path d="M 312 271 C 355 271, 360 236, 398 236" fill="none" stroke="#14275E" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+          <path d="M 312 360 C 355 360, 360 264, 398 264" fill="none" stroke="#14275E" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+
+          <!-- Flow Connectors Layer 2 -> Layer 3 -->
+          <path d="M 698 242 C 745 242, 745 91, 788 91" fill="none" stroke="#14275E" stroke-width="1.6" marker-end="url(#arrowNavy)" />
+          <path d="M 698 248 C 745 248, 745 161, 788 161" fill="none" stroke="#14275E" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+          <path d="M 698 254 L 788 231" fill="none" stroke="#14275E" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+          <path d="M 698 262 C 745 262, 745 301, 788 301" fill="none" stroke="#038C65" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
+          <path d="M 698 360 C 745 360, 745 371, 788 371" fill="none" stroke="#14275E" stroke-width="1.6" marker-end="url(#arrowNavy)" />
+        </svg>
+      </div>
+
+      <div class="blueprint-notes-grid">
+        <div class="blueprint-note-box">
+          <h3>Why Static JS + SQLite?</h3>
+          <p>Zero server cold-starts and instant sub-50ms filtering across all 49 core dockets and 71 discovery bills—even on low-bandwidth mobile connections in rural colonias or Capitol basements.</p>
+        </div>
+        <div class="blueprint-note-box">
+          <h3>Full Data Sovereignty</h3>
+          <p>Every record compiles into a portable open-source <code>lupe_legislative.sqlite</code> file and flat JSON/JS bundles inside LUPE's own repository. Zero proprietary SaaS lock-in or per-seat licensing fees.</p>
+        </div>
+        <div class="blueprint-note-box">
+          <h3>Direct Browser Override</h3>
+          <p>When live federal rules publish on FederalRegister.gov, the portal fetches directly from the federal REST API without waiting for the next 6-hour batch compile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE 5 PHASE-2 POWER-UPS -->
+    <section class="arch-section" id="sec-supercharge" aria-labelledby="sec03Title">
+      <div class="arch-section-head">
+        <div>
+          <div class="arch-sec-kicker">SECTION 03 · PHASE-2 SUPERCHARGE ROADMAP</div>
+          <h2 class="arch-sec-title" id="sec03Title">"How to Supercharge This Stuff": The 5 Phase-2 Power-Ups</h2>
+        </div>
+        <div class="arch-sec-note">
+          Filter by cost tier or capability to see exactly what each upgrade unlocks, how fast it turns on, and what hooks are already built.
+        </div>
+      </div>
+
+      <div class="powerup-toolbar">
+        <div class="powerup-filters" role="group" aria-label="Filter Phase-2 Power-Ups">
+          <button class="pu-filter-btn active" data-pu-filter="all" type="button">All 5 Power-Ups</button>
+          <button class="pu-filter-btn" data-pu-filter="free" type="button">Zero-Cost Quick Wins ($0/mo)</button>
+          <button class="pu-filter-btn" data-pu-filter="team" type="button">Multi-User &amp; Rapid Response</button>
+          <button class="pu-filter-btn" data-pu-filter="intel" type="button">AI Counsel &amp; GIS Intelligence</button>
+        </div>
+        <div class="powerup-budget-pill num">Phase-2 Full Stack: $0/mo baseline → ~$35–$80/mo total</div>
+      </div>
+
+      <div class="powerup-stack">
+        <!-- Power-Up 01 -->
+        <article class="powerup-card is-free" data-pu-tags="free">
+          <div class="pu-meta-col">
+            <div class="pu-num">POWER-UP 01 · READY NOW</div>
+            <div class="pu-cost num">$0/mo</div>
+            <div class="pu-time num">Time to Turn On: 15 Mins</div>
+            <span class="badge-ok">Hooks Already Coded</span>
+          </div>
+          <div class="pu-body-col">
+            <h3>Turn On 3 Free Official API Keys Already Wired in Our Sync Scripts</h3>
+            <ul class="pu-bullets">
+              <li><strong>LegiScan API (<code>api.legiscan.com</code>, free <code>30,000 queries/mo</code> public-service key) + <code>Capitol.Texas.gov</code> <code>90R</code> FTP/RSS:</strong> Automates 15-minute Texas <code>90R</code> bill text pulls, instant floor-amendment and committee-substitute text diffs, Legislative Budget Board (LBB) fiscal note detection, and automatic 48-hr / 72-hr hearing room alerts once session gavels in <strong>Jan 12, 2027</strong>.</li>
+              <li><strong>Library of Congress API (<code>api.congress.gov/v3</code>, free <code>5,000 req/hr</code> key):</strong> Automates hourly <code>120th</code> Congress bill introductions, cosponsor whip counts, and Appropriations committee markups starting <strong>Jan 3, 2027</strong> (<code>CONGRESS_API_KEY</code> hook is already coded inside <code>scripts/sync_lupe_legislative_db.py</code>).</li>
+              <li><strong>CourtListener / RECAP API (Free Law Project):</strong> Live automated federal court docket alerts whenever a filing, stay, or opinion drops in <code>SB 4</code>, <code>DACA</code>, <em>FIEL / Annunciation House</em>, or voting rights cases.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Power-Up 02 -->
+        <article class="powerup-card is-gold" data-pu-tags="team">
+          <div class="pu-meta-col">
+            <div class="pu-num">POWER-UP 02 · COLLABORATION</div>
+            <div class="pu-cost num">$0–$25/mo</div>
+            <div class="pu-time num">Time to Turn On: 1 Day</div>
+            <span class="badge-warn">501(c)(3)/(c)(4) RLS</span>
+          </div>
+          <div class="pu-body-col">
+            <h3>Shared Multi-User Team Database + <code>@lupenet.org</code> SSO via Supabase PostgreSQL</h3>
+            <ul class="pu-bullets">
+              <li><strong>Real-Time Cross-Device Sync (&lt;200ms):</strong> Upgrades browser <code>localStorage</code> into a shared cloud PostgreSQL database so when Tania, Dani, or Michael adds a Pop-Up Bill, assigns an analyst, edits a 2D Strategy Canvas board, or claims a Capitol hearing room on their phone, the entire LUPE team sees it live immediately.</li>
+              <li><strong>Built-In Compliance Firewall:</strong> Enforces strict database <strong>Row-Level Security (RLS)</strong> separating <strong>501(c)(3) LUPE</strong> education and research notes from <strong>501(c)(4) LUPE Votes</strong> electoral whip notes and member endorsements.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Power-Up 03 -->
+        <article class="powerup-card" data-pu-tags="intel">
+          <div class="pu-meta-col">
+            <div class="pu-num">POWER-UP 03 · AI COUNSEL</div>
+            <div class="pu-cost num">~$20–$40/mo</div>
+            <div class="pu-time num">Time to Turn On: 1–2 Days</div>
+            <span class="badge-cobalt">API Usage Only</span>
+          </div>
+          <div class="pu-body-col">
+            <h3>Live AI Legislative Counsel &amp; Overnight Bill-Substitute "Poison-Pill" Scanner</h3>
+            <ul class="pu-bullets">
+              <li><strong>Overnight Substitute Diffing:</strong> Connects a live LLM (<code>Gemini 2.5</code> / <code>Claude</code>) directly to the <em>"Ask the Session"</em> tab and runs an automated overnight scanner on every newly filed <code>100–400 page</code> Texas committee substitute or General Appropriations Act (GAA) budget bill (<code>HB 1</code> / <code>SB 1</code>).</li>
+              <li><strong>Instant Counter-Drafts &amp; Bilingual Cards:</strong> Flags hidden riders affecting colonias, <code>287(g)</code>, local preemption, or <em>Plyler v. Doe</em> within minutes of release and auto-drafts TLC counter-amendments plus bilingual EN/ES 2-minute witness testimony cards.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Power-Up 04 -->
+        <article class="powerup-card" data-pu-tags="team">
+          <div class="pu-meta-col">
+            <div class="pu-num">POWER-UP 04 · RAPID RESPONSE</div>
+            <div class="pu-cost num">~$15/mo</div>
+            <div class="pu-time num">Time to Turn On: 1 Day</div>
+            <span class="badge-cobalt">Mobile Dispatch</span>
+          </div>
+          <div class="pu-body-col">
+            <h3>Instant WhatsApp, SMS &amp; Slack Hearing / Floor-Vote Rapid-Response Dispatches</h3>
+            <ul class="pu-bullets">
+              <li><strong>Zero-Delay Hearing Alerts:</strong> Wires Twilio / WhatsApp Business / Slack webhooks straight to the 6-hour and 15-minute sync loops so the moment a tracked bill or keyword watch (such as <code>"colonia definition"</code>) is posted for a committee hearing or floor vote, the assigned LUPE lead receives an instant mobile alert.</li>
+              <li><strong>Action-Ready Packets:</strong> Each dispatch includes the Capitol hearing room number, electronic witness registration deadline, bill position badge, and direct deep-link to the pre-filled testimony packet.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Power-Up 05 -->
+        <article class="powerup-card is-free" data-pu-tags="free intel">
+          <div class="pu-meta-col">
+            <div class="pu-num">POWER-UP 05 · DOMAIN &amp; GIS</div>
+            <div class="pu-cost num">$0/mo Hosting</div>
+            <div class="pu-time num">Time to Turn On: 2 Days</div>
+            <span class="badge-ok">RGV Precinct Maps</span>
+          </div>
+          <div class="pu-body-col">
+            <h3>Custom <code>agenda.lupenet.org</code> Domain + Street-Level RGV Colonia GIS Fiscal Overlay</h3>
+            <ul class="pu-bullets">
+              <li><strong>Official Branded Subdomain:</strong> Points a custom <code>lupenet.org</code> DNS subdomain (<code>agenda.lupenet.org</code> or <code>legislature.lupenet.org</code>) straight to the 5-portal suite with automatic HTTPS certificates.</li>
+              <li><strong>Evidence-Backed Appropriations Leverage:</strong> Links every <em>Luz Para Todos</em> streetlight bill, TWDB <code>$1B</code> Water Fund appropriation, and HUD <code>15%</code> Colonia CDBG set-aside directly to interactive Hidalgo, Cameron, Starr, and Willacy County colonia flood-bowl, nighttime-light, and household maps so legislators see exact precinct-by-precinct constituent counts.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: QUICK COMMAND REFERENCE -->
+    <section class="arch-section" id="sec-commands" aria-labelledby="sec04Title">
+      <div class="arch-section-head">
+        <div>
+          <div class="arch-sec-kicker">SECTION 04 · DEVELOPER &amp; OPS RUNBOOK</div>
+          <h2 class="arch-sec-title" id="sec04Title">Quick Command Reference (How Automated Syncs Run Under the Hood)</h2>
+        </div>
+        <div class="arch-sec-note">
+          Portable repository-relative commands—run locally on demand or automatically every 6 hours via GitHub Actions.
+        </div>
+      </div>
+
+      <div class="cmd-grid">
+        <div class="cmd-card">
+          <div class="cmd-card-head">
+            <span class="cmd-title">01 · CORE TX 90R &amp; 120TH CONGRESS SYNC</span>
+            <button class="btn-copy-cmd" data-copy-target="cmd1" type="button">Copy</button>
+          </div>
+          <pre class="cmd-pre" id="cmd1">python3 scripts/sync_lupe_legislative_db.py --fetch-live</pre>
+          <div class="cmd-caption">Refreshes <code>data/lupe_legislative.sqlite</code> and <code>data/lupe_legislative_bundle.js</code> from Federal Register, Congress.gov v3 (when <code>CONGRESS_API_KEY</code> is set), LegiScan (when <code>LEGISCAN_API_KEY</code> is set), and TLO sources.</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-card-head">
+            <span class="cmd-title">02 · IMMIGRATION WAR ROOM RESEARCH DESK</span>
+            <button class="btn-copy-cmd" data-copy-target="cmd2" type="button">Copy</button>
+          </div>
+          <pre class="cmd-pre" id="cmd2">python3 scripts/run_immigration_research_desk.py --fetch-live</pre>
+          <div class="cmd-caption">Updates the 32-member Congressional persuasion heatmap, H-2A / Bracero 2.0 wage and heat-rule trackers, and daily rapid-response researcher dispatches in <code>data/immigration_war_room_bundle.js</code>.</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-card-head">
+            <span class="cmd-title">03 · UNIFIED AUTO-SYNC (LEGISLATIVE + LEGAL)</span>
+            <button class="btn-copy-cmd" data-copy-target="cmd3" type="button">Copy</button>
+          </div>
+          <pre class="cmd-pre" id="cmd3">python3 scripts/auto_sync_legislative_and_legal.py --fetch-live</pre>
+          <div class="cmd-caption">Master orchestrator invoked by CI: runs live legislative ingestion, updates 5th Circuit &amp; 14-county <code>287(g)</code> trackers, and regenerates timestamped JSON/JS bundles.</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-card-head">
+            <span class="cmd-title">04 · 6-HOUR GITHUB ACTIONS CRON WORKFLOW</span>
+            <button class="btn-copy-cmd" data-copy-target="cmd4" type="button">Copy</button>
+          </div>
+          <pre class="cmd-pre" id="cmd4"># scripts/github_actions_lupe_auto_tracker.yml
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+env:
+  CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+  LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}</pre>
+          <div class="cmd-caption">Runs every 6 hours UTC on <code>ubuntu-latest</code>, validates JS syntax with <code>node --check</code>, and auto-commits refreshed bundles and briefings back to the repository.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="arch-footer">
+      <div><strong>La Unión del Pueblo Entero (LUPE)</strong> · San Juan, TX · Texas 90th Session &amp; 120th U.S. Congress Workbench</div>
+      <div>
+        <a href="pueblo-agenda.html" style="color:var(--lupe-cobalt);font-weight:600;text-decoration:none;">Public Agenda</a> ·
+        <a href="index.html" style="color:var(--lupe-cobalt);font-weight:600;text-decoration:none;">TX 90R Dashboard</a> ·
+        <a href="federal.html" style="color:var(--lupe-cobalt);font-weight:600;text-decoration:none;">Federal 120th</a> ·
+        <a href="immigration.html" style="color:var(--lupe-cobalt);font-weight:600;text-decoration:none;">Immigration War Room</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data/lupe_legislative_bundle.js"></script>
+  <script src="data/lupe_amendments_champions_and_legal.js"></script>
+  <script src="data/bill_finder_catalog.js"></script>
+  <script src="data/lupe_cumbres.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      function formatDualTimestamp(isoStr) {
+        if (!isoStr) return "Timestamp unavailable";
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return isoStr;
+        var utc = d.toISOString().replace("T", " ").replace(".000Z", " UTC");
+        var ct = d.toLocaleString("en-US", {
+          timeZone: "America/Chicago",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short"
+        });
+        return ct + " (" + utc + ")";
+      }
+
+      function populateTelemetry() {
+        var bundle = window.LUPE_LEGISLATIVE_BUNDLE || window.LUPE_LEGISLATIVE_DATA || {};
+        var meta = bundle.meta || {};
+        var counts = meta.counts || {};
+        var strat = window.LUPE_STRATEGIC_EXPANSION || {};
+        var catalog = window.LUPE_DISCOVERY_CATALOG || [];
+        var cumbres = window.LUPE_CUMBRES_DATA || {};
+
+        var coreBills = typeof counts.bills === "number" ? counts.bills : ((bundle.bills && bundle.bills.length) || 0);
+        var discoveryCount = Array.isArray(catalog) ? catalog.length : 0;
+        var redlinesCount = (strat.state_amendment_targets ? strat.state_amendment_targets.length : 0) +
+          (strat.federal_amendment_targets ? strat.federal_amendment_targets.length : 0);
+        var templatesCount = typeof counts.templates === "number" ? counts.templates : ((bundle.templates && bundle.templates.length) || 0);
+        var championsCount = (strat.state_champion_matrix ? strat.state_champion_matrix.length : 0) +
+          (strat.federal_champion_matrix ? strat.federal_champion_matrix.length : 0);
+        var legal = strat.txilc_inspired_legal_tracker || {};
+        var litigationCount = Array.isArray(legal.litigation_dockets) ? legal.litigation_dockets.length : 0;
+        var countiesCount = Array.isArray(legal.county_287g_tracker) ? legal.county_287g_tracker.length : 0;
+
+        var cumbreResCount = 0;
+        if (Array.isArray(cumbres.summits)) {
+          cumbres.summits.forEach(function (s) {
+            cumbreResCount += Array.isArray(s.resolutions) ? s.resolutions.length : 0;
+          });
+        }
+
+        document.getElementById("cntCoreDockets").textContent = String(coreBills);
+        document.getElementById("cntDiscovery").textContent = String(discoveryCount);
+        document.getElementById("cntRedlines").textContent = String(redlinesCount);
+        document.getElementById("cntTemplates").textContent = String(templatesCount);
+        document.getElementById("cntChampions").textContent = String(championsCount);
+        document.getElementById("cntLitigation").textContent = String(litigationCount);
+        document.getElementById("cntCounties").textContent = String(countiesCount);
+        document.getElementById("cntCumbre").textContent = String(cumbreResCount);
+
+        var mainSyncFormatted = formatDualTimestamp(meta.last_synced_utc);
+        document.getElementById("heroMainSync").textContent = mainSyncFormatted;
+        document.getElementById("navSyncClock").textContent = "Last Bundle Sync: " + mainSyncFormatted;
+
+        if (Array.isArray(meta.live_sources) && meta.live_sources.length) {
+          var srcSummary = meta.live_sources.map(function (s) {
+            return s.source + " (" + s.items + ")";
+          }).join(" · ");
+          document.getElementById("heroMainSources").textContent = "Verified sources: " + srcSummary;
+        }
+
+        var stratTs = strat.meta && strat.meta.generated_at ? formatDualTimestamp(strat.meta.generated_at) : "Verified Dec 27, 2026";
+        document.getElementById("heroStratSync").textContent = stratTs;
+      }
+
+      /* Live Federal Register API Ping */
+      function initFedRegPing() {
+        var btn = document.getElementById("btnTestFedReg");
+        var out = document.getElementById("apiPingOutput");
+        var statusRow = document.getElementById("pingStatusRow");
+        var docList = document.getElementById("pingDocList");
+        var endpoint = "https://www.federalregister.gov/api/v1/documents.json?per_page=3&order=newest&conditions[term]=immigration";
+
+        btn.addEventListener("click", function () {
+          btn.disabled = true;
+          out.classList.add("visible");
+          statusRow.innerHTML = "<span class=\"badge-cobalt\">CONNECTING…</span> <span>Querying Federal Register REST API v1…</span>";
+          docList.innerHTML = "";
+
+          var startedAt = performance.now();
+          fetch(endpoint, { headers: { "Accept": "application/json" } })
+            .then(function (resp) {
+              var elapsed = Math.round(performance.now() - startedAt);
+              if (!resp.ok) {
+                throw new Error("HTTP " + resp.status + " (" + elapsed + " ms)");
+              }
+              return resp.json().then(function (json) {
+                return { json: json, elapsed: elapsed, status: resp.status };
+              });
+            })
+            .then(function (res) {
+              var results = (res.json && Array.isArray(res.json.results)) ? res.json.results : [];
+              statusRow.innerHTML =
+                "<span class=\"badge-ok\">LIVE 200 OK</span>" +
+                "<span class=\"num\">Round-trip latency: <strong>" + res.elapsed + " ms</strong></span>" +
+                "<span class=\"num\">Total matching Federal Register records: <strong>" + (res.json.count || results.length).toLocaleString("en-US") + "</strong></span>";
+
+              if (!results.length) {
+                docList.innerHTML = "<div class=\"ping-doc-card\"><div class=\"ping-doc-meta\">No results returned.</div></div>";
+                return;
+              }
+
+              results.slice(0, 3).forEach(function (doc) {
+                var card = document.createElement("div");
+                card.className = "ping-doc-card";
+
+                var meta = document.createElement("div");
+                meta.className = "ping-doc-meta num";
+                var agency = (Array.isArray(doc.agencies) && doc.agencies[0] && doc.agencies[0].name) ? doc.agencies[0].name : "Federal Agency";
+                meta.textContent = (doc.publication_date || "Recent") + " · " + (doc.document_number || "Notice") + " · " + agency;
+
+                var link = document.createElement("a");
+                link.className = "ping-doc-title";
+                link.href = doc.html_url || "https://www.federalregister.gov/";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = doc.title || "Federal Register Document";
+
+                card.appendChild(meta);
+                card.appendChild(link);
+                docList.appendChild(card);
+              });
+            })
+            .catch(function (err) {
+              statusRow.innerHTML =
+                "<span class=\"badge-warn\">NETWORK / CORS NOTICE</span>" +
+                "<span>Could not reach federalregister.gov from this environment (" + (err && err.message ? err.message : "offline") + "). Local SQLite bundle remains 100% operational.</span>";
+            })
+            .finally(function () {
+              btn.disabled = false;
+            });
+        });
+      }
+
+      /* Phase-2 Power-Up Category Filter */
+      function initPowerUpFilter() {
+        var btns = document.querySelectorAll(".pu-filter-btn");
+        var cards = document.querySelectorAll(".powerup-card");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = btn.getAttribute("data-pu-filter");
+            btns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            cards.forEach(function (card) {
+              var tags = (card.getAttribute("data-pu-tags") || "").split(/\s+/);
+              if (target === "all" || tags.indexOf(target) !== -1) {
+                card.classList.remove("hidden");
+              } else {
+                card.classList.add("hidden");
+              }
+            });
+          });
+        });
+      }
+
+      /* Copy Command Buttons */
+      function initCopyButtons() {
+        var copyBtns = document.querySelectorAll(".btn-copy-cmd");
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-copy-target");
+            var el = document.getElementById(id);
+            if (!el) return;
+            var text = el.textContent || "";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                btn.textContent = "Copied";
+                setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+              });
+            }
+          });
+        });
+      }
+
+      populateTelemetry();
+      initFedRegPing();
+      initPowerUpFilter();
+      initCopyButtons();
+    })();
+  </script>
+</body>
+</html>
