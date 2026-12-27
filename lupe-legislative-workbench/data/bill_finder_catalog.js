@@ -1,0 +1,162 @@
+/*
+ * Pre-Indexed Additional TX 90R & U.S. Congress Discovery Catalog for 1-Click "+ Track Bill"
+ * Complements the 35 core tracked dockets + Live Federal Register API + Any-Bill-# TLO/Congress Resolver
+ */
+window.LUPE_DISCOVERY_CATALOG = [
+  {
+    jurisdiction: "TX",
+    session: "90R",
+    bill_number: "SB 120",
+    title: "Senate Companion — Repeal of HB 2127 Municipal Preemption ('Death Star' Repeal)",
+    author: "Sen. José Menéndez",
+    committee: "Senate State Affairs (Pending 90R Referral)",
+    stance: "Support",
+    primary_pillar: "worker_rights_heat_protections",
+    status: "Pre-filed (90R Companion to HB 1394)",
+    summary: "Restores local city and county authority to enact outdoor worker water/shade rest breaks, anti-wage-theft ordinances, and tenant protections.",
+    source_url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB120"
+  },
+  {
+    jurisdiction: "TX",
+    session: "90R",
+    bill_number: "SB 273",
+    title: "Senate Companion — Ban on Border Wall & Security Infrastructure in Texas State Parks",
+    author: "Sen. César Blanco",
+    committee: "Senate Water, Agriculture & Rural Affairs (Pending 90R Referral)",
+    stance: "Support",
+    primary_pillar: "immigrant_rights_border_accountability",
+    status: "Pre-filed (90R Companion to HB 111)",
+    summary: "Protects Bentsen-Rio Grande Valley State Park and riverfront public lands from border wall seizures and military closures.",
+    source_url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB273"
+  },
+  {
+    jurisdiction: "TX",
+    session: "90R",
+    bill_number: "SB 31",
+    title: "Senate Live-Healthy Texas Medicaid Expansion Act",
+    author: "Sen. Judith Zaffirini",
+    committee: "Senate Health & Human Services (Pending 90R Referral)",
+    stance: "Support",
+    primary_pillar: "healthcare_medicaid_community_health",
+    status: "Pre-filed (90R Companion to HB 101)",
+    summary: "Expands Medicaid eligibility to working-poor Texas adults up to 138% FPL, unlocking billions in federal matching healthcare dollars for RGV clinics and hospitals.",
+    source_url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB31"
+  },
+  {
+    jurisdiction: "TX",
+    session: "90R",
+    bill_number: "HJR 21",
+    title: "Constitutional Amendment Directing Texas Medicaid Expansion",
+    author: "Rep. John Bucy III",
+    committee: "House Health Care Reform / State Affairs (Pending 90R Referral)",
+    stance: "Support",
+    primary_pillar: "healthcare_medicaid_community_health",
+    status: "Pre-filed (90R Constitutional Ballot Measure)",
+    summary: "Places Medicaid expansion directly before Texas voters on the statewide constitutional ballot.",
+    source_url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HJR21"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 4367",
+    title: "Bracero Program 2.0 Act (Captive H-2A Wage-Cut & Single-Employer Expansion)",
+    author: "Outgoing Rep. Monica De La Cruz [R-TX-15]",
+    committee: "House Judiciary / House Agriculture",
+    stance: "Oppose",
+    primary_pillar: "immigrant_rights_border_accountability",
+    status: "Defensive Watch for 120th Congress Reintroduction",
+    summary: "Replaces USDA/DOL Adverse Effect Wage Rate (AEWR) with state minimum wage + $2/hr (~$9.25/hr in TX) and expands 12-month H-2A guestworker contracts with zero path to residency.",
+    source_url: "https://www.congress.gov/bill/119th-congress/house-bill/4367"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 9535",
+    title: "Securing Agriculture's Workforce Act (SAWA — House Ag H-2A Overhaul)",
+    author: "Rep. GT Thompson [R-PA-15] & Rep. Rick Crawford [R-AR-01]",
+    committee: "House Committee on Agriculture",
+    stance: "Oppose",
+    primary_pillar: "worker_rights_heat_protections",
+    status: "120th Congress Farm Bill / Floor Wedge Watch",
+    summary: "Expands year-round employer-tied H-2A guestworker tiers and restructures AEWR wage formulas without worker portability or green-card pathways.",
+    source_url: "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22search%22%3A%22Securing+Agriculture+Workforce+Act%22%7D"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 4696",
+    title: "Renewing Immigration Provisions of the Immigration Act of 1929 (Section 249 Registry Update)",
+    author: "Rep. Zoe Lofgren [D-CA-18] / Sen. Alex Padilla [D-CA]",
+    committee: "House & Senate Judiciary Committees",
+    stance: "Support",
+    primary_pillar: "immigrant_rights_border_accountability",
+    status: "Priority 120th Congress Reintroduction (Cumbre Res. 1)",
+    summary: "Updates 8 U.S.C. § 1259 Registry cutoff from 1972 to a rolling 7-year residence threshold, opening direct green-card eligibility to ~6.8M long-settled residents.",
+    source_url: "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22search%22%3A%22Immigration+Act+of+1929%22%7D"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "S. 3348",
+    title: "Dream Act of 2025 / 2027 Bipartisan Senate Vehicle",
+    author: "Sen. Dick Durbin [D-IL] & Sen. Lisa Murkowski [R-AK]",
+    committee: "Senate Committee on the Judiciary",
+    stance: "Support",
+    primary_pillar: "immigrant_rights_border_accountability",
+    status: "Bipartisan Senate Carryover Priority",
+    summary: "Establishes conditional permanent residence and a pathway to U.S. citizenship for Dreamers brought to the United States as children.",
+    source_url: "https://www.congress.gov/bill/119th-congress/senate-bill/3348"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 4357 / S. 2260",
+    title: "Border Water Quality Restoration and Protection Act",
+    author: "Rep. Juan Vargas [D-CA-52] & Sen. Alex Padilla [D-CA]",
+    committee: "House T&I / Senate Environment & Public Works",
+    stance: "Support",
+    primary_pillar: "colonia_drainage_flood_mitigation",
+    status: "120th Congress Border Infrastructure Vehicle",
+    summary: "Strengthens EPA and NADBank coordination and multi-year authorization for U.S.-Mexico border wastewater, stormwater, and colonia drinking-water projects.",
+    source_url: "https://www.congress.gov/bill/119th-congress/house-bill/4357"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 11080",
+    title: "DHS Body-Worn Camera and Dashboard Camera Accountability Act",
+    author: "Rep. Bennie Thompson [D-MS-02]",
+    committee: "House Committee on Homeland Security",
+    stance: "Support",
+    primary_pillar: "immigrant_rights_border_accountability",
+    status: "Active Oversight Vehicle (Cumbre 2024 Res. 6)",
+    summary: "Mandates body-worn and vehicle dashboard cameras, footage retention, and disciplinary accountability for CBP and ICE enforcement personnel.",
+    source_url: "https://www.congress.gov/search?q=%7B%22source%22%3A%22legislation%22%2C%22search%22%3A%22Body-Worn+Camera+Homeland+Security%22%7D"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "H.R. 22 / S. 128",
+    title: "SAVE Act (Documentary Proof-of-Citizenship Voter Registration Mandate)",
+    author: "Rep. Chip Roy [R-TX-21] & Sen. Mike Lee [R-UT]",
+    committee: "House Administration / Senate Rules",
+    stance: "Oppose",
+    primary_pillar: "housing_contract_for_deed_voting_language_access",
+    status: "High-Alert 120th Congress Defensive Watch (Cumbre Res. 9)",
+    summary: "Eliminates mail/online voter registration without in-person passport or birth-certificate presentation, erecting barriers for working-class and naturalized colonia voters.",
+    source_url: "https://www.congress.gov/bill/119th-congress/house-bill/22"
+  },
+  {
+    jurisdiction: "DC",
+    session: "119th/120th",
+    bill_number: "S. 2298",
+    title: "Senate Companion — Asunción Valdivia Heat Illness, Injury, and Fatality Prevention Act",
+    author: "Sen. Alex Padilla [D-CA]",
+    committee: "Senate HELP Committee",
+    stance: "Support",
+    primary_pillar: "worker_rights_heat_protections",
+    status: "Companion to H.R. 4443 (Cumbre 2026 Comité #2)",
+    summary: "Directs OSHA to enforce a permanent federal heat standard guaranteeing paid shade breaks, cold drinking water, acclimatization, and whistleblower protections.",
+    source_url: "https://www.congress.gov/bill/119th-congress/senate-bill/2298"
+  }
+];

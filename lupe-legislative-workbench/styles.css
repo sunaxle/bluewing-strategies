@@ -900,6 +900,78 @@ html, body {
   }
 }
 
+/* Guided Bill Finder Quickbar, Watchlist Stars & Live Lookup Results */
+.finder-quickbar {
+  background: var(--bg-elev);
+  border: 1.5px solid var(--ink);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.finder-quickbar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.watch-star-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2.5px 7px;
+  cursor: pointer;
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.watch-star-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.watch-star-btn.watching {
+  background: #FFF3BF;
+  border-color: #B58900;
+  color: #4A3700;
+}
+
+.btn.watchlist-active {
+  background: #FFF3BF;
+  border-color: #8A6800;
+  color: #2E2200;
+}
+
+.finder-result-card {
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.custom-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  background: #E6F4EF;
+  color: #006B4F;
+  border: 1px solid #006B4F;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
 @media print {
   .left-rail, .topbar-actions, .filter-bar, .lever-dock, .legal-toolbar {
     display: none !important;
