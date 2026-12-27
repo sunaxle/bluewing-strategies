@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartografía del Cine Mexicano en EE. UU. (1920–1960) — Agrasánchez Tribute WebGIS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D99B26' stroke-width='1.8'%3E%3Crect x='3' y='4' width='18' height='16' rx='1'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive historical WebGIS and QGIS collaboration workbench honoring Harlingen film historian Rogelio Agrasánchez Jr. (1946–2025) and the ~840-theater Spanish-language cinema directory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-brand">
+      <span class="masthead-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="4" width="18" height="16" rx="1"/>
+          <line x1="7" y1="4" x2="7" y2="20"/>
+          <line x1="17" y1="4" x2="17" y2="20"/>
+          <line x1="3" y1="9" x2="7" y2="9"/>
+          <line x1="3" y1="15" x2="7" y2="15"/>
+          <line x1="17" y1="9" x2="21" y2="9"/>
+          <line x1="17" y1="15" x2="21" y2="15"/>
+          <circle cx="12" cy="12" r="2.6"/>
+        </svg>
+      </span>
+      <div class="masthead-titles">
+        <h1>Cartografía del Cine Mexicano en EE. UU. <span class="masthead-years">1920–1960</span></h1>
+        <p class="masthead-subtitle">Tribute to Rogelio Agrasánchez Jr. (1946–2025) &amp; the Agrasánchez Film Archive · Collaborative GIS Workbench with René Ballesteros</p>
+      </div>
+    </div>
+    <div class="masthead-actions">
+      <span class="archive-tally" id="header-tally" title="Loaded benchmark & imported theaters toward the 840-theater directory">42 / 840 Seeded</span>
+      <button type="button" class="btn-masthead" id="btn-copy-link">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <span id="copy-link-label">Copy Shareable Link</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workbench-shell">
+    <!-- LEFT 64%: FULL-BLEED HISTORICAL GEO-ATLAS STAGE -->
+    <section class="map-stage" aria-label="Interactive Historical Cinema Map">
+      <div class="map-topbar">
+        <div class="region-strip" role="group" aria-label="Region Quick-Zoom">
+          <button type="button" class="region-btn is-active" data-region="all">All U.S. <span class="mono-count" id="count-all">42</span></button>
+          <button type="button" class="region-btn" data-region="rgv">Rio Grande Valley <span class="mono-count" id="count-rgv">14</span></button>
+          <button type="button" class="region-btn" data-region="central-tx">San Antonio / Central TX</button>
+          <button type="button" class="region-btn" data-region="west-tx">El Paso / Laredo / West TX</button>
+          <button type="button" class="region-btn" data-region="ca">Los Angeles &amp; CA</button>
+          <button type="button" class="region-btn" data-region="national">Southwest, Chicago &amp; NY</button>
+        </div>
+
+        <div class="basemap-switch" role="group" aria-label="Basemap Layer">
+          <button type="button" class="basemap-btn is-active" data-basemap="dark">Archival Dark</button>
+          <button type="button" class="basemap-btn" data-basemap="paper">Historical Paper</button>
+          <button type="button" class="basemap-btn" data-basemap="satellite">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
+            </svg>
+            2026 Satellite
+          </button>
+        </div>
+      </div>
+
+      <div id="map" class="leaflet-canvas"></div>
+
+      <div class="map-legend" aria-label="Map Symbology Legend">
+        <div class="legend-title">2026 Site Status</div>
+        <div class="legend-items">
+          <span class="legend-item">
+            <span class="glyph glyph-active" aria-hidden="true"></span>
+            <span>Standing - Active</span>
+            <span class="legend-num" id="leg-active">0</span>
+          </span>
+          <span class="legend-item">
+            <span class="glyph glyph-restored" aria-hidden="true"></span>
+            <span>Restored / Repurposed</span>
+            <span class="legend-num" id="leg-restored">0</span>
+          </span>
+          <span class="legend-item">
+            <span class="glyph glyph-demolished" aria-hidden="true"></span>
+            <span>Demolished / Lost</span>
+            <span class="legend-num" id="leg-demolished">0</span>
+          </span>
+          <span class="legend-item">
+            <span class="glyph glyph-verify" aria-hidden="true"></span>
+            <span>Needs Verification</span>
+            <span class="legend-num" id="leg-verify">0</span>
+          </span>
+          <span class="legend-item legend-imported is-hidden" id="legend-imported-row">
+            <span class="glyph glyph-imported" aria-hidden="true"></span>
+            <span>Imported QGIS Layer</span>
+            <span class="legend-num" id="leg-imported">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="map-telemetry" aria-live="polite">
+        <span class="telemetry-crs">EPSG:4326</span>
+        <span class="telemetry-coords" id="cursor-coords">26.1906, -97.7002</span>
+        <span class="telemetry-zoom" id="map-zoom-readout">z4</span>
+      </div>
+    </section>
+
+    <!-- RIGHT 36%: EDITORIAL ARCHIVE DOSSIER & QGIS WORKBENCH -->
+    <aside class="editorial-panel" aria-label="Theater Directory and QGIS Workbench">
+      <nav class="panel-tabs" role="tablist" aria-label="Workbench Views">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="directory">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Directory &amp; Dossier</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="qgis">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 12 12 17 22 12"/>
+            <polyline points="2 17 12 22 22 17"/>
+          </svg>
+          <span>QGIS Export &amp; Dropzone</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pipeline">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>840-Theater Pipeline</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: DIRECTORY & DOSSIER -->
+      <section class="tab-pane is-active" id="tab-directory" role="tabpanel">
+        <!-- 840-Theater Progress Bullet Strip -->
+        <div class="progress-strip">
+          <div class="progress-header">
+            <span class="progress-label">Agrasánchez (2006) Directory Target</span>
+            <span class="progress-figures"><strong id="progress-mapped-total">142</strong> / 840 theaters</span>
+          </div>
+          <div class="progress-track" aria-label="Mapping progress toward 840 theaters">
+            <span class="progress-seg seg-rene" id="seg-rene" style="width: 11.9%" title="~100 mapped by René Ballesteros"></span>
+            <span class="progress-seg seg-seed" id="seg-seed" style="width: 5.0%" title="42 benchmark seeds ready to merge"></span>
+            <span class="progress-seg seg-imported" id="seg-imported" style="width: 0%" title="Imported user QGIS features"></span>
+          </div>
+          <div class="progress-caption">
+            <span>~100 mapped by René Ballesteros</span>
+            <span>·</span>
+            <span>42 benchmark seeds</span>
+            <span>·</span>
+            <span id="progress-queued-label">~698 queued for OCR</span>
+          </div>
+        </div>
+
+        <!-- Guided Filters (4 Controls) -->
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="filter-search" placeholder="Search theater, city, circuit, or street..." aria-label="Search theaters" />
+          </div>
+          <div class="filter-grid">
+            <select id="filter-status" aria-label="Filter by 2026 Building Status">
+              <option value="all">All 2026 Statuses</option>
+              <option value="Standing - Active Venue">Standing - Active Venue</option>
+              <option value="Standing - Restored / Repurposed">Standing - Restored / Repurposed</option>
+              <option value="Demolished / Lost">Demolished / Lost</option>
+              <option value="Needs Aerial / Field Verification">Needs Aerial / Field Verification</option>
+            </select>
+            <select id="filter-distributor" aria-label="Filter by Distributor or Circuit">
+              <option value="all">All Distributors &amp; Circuits</option>
+              <option value="Clasa-Mohme">Clasa-Mohme</option>
+              <option value="Azteca Films">Azteca Films</option>
+              <option value="Ruenes">Ruenes Circuit</option>
+              <option value="Benítez">Benítez Circuit</option>
+              <option value="Lucchese">Lucchese Circuit</option>
+              <option value="Fouce">Frank Fouce Circuit</option>
+            </select>
+            <select id="filter-era" aria-label="Filter by Decade Opened">
+              <option value="all">All Eras (1903–1960)</option>
+              <option value="pre-1930">Pre-1930 (Early Houses)</option>
+              <option value="1930s">1930s (Early Sound)</option>
+              <option value="1940s">1940s (Época de Oro Peak)</option>
+              <option value="1950s">1950s+ Expansion</option>
+            </select>
+          </div>
+          <div class="filter-meta">
+            <span id="visible-count-label">Showing <strong>42</strong> of 42 theaters</span>
+            <div class="filter-meta-right">
+              <label for="sort-select" class="sr-only">Sort theaters</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort theater list">
+                <option value="id">Archive Order</option>
+                <option value="year">Year Opened</option>
+                <option value="name">Theater Name (A–Z)</option>
+                <option value="city">City (A–Z)</option>
+              </select>
+              <button type="button" class="btn-text is-hidden" id="btn-reset-filters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Archival Theater Dossier -->
+        <article class="dossier-block" id="dossier-block" aria-live="polite">
+          <div class="dossier-eyebrow">
+            <span class="dossier-id" id="dos-id">AG-001</span>
+            <span class="precision-tag" id="dos-precision">ROOFTOP</span>
+            <button type="button" class="dossier-close" id="btn-close-dossier" title="Collapse dossier" aria-label="Collapse theater dossier">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <h2 class="dossier-title" id="dos-title">Teatro Grande</h2>
+          <p class="dossier-alt" id="dos-alt">Also known as: Grande Theatre</p>
+
+          <div class="dossier-status-row">
+            <span class="status-badge" id="dos-status">Needs Aerial / Field Verification</span>
+            <span class="dossier-era" id="dos-era">Opened 1942 · 1942-1970s</span>
+          </div>
+
+          <dl class="dossier-specs">
+            <div class="spec-row">
+              <dt>Address</dt>
+              <dd id="dos-address">507 W. Harrison Ave., Harlingen, TX</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Region</dt>
+              <dd id="dos-region">Cameron County / Rio Grande Valley</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Coordinates</dt>
+              <dd class="spec-coords-cell">
+                <span class="mono-nums" id="dos-coords">26.190580, -97.700190</span>
+                <button type="button" class="btn-inline-copy" id="btn-copy-coords">Copy</button>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Circuit / Operator</dt>
+              <dd id="dos-circuit">Independent / RGV Spanish-Language Circuit</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Distributor</dt>
+              <dd id="dos-dist">Clasa-Mohme &amp; Azteca Films</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Seat Capacity</dt>
+              <dd class="mono-nums" id="dos-seats">900</dd>
+            </div>
+          </dl>
+
+          <p class="dossier-notes" id="dos-notes"></p>
+          <p class="dossier-ref" id="dos-ref"></p>
+
+          <div class="dossier-actions">
+            <button type="button" class="btn-primary-dossier" id="btn-zoom-satellite">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="3" x2="12" y2="6"/>
+                <line x1="12" y1="18" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="6" y2="12"/>
+                <line x1="18" y1="12" x2="21" y2="12"/>
+              </svg>
+              <span>Zoom to 2026 Rooftop Satellite (z18)</span>
+            </button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-dossier" id="btn-street-view">
+              <span>Open Google Street View</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Filtered Theater Directory List -->
+        <div class="directory-list-wrap">
+          <div class="directory-list" id="theater-list" role="list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: QGIS EXPORT & LIVE DROPZONE -->
+      <section class="tab-pane" id="tab-qgis" role="tabpanel">
+        <div class="pane-scroll">
+          <div class="editorial-section">
+            <h2 class="section-heading">QGIS 3.x Ready Downloads</h2>
+            <p class="section-lead">Export the benchmark seed (and any merged local points you drop below) in standard <code>EPSG:4326</code> formats ready to drag straight into QGIS.</p>
+
+            <div class="export-scope-row" role="radiogroup" aria-label="Export Scope">
+              <label class="scope-radio">
+                <input type="radio" name="export-scope" value="all" checked />
+                <span>All Loaded Features (<span id="export-count-all">42</span>)</span>
+              </label>
+              <label class="scope-radio">
+                <input type="radio" name="export-scope" value="filtered" />
+                <span>Filtered View (<span id="export-count-filtered">42</span>)</span>
+              </label>
+            </div>
+
+            <div class="export-actions">
+              <button type="button" class="btn-export" id="btn-dl-geojson">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download EPSG:4326 GeoJSON (.geojson)</span>
+              </button>
+              <button type="button" class="btn-export" id="btn-dl-csv">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="16" y2="17"/>
+                </svg>
+                <span>Download QGIS Attribute Table (.csv)</span>
+              </button>
+              <a href="data/agrasanchez_qgis_style.qml" download="agrasanchez_qgis_style.qml" class="btn-export" id="btn-dl-qml">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                </svg>
+                <span>Download QGIS Symbology Style (.qml)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="editorial-section">
+            <h2 class="section-heading">Live Client-Side QGIS Layer Dropzone</h2>
+            <p class="section-lead">Drag &amp; drop René's existing ~100-row <code>.csv</code> or <code>.geojson</code> layer below. Everything parses locally in your browser (zero server upload), auto-detects coordinate &amp; theater columns, plots onto the live map, and exports as a single combined GeoJSON.</p>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop CSV or GeoJSON file to merge onto map">
+              <input type="file" id="file-input" accept=".csv,.geojson,.json,text/csv,application/geo+json,application/json" hidden />
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p class="dropzone-primary">Drag &amp; drop your <code>.csv</code> or <code>.geojson</code> layer here</p>
+              <p class="dropzone-secondary">or click to browse local files · auto-detects <code>lat/latitude/y</code> &amp; <code>lon/lng/longitude/x</code></p>
+            </div>
+
+            <div class="dropzone-tools">
+              <button type="button" class="btn-small-outline" id="btn-sample-csv">Load 5-Row Sample CSV Demo</button>
+              <button type="button" class="btn-small-outline is-hidden" id="btn-clear-imported">Clear Imported Layer</button>
+            </div>
+
+            <div class="import-feedback is-hidden" id="import-feedback" role="status"></div>
+          </div>
+
+          <div class="editorial-section">
+            <h2 class="section-heading">Proposed 18-Field QGIS Attribute Table Schema</h2>
+            <p class="section-lead">Designed to match standard historical GIS cataloging. Share your current attribute table column headers so both layers align 1-for-1 before merging the full 840-theater directory.</p>
+
+            <div class="schema-table-wrap">
+              <table class="schema-table">
+                <thead>
+                  <tr>
+                    <th>Field Name</th>
+                    <th>Type</th>
+                    <th>Purpose / Controlled Values</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>theater_id</code></td><td>String</td><td>Unique archive key (<code>AG-001</code> to <code>AG-840</code>)</td></tr>
+                  <tr><td><code>theater_name</code></td><td>String</td><td>Primary Spanish-language venue name</td></tr>
+                  <tr><td><code>alt_names</code></td><td>String</td><td>Historic aliases / dual-era marquee names</td></tr>
+                  <tr><td><code>street_address</code></td><td>String</td><td>Street number &amp; corridor from appendix/directories</td></tr>
+                  <tr><td><code>city</code></td><td>String</td><td>Municipality</td></tr>
+                  <tr><td><code>county_or_region</code></td><td>String</td><td>County or metropolitan / valley corridor</td></tr>
+                  <tr><td><code>state</code></td><td>String</td><td>Two-letter U.S. state code (<code>TX</code>, <code>CA</code>, etc.)</td></tr>
+                  <tr><td><code>lat</code></td><td>Real</td><td>WGS84 decimal latitude (<code>EPSG:4326</code>)</td></tr>
+                  <tr><td><code>lon</code></td><td>Real</td><td>WGS84 decimal longitude (<code>EPSG:4326</code>)</td></tr>
+                  <tr><td><code>geocode_precision</code></td><td>String</td><td><code>ROOFTOP</code> | <code>STREET_INTERSECTION</code> | <code>DOWNTOWN_CORRIDOR</code></td></tr>
+                  <tr><td><code>year_opened</code></td><td>Integer</td><td>Opening year (<code>NULL</code> if unconfirmed)</td></tr>
+                  <tr><td><code>active_era</code></td><td>String</td><td>Span of Spanish-language programming</td></tr>
+                  <tr><td><code>seat_capacity</code></td><td>Integer</td><td>Auditorium seating (<code>NULL</code> if unverified)</td></tr>
+                  <tr><td><code>circuit_or_operator</code></td><td>String</td><td>Exhibitor family or chain (Ruenes, Benítez, Lucchese, Fouce)</td></tr>
+                  <tr><td><code>primary_distributor</code></td><td>String</td><td><code>Clasa-Mohme</code> | <code>Azteca Films</code> | <code>Independent / Regional</code></td></tr>
+                  <tr><td><code>building_status_2026</code></td><td>String</td><td>4-class status driving <code>agrasanchez_qgis_style.qml</code></td></tr>
+                  <tr><td><code>book_page_ref</code></td><td>String</td><td>Page &amp; region index in Agrasánchez (2006)</td></tr>
+                  <tr><td><code>historical_notes</code></td><td>String</td><td>Premieres, carpa/radio broadcasts, archival provenance</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 840-THEATER PIPELINE & TRIBUTE -->
+      <section class="tab-pane" id="tab-pipeline" role="tabpanel">
+        <div class="pane-scroll">
+          <div class="editorial-section">
+            <h2 class="section-heading">840-Theater OCR &amp; Aerial Audit Pipeline</h2>
+            <p class="section-lead">Workflow engineered to scale from René Ballesteros's ~100 mapped points and these 42 benchmark seeds to the complete ~840-theater directory in Agrasánchez's 2006 appendix.</p>
+
+            <ol class="pipeline-steps">
+              <li class="pipeline-step">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Attribute Schema Sync</h3>
+                  <p>Export column definitions from René's current QGIS shapefile/GeoPackage and lock field mapping (<code>theater_id</code>, <code>geocode_precision</code>, controlled 2026 status taxonomy, and Agrasánchez page citations) so zero data is lost on merge.</p>
+                </div>
+              </li>
+              <li class="pipeline-step">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Book Appendix Vision OCR (~840 Entries)</h3>
+                  <p>Run structured multi-column OCR across phone photographs or flatbed scans of the 2006 appendix pages, extracting city, state, theater name, street address, opening year, seating, and distributor notes into validated CSV batches.</p>
+                </div>
+              </li>
+              <li class="pipeline-step">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Historical Address &amp; Cross-Geocoding</h3>
+                  <p>Cross-reference Sanborn fire-insurance maps, mid-century city directories, and <em>Cinema Treasures</em> listings. Explicitly tag every point as <code>ROOFTOP</code>, <code>STREET_INTERSECTION</code>, or <code>DOWNTOWN_CORRIDOR</code> so scholarly uncertainty stays transparent.</p>
+                </div>
+              </li>
+              <li class="pipeline-step">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>1950s vs. 2026 Aerial &amp; Street-View Survival Audit</h3>
+                  <p>Use this workbench's <code>z18</code> Esri World Imagery rooftop toggle and Google Street View deep links to triage standing marquees, adaptive cultural reuse, and demolished downtown blocks city by city.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="editorial-section tribute-box">
+            <h2 class="section-heading">In Tribute: Rogelio Agrasánchez Jr. (1946–2025)</h2>
+            <p class="tribute-copy">
+              Born into Mexican cinema history and longtime resident of Harlingen, Texas, <strong>Rogelio Agrasánchez Jr.</strong> built the <strong>Agrasánchez Film Archive</strong> into one of the world's most vital repositories of Mexican Golden Age film posters, lobby cards, stills, and exhibition records.
+            </p>
+            <p class="tribute-copy">
+              His landmark volume <em>Mexican Movies in the United States: A History of the Films, Theaters and Audiences, 1920–1960</em> (McFarland, 2006) documented roughly <strong>840 theaters</strong> across Texas, California, the Southwest, the Midwest, and the East Coast where Spanish-speaking communities gathered for <em>Época de Oro</em> premieres, touring <em>carpas</em>, and live <em>Noche de Aficionados</em> broadcasts.
+            </p>
+            <div class="colophon-meta">
+              <div><strong>Primary Reference:</strong> Agrasánchez Jr., Rogelio (2006). <em>Mexican Movies in the United States, 1920–1960</em>.</div>
+              <div><strong>Cross-Reference:</strong> <em>Cinema Treasures</em>, municipal historic registers, and Sanborn/city directory records.</div>
+              <div><strong>GIS Standard:</strong> RFC-7946 GeoJSON (<code>EPSG:4326</code>) + QGIS 3.x Categorized QML Symbology.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data/theaters_seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
