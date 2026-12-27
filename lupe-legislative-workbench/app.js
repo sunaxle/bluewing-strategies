@@ -1127,8 +1127,8 @@
       "</div>" +
       '<button class="btn" id="btnCloseFinder" type="button">✕ Close</button>' +
       "</div>" +
-      '<div style="margin-top:12px;display:flex;gap:6px;">' +
-      '<input id="finderQueryInput" type="search" style="flex:1;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type bill # (HB 415, SB 120, H.R. 4367) or topic keyword..." value="' +
+      '<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">' +
+      '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type bill # (HB 415, SB 120, H.R. 4367) or topic keyword..." value="' +
       escHtml(prefillQuery || "") +
       '" />' +
       '<button class="btn primary" id="btnRunFedRegLive" type="button">Search Live Dockets</button>' +
