@@ -54,6 +54,10 @@
     return item.jurisdiction === "TX";
   });
 
+  const SVG_COPY_ICON = '<svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const SVG_SEARCH_ICON = '<svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>';
+  const SVG_BOLT_ICON = '<svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>';
+
   const LS_WATCHLIST_KEY = "lupe_tracked_watchlist_v1";
   const LS_LEGACY_CUSTOM_KEY = "lupe_custom_tracked_bills_v1";
   const LS_POPUP_BILLS_KEY = "lupe_custom_popup_bills_v2";
@@ -477,7 +481,7 @@
           saveAllCustomBills(existingCustom);
           if (importedCount > 0) {
             setTimeout(function () {
-              showToast("⚡ Imported " + importedCount + " shared TX Pop-Up bill(s) from team link!");
+              showToast("Imported " + importedCount + " shared TX Pop-Up bill(s) from team link.");
             }, 350);
           }
         }
@@ -603,17 +607,17 @@
 
   function agendaTierBadgeHtml(b) {
     if (isPopUpBill(b)) {
-      return '<span class="agenda-badge agenda-popup">⚡ POP-UP / OFF-AGENDA</span>';
+      return '<span class="agenda-badge agenda-popup">POP-UP / OFF-AGENDA</span>';
     }
     if (b.agenda_status === "core_added") {
-      return '<span class="agenda-badge agenda-core">★ CORE AGENDA (ADDED)</span>';
+      return '<span class="agenda-badge agenda-core">CORE AGENDA (ADDED)</span>';
     }
-    return '<span class="agenda-badge agenda-core">★ PUEBLO AGENDA</span>';
+    return '<span class="agenda-badge agenda-core">CORE AGENDA</span>';
   }
 
   function classifyStageBucket(b) {
     if (isPopUpBill(b)) {
-      return "⚡ Pop-Up / Emergent TX Bills (Team Intake)";
+      return "Pop-Up / Emergent TX Bills (Team Intake)";
     }
     const st = ((b.session || "") + " " + (b.status || "")).toLowerCase();
     if (b.session === "90R") {
@@ -649,20 +653,30 @@
       .join("");
 
     el.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
-      '<div style="max-width:740px;">' +
-      '<div class="brand-kicker" style="font-size:10.3px;">★ Official Texas 90th Session Platform · THE PUEBLO AGENDA ("Divest from Harm, Invest in El Pueblo") + 2026 Cumbre Ballot</div>' +
-      '<div style="font-family:var(--serif);font-size:21px;line-height:1.16;margin:3px 0;">7 State Agenda Chapters · 27 TX Legislative Demands · 11 OLS-Divestment Riders · 6 Red Lines</div>' +
-      '<div style="font-size:12px;color:var(--ink-2);font-style:italic;">' + escHtml(s2026.quote_en) + "</div>" +
+      '<div class="editorial-scope-grid">' +
+      '<div style="min-width:0;">' +
+      '<div class="editorial-scope-hdr">' +
+      '<img src="assets/lupe_eagle_navy_trim.png" alt="LUPE Stepped Huelga Eagle" class="editorial-scope-eagle" style="height:28px;width:auto;" />' +
+      '<div style="min-width:0;">' +
+      '<div class="brand-kicker" style="font-size:10.2px;color:var(--lupe-navy);">THE PUEBLO AGENDA (90R) · 100% TEXAS STATE LEGISLATURE</div>' +
+      '<h2 class="editorial-scope-headline">7 State Agenda Chapters · 27 TX Legislative Demands · 11 OLS-Divestment Riders · 6 Red Lines</h2>' +
       "</div>" +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<button class="btn primary" id="btnOpenPuebloTab" type="button">★ Open Full Pueblo Agenda (90R) →</button>' +
-      '<button class="btn" id="btnOpenAmendTab" type="button">✏️ Prior TX Bills to Amend →</button>' +
-      '<button class="btn" id="btnOpenCumbresTab" type="button">26 Cumbre Resolutions →</button>' +
       "</div>" +
+      '<div class="editorial-scope-quote">' + escHtml(s2026.quote_en) + "</div>" +
+      '<div class="editorial-scope-actions">' +
+      '<button class="btn primary" id="btnOpenPuebloTab" type="button">Open 7-Chapter Pueblo Agenda</button>' +
+      '<button class="btn" id="btnOpenAmendTab" type="button">12 Prior Bills to Amend</button>' +
+      '<button class="btn" id="btnOpenCumbresTab" type="button">26 Cumbre Resolutions</button>' +
+      '<a class="editorial-cross-link" href="federal.html">Switch to Federal 120th Portal →</a>' +
       "</div>" +
       '<div class="yellow-ballot-strip">' +
       chipsHtml +
+      "</div>" +
+      "</div>" +
+      '<div class="editorial-scope-photo-wrap">' +
+      '<img src="assets/photo_cumbre_2026_hall.jpg" alt="LUPE members in cobalt Cumbre de Miembros 2026 shirts in Pharr, TX" class="editorial-scope-photo" />' +
+      '<div class="editorial-scope-caption">Cumbre de Miembros · Pharr, TX</div>' +
+      "</div>" +
       "</div>";
 
     const openPuebloBtn = document.getElementById("btnOpenPuebloTab");
@@ -921,7 +935,7 @@
           (statute ? '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:3px;"><strong>Current Posture:</strong> ' + escHtml(statute) + "</div>" : "") +
           "</div>" +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn primary" data-copy-tx-amend="' + idx + '">📋 Copy Legislator Amendment Proposal</button>' +
+          '<button type="button" class="btn primary" data-copy-tx-amend="' + idx + '">' + SVG_COPY_ICON + "<span>Copy Legislator Amendment Proposal</span></button>" +
           '<button type="button" class="btn" data-draft-tx-amend="' + idx + '">Open in TLC Drafter →</button>' +
           "</div>" +
           "</div>" +
@@ -1063,7 +1077,7 @@
           (plan ? '<div style="margin-top:4px;color:var(--lupe-cobalt);"><strong>Plan:</strong> ' + escHtml(plan) + "</div>" : "") +
           "</td>" +
           "<td>" +
-          '<button type="button" class="btn primary" data-copy-tx-champ="' + idx + '">📋 Copy Recruitment Memo</button>' +
+          '<button type="button" class="btn primary" data-copy-tx-champ="' + idx + '">' + SVG_COPY_ICON + "<span>Copy Recruitment Memo</span></button>" +
           "</td>" +
           "</tr>"
         );
@@ -1288,7 +1302,7 @@
           '<article class="cumbre-res-cell">' +
           "<div>" +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
-          '<span class="cumbre-tag-inline" style="margin-top:0;">★ ' + escHtml(r.code) + "</span>" +
+          '<span class="cumbre-tag-inline" style="margin-top:0;">' + escHtml(r.code) + "</span>" +
           '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + billCount + " Tracked TX Bills</span>" +
           "</div>" +
           '<h3 style="font-family:var(--serif);font-size:21px;margin:4px 0 2px 0;line-height:1.15;">' + escHtml(r.title_en) + "</h3>" +
@@ -1393,10 +1407,10 @@
     if (!uid) return;
     if (watchlistSet.has(uid)) {
       watchlistSet.delete(uid);
-      if (!silent) showToast("Removed bill from ★ My Watchlist.");
+      if (!silent) showToast("Removed bill from My Watchlist.");
     } else {
       watchlistSet.add(uid);
-      if (!silent) showToast("★ Saved bill to My Tracked Watchlist!");
+      if (!silent) showToast("Saved bill to My Tracked Watchlist.");
     }
     saveWatchlistSet(watchlistSet);
     updateWatchlistUiBadge();
@@ -1470,7 +1484,7 @@
       updateWatchlistUiBadge();
       closeFinderDrawer();
       closePopupBillModal();
-      showToast("★ " + existing.bill_number + " is already on the TX docket — starred in Watchlist!");
+      showToast(existing.bill_number + " is already on the TX docket — pinned to Watchlist.");
       renderRadar();
       return;
     }
@@ -1492,7 +1506,7 @@
       author: record.author || "Sponsor Pending",
       status: record.hearing_date
         ? "Hearing / Action: " + record.hearing_date
-        : record.status || (isPopup ? "⚡ Pop-Up Emergent Filing" : "★ Added to Core Pueblo Agenda"),
+        : record.status || (isPopup ? "Pop-Up Emergent Filing" : "Added to Core Pueblo Agenda"),
       last_action: record.whip_notes || "Added via Rapid Team Intake",
       last_action_date: new Date().toISOString().slice(0, 10),
       committee: record.committee || "Pending Committee Referral",
@@ -1543,7 +1557,7 @@
     syncUrlState();
     switchView("radar");
     renderRadar();
-    showToast("✓ Added " + (isPopup ? "⚡ Pop-Up " : "★ Core ") + newBill.bill_number + " to Texas 90R Tracker!");
+    showToast("Added " + (isPopup ? "POP-UP " : "CORE AGENDA ") + newBill.bill_number + " to Texas 90R Tracker.");
   }
 
   // POP-UP / OFF-AGENDA BILL MODAL
@@ -1561,7 +1575,7 @@
     modal.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid var(--lupe-navy);padding-bottom:10px;margin-bottom:12px;">' +
       "<div>" +
-      '<div class="brand-kicker" style="color:var(--popup-fg);">⚡ Rapid Texas 90R Intake · Off-Agenda / Emergent Bill</div>' +
+      '<div class="brand-kicker" style="color:var(--popup-fg);">Rapid Texas 90R Intake · Off-Agenda / Emergent Bill</div>' +
       '<h2 id="popupModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">+ Add Pop-Up / Off-Agenda Texas Bill</h2>' +
       "</div>" +
       '<button class="btn" id="btnClosePopupModal" type="button">✕ Close</button>' +
@@ -1577,8 +1591,8 @@
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="puAgendaRel">Relationship to LUPE Agenda</label>' +
       '<select id="puAgendaRel">' +
-      '<option value="popup" selected>⚡ Pop-Up / Emergent (Not on Original Agenda)</option>' +
-      '<option value="core_added">★ Add to LUPE Core Agenda</option>' +
+      '<option value="popup" selected>POP-UP / Emergent (Not on Original Agenda)</option>' +
+      '<option value="core_added">CORE AGENDA — Add to LUPE Platform</option>' +
       "</select></div>" +
       '<div class="field-grp"><label for="puStance">LUPE Stance</label>' +
       '<select id="puStance">' +
@@ -1604,7 +1618,7 @@
       '<textarea id="puNotes" placeholder="Immediate committee counter-strategy, witness card assignment, coalition partners..."></textarea></div>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">' +
       '<button class="btn" id="btnCancelPopupModal" type="button">Cancel</button>' +
-      '<button class="btn gold" id="btnSubmitPopupModal" type="button">⚡ Save Pop-Up Bill to TX Tracker</button>' +
+      '<button class="btn gold" id="btnSubmitPopupModal" type="button">Save Pop-Up Bill to TX Tracker</button>' +
       "</div>";
 
     backdrop.classList.add("open");
@@ -1665,7 +1679,7 @@
     document.getElementById("mTotalBills").textContent =
       filtered.length === totalAll ? String(totalAll) : filtered.length + " / " + totalAll;
     document.getElementById("mJurisdictionSplit").textContent =
-      pre90Count + " TX 90R Pre-Filed · " + popupCount + " ⚡ Pop-Up Bills";
+      pre90Count + " TX 90R Pre-Filed · " + popupCount + " Pop-Up Bills";
     document.getElementById("mSupportCount").textContent = String(supCount);
     document.getElementById("mOpposeCount").textContent = String(oppThreatCount);
 
@@ -1729,7 +1743,7 @@
       "TX 90R Pre-Filed Bills (Nov–Dec 2026)",
       "TX 89R Enacted Implementation & Repeal Watch",
       "TX 89R Carryover Benchmarks & Threat Watch",
-      "⚡ Pop-Up / Emergent TX Bills (Team Intake)",
+      "Pop-Up / Emergent TX Bills (Team Intake)",
     ];
     const stageCounts = {};
     stageOrder.forEach(function (k) { stageCounts[k] = 0; });
@@ -1790,17 +1804,17 @@
           "<div>" + agendaTierBadgeHtml(b) + "</div>" +
           '<button type="button" class="watch-star-btn' + (watchlistSet.has(b.bill_uid) ? " watching" : "") +
           '" data-watch-toggle="' + escHtml(b.bill_uid) + '" title="Save to My Tracked Watchlist">' +
-          (watchlistSet.has(b.bill_uid) ? "★ Tracking" : "☆ Track") +
+          (watchlistSet.has(b.bill_uid) ? "◆ Tracking" : "+ Track") +
           "</button>" +
           "</td>" +
           "<td>" +
           stanceBadgeHtml(b.stance) +
-          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">👤 ' + escHtml(assign.lead) + "</div>" : "") +
+          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">Lead: ' + escHtml(assign.lead) + "</div>" : "") +
           prioBadge +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' +
           "<div>" + escHtml(shortPillar) + "</div>" +
-          (cBadge ? '<div class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) + "</div>" : "") +
+          (cBadge ? '<div class="cumbre-tag-inline">' + escHtml(cBadge.tag) + "</div>" : "") +
           "</td>" +
           "<td>" +
           '<div style="font-size:12.6px;line-height:1.4;margin-bottom:4px;">' + displayTitle + "</div>" +
@@ -1906,7 +1920,7 @@
       '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
       (pillar.name_es ? '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;">' + escHtml(pillar.name_es) + "</div>" : "") +
       (cBadge
-        ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) +
+        ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">' + escHtml(cBadge.tag) +
           '</span> <a href="' + escHtml(cBadge.res2024_url || cBadge.url) +
           '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:11px;color:var(--lupe-red);margin-left:6px;">Read Cumbre Resolution on lupenet.org ↗</a></div>'
         : "") +
@@ -1934,7 +1948,7 @@
       "</ul>" +
       '<div class="drawer-rule-box" style="display:flex;gap:8px;flex-wrap:wrap;">' +
       '<button class="btn' + (watchlistSet.has(bill.bill_uid) ? " watchlist-active" : "") + '" id="btnDrawerWatch" type="button">' +
-      (watchlistSet.has(bill.bill_uid) ? "★ Tracking in Watchlist" : "☆ + Track in My Watchlist") +
+      (watchlistSet.has(bill.bill_uid) ? "◆ Tracking in Watchlist" : "+ Track in My Watchlist") +
       "</button>" +
       '<button class="btn primary" id="btnDrawerToDrafter" type="button">Load Matching 90R Bill / Rider →</button>' +
       '<button class="btn teal" id="btnDrawerToTestimony" type="button">Bilingual Witness Card (EN | ES) →</button>' +
@@ -2061,7 +2075,7 @@
       '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type TX bill # (HB 415, SB 120) or topic keyword..." value="' +
       escHtml(prefillQuery || "") +
       '" />' +
-      '<button class="btn gold" id="btnFinderOpenPopup" type="button">⚡ Full Pop-Up Form</button>' +
+      '<button class="btn gold" id="btnFinderOpenPopup" type="button">' + SVG_BOLT_ICON + "<span>Full Pop-Up Form</span></button>" +
       "</div>" +
       '<div id="finderSmartResolver" style="margin-top:10px;"></div>' +
       '<div class="drawer-kicker">Matching Texas Companion &amp; Discovery Catalog Bills (1-Tap + Track)</div>' +
@@ -2072,7 +2086,7 @@
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TX BILL / DOCKET #</label>' +
       '<input id="qaBillNum" type="text" placeholder="e.g. HB 415 or SB 61" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AGENDA STATUS</label>' +
-      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">⚡ Pop-Up / Off-Agenda</option><option value="core_added">★ Add to Core Agenda</option></select></div>' +
+      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">POP-UP / Off-Agenda</option><option value="core_added">CORE AGENDA — Add</option></select></div>' +
       "</div>" +
       '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TITLE OR CAPTION (PASTE FROM CAPITOL.TEXAS.GOV)</label>' +
       '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="Relating to..."></textarea></div>' +
@@ -2162,7 +2176,7 @@
 
       const catBox = document.getElementById("finderCatalogResults");
       if (!catMatches.length) {
-        catBox.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No pre-indexed TX companion bills match "' + escHtml(q) + '" — use Quick-Add below or ⚡ Full Pop-Up Form.</div>';
+        catBox.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No pre-indexed TX companion bills match "' + escHtml(q) + '" — use Quick-Add below or Full Pop-Up Form.</div>';
       } else {
         catBox.innerHTML = catMatches
           .map(function (item, idx) {
@@ -2180,7 +2194,7 @@
               '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml(item.summary) + "</div>" +
               "</div>" +
               '<button type="button" class="btn ' + (alreadyIn ? "watchlist-active" : "primary") + '" data-add-cat="' + idx + '" style="flex-shrink:0;">' +
-              (alreadyIn ? "★ Tracked" : "+ Track TX Bill") +
+              (alreadyIn ? "◆ Tracked" : "+ Track TX Bill") +
               "</button>" +
               "</div></div>"
             );
@@ -3086,7 +3100,7 @@
       if (!combined.length) {
         sections.push({
           title: "My Assigned, Watchlisted & Noted Bills",
-          html: "No bills are currently starred, assigned to a LUPE Lead, or annotated locally yet. Click any bill row to assign an analyst or star ☆ Track!",
+          html: "No bills are currently pinned, assigned to a LUPE Lead, or annotated locally yet. Click any bill row to assign an analyst or click + Track.",
           plain: "- No assigned or watchlisted TX bills yet.",
         });
       } else {
@@ -3096,8 +3110,8 @@
             const asg = getBillAssignment(b);
             const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
             return "<li style='margin-bottom:5px;'>" + billLinkBtn(b) + " — <strong>" + escHtml(b.stance) + "</strong>" +
-              (asg.lead ? " · 👤 " + escHtml(asg.lead) : "") +
-              (watchlistSet.has(b.bill_uid) ? " · ★ Watchlisted" : "") +
+              (asg.lead ? " · Lead: " + escHtml(asg.lead) : "") +
+              (watchlistSet.has(b.bill_uid) ? " · ◆ Watchlisted" : "") +
               (note ? "<br><span style='font-size:11.8px;color:var(--ink-2);'>Note: " + escHtml(note.slice(0, 140)) + (note.length > 140 ? "…" : "") + "</span>" : "") +
               "</li>";
           }).join("") + "</ul>",
@@ -3201,10 +3215,10 @@
     const stage = document.getElementById("stateBriefingStage");
     if (!stage) return;
     const prompts = [
-      { id: "full", label: "📋 Generate Full Session Briefing" },
-      { id: "moved", label: "⚡ What Just Moved & Procedural Priorities?" },
-      { id: "gaps", label: "🛡️ Where Are Our Champion Gaps & Red-Line Threats?" },
-      { id: "assigned", label: "★ Summarize My Assigned & Watchlist Bills" },
+      { id: "full", label: "Generate Full Session Briefing" },
+      { id: "moved", label: "What Just Moved & Procedural Priorities?" },
+      { id: "gaps", label: "Where Are Our Champion Gaps & Red-Line Threats?" },
+      { id: "assigned", label: "Summarize My Assigned & Watchlist Bills" },
     ];
     const activeMode = state.briefingQuery.trim() ? state.briefingQuery.trim() : state.briefingTopicKey;
     const brief = buildTxSessionBriefing(activeMode);
@@ -3246,14 +3260,14 @@
       '<div class="ask-session-box">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
       '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Live TX 90R Intelligence Engine</div>' +
-      '<h2 class="chart-takeaway" style="margin-top:2px;">✨ Ask the Session — Live Texas 90R Briefing Desk</h2>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">Ask the Session — Live Texas 90R Briefing Desk</h2>' +
       '<p class="chart-sub">Dynamically synthesizes across LUPE\'s ' + BUNDLE.bills.length + ' TX dockets, prior-bill TLC redlines, champion gaps, 287(g) monitors, watchlists, and saved team notes.</p></div>' +
       '<button class="btn primary" id="btnCopyBriefing" type="button">Copy Briefing</button>' +
       "</div>" +
       '<div class="ask-prompt-pills">' + promptPillsHtml + "</div>" +
       '<form class="ask-input-row" id="askSessionForm">' +
       '<input type="text" id="askSessionInput" value="' + escHtml(state.briefingQuery) + '" placeholder="Ask anything across TX 90R (e.g., colonia water, SB 498, Dream Act, 287(g), heat stress)..." />' +
-      '<button class="btn gold" type="submit">✨ Ask Session</button>' +
+      '<button class="btn gold" type="submit">' + SVG_SEARCH_ICON + "<span>Ask Session</span></button>" +
       (state.briefingQuery ? '<button class="btn" id="btnClearAskQuery" type="button">Reset</button>' : "") +
       "</form>" +
       '<div class="briefing-output-card" id="briefingOutputCard">' + brief.html + "</div>" +
@@ -3492,7 +3506,7 @@
     if (btnWatchToggle) {
       btnWatchToggle.addEventListener("click", function () {
         if (!state.watchlistOnly && watchlistSet.size === 0) {
-          showToast("Tap ☆ Track on any bill row (or + Track in Find TX Bill) to build your Watchlist!");
+          showToast("Tap + Track on any bill row (or + Track in Find TX Bill) to build your Watchlist.");
           return;
         }
         state.watchlistOnly = !state.watchlistOnly;

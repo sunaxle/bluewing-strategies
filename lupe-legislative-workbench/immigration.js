@@ -42,17 +42,17 @@
 
   const ZONE_COLORS = {
     heat_sink_swing: "#C85A00",
-    border_frontline_allies: "#1E7A8C",
-    champion_co_leads: "#006B4F",
+    border_frontline_allies: "#033E8C",
+    champion_co_leads: "#038C65",
     guestworker_wedge: "#8C4A08",
-    immovable_opposition: "#5A222B",
+    immovable_opposition: "#C82333",
   };
 
   const ZONE_SHORT = {
-    heat_sink_swing: "🔥 Heat-Sink Swing Target",
-    border_frontline_allies: "🛡 Border / Frontline Ally",
+    heat_sink_swing: "◆ Heat-Sink Swing Target",
+    border_frontline_allies: "■ Border / Frontline Ally",
     champion_co_leads: "▲ Core Champion",
-    guestworker_wedge: "◆ Ag / Bracero 2.0 Wedge",
+    guestworker_wedge: "◈ Ag / Bracero 2.0 Wedge",
     immovable_opposition: "▼ Hardline Architect",
   };
 
@@ -107,6 +107,27 @@
       .replace(/"/g, "&quot;");
   }
 
+  function svgIcon(name, size) {
+    const px = size || 12;
+    const base = '<svg class="ui-ico" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    if (name === "target") {
+      return base + '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+    if (name === "bolt") {
+      return base + '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+    }
+    if (name === "close") {
+      return base + '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    }
+    if (name === "check") {
+      return base + '<polyline points="20 6 9 17 4 12"/></svg>';
+    }
+    if (name === "shield") {
+      return base + '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    }
+    return base + '<circle cx="12" cy="12" r="9"/></svg>';
+  }
+
   function toast(text) {
     const prev = document.querySelector(".toast-msg");
     if (prev) prev.remove();
@@ -121,7 +142,8 @@
 
   function readUrlParams() {
     const sp = new URLSearchParams(window.location.search);
-    if (sp.get("wview") && VIEW_HEADERS[sp.get("wview")]) state.wview = sp.get("wview");
+    const vParam = sp.get("wview") || sp.get("view");
+    if (vParam && VIEW_HEADERS[vParam]) state.wview = vParam;
     if (sp.get("state")) state.selectedState = sp.get("state");
     if (sp.get("zone")) state.selectedZone = sp.get("zone");
     if (sp.get("party") && ["ALL", "D", "R"].includes(sp.get("party"))) state.selectedParty = sp.get("party");
@@ -159,23 +181,23 @@
     syncUrlParams();
   }
 
-  // Color ramp helpers for 50-state cartogram
+  // Color ramp helpers for 50-state cartogram (WCAG AA compliant)
   function tileStyleForState(stInfo) {
     if (!stInfo || !stInfo.rep_count) {
-      return { bg: "#E7E3D8", fg: "#757772", label: "—" };
+      return { bg: "#E8E4D8", fg: "#565F6D", label: "—" };
     }
     if (state.mapMode === "urgency") {
       const u = Number(stInfo.max_heat_sink_urgency || 0);
-      if (u >= 90) return { bg: "#B84700", fg: "#FFFFFF", label: u + "🔥" };
-      if (u >= 80) return { bg: "#D96B18", fg: "#FFFFFF", label: u + "🔥" };
-      if (u >= 65) return { bg: "#ECA052", fg: "#161817", label: u + "•" };
-      return { bg: "#F4CAA0", fg: "#161817", label: String(u) };
+      if (u >= 90) return { bg: "#A83E00", fg: "#FFFFFF", label: String(u) };
+      if (u >= 80) return { bg: "#C85A00", fg: "#FFFFFF", label: String(u) };
+      if (u >= 65) return { bg: "#F2B705", fg: "#14275E", label: String(u) };
+      return { bg: "#F7DF99", fg: "#14275E", label: String(u) };
     }
     const a = Math.round(Number(stInfo.avg_ally_score || 0));
-    if (a >= 75) return { bg: "#006B4F", fg: "#FFFFFF", label: a + "▲" };
-    if (a >= 55) return { bg: "#1E7A8C", fg: "#FFFFFF", label: a + "↗" };
-    if (a >= 35) return { bg: "#C85A00", fg: "#FFFFFF", label: a + "◆" };
-    return { bg: "#6E232D", fg: "#FFFFFF", label: a + "▼" };
+    if (a >= 75) return { bg: "#026E4F", fg: "#FFFFFF", label: a + "▲" };
+    if (a >= 55) return { bg: "#033E8C", fg: "#FFFFFF", label: a + "↗" };
+    if (a >= 35) return { bg: "#B54D00", fg: "#FFFFFF", label: a + "◆" };
+    return { bg: "#8F1824", fg: "#FFFFFF", label: a + "▼" };
   }
 
   function getFilteredReps() {
@@ -291,7 +313,7 @@
       hintEl.textContent =
         state.mapMode === "urgency"
           ? "Click any state tile to filter member briefings · Darker amber = higher Heat-Sink persuasion urgency"
-          : "Click any state tile to filter member briefings · Emerald/Teal = higher Ally Alignment score";
+          : "Click any state tile to filter member briefings · Emerald/Cobalt = higher Ally Alignment score";
     }
 
     // 2. Render 5-Zone Persuasion Legend Stack
@@ -300,7 +322,7 @@
       .map(function (z) {
         const zid = z.id;
         const count = allReps.filter(function (r) { return r.persuasion_zone === zid; }).length;
-        const color = ZONE_COLORS[zid] || "#161817";
+        const color = ZONE_COLORS[zid] || "#14275E";
         const isAct = state.selectedZone === zid;
         return (
           '<div class="zone-row-card' +
@@ -349,7 +371,7 @@
 
     tbody.innerHTML = filtered
       .map(function (r) {
-        const zColor = ZONE_COLORS[r.persuasion_zone] || "#161817";
+        const zColor = ZONE_COLORS[r.persuasion_zone] || "#14275E";
         const zLabel = ZONE_SHORT[r.persuasion_zone] || r.persuasion_zone;
         const billsStr = (r.signature_bills || []).slice(0, 2).join(" · ");
         return (
@@ -357,7 +379,7 @@
           esc(r.id) +
           '">' +
           "<td>" +
-          '<div style="font-weight:700;font-size:13px;">' +
+          '<div style="font-weight:700;font-size:13px;color:var(--lupe-navy);">' +
           esc(r.name) +
           "</div>" +
           '<div class="num" style="font-size:11px;color:var(--ink-2);margin-top:2px;">' +
@@ -379,9 +401,11 @@
           "</span>" +
           "</td>" +
           "<td>" +
-          '<div class="num" style="font-size:11.5px;"><strong>🔥 ' +
+          '<div class="num" style="font-size:11.5px;display:flex;align-items:center;gap:4px;">' +
+          svgIcon("target", 11) +
+          "<strong>" +
           r.heat_sink_urgency +
-          '</strong> Urgency</div>' +
+          "</strong> Urgency</div>" +
           '<div class="meter-track"><div class="meter-fill" style="width:' +
           r.heat_sink_urgency +
           "%;background:" +
@@ -415,7 +439,7 @@
           '<div style="font-size:11.9px;line-height:1.38;margin-bottom:4px;">' +
           esc((r.recommended_action || "").slice(0, 115)) +
           "…</div>" +
-          '<span style="font-size:11.2px;font-weight:700;color:var(--lupe-red);">Open Full Briefing →</span>' +
+          '<span style="font-size:11.2px;font-weight:700;color:var(--lupe-cobalt);">Open Full Briefing →</span>' +
           "</td>" +
           "</tr>"
         );
@@ -439,20 +463,20 @@
 
     const drawer = document.getElementById("repDrawer");
     drawer.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--lupe-navy);padding-bottom:12px;">' +
       "<div>" +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">' +
       '<span class="zone-pill z-' + esc(rep.persuasion_zone) + '">' + esc(ZONE_SHORT[rep.persuasion_zone] || rep.persuasion_zone) + "</span>" +
       '<span class="num" style="font-size:11px;font-weight:700;">' + esc(rep.district) + " (" + esc(rep.party) + ")</span>" +
       "</div>" +
-      '<h2 style="font-family:var(--serif);font-size:25px;margin:0;line-height:1.1;">' + esc(rep.name) + "</h2>" +
+      '<h2 style="font-family:var(--serif);font-size:25px;margin:0;line-height:1.1;color:var(--lupe-navy);">' + esc(rep.name) + "</h2>" +
       '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">' + esc(rep.status_2027 || "") + "</div>" +
       "</div>" +
-      '<button class="btn" id="btnCloseRepDrawer" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseRepDrawer" type="button">' + svgIcon("close", 12) + " Close</button>" +
       "</div>" +
       '<div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);padding:10px 0;gap:8px;" class="num">' +
       '<div><div style="font-size:9.8px;color:var(--ink-muted);">HEAT-SINK</div><div style="font-size:18px;font-weight:700;color:var(--heatsink-amber);">' + rep.heat_sink_urgency + "/100</div></div>" +
-      '<div><div style="font-size:9.8px;color:var(--ink-muted);">ALLY SCORE</div><div style="font-size:18px;font-weight:700;">' + rep.ally_score + "/100</div></div>" +
+      '<div><div style="font-size:9.8px;color:var(--ink-muted);">ALLY SCORE</div><div style="font-size:18px;font-weight:700;color:var(--lupe-navy);">' + rep.ally_score + "/100</div></div>" +
       '<div><div style="font-size:9.8px;color:var(--ink-muted);">LATINO VOTERS</div><div style="font-size:18px;font-weight:700;">' + rep.latino_voter_pct + "%</div></div>" +
       '<div><div style="font-size:9.8px;color:var(--ink-muted);">FOREIGN-BORN</div><div style="font-size:18px;font-weight:700;">' + rep.foreign_born_pct + "%</div></div>" +
       "</div>" +
@@ -472,7 +496,7 @@
       '<div style="margin-top:6px;"><strong>Action:</strong> ' + esc(rep.recommended_action) + "</div>" +
       "</div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);">' +
-      '<button class="btn primary" id="btnRepToRapid" type="button">⚡ Generate Rapid-Response Press / Whip Packet →</button>' +
+      '<button class="btn amber" id="btnRepToRapid" type="button">' + svgIcon("bolt", 13) + " Generate Rapid-Response Press / Whip Packet →</button>" +
       "</div>" +
       '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);">' +
       '<label for="repFieldNotes" style="display:block;font-family:var(--mono);font-size:10.3px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);margin-bottom:4px;">Researcher &amp; Coalition Whip Notes (Saved Locally)</label>' +
@@ -521,29 +545,29 @@
         return (
           "<tr>" +
           '<td style="font-weight:700;">' + esc(row.dimension) + "</td>" +
-          '<td style="background:#FCEEE9;color:#5E1C0A;">' + esc(row.bracero_2_h2a) + "</td>" +
+          '<td style="background:#FCEBEE;color:#6E141E;">' + esc(row.bracero_2_h2a) + "</td>" +
           '<td style="background:#EEF4F8;">' + esc(row.farm_workforce_hr3227) + "</td>" +
-          '<td style="background:#E7F4EF;color:#054634;font-weight:500;">' + esc(row.lupe_dignidad_standard) + "</td>" +
+          '<td style="background:#E4F5EF;color:#044A36;font-weight:500;">' + esc(row.lupe_dignidad_standard) + "</td>" +
           "</tr>"
         );
       })
       .join("");
 
     document.getElementById("braceroSpotlightStage").innerHTML =
-      '<div style="border:1.5px solid var(--ink);background:var(--bg-elev);padding:18px 20px;">' +
+      '<div style="border:1.5px solid var(--lupe-navy);background:var(--bg-elev);padding:18px 20px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:12px;">' +
       "<div>" +
       '<div class="rail-kicker" style="color:var(--lupe-red);">Forensic Policy Audit · Captive Guestworker Alert</div>' +
-      '<h2 style="font-family:var(--serif);font-size:24px;margin:4px 0;">' + esc(b.headline || "Monica De La Cruz's \"Bracero 2.0\" (H.R. 4367) & House Ag H-2A Wage-Cut Push") + "</h2>" +
+      '<h2 style="font-family:var(--serif);font-size:24px;margin:4px 0;color:var(--lupe-navy);">' + esc(b.headline || "Monica De La Cruz's \"Bracero 2.0\" (H.R. 4367) & House Ag H-2A Wage-Cut Push") + "</h2>" +
       '<div style="font-size:12px;color:var(--ink-muted);"><strong>Architects &amp; Vehicles:</strong> ' + esc((b.proponents || []).join(" · ")) + "</div>" +
       "</div>" +
-      '<button class="btn primary" id="btnBraceroRapid" type="button">⚡ Generate Anti-Bracero 2.0 Press &amp; Op-Ed Kit →</button>' +
+      '<button class="btn crimson" id="btnBraceroRapid" type="button">' + svgIcon("bolt", 13) + " Generate Anti-Bracero 2.0 Press &amp; Op-Ed Kit →</button>" +
       "</div>" +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;" class="bracero-two-col">' +
       "<div>" +
       '<div class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">What H.R. 4367 / H.R. 9535 Proposes &amp; 1942–1964 Historical Precedent</div>' +
       '<p style="font-size:12.6px;line-height:1.5;margin:6px 0 10px 0;">' + esc(b.what_it_proposes || "") + "</p>" +
-      '<p style="font-size:12.3px;line-height:1.48;color:var(--ink-2);background:var(--bg-subtle);padding:9px 11px;border-left:3px solid var(--ink);margin:0;">' +
+      '<p style="font-size:12.3px;line-height:1.48;color:var(--ink-2);background:var(--bg-subtle);padding:9px 11px;border-left:3px solid var(--lupe-navy);margin:0;">' +
       esc(b.historical_context_1942_1964 || "") +
       "</p>" +
       "</div>" +
@@ -553,15 +577,15 @@
       "</div>" +
       "</div>" +
       '<div style="margin-top:14px;">' +
-      '<div class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px;">Side-by-Side Statutory Comparison Matrix</div>' +
-      '<table class="data-table"><thead><tr>' +
+      '<div class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-navy);margin-bottom:6px;">Side-by-Side Statutory Comparison Matrix</div>' +
+      '<div class="table-scroll-wrap"><table class="data-table"><thead><tr>' +
       '<th style="width:17%">Policy Dimension</th>' +
       '<th style="width:28%">Bracero 2.0 / SAWA (H.R. 4367 / H.R. 9535)</th>' +
       '<th style="width:27%">Farm Workforce Modernization (H.R. 3227)</th>' +
       '<th style="width:28%">LUPE Dignidad &amp; Portable Labor Standard</th>' +
       "</tr></thead><tbody>" +
       compRows +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
       "</div>" +
       "</div>";
 
@@ -586,7 +610,7 @@
         const icon = v.lupe_stance === "Support" ? "▲ " : v.lupe_stance === "Oppose" ? "▼ " : "◆ ";
         return (
           "<tr>" +
-          '<td class="num" style="font-weight:700;font-size:12px;">' + esc(v.bill_code) + "</td>" +
+          '<td class="num" style="font-weight:700;font-size:12px;color:var(--lupe-navy);">' + esc(v.bill_code) + "</td>" +
           '<td><span class="zone-pill ' + stCls + '">' + icon + esc(v.lupe_stance) + "</span></td>" +
           "<td>" +
           '<div style="font-weight:700;font-size:12.8px;">' + esc(v.title) + "</div>" +
@@ -636,12 +660,12 @@
           '<span class="rail-kicker" style="color:var(--lupe-red);">' + esc(s.id + " · " + s.category) + "</span>" +
           '<span class="num" style="font-size:10.3px;background:var(--bg-subtle);padding:2px 6px;border:1px solid var(--rule);">' + esc(s.horizon) + "</span>" +
           "</div>" +
-          '<h3 style="font-family:var(--serif);font-size:21px;margin:2px 0;line-height:1.15;">' + esc(s.title) + "</h3>" +
+          '<h3 style="font-family:var(--serif);font-size:21px;margin:2px 0;line-height:1.15;color:var(--lupe-navy);">' + esc(s.title) + "</h3>" +
           '<div style="font-size:11.8px;color:var(--ink-muted);font-style:italic;margin-bottom:8px;">' + esc(s.title_es || "") + "</div>" +
           '<div style="font-size:12.3px;color:var(--ink-2);line-height:1.45;"><strong>Today\'s Bottleneck:</strong> ' + esc(s.problem_diagnosis) + "</div>" +
           '<div class="idea-compare">' +
-          '<div class="trap-box"><strong>✕ False-Solution Trap:</strong><br/>' + esc(s.false_solution_trap) + "</div>" +
-          '<div class="fix-box"><strong>✓ LUPE Structural Fix:</strong><br/>' + esc(s.lupe_structural_fix) + "</div>" +
+          '<div class="trap-box"><strong>' + svgIcon("close", 11) + " False-Solution Trap:</strong><br/>" + esc(s.false_solution_trap) + "</div>" +
+          '<div class="fix-box"><strong>' + svgIcon("check", 11) + " LUPE Structural Fix:</strong><br/>" + esc(s.lupe_structural_fix) + "</div>" +
           "</div>" +
           "</div>" +
           '<div style="border-top:1px dotted var(--rule);padding-top:8px;font-size:11.8px;">' +
@@ -735,27 +759,74 @@
     renderRapidOutput();
   }
 
-  // Render Workspace 05: 2027 Calendar & How Coalitions Support Allies
+  // Render Workspace 05: 2027 Calendar & How Coalitions Support Allies (501c3 vs 501c4 Branded Guardrails)
   function renderCalendarAndPlaybook() {
     const guide = DATA.coalition_support_guide || {};
     const c3 = guide.c3_permissible_support_levers || [];
     const c4 = guide.c4_and_coalition_accountability_levers || {};
+    const compareRows = c4.c3_allowed_vs_c4_exclusive || [];
+    const checklist = c4.operational_checklist || [];
     const partners = guide.national_and_texas_partner_matrix || [];
 
     document.getElementById("allyPlaybookStage").innerHTML =
-      '<div style="border-top:2px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 0;">' +
+      '<div style="border-top:2px solid var(--lupe-navy);border-bottom:1.5px solid var(--lupe-navy);padding:14px 0 18px 0;">' +
       '<div class="rail-kicker" style="color:var(--lupe-red);">Coalition Representative-Support Architecture &amp; IRS Compliance Firewall</div>' +
-      '<h2 style="font-family:var(--serif);font-size:22px;margin:3px 0 8px 0;">How Immigration Organizations Legally Support, Move &amp; Protect Representatives</h2>' +
-      '<div style="background:#EFECE2;border-left:4px solid var(--ink);padding:9px 12px;font-size:12.3px;margin-bottom:14px;">' +
+      '<h2 style="font-family:var(--serif);font-size:23px;margin:3px 0 8px 0;color:var(--lupe-navy);">How Immigration Organizations Legally Support, Move &amp; Protect Representatives</h2>' +
+      '<div style="background:var(--bg-subtle);border-left:4px solid var(--lupe-navy);padding:10px 13px;font-size:12.3px;margin-bottom:14px;">' +
       "<strong>501(c)(3) vs. 501(c)(4) Legal Firewall:</strong> " +
       esc(c4.legal_firewall_principle || "501(c)(3) nonpartisan policy advocacy, constituent story delegations, and economic research remain strictly separated from independent 501(c)(4) electoral accountability.") +
       "</div>" +
+      '<div class="c3-c4-compare-grid">' +
+      '<div class="entity-col-card">' +
+      '<div class="entity-col-header c3-header">' +
+      '<img src="assets/lupe_logo_blue_trim.png" alt="La Unión del Pueblo Entero 501(c)(3)" style="height:26px;width:auto;display:block;" />' +
+      '<span class="entity-status-badge c3-badge">501(c)(3) LA UNIÓN DEL PUEBLO ENTERO</span>' +
+      "</div>" +
+      '<div class="entity-col-body">' +
+      compareRows
+        .map(function (row) {
+          return (
+            '<div class="entity-rule-row">' +
+            '<div style="font-weight:700;color:var(--lupe-navy);margin-bottom:2px;">' + esc(row.activity) + "</div>" +
+            '<div style="color:var(--ink-2);"><strong>501(c)(3) Rule:</strong> ' + esc(row.c3_status) + "</div>" +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      '<div class="entity-col-card">' +
+      '<div class="entity-col-header c4-header">' +
+      '<img src="assets/lupe_votes_dark_trim.png" alt="LUPE Votes 501(c)(4)" style="height:22px;width:auto;display:block;" />' +
+      '<span class="entity-status-badge c4-badge">501(c)(4) LUPE VOTES</span>' +
+      "</div>" +
+      '<div class="entity-col-body">' +
+      compareRows
+        .map(function (row) {
+          return (
+            '<div class="entity-rule-row">' +
+            '<div style="font-weight:700;color:var(--lupe-navy);margin-bottom:2px;">' + esc(row.activity) + "</div>" +
+            '<div style="color:var(--ink-2);"><strong>501(c)(4) Rule:</strong> ' + esc(row.c4_status) + "</div>" +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      (checklist.length
+        ? '<div style="background:#FFFDF6;border:1px solid var(--lupe-navy);padding:10px 13px;margin-bottom:14px;">' +
+          '<div class="num" style="font-size:10.2px;font-weight:700;text-transform:uppercase;color:var(--lupe-navy);margin-bottom:5px;">Staff Firewall Operational Checklist</div>' +
+          '<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2);line-height:1.45;">' +
+          checklist.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
+          "</ul></div>"
+        : "") +
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;" class="c3-grid">' +
       c3
         .map(function (lv) {
           return (
-            '<div style="background:var(--bg-elev);border:1px solid var(--rule);padding:11px 13px;">' +
-            '<div style="font-weight:700;font-size:12.8px;color:var(--ally-champion);margin-bottom:4px;">✓ ' + esc(lv.lever || lv.title) + "</div>" +
+            '<div style="background:var(--bg-elev);border:1px solid var(--rule);border-top:2.5px solid var(--ally-champion);padding:11px 13px;">' +
+            '<div style="font-weight:700;font-size:12.8px;color:var(--ally-champion);margin-bottom:4px;display:flex;align-items:center;gap:5px;">' + svgIcon("check", 13) + " " + esc(lv.lever || lv.title) + "</div>" +
             '<div style="font-size:12px;color:var(--ink-2);line-height:1.42;margin-bottom:6px;">' + esc(lv.description) + "</div>" +
             '<div class="num" style="font-size:10.5px;color:var(--ink-muted);">' + esc(lv.legal_guardrail || "") + "</div>" +
             "</div>"
@@ -764,20 +835,20 @@
         .join("") +
       "</div>" +
       '<div style="margin-top:16px;">' +
-      '<h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px 0;">National &amp; Texas Immigration Coalition Table Matrix</h3>' +
-      '<table class="data-table"><thead><tr><th style="width:26%">Coalition Partner</th><th style="width:37%">Core Legislative &amp; Legal Specialty</th><th style="width:37%">How LUPE Plugs In</th></tr></thead><tbody>' +
+      '<h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px 0;color:var(--lupe-navy);">National &amp; Texas Immigration Coalition Table Matrix</h3>' +
+      '<div class="table-scroll-wrap"><table class="data-table"><thead><tr><th style="width:26%">Coalition Partner</th><th style="width:37%">Core Legislative &amp; Legal Specialty</th><th style="width:37%">How LUPE Plugs In</th></tr></thead><tbody>' +
       partners
         .map(function (p) {
           return (
             "<tr>" +
-            '<td style="font-weight:700;">' + esc(p.partner) + "</td>" +
+            '<td style="font-weight:700;color:var(--lupe-navy);">' + esc(p.partner) + "</td>" +
             "<td>" + esc(p.specialty) + "</td>" +
             "<td>" + esc(p.how_lupe_plugs_in) + "</td>" +
             "</tr>"
           );
         })
         .join("") +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
       "</div>" +
       "</div>";
 
@@ -794,7 +865,7 @@
         return (
           "<tr>" +
           "<td>" +
-          '<div style="font-weight:700;">' + esc(c.month) + "</div>" +
+          '<div style="font-weight:700;color:var(--lupe-navy);">' + esc(c.month) + "</div>" +
           '<div class="num" style="font-size:11px;color:var(--ink-muted);">' + esc(c.date_window) + "</div>" +
           "</td>" +
           '<td><span class="zone-pill z-border_frontline_allies">' + esc(c.venue) + "</span></td>" +
@@ -820,17 +891,17 @@
 
     document.getElementById("researcherDeskHeader").innerHTML =
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;" class="bracero-two-col">' +
-      '<div style="background:var(--bg-elev);border:1px solid var(--ink);border-top:3px solid var(--ally-frontline);padding:14px 16px;">' +
+      '<div style="background:var(--bg-elev);border:1px solid var(--lupe-navy);border-top:3px solid var(--ally-frontline);padding:14px 16px;">' +
       '<div class="rail-kicker" style="color:var(--ally-frontline);">ACTIVE RESEARCHER 01 · AUTOMATED MONITOR</div>' +
-      '<h3 style="font-family:var(--serif);font-size:21px;margin:3px 0;">' + esc(r1.name || "Floor, H-2A & Federal Register Docket Monitor") + "</h3>" +
+      '<h3 style="font-family:var(--serif);font-size:21px;margin:3px 0;color:var(--lupe-navy);">' + esc(r1.name || "Floor, H-2A & Federal Register Docket Monitor") + "</h3>" +
       '<div style="font-size:12.2px;color:var(--ink-2);margin-bottom:8px;">' + esc(r1.focus || "") + "</div>" +
       '<div class="num" style="font-size:11.2px;background:var(--bg-subtle);padding:6px 9px;">Items Triaged Today: <strong>' +
       (r1.items_produced || 19) +
       "</strong> (Live Federal Register DHS / USCIS / DOL H-2A / CBP dockets + Floor Watch)</div>" +
       "</div>" +
-      '<div style="background:var(--bg-elev);border:1px solid var(--ink);border-top:3px solid var(--lupe-red);padding:14px 16px;">' +
+      '<div style="background:var(--bg-elev);border:1px solid var(--lupe-navy);border-top:3px solid var(--lupe-red);padding:14px 16px;">' +
       '<div class="rail-kicker" style="color:var(--lupe-red);">ACTIVE RESEARCHER 02 · BRIEFING WRITER</div>' +
-      '<h3 style="font-family:var(--serif);font-size:21px;margin:3px 0;">' + esc(r2.name || "Member Persuasion & Daily Briefing Desk Writer") + "</h3>" +
+      '<h3 style="font-family:var(--serif);font-size:21px;margin:3px 0;color:var(--lupe-navy);">' + esc(r2.name || "Member Persuasion & Daily Briefing Desk Writer") + "</h3>" +
       '<div style="font-size:12.2px;color:var(--ink-2);margin-bottom:8px;">' + esc(r2.focus || "") + "</div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
       '<button class="btn primary" id="btnDownloadDailyMd" type="button">Download Today\'s Briefing (.md)</button>' +
@@ -842,12 +913,13 @@
       '<div class="seg-group" id="dispatchTierGroup">' +
       '<button class="seg-btn' + (state.dispatchTier === "ALL" ? " active" : "") + '" data-dtier="ALL" type="button">All Live Dispatches (' + (DATA.live_dispatches || []).length + ")</button>" +
       '<button class="seg-btn' + (state.dispatchTier === "RAPID_REBUTTAL" ? " active" : "") + '" data-dtier="RAPID_REBUTTAL" type="button">▼ RAPID_REBUTTAL</button>' +
-      '<button class="seg-btn' + (state.dispatchTier === "HEAT_SINK_WHIP" ? " active" : "") + '" data-dtier="HEAT_SINK_WHIP" type="button">🔥 HEAT_SINK_WHIP</button>' +
-      '<button class="seg-btn' + (state.dispatchTier === "COMMENT_DEADLINE" ? " active" : "") + '" data-dtier="COMMENT_DEADLINE" type="button">◆ COMMENT_DEADLINE</button>' +
+      '<button class="seg-btn' + (state.dispatchTier === "HEAT_SINK_WHIP" ? " active" : "") + '" data-dtier="HEAT_SINK_WHIP" type="button">◆ HEAT_SINK_WHIP</button>' +
+      '<button class="seg-btn' + (state.dispatchTier === "COMMENT_DEADLINE" ? " active" : "") + '" data-dtier="COMMENT_DEADLINE" type="button">◈ COMMENT_DEADLINE</button>' +
       '<button class="seg-btn' + (state.dispatchTier === "ALLY_AMPLIFY" ? " active" : "") + '" data-dtier="ALLY_AMPLIFY" type="button">▲ ALLY_AMPLIFY</button>' +
       "</div>" +
       "</div>" +
-      '<table class="data-table" style="margin-bottom:24px;">' +
+      '<div class="table-scroll-wrap" style="margin-bottom:24px;">' +
+      '<table class="data-table">' +
       "<thead><tr><th style='width:14%'>Action Tier</th><th style='width:13%'>Researcher &amp; Date</th><th style='width:31%'>Docket / Dispatch Title</th><th style='width:27%'>Summary &amp; Stakes</th><th style='width:15%'>Recommended Move</th></tr></thead>" +
       "<tbody>" +
       dispatches
@@ -865,8 +937,8 @@
             '<td><span class="zone-pill ' + cls + '">' + esc(d.action_tier) + "</span></td>" +
             '<td class="num" style="font-size:11px;"><div>' + esc(d.researcher || "R-01") + "</div><div style='color:var(--ink-muted);'>" + esc(d.date || "") + "</div></td>" +
             "<td>" +
-            '<div style="font-weight:700;">' + esc(d.title) + "</div>" +
-            (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:10.8px;color:var(--lupe-red);">Official Source ↗</a>' : "") +
+            '<div style="font-weight:700;color:var(--lupe-navy);">' + esc(d.title) + "</div>" +
+            (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:10.8px;color:var(--lupe-cobalt);">Official Source ↗</a>' : "") +
             "</td>" +
             '<td style="font-size:12px;color:var(--ink-2);">' + esc((d.summary || "").slice(0, 210)) + "</td>" +
             '<td style="font-size:11.8px;">' + esc(d.recommended_action || "") + "</td>" +
@@ -874,7 +946,7 @@
           );
         })
         .join("") +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
       '<div class="output-sheet">' +
       '<div class="output-bar"><strong>Compiled Daily Briefing Memorandum (briefings/latest_immigration_daily_brief.md)</strong><span class="num" style="font-size:11px;color:var(--ink-muted);">CLI: ' + esc(cmdLive) + "</span></div>" +
       '<div class="press-paper" style="font-family:var(--mono);font-size:12.2px;">' +
@@ -933,7 +1005,7 @@
     });
     stateSel.value = state.selectedState;
 
-    // Collapsible Icon Rail (@ale.uiux #5) & Mobile Overlay (#1)
+    // Collapsible Icon Rail & Mobile Overlay
     document.getElementById("btnToggleRail").addEventListener("click", function () {
       const shell = document.getElementById("warroomShell");
       if (window.innerWidth <= 980) {

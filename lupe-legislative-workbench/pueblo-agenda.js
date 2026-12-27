@@ -63,10 +63,31 @@
       hero_lead: "Forged through democratic yellow-ballot votes at LUPE's 2026 <em>Cumbre de Miembros</em> by hundreds of colonia residents, farmworkers, youth, and immigrant families organizing across Hidalgo, Cameron, Starr, and Willacy Counties.",
       hero_quote_text: "“We have already won together. We have already demonstrated our strength. And we have the power to achieve much more.”",
       hero_quote_cite: "— Tania Chávez Camacho, President & Executive Director · Cumbre de Miembros, Pharr, TX (Aug. 29, 2026)",
-      cta_explore: "EXPLORE OUR 7 PRIORITIES ↓",
+      cta_explore_text: "EXPLORE OUR 7 PRIORITIES",
       cta_lang: "CAMBIAR A ESPAÑOL",
       cta_print: "PRINT / SAVE REPORT PDF",
-      cta_track: "TRACK LIVE BILLS →",
+      cta_track: "TRACK LIVE BILLS",
+      hero_badge_label: "2026 CUMBRE MANDATE",
+      hero_photo_caption: "Cumbre de Miembros 2026 · Pharr, TX — LUPE members ratify The Pueblo Agenda",
+      doc_tag_1: "MARCHA DEL PUEBLO · RGV",
+      doc_cap_1: "Tania Chávez Camacho rallies families beneath Valle Fuerte, Valle Libre & Defend DACA #AquiNosQuedamos banners.",
+      doc_tag_2: "CUMBRE DE MIEMBROS · PHARR, TX",
+      doc_cap_2: "Colonia delegates in cobalt Cumbre shirts debate resolutions before casting democratic yellow-ballot votes.",
+      doc_tag_3: "LUZ PARA TODOS · COLONIAS",
+      doc_cap_3: "Member-led organizing turning dark colonia bus stops and unlit blocks into illuminated, safer neighborhoods.",
+      divest_badge: "DIVEST FROM HARM",
+      invest_badge: "INVEST IN EL PUEBLO",
+      print_report_title: "THE PUEBLO AGENDA — 90TH TEXAS LEGISLATURE & 120TH U.S. CONGRESS",
+      callout_kicker: "¡SÍ SE PUEDE! · FROM THE COLONIAS TO THE CAPITOL",
+      callout_title: "Stand With 8,000+ LUPE Members Across South Texas",
+      callout_desc: "Take The Pueblo Agenda into your junta casera, share bilingual action alerts in your comité chat, or open the live Austin and Washington bill workbenches.",
+      callout_btn_tx: "Open TX 90R Workbench →",
+      callout_btn_pdf: "Download / Print PDF Agenda",
+      footer_offices: "<strong>RGV Community Offices:</strong> San Juan (HQ) · Alton · Mercedes · San Benito",
+      footer_votes_note: "Civic Power & Voter Mobilization",
+      fed_spotlight_kicker: "FEDERAL ROUNDTABLE · MAY 28, 2026 · SAN JUAN, TX",
+      fed_spotlight_title: "From the San Juan Salón to the 120th U.S. Congress",
+      fed_spotlight_caption: "May 28, 2026 · LUPE San Juan Salón: U.S. Sen. Alex Padilla meets with LUPE members & President Tania Chávez Camacho on permanent citizenship and border civil rights.",
       metric_tx_chapters: "Texas 90R Priority Chapters",
       metric_tx_demands: "Member-Voted Policy Demands",
       metric_dc_chapters: "Federal 120th Congress Chapters",
@@ -112,8 +133,8 @@
       see_all_tx: "Open in TX 90R Tracker →",
       see_all_dc: "Open in Federal Tracker →",
       mobilize_label: "Mobilize Your Colonia & Comité:",
-      btn_whatsapp: "📲 Copy WhatsApp / Social Share (EN/ES)",
-      btn_legislator: "✉️ Message Your Legislator on This Issue",
+      btn_whatsapp: "Copy WhatsApp / Social Share (EN/ES)",
+      btn_legislator: "Message Your Legislator on This Issue",
       redline_badge: "NON-NEGOTIABLE RED LINE",
       redline_watch_label: "Watch Target:",
       redline_draft_btn: "Draft Floor Amendment →",
@@ -126,8 +147,8 @@
       modal_rep_label: "1. Choose Your RGV / Texas Representative",
       modal_lang_label: "2. Script Language",
       modal_script_label: "3. Customize & Send Your Message",
-      modal_copy_btn: "📋 Copy Message Script",
-      modal_portal_btn: "🏛️ Open Delegation Whip",
+      modal_copy_btn: "Copy Message Script",
+      modal_portal_btn: "Open Delegation Whip",
       modal_close_btn: "Close"
     },
     es: {
@@ -143,10 +164,31 @@
       hero_lead: "Forjada mediante votos democráticos con boletas amarillas en la <em>Cumbre de Miembros 2026</em> de LUPE por cientos de residentes de colonias, trabajadores agrícolas, jóvenes y familias inmigrantes organizadas en los condados de Hidalgo, Cameron, Starr y Willacy.",
       hero_quote_text: "“Ya ganamos juntos. Ya demostramos nuestra fuerza. Y tenemos el poder para lograr mucho más.”",
       hero_quote_cite: "— Tania Chávez Camacho, Presidenta y Directora Ejecutiva · Cumbre de Miembros, Pharr, TX (29 de agosto de 2026)",
-      cta_explore: "EXPLORAR NUESTRAS 7 PRIORIDADES ↓",
+      cta_explore_text: "EXPLORAR NUESTRAS 7 PRIORIDADES",
       cta_lang: "SWITCH TO ENGLISH",
       cta_print: "IMPRIMIR / GUARDAR PDF",
-      cta_track: "VER PROYECTOS EN VIVO →",
+      cta_track: "VER PROYECTOS EN VIVO",
+      hero_badge_label: "MANDATO CUMBRE 2026",
+      hero_photo_caption: "Cumbre de Miembros 2026 · Pharr, TX — Miembros de LUPE ratifican La Agenda del Pueblo",
+      doc_tag_1: "MARCHA DEL PUEBLO · RGV",
+      doc_cap_1: "Tania Chávez Camacho encabeza la movilización bajo las mantas Valle Fuerte, Valle Libre y Defend DACA #AquiNosQuedamos.",
+      doc_tag_2: "CUMBRE DE MIEMBROS · PHARR, TX",
+      doc_cap_2: "Delegados de colonias con playeras azul cobalto debaten resoluciones antes de votar con boletas amarillas.",
+      doc_tag_3: "LUZ PARA TODOS · COLONIAS",
+      doc_cap_3: "Organización vecinal que transforma paradas escolares oscuras y cuadras sin luz en calles iluminadas y seguras.",
+      divest_badge: "DESINVERTIR DEL DAÑO",
+      invest_badge: "INVERTIR EN EL PUEBLO",
+      print_report_title: "LA AGENDA DEL PUEBLO — 90.ª LEGISLATURA DE TEXAS Y 120.º CONGRESO",
+      callout_kicker: "¡SÍ SE PUEDE! · DE LAS COLONIAS AL CAPITOLIO",
+      callout_title: "Únete a Más de 8,000 Miembros de LUPE en el Sur de Texas",
+      callout_desc: "Lleva La Agenda del Pueblo a tu junta casera, comparte alertas bilingües en el chat de tu comité o abre las mesas legislativas de Austin y Washington.",
+      callout_btn_tx: "Abrir Mesa 90R en Austin →",
+      callout_btn_pdf: "Descargar / Imprimir Agenda PDF",
+      footer_offices: "<strong>Oficinas Comunitarias del Valle:</strong> San Juan (Sede) · Alton · Mercedes · San Benito",
+      footer_votes_note: "Poder Cívico y Movilización Electoral",
+      fed_spotlight_kicker: "MESA FEDERAL · 28 DE MAYO DE 2026 · SAN JUAN, TX",
+      fed_spotlight_title: "Del Salón de San Juan al 120.º Congreso de EE. UU.",
+      fed_spotlight_caption: "28 de mayo de 2026 · Salón de LUPE en San Juan: El Senador Alex Padilla se reúne con miembros de LUPE y la Presidenta Tania Chávez Camacho sobre ciudadanía permanente y derechos civiles fronterizos.",
       metric_tx_chapters: "Capítulos Prioritarios de Texas 90R",
       metric_tx_demands: "Demandas Votadas por Miembros",
       metric_dc_chapters: "Capítulos Federales (120.º Congreso)",
@@ -192,8 +234,8 @@
       see_all_tx: "Abrir en Rastreador 90R →",
       see_all_dc: "Abrir en Rastreador Federal →",
       mobilize_label: "Moviliza Tu Colonia y Comité:",
-      btn_whatsapp: "📲 Copiar Mensaje WhatsApp / Redes (EN/ES)",
-      btn_legislator: "✉️ Escribir a Tu Legislador Sobre Este Tema",
+      btn_whatsapp: "Copiar Mensaje WhatsApp / Redes (EN/ES)",
+      btn_legislator: "Escribir a Tu Legislador Sobre Este Tema",
       redline_badge: "LÍNEA ROJA INNEGOCIABLE",
       redline_watch_label: "Objetivo de Vigilancia:",
       redline_draft_btn: "Redactar Enmienda Defensiva →",
@@ -206,8 +248,8 @@
       modal_rep_label: "1. Elige a Tu Representante del Valle / Texas",
       modal_lang_label: "2. Idioma del Mensaje",
       modal_script_label: "3. Personaliza y Envía Tu Mensaje",
-      modal_copy_btn: "📋 Copiar Mensaje",
-      modal_portal_btn: "🏛️ Ver Delegación Completa",
+      modal_copy_btn: "Copiar Mensaje",
+      modal_portal_btn: "Ver Delegación Completa",
       modal_close_btn: "Cerrar"
     }
   };
@@ -765,6 +807,136 @@
     return "Vigilar";
   }
 
+  const SVG_ICONS = {
+    share: '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    mail: '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',
+    copy: '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    capitol: '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10h20L12 3 2 10z"/></svg>'
+  };
+
+  // Authentic lupenet.org Documentary Photography mapped to key State & Federal Chapters
+  const CHAPTER_MEDIA = {
+    pueblo_1_immigration_border: {
+      src: "assets/photo_homepage_rompe_muro.jpg",
+      pos: "center 30%",
+      altEn: "LUPE members carrying hand-painted ¡ROMPE EL MURO! banner in McAllen, Texas",
+      tagEn: "MCALLEN, TX · ¡ROMPE EL MURO!",
+      tagEs: "MCALLEN, TX · ¡ROMPE EL MURO!",
+      captionEn: "RGV families march with hand-painted ¡Rompe el Muro! banners demanding border demilitarization and family unity.",
+      captionEs: "Familias del Valle marchan con la manta ¡Rompe el Muro! exigiendo desmilitarización fronteriza y unidad familiar."
+    },
+    pueblo_2_economy_wages: {
+      src: "assets/photo_cumbre_2026_vote.jpg",
+      pos: "center 22%",
+      altEn: "LUPE Comité de Economía members displaying Texas $7.25 minimum wage comparison chart at Cumbre 2026",
+      tagEn: "COMITÉ DE ECONOMÍA · PHARR, TX",
+      tagEs: "COMITÉ DE ECONOMÍA · PHARR, TX",
+      captionEn: "Comité de Economía members spotlight Texas's $7.25 wage floor at Cumbre de Miembros 2026 to launch the $18/hr campaign.",
+      captionEs: "El Comité de Economía expone el salario de $7.25 en Texas durante la Cumbre 2026 para impulsar la meta de $18/hora."
+    },
+    pueblo_4_colonia_infrastructure: {
+      src: "assets/photo_luz_streetlights.png",
+      pos: "center center",
+      altEn: "Luz Para Todos colonia streetlights illuminating a Rio Grande Valley street",
+      tagEn: "LUZ PARA TODOS · RGV COLONIAS",
+      tagEs: "LUZ PARA TODOS · COLONIAS DEL VALLE",
+      captionEn: "Colonia streetlighting won through LUPE's Luz Para Todos organizing across rural Hidalgo and Cameron Counties.",
+      captionEs: "Alumbrado público ganado mediante la campaña Luz Para Todos de LUPE en colonias de Hidalgo y Cameron."
+    },
+    pueblo_5_civic_voting: {
+      src: "assets/photo_marcha_2026_crowd.jpg",
+      pos: "center 25%",
+      altEn: "LUPE members rallying together during Marcha del Pueblo in the Rio Grande Valley",
+      tagEn: "MARCHA DEL PUEBLO · RGV",
+      tagEs: "MARCHA DEL PUEBLO · VALLE",
+      captionEn: "Hundreds of Valley voters and families mobilize to defend bilingual ballot access and a full 2030 Census count.",
+      captionEs: "Cientos de votantes y familias del Valle se movilizan por boletas bilingües y un conteo completo del Censo 2030."
+    },
+    pueblo_6_youth_higher_ed: {
+      src: "assets/photo_daca_membership.jpg",
+      pos: "center 22%",
+      altEn: "Multigenerational LUPE members and youth standing together at press conference",
+      tagEn: "RGV YOUTH & FAMILIES",
+      tagEs: "JUVENTUD Y FAMILIAS DEL VALLE",
+      captionEn: "Multigenerational LUPE members defend Plyler v. Doe, Texas Dream Act tuition equity, and occupational licenses.",
+      captionEs: "Miembros multigeneracionales de LUPE defienden Plyler v. Doe, la matrícula estatal del Texas Dream Act y licencias laborales."
+    },
+    "fed-ch-1": {
+      src: "assets/photo_daca_membership.jpg",
+      pos: "center 22%",
+      altEn: "LUPE members and Dreamers standing together in defense of DACA and permanent citizenship",
+      tagEn: "DEFEND DACA · #AQUINOSQUEDAMOS",
+      tagEs: "DEFENDER DACA · #AQUINOSQUEDAMOS",
+      captionEn: "RGV mixed-status families and Dreamers demand permanent citizenship via Dream & Promise and INA § 249 Registry.",
+      captionEs: "Familias mixtas y Dreamers del Valle exigen ciudadanía permanente mediante Dream & Promise y Registro INA § 249."
+    },
+    "fed-ch-3": {
+      src: "assets/photo_homepage_rompe_muro.jpg",
+      pos: "center 30%",
+      altEn: "LUPE members carrying ¡ROMPE EL MURO! banner in McAllen, Texas",
+      tagEn: "BORDER ACCOUNTABILITY · MCALLEN",
+      tagEs: "JUSTICIA FRONTERIZA · MCALLEN",
+      captionEn: "Community leaders in Starr and Hidalgo Counties challenge wall seizures and interior enforcement checkpoints.",
+      captionEs: "Líderes de Starr e Hidalgo enfrentan expropiaciones del muro y abusos en retenes interiores."
+    },
+    "fed-ch-4": {
+      src: "assets/photo_luz_streetlights.png",
+      pos: "center center",
+      altEn: "Luz Para Todos colonia streetlights in South Texas",
+      tagEn: "HUD CDBG & FEMA BRIC 0% MATCH",
+      tagEs: "HUD CDBG Y FEMA BRIC 0% CONTRAPARTIDA",
+      captionEn: "Federal Cranston-Gonzalez CDBG set-asides and 0%-match FEMA BRIC grants bring streetlights and flood drainage to colonias.",
+      captionEs: "Fondos federales CDBG y FEMA BRIC sin contrapartida llevan alumbrado y drenaje pluvial a nuestras colonias."
+    },
+    "fed-ch-6": {
+      src: "assets/pd_us_capitol_dc.jpg",
+      pos: "center 35%",
+      altEn: "West Front of the U.S. Capitol in Washington, D.C.",
+      tagEn: "WASHINGTON, D.C. · 120TH CONGRESS",
+      tagEs: "WASHINGTON, D.C. · 120.º CONGRESO",
+      captionEn: "South Texas delegations carry the John R. Lewis Voting Rights Act and HEAL for Immigrant Families Act to Capitol Hill.",
+      captionEs: "Delegaciones del sur de Texas llevan la Ley John R. Lewis y la Ley HEAL al Capitolio en Washington."
+    }
+  };
+
+  function padChapterNum(num) {
+    const n = Number(num);
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function renderChapterMediaStrip(chId) {
+    const media = CHAPTER_MEDIA[chId];
+    if (!media) return "";
+    const tag = state.lang === "es" ? media.tagEs : media.tagEn;
+    const cap = state.lang === "es" ? media.captionEs : media.captionEn;
+    return (
+      '<figure class="chapter-doc-figure">' +
+        '<div class="chapter-doc-media">' +
+          '<img src="' + escHtml(media.src) + '" alt="' + escHtml(media.altEn) + '" class="chapter-doc-img" style="object-position:' + escHtml(media.pos || "center center") + ';" />' +
+        "</div>" +
+        '<figcaption class="chapter-doc-cap">' +
+          '<span class="chapter-doc-tag">' + escHtml(tag) + "</span>" +
+          '<span class="chapter-doc-text">' + escHtml(cap) + "</span>" +
+        "</figcaption>" +
+      "</figure>"
+    );
+  }
+
+  function renderFederalSpotlight() {
+    return (
+      '<article class="fed-spotlight-card" aria-label="Federal Roundtable Spotlight">' +
+        '<div class="fed-spotlight-media">' +
+          '<img src="assets/photo_salon_2026_roundtable.jpg" alt="U.S. Sen. Alex Padilla with LUPE President Tania Chávez Camacho and community leaders inside LUPE San Juan Salón on May 28, 2026" class="fed-spotlight-img" />' +
+        "</div>" +
+        '<div class="fed-spotlight-body">' +
+          '<div class="fed-spotlight-kicker">' + escHtml(t("fed_spotlight_kicker")) + "</div>" +
+          '<h3 class="fed-spotlight-title">' + escHtml(t("fed_spotlight_title")) + "</h3>" +
+          '<p class="fed-spotlight-caption">' + escHtml(t("fed_spotlight_caption")) + "</p>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
   // ============================================================================
   // RENDER STATIC I18N SHELL
   // ============================================================================
@@ -775,7 +947,7 @@
     i18nNodes.forEach(function (el) {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
-      if (key === "footer_hq") {
+      if (key === "footer_hq" || key === "footer_offices") {
         el.innerHTML = val;
       } else {
         el.textContent = val;
@@ -795,10 +967,9 @@
     const heroLead = document.getElementById("heroLead");
     const heroQuoteText = document.getElementById("heroQuoteText");
     const heroQuoteCite = document.getElementById("heroQuoteCite");
-    const ctaExplore = document.getElementById("ctaExplorePriorities");
-    const ctaLang = document.getElementById("ctaToggleLang");
-    const ctaPrint = document.getElementById("ctaPrintReport");
-    const ctaTrack = document.getElementById("ctaTrackBills");
+    const ctaLangText = document.getElementById("ctaToggleLangText");
+    const ctaPrintText = document.getElementById("ctaPrintReportText");
+    const ctaTrackText = document.getElementById("ctaTrackBillsText");
 
     if (heroEyebrow) heroEyebrow.textContent = t("hero_eyebrow");
     if (heroMarker) heroMarker.textContent = t("hero_marker");
@@ -806,10 +977,9 @@
     if (heroLead) heroLead.innerHTML = t("hero_lead");
     if (heroQuoteText) heroQuoteText.textContent = t("hero_quote_text");
     if (heroQuoteCite) heroQuoteCite.textContent = t("hero_quote_cite");
-    if (ctaExplore) ctaExplore.textContent = t("cta_explore");
-    if (ctaLang) ctaLang.textContent = t("cta_lang");
-    if (ctaPrint) ctaPrint.textContent = t("cta_print");
-    if (ctaTrack) ctaTrack.textContent = t("cta_track");
+    if (ctaLangText) ctaLangText.textContent = t("cta_lang");
+    if (ctaPrintText) ctaPrintText.textContent = t("cta_print");
+    if (ctaTrackText) ctaTrackText.textContent = t("cta_track");
   }
 
   // ============================================================================
@@ -933,7 +1103,7 @@
       if (shortTitle.length > 42) shortTitle = shortTitle.slice(0, 40) + "…";
       return (
         '<button class="issue-pill' + (state.issue === c.id ? " active" : "") + '" data-issue="' + escHtml(c.id) + '" type="button">' +
-          "#" + escHtml(c.number) + " · " + escHtml(shortTitle) +
+          '<span class="pill-num">' + escHtml(padChapterNum(c.number)) + "</span> " + escHtml(shortTitle) +
         "</button>"
       );
     }));
@@ -946,7 +1116,7 @@
     if (state.scope === "tx") {
       stage.innerHTML = visibleChapters.map(renderStateChapterCard).join("");
     } else {
-      stage.innerHTML = visibleChapters.map(renderFederalChapterCard).join("");
+      stage.innerHTML = renderFederalSpotlight() + visibleChapters.map(renderFederalChapterCard).join("");
     }
   }
 
@@ -1028,20 +1198,26 @@
         "</div>" +
       "</div>";
 
+    const chMediaHtml = renderChapterMediaStrip(ch.id);
+    const introRowClass = chMediaHtml ? "chapter-intro-grid has-media" : "chapter-intro-grid";
+
     return (
       '<article class="chapter-card" id="card-' + escHtml(ch.id) + '">' +
         '<header class="chapter-banner">' +
           '<div class="chapter-banner-meta">' +
-            '<span class="chapter-num-badge">' + escHtml(t("chapter_prefix_tx")) + " 0" + escHtml(ch.number) + "</span>" +
+            '<span class="chapter-num-badge">' + escHtml(t("chapter_prefix_tx")) + " " + escHtml(padChapterNum(ch.number)) + "</span>" +
             (cumbreMeta ? '<span class="chapter-cumbre-tag">' + escHtml(cumbreMeta.tag) + "</span>" : "") +
           "</div>" +
           '<h3 class="chapter-title">' + escHtml(chTitle) + "</h3>" +
           '<p class="chapter-subtitle">' + escHtml(chSub) + "</p>" +
         "</header>" +
         '<div class="chapter-body">' +
-          '<div class="chapter-narrative">' +
-            '<div class="chapter-narrative-kicker">' + escHtml(t("story_kicker")) + "</div>" +
-            "<p>" + escHtml(chNarr) + "</p>" +
+          '<div class="' + introRowClass + '">' +
+            '<div class="chapter-narrative">' +
+              '<div class="chapter-narrative-kicker">' + escHtml(t("story_kicker")) + "</div>" +
+              "<p>" + escHtml(chNarr) + "</p>" +
+            "</div>" +
+            chMediaHtml +
           "</div>" +
           "<div>" +
             '<h4 class="subsection-heading">' + escHtml(t("demands_heading")) + "</h4>" +
@@ -1052,8 +1228,8 @@
           '<div class="mobilize-bar">' +
             '<span class="mobilize-label">' + escHtml(t("mobilize_label")) + "</span>" +
             '<div class="mobilize-actions">' +
-              '<button class="mob-btn mob-btn-whatsapp" data-wa-scope="tx" data-wa-id="' + escHtml(ch.id) + '" type="button">' + escHtml(t("btn_whatsapp")) + "</button>" +
-              '<button class="mob-btn mob-btn-legislator" data-leg-scope="tx" data-leg-id="' + escHtml(ch.id) + '" type="button">' + escHtml(t("btn_legislator")) + "</button>" +
+              '<button class="mob-btn mob-btn-whatsapp" data-wa-scope="tx" data-wa-id="' + escHtml(ch.id) + '" type="button">' + SVG_ICONS.share + "<span>" + escHtml(t("btn_whatsapp")) + "</span></button>" +
+              '<button class="mob-btn mob-btn-legislator" data-leg-scope="tx" data-leg-id="' + escHtml(ch.id) + '" type="button">' + SVG_ICONS.mail + "<span>" + escHtml(t("btn_legislator")) + "</span></button>" +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -1112,17 +1288,20 @@
         "</div>" +
       "</div>";
 
+    const chMediaHtml = renderChapterMediaStrip(ch.id);
+
     return (
       '<article class="chapter-card" id="card-' + escHtml(ch.id) + '">' +
         '<header class="chapter-banner chapter-banner-fed">' +
           '<div class="chapter-banner-meta">' +
-            '<span class="chapter-num-badge">' + escHtml(t("chapter_prefix_dc")) + " 0" + escHtml(ch.number) + "</span>" +
+            '<span class="chapter-num-badge">' + escHtml(t("chapter_prefix_dc")) + " " + escHtml(padChapterNum(ch.number)) + "</span>" +
             '<span class="chapter-tier-badge ' + tierCls + '">' + escHtml(chTier) + "</span>" +
           "</div>" +
           '<h3 class="chapter-title">' + escHtml(chTitle) + "</h3>" +
           '<p class="chapter-subtitle">' + escHtml(chTheme) + "</p>" +
         "</header>" +
         '<div class="chapter-body">' +
+          chMediaHtml +
           "<div>" +
             '<h4 class="subsection-heading">' + escHtml(t("demands_heading")) + "</h4>" +
             '<div class="recs-grid">' + recsHtml + "</div>" +
@@ -1131,8 +1310,8 @@
           '<div class="mobilize-bar">' +
             '<span class="mobilize-label">' + escHtml(t("mobilize_label")) + "</span>" +
             '<div class="mobilize-actions">' +
-              '<button class="mob-btn mob-btn-whatsapp" data-wa-scope="dc" data-wa-id="' + escHtml(ch.id) + '" type="button">' + escHtml(t("btn_whatsapp")) + "</button>" +
-              '<button class="mob-btn mob-btn-legislator" data-leg-scope="dc" data-leg-id="' + escHtml(ch.id) + '" type="button">' + escHtml(t("btn_legislator")) + "</button>" +
+              '<button class="mob-btn mob-btn-whatsapp" data-wa-scope="dc" data-wa-id="' + escHtml(ch.id) + '" type="button">' + SVG_ICONS.share + "<span>" + escHtml(t("btn_whatsapp")) + "</span></button>" +
+              '<button class="mob-btn mob-btn-legislator" data-leg-scope="dc" data-leg-id="' + escHtml(ch.id) + '" type="button">' + SVG_ICONS.mail + "<span>" + escHtml(t("btn_legislator")) + "</span></button>" +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -1307,39 +1486,39 @@
       const esFirst = STATE_ES.recs[firstRec.id] || {};
       if (state.lang === "es") {
         return (
-          "📢 *LA AGENDA DEL PUEBLO (LUPE — 90.ª Sesión de Texas)*\n" +
+          "*LA AGENDA DEL PUEBLO (LUPE — 90.ª Sesión de Texas)*\n" +
           "Capítulo " + ch.number + ": *" + (esCh.title || ch.title) + "*\n\n" +
           "Desinvertir del daño, invertir en El Pueblo:\n" +
           "• " + (esFirst.headline || firstRec.headline || ch.subtitle) + "\n" +
           "• " + (esCh.subtitle || ch.subtitle) + "\n\n" +
-          "✊ ¡Comparte con tu comité y familia! Lee el capítulo completo: " + pageUrl
+          "¡Comparte con tu comité y familia! Lee el capítulo completo: " + pageUrl
         );
       }
       return (
-        "📢 *THE PUEBLO AGENDA (LUPE — 90th Texas Session)*\n" +
+        "*THE PUEBLO AGENDA (LUPE — 90th Texas Session)*\n" +
         "Chapter " + ch.number + ": *" + ch.title + "*\n" +
         "_" + (esCh.title || ch.title) + "_\n\n" +
         "Divest from Harm, Invest in El Pueblo:\n" +
         "• " + (firstRec.headline || ch.subtitle) + "\n" +
         "• " + ch.subtitle + "\n\n" +
-        "✊ Share with your comité & neighbors! Read the full agenda: " + pageUrl
+        "Share with your comité & neighbors! Read the full agenda: " + pageUrl
       );
     }
 
     const esFed = FED_ES[ch.id] || {};
     if (state.lang === "es") {
       return (
-        "🇺🇸 *AGENDA FEDERAL DE LUPE (120.º Congreso)*\n" +
+        "*AGENDA FEDERAL DE LUPE (120.º Congreso)*\n" +
         "Capítulo Federal " + ch.number + ": *" + (esFed.title || ch.title) + "*\n\n" +
         "• " + ((esFed.recs && esFed.recs[0]) || (ch.recommendations && ch.recommendations[0]) || ch.theme) + "\n\n" +
-        "✊ ¡Comparte con tu comité en el Valle! Lee más: " + pageUrl
+        "¡Comparte con tu comité en el Valle! Lee más: " + pageUrl
       );
     }
     return (
-      "🇺🇸 *LUPE FEDERAL AGENDA (120th U.S. Congress)*\n" +
+      "*LUPE FEDERAL AGENDA (120th U.S. Congress)*\n" +
       "Federal Chapter " + ch.number + ": *" + ch.title + "*\n\n" +
       "• " + ((ch.recommendations && ch.recommendations[0]) || ch.theme) + "\n\n" +
-      "✊ Share with your RGV comité! Read more: " + pageUrl
+      "Share with your RGV comité! Read more: " + pageUrl
     );
   }
 
@@ -1462,8 +1641,8 @@
         '<textarea class="modal-textarea" id="modalScriptTextarea">' + escHtml(initialScript) + "</textarea>" +
       "</div>" +
       '<div class="modal-actions-row">' +
-        '<button class="cta-btn cta-gold" id="modalCopyScriptBtn" type="button">' + escHtml(t("modal_copy_btn")) + "</button>" +
-        '<a class="cta-btn cta-cobalt" href="' + whipUrl + '">' + escHtml(t("modal_portal_btn")) + "</a>" +
+        '<button class="cta-btn cta-gold" id="modalCopyScriptBtn" type="button">' + SVG_ICONS.copy + "<span>" + escHtml(t("modal_copy_btn")) + "</span></button>" +
+        '<a class="cta-btn cta-cobalt" href="' + whipUrl + '">' + SVG_ICONS.capitol + "<span>" + escHtml(t("modal_portal_btn")) + "</span></a>" +
       "</div>";
 
     backdrop.hidden = false;
@@ -1544,6 +1723,7 @@
     const ctaLang = document.getElementById("ctaToggleLang");
     const btnStickyPrint = document.getElementById("btnStickyPrint");
     const ctaPrint = document.getElementById("ctaPrintReport");
+    const btnCalloutPrint = document.getElementById("btnCalloutPrint");
     const tabTx = document.getElementById("tabScopeTx");
     const tabDc = document.getElementById("tabScopeDc");
     const btnCloseModal = document.getElementById("btnCloseAdvocacyModal");
@@ -1562,6 +1742,7 @@
     }
     if (btnStickyPrint) btnStickyPrint.addEventListener("click", triggerPrint);
     if (ctaPrint) ctaPrint.addEventListener("click", triggerPrint);
+    if (btnCalloutPrint) btnCalloutPrint.addEventListener("click", triggerPrint);
 
     if (tabTx) {
       tabTx.addEventListener("click", function () {

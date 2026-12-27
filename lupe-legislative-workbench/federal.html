@@ -4,31 +4,294 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUPE Federal Legislative Agenda &amp; 120th U.S. Congress Dashboard — D.C. HOLC Workbench</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314275E' stroke='%23F2B705' stroke-width='3'/%3E%3Cpath d='M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z' fill='%23F2B705'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/lupe_eagle_navy.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped Federal 120th Congress Brand, Documentary Hero & Swiss Rail Polish */
+    .lupe-official-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .lupe-brand-divider {
+      display: inline-block;
+      width: 1px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+
+    .portal-svg-icon,
+    .btn-svg-icon {
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .rail-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 5px;
+    }
+
+    .rail-section-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 10px 10px 4px 10px;
+      border-top: 1px solid rgba(214, 209, 196, 0.65);
+      margin-top: 4px;
+    }
+
+    .rail-section-label:first-child {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 2px;
+    }
+
+    .nav-btn .nav-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .rail-portal-link {
+      font-size: 11.5px !important;
+      padding: 8px 8px !important;
+      gap: 4px;
+    }
+
+    .rail-portal-link .nav-label-wrap {
+      white-space: nowrap;
+      gap: 5px;
+    }
+
+    .topbar-actions {
+      justify-content: flex-end;
+    }
+
+    .topbar-title-grp {
+      max-width: 470px;
+    }
+
+    .rail-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--lupe-cobalt);
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .rail-num {
+      color: var(--lupe-navy);
+    }
+
+    .btn.utility-quiet {
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .btn.utility-quiet:hover {
+      background: var(--bg-elev);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .editorial-scope-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5F8FD 65%, #ECF2FC 100%);
+      border: 1.5px solid var(--lupe-navy);
+      border-left: 5px solid var(--lupe-gold);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.96fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .fed-hero-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .fed-hero-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lupe-navy);
+      line-height: 1.25;
+    }
+
+    .fed-hero-title {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--lupe-navy);
+      margin: 0 0 6px 0;
+    }
+
+    .fed-hero-summary {
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      margin: 0 0 12px 0;
+      max-width: 68ch;
+    }
+
+    .fed-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .fed-photo-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .fed-doc-frame {
+      margin: 0;
+      border: 1px solid var(--lupe-navy);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .fed-doc-img-wrap {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background: var(--lupe-navy);
+    }
+
+    .fed-doc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+    }
+
+    .fed-doc-caption {
+      font-family: var(--mono);
+      font-size: 9.6px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      padding: 5px 7px;
+      background: var(--lupe-navy);
+      color: #F4F7FC;
+      border-top: 2px solid var(--lupe-gold);
+    }
+
+    @media (max-width: 1120px) {
+      .editorial-scope-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .lupe-official-logo-img {
+        height: 30px;
+      }
+      .lupe-brand-divider {
+        height: 22px;
+      }
+      .topbar-actions {
+        justify-content: flex-start;
+      }
+      .editorial-scope-hero {
+        padding: 13px 14px;
+      }
+      .fed-hero-title {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .fed-photo-duo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fed-hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      .editorial-scope-hero,
+      .finder-quickbar,
+      .cross-portal-callout,
+      .mobile-rail-trigger,
+      .watch-star-btn,
+      .context-drawer,
+      .context-drawer-backdrop,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .amend-card,
+      .pueblo-ch-card,
+      .bill-table tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- Global LUPE Brand Masthead & 4-Portal Switcher -->
   <header class="lupe-global-masthead" role="banner">
     <a class="lupe-brand-lockup" href="index.html">
-      <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
-        <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
-        <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
-      </svg>
+      <img src="assets/lupe_logo_white_trim.png" alt="LUPE — La Unión del Pueblo Entero" class="lupe-official-logo-img" />
+      <span class="lupe-brand-divider" aria-hidden="true"></span>
       <div>
-        <div class="lupe-wordmark-title">LUPE · LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-title">LA UNIÓN DEL PUEBLO ENTERO</div>
         <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
       </div>
     </a>
     <nav class="portal-switcher" aria-label="LUPE Portals">
-      <a class="portal-tab" href="pueblo-agenda.html">📢 PUBLIC AGENDA SITE <span class="pt-sub">(lupenet.org Campaign)</span></a>
-      <a class="portal-tab" href="index.html">🏛️ TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></a>
-      <a class="portal-tab active" href="federal.html" aria-current="page">🇺🇸 FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></a>
-      <a class="portal-tab" href="immigration.html">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
+      <a class="portal-tab" href="pueblo-agenda.html">
+        <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span>Public Agenda Site</span>
+        <span class="pt-sub">(lupenet.org Campaign)</span>
+      </a>
+      <a class="portal-tab" href="index.html">
+        <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9"/><path d="M9 21V9"/><path d="M15 21V9"/><path d="M19 21V9"/><path d="M3 9h18"/><path d="M12 3 4 9h16L12 3z"/></svg>
+        <span>Texas 90R State</span>
+        <span class="pt-sub">(90th Session · Austin)</span>
+      </a>
+      <a class="portal-tab active" href="federal.html" aria-current="page">
+        <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-5h14v5"/><path d="M7 16v-4a5 5 0 0 1 10 0v4"/><path d="M12 7V3"/><path d="M9 12h6"/></svg>
+        <span>Federal 120th D.C.</span>
+        <span class="pt-sub">(120th Congress · D.C.)</span>
+      </a>
+      <a class="portal-tab" href="immigration.html">
+        <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        <span>Immigration War Room</span>
+        <span class="pt-sub">&amp; Legal Tracker</span>
+      </a>
     </nav>
   </header>
 
@@ -36,60 +299,77 @@
     <!-- Slim Left Navigation Rail -->
     <aside class="left-rail" id="leftRail" aria-label="Federal 120th Congress Navigation">
       <div>
-        <button class="btn rail-mobile-close" id="btnCloseMobileRail" type="button">✕ Close Menu</button>
+        <button class="btn rail-mobile-close" id="btnCloseMobileRail" type="button">Close Menu</button>
         <div class="brand-block">
-          <div class="brand-kicker" style="color:var(--lupe-cobalt);">Federal Portal · 120th Congress</div>
+          <div class="rail-brand-head">
+            <img src="assets/lupe_eagle_navy_trim.png" alt="LUPE Huelga Eagle" style="height:24px;width:auto;display:block;flex-shrink:0;" />
+            <div class="brand-kicker" style="color:var(--lupe-cobalt);">FEDERAL PORTAL · 120TH CONGRESS</div>
+          </div>
           <div class="brand-title">D.C. Legislative &amp; HOLC Workbench</div>
           <div class="brand-sub">120th U.S. Congress, Federal Register Rules, Colonia CDBG &amp; Senate Gap Strategy</div>
         </div>
 
         <nav class="rail-nav" aria-label="Federal Views">
+          <div class="rail-section-label">FEDERAL AGENDA &amp; DOCKET</div>
           <button class="nav-btn" data-fview="fed_agenda" type="button">
-            <span>01 · ★ LUPE Federal Agenda (120th)</span>
+            <span class="nav-label-wrap"><span class="rail-num">01</span><span>LUPE Federal Agenda (120th)</span></span>
             <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">6 Ch</span>
           </button>
           <button class="nav-btn active" data-fview="fed_radar" type="button">
-            <span>02 · Federal 120th &amp; Rules Tracker</span>
+            <span class="nav-label-wrap"><span class="rail-num">02</span><span>Federal 120th &amp; Rules Tracker</span></span>
             <span class="nav-count" id="navFedCountBills">0</span>
           </button>
+
+          <div class="rail-section-label">AMENDMENTS &amp; STRATEGY</div>
           <button class="nav-btn" data-fview="fed_amendments" type="button">
-            <span>03 · ✏️ Prior Federal Bills &amp; HOLC</span>
+            <span class="nav-label-wrap"><span class="rail-num">03</span><span>Prior Federal Bills &amp; HOLC</span></span>
             <span class="nav-count" id="navFedCountAmend">0</span>
           </button>
           <button class="nav-btn" data-fview="fed_champions" type="button">
-            <span>04 · 🏆 Congressional Champions &amp; Gaps</span>
+            <span class="nav-label-wrap"><span class="rail-num">04</span><span>Congressional Champions &amp; Gaps</span></span>
             <span class="nav-count" id="navFedCountChamps">0</span>
           </button>
+
+          <div class="rail-section-label">LITIGATION, AI &amp; HOLC</div>
           <button class="nav-btn" data-fview="fed_drafter" type="button">
-            <span>05 · Federal HOLC &amp; Appropriations Drafter</span>
+            <span class="nav-label-wrap"><span class="rail-num">05</span><span>Federal HOLC &amp; Appropriations Drafter</span></span>
             <span class="nav-count" id="navFedCountTemplates">4</span>
           </button>
           <button class="nav-btn" data-fview="fed_legal" type="button">
-            <span>06 · ⚖️ Federal Litigation &amp; 5th Cir.</span>
+            <span class="nav-label-wrap"><span class="rail-num">06</span><span>Federal Litigation &amp; 5th Cir.</span></span>
             <span class="nav-count">Live</span>
           </button>
           <button class="nav-btn" data-fview="canvas" type="button">
-            <span>07 · 🗺️ Strategy &amp; Precedent Canvas</span>
+            <span class="nav-label-wrap"><span class="rail-num">07</span><span>Strategy &amp; Precedent Canvas</span></span>
             <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">3 Maps</span>
           </button>
           <button class="nav-btn" data-fview="briefing" type="button">
-            <span>08 · ✨ Ask the Session &amp; Hearings</span>
+            <span class="nav-label-wrap"><span class="rail-num">08</span><span>Ask the Session &amp; Hearings</span></span>
             <span class="nav-count" style="color:var(--support-fg);font-weight:700;">Live</span>
           </button>
 
-          <div style="border-top:1px solid var(--rule);margin:6px 4px;"></div>
+          <div style="border-top:1px solid var(--rule);margin:8px 4px 6px 4px;"></div>
 
-          <a class="nav-btn" href="pueblo-agenda.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
-            <span>📢 Public Agenda Site ↗</span>
+          <a class="nav-btn rail-portal-link" href="pueblo-agenda.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
+            <span class="nav-label-wrap">
+              <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <span>Public Agenda Site ↗</span>
+            </span>
             <span class="nav-count" style="color:var(--lupe-navy);font-weight:700;">PUBLIC</span>
           </a>
 
-          <a class="nav-btn" href="index.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
-            <span>🏛️ Texas 90R State Portal ↗</span>
+          <a class="nav-btn rail-portal-link" href="index.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
+            <span class="nav-label-wrap">
+              <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9"/><path d="M9 21V9"/><path d="M15 21V9"/><path d="M19 21V9"/><path d="M3 9h18"/><path d="M12 3 4 9h16L12 3z"/></svg>
+              <span>Texas 90R Portal ↗</span>
+            </span>
             <span class="nav-count" style="color:var(--lupe-navy);font-weight:700;">AUSTIN</span>
           </a>
-          <a class="nav-btn" href="immigration.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-red);background:#FDF2F3;color:var(--ink);font-weight:700;">
-            <span>🌎 Immigration War Room ↗</span>
+          <a class="nav-btn rail-portal-link" href="immigration.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-red);background:#FDF2F3;color:var(--ink);font-weight:700;">
+            <span class="nav-label-wrap">
+              <svg class="portal-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              <span>Immigration War Room ↗</span>
+            </span>
             <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">MAP</span>
           </a>
         </nav>
@@ -121,33 +401,72 @@
     <main class="main-stage">
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:10px;">
-          <button class="btn mobile-rail-trigger" id="btnOpenMobileRail" type="button">☰ Views</button>
+          <button class="btn mobile-rail-trigger" id="btnOpenMobileRail" type="button">
+            <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Views</span>
+          </button>
           <div class="topbar-title-grp">
             <h1 id="fedViewHeading">120th U.S. Congress &amp; Federal Rules Priority Docket</h1>
             <p id="fedViewSubtitle">Strictly Federal legislation &amp; agency rulemakings: Permanent Registry (INA § 249), Stop Bracero 2.0, Colonia CDBG/FEMA waivers, OSHA Heat &amp; Congressional Champions.</p>
           </div>
         </div>
         <div class="topbar-actions">
-          <button class="btn gold" id="btnOpenPopupTop" type="button">⚡ + Add Pop-Up Bill</button>
-          <button class="btn primary" id="btnOpenFinderTop" type="button">🔍 Find Federal Bill / API</button>
-          <button class="btn teal" id="btnOpenGdocTop" type="button">📄 Sync Federal Google Doc</button>
-          <a class="btn" href="index.html">🏛️ TX 90R Portal →</a>
-          <button class="btn" id="btnCopyShareUrl" type="button">Share Team Link</button>
-          <button class="btn" id="btnExportCsv" type="button">Export Federal CSV</button>
+          <button class="btn gold" id="btnOpenPopupTop" type="button">
+            <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>+ Add Pop-Up Bill</span>
+          </button>
+          <button class="btn primary" id="btnOpenFinderTop" type="button">
+            <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span>Search Congress &amp; Federal Register</span>
+          </button>
+          <button class="btn teal" id="btnOpenGdocTop" type="button">
+            <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Sync Federal Google Doc</span>
+          </button>
+          <button class="btn utility-quiet" id="btnCopyShareUrl" type="button">Share Link</button>
+          <button class="btn utility-quiet" id="btnExportCsv" type="button">Export CSV</button>
         </div>
       </header>
 
       <div class="stage-pad">
         <!-- VIEW 2 (DEFAULT): FEDERAL 120TH CONGRESS & RULES TRACKER -->
         <section class="view-panel active" id="fview-fed_radar">
-          <div class="cross-portal-callout">
+          <div class="editorial-scope-hero">
             <div>
-              <span class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-navy);text-transform:uppercase;">100% Federal D.C. Portal · 6 Federal Agenda Chapters + Live Federal Register API</span>
-              <div style="font-size:12.4px;color:var(--ink-2);margin-top:2px;">Strictly separated from Austin 90R. View LUPE's 6 Federal Agenda chapters, import updates from your Federal Agenda Google Doc (<code>19aee5sOf...</code>), or launch the National Immigration War Room.</div>
+              <div class="fed-hero-kicker-row">
+                <img src="assets/lupe_eagle_navy_trim.png" alt="LUPE Huelga Eagle" style="height:28px;width:auto;display:block;flex-shrink:0;" />
+                <span class="fed-hero-kicker">120TH U.S. CONGRESS · LUPE FEDERAL LEGISLATIVE &amp; APPROPRIATIONS AGENDA</span>
+              </div>
+              <h2 class="fed-hero-title">Federal Dockets, APA Rules &amp; Colonia Appropriations</h2>
+              <p class="fed-hero-summary">100% Federal D.C. legislation, APA Federal Register rules, Colonia CDBG/FEMA 0%-match waivers, and permanent citizenship — strictly separated from Texas 90R.</p>
+              <div class="fed-hero-actions">
+                <button class="btn primary" id="btnJumpFedAgendaHero" type="button">
+                  <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>Open 6-Chapter Federal Agenda</span>
+                </button>
+                <button class="btn" id="btnJumpFedAmendHero" type="button">
+                  <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span>8 Federal Bills to Amend</span>
+                </button>
+                <button class="btn" id="btnJumpFedChampsHero" type="button">
+                  <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>U.S. Senate/House Champion Gaps</span>
+                </button>
+              </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button class="btn primary" id="btnJumpFedAgendaHero" type="button">★ Open 6-Chapter Federal Agenda →</button>
-              <a class="btn crimson" href="immigration.html">🌎 Immigration War Room ↗</a>
+            <div class="fed-photo-duo">
+              <figure class="fed-doc-frame">
+                <div class="fed-doc-img-wrap">
+                  <img src="assets/photo_salon_2026_roundtable.jpg" alt="U.S. Senator Alex Padilla with LUPE President Tania Chávez Camacho and Rio Grande Valley community leaders inside LUPE's San Juan Salón" />
+                </div>
+                <figcaption class="fed-doc-caption">LUPE San Juan Salón · Sen. Alex Padilla Roundtable</figcaption>
+              </figure>
+              <figure class="fed-doc-frame">
+                <div class="fed-doc-img-wrap">
+                  <img src="assets/pd_us_capitol_dc.jpg" alt="United States Capitol west front in Washington, D.C." />
+                </div>
+                <figcaption class="fed-doc-caption">120th U.S. Congress · Washington, D.C.</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -196,20 +515,29 @@
           <div class="finder-quickbar">
             <div class="finder-quickbar-left">
               <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-cobalt);">Federal Rapid Intake:</span>
-              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected House/Senate floor amendment with <code>⚡ + Add Pop-Up Bill</code> or query the live Federal Register API:</span>
+              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected House/Senate floor amendment with <code>+ Add Pop-Up Bill</code> or query the live Federal Register API:</span>
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-              <button class="btn gold" id="btnOpenPopupInline" type="button">⚡ + Add Pop-Up Bill</button>
-              <button class="btn primary" id="btnOpenFinderInline" type="button">🔍 Search Federal Register &amp; Congress.gov</button>
-              <button class="btn" id="btnToggleWatchlistOnly" type="button">★ My Watchlist (<span id="watchlistCountLabel">0</span>)</button>
+              <button class="btn gold" id="btnOpenPopupInline" type="button">
+                <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>+ Add Pop-Up Bill</span>
+              </button>
+              <button class="btn primary" id="btnOpenFinderInline" type="button">
+                <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span>Search Federal Register &amp; Congress.gov</span>
+              </button>
+              <button class="btn" id="btnToggleWatchlistOnly" type="button">
+                <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span>My Watchlist (<span id="watchlistCountLabel">0</span>)</span>
+              </button>
             </div>
           </div>
 
           <div class="filter-bar">
             <div class="chip-group" id="fedAgendaFilterGroup" role="group" aria-label="Federal Agenda Filter">
               <button class="f-chip active" data-fagenda="ALL" type="button">All Federal</button>
-              <button class="f-chip" data-fagenda="CORE" type="button">★ Core Federal Agenda</button>
-              <button class="f-chip" data-fagenda="POPUP" type="button">⚡ Pop-Up / Custom (<span id="fedPopupCountBadge">0</span>)</button>
+              <button class="f-chip" data-fagenda="CORE" type="button">Core Federal Agenda</button>
+              <button class="f-chip" data-fagenda="POPUP" type="button">Pop-Up / Custom (<span id="fedPopupCountBadge">0</span>)</button>
               <button class="f-chip" data-fagenda="RULES" type="button">APA Rules &amp; NOFOs</button>
             </div>
 

@@ -1,34 +1,34 @@
 /*
  * LUPE National Immigration War Room, Persuasion Heat-Sink Atlas & Rapid-Response Studio
- * Incorporates @ale.uiux Expanding Icon-Rail (#5), Floating GIS HUD (#8) & Mobile Overlay Drawer (#1)
- * Governed by Anti-Slop Swiss / Editorial Data-Viz Craft (1px Hairlines, WCAG AA Palette)
+ * Official lupenet.org Brand System · Swiss Editorial Hairline Workbench · WCAG AA Safe
  */
 :root {
-  /* Official lupenet.org Brand Palette + Warm Paper Surfaces */
+  /* Official lupenet.org Brand Palette + Warm Editorial Paper Surfaces */
   --lupe-navy: #14275E;
   --lupe-cobalt: #033E8C;
   --lupe-gold: #F2B705;
   --lupe-emerald: #038C65;
   --lupe-red: #C82333;
 
-  --bg: #FAF8F4;
-  --bg-dark-band: #101E48;
+  --bg: #FAF8F3;
+  --bg-dark-band: #0E1C47;
   --bg-rail: #14275E;
-  --bg-rail-hover: #1D357A;
+  --bg-rail-hover: #1C347A;
   --bg-elev: #FFFFFF;
-  --bg-subtle: #F1EFE9;
+  --bg-subtle: #F3F0E8;
   --ink: #141923;
-  --ink-2: #363D49;
-  --ink-muted: #5B6270;
+  --ink-2: #333B48;
+  --ink-muted: #565F6D;
   --rule: #D6D1C4;
-  --rule-dark: #283E7D;
+  --rule-strong: #14275E;
+  --rule-dark: #2B458B;
 
-  /* Persuasion Spectrum & Okabe-Ito Safe Accents */
-  --ally-champion: #038C65;     /* 85-100: Core Champion */
-  --ally-frontline: #033E8C;    /* 65-84: Border / Frontline Ally */
-  --heatsink-amber: #C85A00;    /* 36-64: PRIMARY HEAT-SINK TARGET (High Persuasion Leverage) */
+  /* Persuasion Spectrum & Colorblind-Safe Accents (WCAG AA) */
+  --ally-champion: #038C65;     /* 85-100: Core Champion (LUPE Valle Emerald) */
+  --ally-frontline: #033E8C;    /* 65-84: Border / Frontline Ally (Pueblo Cobalt) */
+  --heatsink-amber: #C85A00;    /* 36-64: PRIMARY HEAT-SINK TARGET */
   --wedge-ochre: #8C4A08;       /* 18-35: Bracero 2.0 / Ag Guestworker Wedge */
-  --hardline-slate: #7A1C28;    /* 0-17: Immovable Restrictionist Architect */
+  --hardline-slate: #C82333;    /* 0-17: Hardline / Defensive Alert (Union Crimson) */
 
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -37,6 +37,7 @@
 
 * {
   box-sizing: border-box;
+  border-radius: 0;
 }
 
 html, body {
@@ -48,18 +49,127 @@ html, body {
   font-size: 13.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  overflow-x: clip;
 }
 
-.num, code {
+.num, code, .kpi-num, .state-tile, .zone-pill, .r-icon, .r-badge {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Expanding / Collapsible Dark Editorial Icon Rail (@ale.uiux #5 & #7) */
+.ui-ico {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Global LUPE Brand Masthead & 4-Portal Switcher */
+.lupe-global-masthead {
+  background: linear-gradient(90deg, var(--lupe-navy) 0%, var(--lupe-cobalt) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--lupe-gold);
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lupe-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+  min-width: 0;
+}
+
+.lupe-masthead-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.lupe-masthead-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.lupe-masthead-meta {
+  min-width: 0;
+}
+
+.lupe-wordmark-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.lupe-wordmark-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #DCE7FA;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
+.portal-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 28, 71, 0.62);
+  color: #F4F7FC;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 11.2px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.portal-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--lupe-gold);
+}
+
+.portal-tab.active {
+  background: var(--lupe-gold);
+  border-color: var(--lupe-gold);
+  color: var(--lupe-navy);
+  font-weight: 800;
+}
+
+.portal-tab .pt-sub {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Expanding / Collapsible LUPE Eagle Navy Editorial Icon Rail */
 .warroom-shell {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  min-height: 100vh;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100vh - 58px);
   transition: grid-template-columns 0.18s ease;
 }
 
@@ -69,14 +179,14 @@ html, body {
 
 .exp-rail {
   background: var(--bg-rail);
-  color: #F4F1EA;
+  color: #F4F6FA;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: sticky;
   top: 0;
   height: 100vh;
-  border-right: 1px solid var(--ink);
+  border-right: 1px solid var(--lupe-navy);
   z-index: 30;
   overflow: hidden;
 }
@@ -96,7 +206,7 @@ html, body {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #F07160;
+  color: var(--lupe-gold);
 }
 
 .rail-brand {
@@ -109,15 +219,15 @@ html, body {
 
 .rail-sub {
   font-size: 11px;
-  color: #A7ACA8;
+  color: #BAC7E3;
   line-height: 1.35;
 }
 
 .rail-collapse-btn {
   appearance: none;
   border: 1px solid var(--rule-dark);
-  background: #202624;
-  color: #EAE6DC;
+  background: var(--bg-dark-band);
+  color: #EAEFF9;
   font-family: var(--mono);
   font-size: 12px;
   width: 28px;
@@ -130,7 +240,8 @@ html, body {
 }
 
 .rail-collapse-btn:hover {
-  background: #2E3634;
+  background: var(--lupe-cobalt);
+  border-color: var(--lupe-gold);
 }
 
 .warroom-shell.rail-collapsed .rail-text-hide {
@@ -149,13 +260,18 @@ html, body {
   gap: 3px;
 }
 
+.rail-divider {
+  border-top: 1px solid var(--rule-dark);
+  margin: 8px 4px;
+}
+
 .r-item {
   appearance: none;
   border: none;
   background: transparent;
-  color: #C9CCC8;
+  color: #D2DCF0;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 12.4px;
   font-weight: 500;
   padding: 9px 10px;
   text-align: left;
@@ -173,21 +289,20 @@ html, body {
 }
 
 .r-item.active {
-  background: #252B29;
+  background: #1B347A;
   color: #FFFFFF;
   font-weight: 700;
-  border-left-color: #F07160;
+  border-left-color: var(--lupe-gold);
 }
 
 .r-icon {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.8px;
   font-weight: 700;
   width: 24px;
   height: 22px;
-  border: 1px solid #3A423F;
-  background: #1E2322;
-  color: #F4F1EA;
+  border: 1px solid var(--rule-dark);
+  background: var(--bg-dark-band);
+  color: #F4F6FA;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -195,8 +310,9 @@ html, body {
 }
 
 .r-item.active .r-icon {
-  background: var(--lupe-red);
-  border-color: #F07160;
+  background: var(--lupe-gold);
+  border-color: var(--lupe-gold);
+  color: var(--lupe-navy);
 }
 
 .r-label {
@@ -207,33 +323,58 @@ html, body {
 }
 
 .r-badge {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: #9DA39F;
+  font-size: 10.2px;
+  color: #B4C2E0;
+}
+
+.r-item.active .r-badge {
+  color: var(--lupe-gold);
+  font-weight: 700;
 }
 
 .rail-desk-status {
   margin: 8px 12px;
   padding: 10px;
   border: 1px solid var(--rule-dark);
-  background: #1D2220;
+  background: var(--bg-dark-band);
   font-size: 11px;
+}
+
+.desk-status-title {
+  display: flex;
+  align-items: center;
+  color: #FFFFFF;
+}
+
+.desk-status-list {
+  color: #C2CEE8;
+  margin-top: 5px;
+  line-height: 1.48;
+}
+
+.desk-code {
+  display: inline-block;
+  font-size: 9.8px;
+  font-weight: 700;
+  color: var(--lupe-gold);
+  margin-right: 4px;
 }
 
 .desk-pulse {
   display: inline-block;
   width: 7px;
   height: 7px;
-  background: #28C78D;
-  border-radius: 50%;
-  margin-right: 6px;
+  background: #17C98F;
+  border-radius: 2px;
+  margin-right: 7px;
+  flex-shrink: 0;
 }
 
 .rail-bottom {
   padding: 11px 14px;
   border-top: 1px solid var(--rule-dark);
   font-size: 11px;
-  color: #9BA09C;
+  color: #B4C2E0;
 }
 
 /* Main War Room Canvas */
@@ -241,11 +382,13 @@ html, body {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .warroom-topbar {
   background: var(--bg);
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--lupe-navy);
   padding: 12px 26px;
   display: flex;
   justify-content: space-between;
@@ -254,6 +397,13 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 20;
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .btn.mobile-menu-trigger {
@@ -266,6 +416,7 @@ html, body {
   font-weight: 400;
   margin: 0;
   line-height: 1.08;
+  color: var(--lupe-navy);
 }
 
 .top-titles p {
@@ -277,24 +428,25 @@ html, body {
 .top-btns {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .btn {
   appearance: none;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--lupe-navy);
   background: var(--bg-elev);
-  color: var(--ink);
+  color: var(--lupe-navy);
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 11.8px;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 6px 10px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
 }
 
 .btn:hover {
@@ -302,36 +454,156 @@ html, body {
 }
 
 .btn.primary {
+  background: var(--lupe-navy);
+  border-color: var(--lupe-navy);
+  color: #FFFFFF;
+}
+
+.btn.primary:hover {
+  background: var(--lupe-cobalt);
+  border-color: var(--lupe-cobalt);
+}
+
+.btn.amber {
+  background: var(--lupe-gold);
+  border-color: var(--lupe-navy);
+  color: var(--lupe-navy);
+  font-weight: 800;
+}
+
+.btn.amber:hover {
+  background: #DFAA04;
+}
+
+.btn.teal {
+  background: var(--lupe-emerald);
+  border-color: var(--lupe-emerald);
+  color: #FFFFFF;
+}
+
+.btn.teal:hover {
+  background: #027051;
+}
+
+.btn.crimson {
   background: var(--lupe-red);
   border-color: var(--lupe-red);
   color: #FFFFFF;
 }
 
-.btn.primary:hover {
-  background: #892117;
-}
-
-.btn.amber {
-  background: var(--heatsink-amber);
-  border-color: var(--heatsink-amber);
-  color: #FFFFFF;
-}
-
-.btn.teal {
-  background: var(--ally-champion);
-  border-color: var(--ally-champion);
-  color: #FFFFFF;
+.btn.crimson:hover {
+  background: #A21B28;
 }
 
 .canvas-pad {
   padding: 18px 26px 46px 26px;
 }
 
+/* Authentic Valle Fuerte, Valle Libre Documentary Editorial Strip */
+.editorial-mandate-strip {
+  background: var(--bg-elev);
+  border: 1px solid var(--lupe-navy);
+  border-left: 5px solid var(--lupe-gold);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.editorial-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.editorial-eagle-mark {
+  height: 26px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.editorial-kicker-text {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--lupe-red);
+}
+
+.editorial-mandate-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--lupe-navy);
+  margin: 0 0 5px 0;
+  line-height: 1.1;
+}
+
+.editorial-mandate-desc {
+  font-size: 12.4px;
+  color: var(--ink-2);
+  margin: 0 0 11px 0;
+  line-height: 1.48;
+}
+
+.editorial-mandate-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.editorial-photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.doc-photo-frame {
+  margin: 0;
+  border: 1px solid var(--lupe-navy);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-photo-frame img {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-photo-frame figcaption {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.doc-fig-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--lupe-cobalt);
+}
+
+.doc-fig-cap {
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
 /* 4-Cell Context-Rich Hairline Strip */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--lupe-navy);
   border-bottom: 1px solid var(--rule);
   margin-bottom: 18px;
 }
@@ -352,17 +624,21 @@ html, body {
 
 .kpi-kicker {
   font-family: var(--mono);
-  font-size: 10.2px;
+  font-size: 10.1px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .kpi-num {
-  font-family: var(--mono);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 700;
   margin: 2px 0;
+  color: var(--lupe-navy);
 }
 
 .kpi-note {
@@ -370,26 +646,26 @@ html, body {
   color: var(--ink-2);
 }
 
-/* Spatial Heat-Sink Map Arena + Floating HUD (@ale.uiux #8 Floating Panel) */
+/* Spatial Heat-Sink Map Arena + Floating HUD */
 .heatmap-arena {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 22px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--lupe-navy);
   padding-bottom: 18px;
   margin-bottom: 16px;
 }
 
 .map-stage-box {
-  background: #F4F1E8;
+  background: var(--bg-subtle);
   border: 1px solid var(--rule);
   padding: 14px 16px 16px 16px;
   position: relative;
 }
 
 .floating-hud-panel {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--lupe-navy);
   padding: 8px 11px;
   display: flex;
   justify-content: space-between;
@@ -408,11 +684,10 @@ html, body {
 }
 
 .state-tile {
-  border: 1px solid rgba(22, 24, 23, 0.22);
-  background: #E5E0D4;
+  border: 1px solid rgba(20, 39, 94, 0.25);
+  background: #E8E4D8;
   color: var(--ink);
   padding: 3px 4px;
-  font-family: var(--mono);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -423,12 +698,12 @@ html, body {
 
 .state-tile:hover {
   transform: translateY(-1px);
-  border-color: var(--ink);
+  border-color: var(--lupe-navy);
   z-index: 2;
 }
 
 .state-tile.selected-state {
-  outline: 2.5px solid var(--ink);
+  outline: 2.5px solid var(--lupe-navy);
   outline-offset: 1px;
 }
 
@@ -439,9 +714,10 @@ html, body {
 }
 
 .state-tile .st-val {
-  font-size: 9.5px;
+  font-size: 9.8px;
+  font-weight: 600;
   line-height: 1;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 /* Persuasion Spectrum Breakdown Panel */
@@ -456,7 +732,7 @@ html, body {
   background: var(--bg-elev);
   padding: 8px 11px;
   cursor: pointer;
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lupe-navy);
 }
 
 .zone-row-card:hover {
@@ -464,8 +740,8 @@ html, body {
 }
 
 .zone-row-card.active-zone {
-  background: #EFECE1;
-  outline: 1.5px solid var(--ink);
+  background: #FFF9E6;
+  outline: 1.5px solid var(--lupe-navy);
 }
 
 /* Filter Strip & Dominant Tables */
@@ -480,9 +756,10 @@ html, body {
 
 .seg-group {
   display: inline-flex;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--lupe-navy);
   background: var(--bg-elev);
   flex-wrap: wrap;
+  max-width: 100%;
 }
 
 .seg-btn {
@@ -495,6 +772,9 @@ html, body {
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .seg-btn:last-child {
@@ -502,9 +782,9 @@ html, body {
 }
 
 .seg-btn.active {
-  background: var(--ink);
-  color: #FFFFFF;
-  font-weight: 600;
+  background: var(--lupe-gold);
+  color: var(--lupe-navy);
+  font-weight: 800;
 }
 
 .inp-select, .inp-search {
@@ -521,6 +801,12 @@ html, body {
   min-width: 220px;
 }
 
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -529,14 +815,14 @@ html, body {
 
 .data-table thead th {
   background: var(--bg-subtle);
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--lupe-navy);
   text-align: left;
   padding: 8px 9px;
   font-family: var(--mono);
-  font-size: 10.3px;
+  font-size: 10.2px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-2);
+  color: var(--lupe-navy);
 }
 
 .data-table tbody tr {
@@ -553,11 +839,10 @@ html, body {
   vertical-align: top;
 }
 
-/* Persuasion & Stance Pills */
+/* Persuasion & Stance Badges (Zero Pill Radius) */
 .zone-pill {
   display: inline-block;
-  font-family: var(--mono);
-  font-size: 10.3px;
+  font-size: 10.2px;
   font-weight: 700;
   padding: 2px 7px;
   border: 1px solid currentColor;
@@ -566,12 +851,12 @@ html, body {
 
 .z-heat_sink_swing        { color: #9A4100; background: #FDF0E4; }
 .z-border_frontline_allies,
-.z-appropriations_gatekeeper { color: #0C5868; background: #E5F3F6; }
+.z-appropriations_gatekeeper { color: #033E8C; background: #E6EFFA; }
 .z-champion_co_leads,
-.z-solid_ally             { color: #006B4F; background: #E5F4EF; }
+.z-solid_ally             { color: #026B4D; background: #E4F5EF; }
 .z-guestworker_wedge      { color: #7A3E05; background: #F9ECDC; }
 .z-immovable_opposition,
-.z-hard_opposition        { color: #6E1D27; background: #F9E7EA; }
+.z-hard_opposition        { color: #9E1B28; background: #FCEBEE; }
 
 .meter-track {
   width: 100%;
@@ -588,7 +873,7 @@ html, body {
 .idea-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--lupe-navy);
   border-left: 1px solid var(--rule);
 }
 
@@ -611,14 +896,14 @@ html, body {
 }
 
 .trap-box {
-  background: #FCEEE9;
-  border-left: 3px solid #B83D00;
+  background: #FCEBEE;
+  border-left: 3px solid var(--lupe-red);
   padding: 8px 10px;
 }
 
 .fix-box {
-  background: #E7F4EF;
-  border-left: 3px solid #006B4F;
+  background: #E4F5EF;
+  border-left: 3px solid var(--lupe-emerald);
   padding: 8px 10px;
 }
 
@@ -633,7 +918,7 @@ html, body {
 .control-dock {
   background: var(--bg-subtle);
   border: 1px solid var(--rule);
-  border-top: 2.5px solid var(--ink);
+  border-top: 2.5px solid var(--lupe-navy);
   padding: 14px 16px 18px 16px;
 }
 
@@ -644,11 +929,11 @@ html, body {
 .ctrl-grp label {
   display: block;
   font-family: var(--mono);
-  font-size: 10.3px;
+  font-size: 10.2px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-2);
+  color: var(--lupe-navy);
   margin-bottom: 4px;
 }
 
@@ -670,13 +955,13 @@ html, body {
 }
 
 .output-sheet {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--lupe-navy);
   background: #FFFFFF;
 }
 
 .output-bar {
   background: var(--bg-subtle);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--lupe-navy);
   padding: 8px 12px;
   display: flex;
   justify-content: space-between;
@@ -700,12 +985,14 @@ html, body {
   font-weight: 600;
   padding: 4px 9px;
   cursor: pointer;
+  color: var(--ink);
 }
 
 .out-tab.active {
-  background: var(--ink);
-  color: #FFFFFF;
-  border-color: var(--ink);
+  background: var(--lupe-gold);
+  color: var(--lupe-navy);
+  border-color: var(--lupe-navy);
+  font-weight: 800;
 }
 
 .press-paper {
@@ -719,11 +1006,81 @@ html, body {
   color: #151515;
 }
 
+/* 501(c)(3) LUPE vs 501(c)(4) LUPE Votes Entity Comparison */
+.c3-c4-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.entity-col-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--lupe-navy);
+  display: flex;
+  flex-direction: column;
+}
+
+.entity-col-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.entity-col-header.c3-header {
+  background: var(--bg-subtle);
+}
+
+.entity-col-header.c4-header {
+  background: var(--lupe-navy);
+  color: #FFFFFF;
+  border-bottom-color: var(--lupe-gold);
+}
+
+.entity-status-badge {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+}
+
+.entity-status-badge.c3-badge {
+  color: var(--lupe-emerald);
+  background: #E4F5EF;
+}
+
+.entity-status-badge.c4-badge {
+  color: var(--lupe-navy);
+  background: var(--lupe-gold);
+  border-color: var(--lupe-gold);
+}
+
+.entity-col-body {
+  padding: 12px 14px;
+  font-size: 12.1px;
+  line-height: 1.46;
+}
+
+.entity-rule-row {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.entity-rule-row:last-child {
+  border-bottom: none;
+}
+
 /* Slide-Over Member Dossier Drawer */
 .drawer-mask {
   position: fixed;
   inset: 0;
-  background: rgba(20, 24, 23, 0.32);
+  background: rgba(20, 39, 94, 0.36);
   z-index: 50;
   display: none;
 }
@@ -736,10 +1093,10 @@ html, body {
   position: fixed;
   top: 0;
   right: 0;
-  width: min(560px, 95vw);
+  width: min(560px, 100vw);
   height: 100vh;
   background: var(--bg);
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--lupe-navy);
   z-index: 60;
   overflow-y: auto;
   padding: 22px 24px 38px 24px;
@@ -762,26 +1119,56 @@ html, body {
   position: fixed;
   bottom: 18px;
   right: 22px;
-  background: var(--ink);
+  background: var(--lupe-navy);
   color: #FFFFFF;
   font-family: var(--mono);
   font-size: 11.5px;
   padding: 8px 14px;
-  border-left: 3px solid #F07160;
+  border-left: 4px solid var(--lupe-gold);
   z-index: 95;
 }
 
 @media (max-width: 980px) {
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
+  }
+  .lupe-global-masthead {
+    padding: 9px 12px;
+    gap: 9px;
+  }
+  .lupe-masthead-logo {
+    height: 28px;
+  }
+  .lupe-masthead-divider {
+    height: 24px;
+  }
+  .lupe-wordmark-title {
+    font-size: 11.5px;
+  }
+  .lupe-wordmark-sub {
+    font-size: 9.2px;
+  }
+  .portal-switcher {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portal-tab {
+    font-size: 10.8px;
+    padding: 5px 9px;
+  }
+  .portal-tab .pt-sub {
+    display: none;
   }
   .warroom-shell,
   .warroom-shell.rail-collapsed {
     grid-template-columns: minmax(0, 1fr);
     max-width: 100vw;
   }
-  /* @ale.uiux #1 Mobile Slide-Over Overlay Sidebar */
+  /* Mobile Slide-Over Overlay Sidebar */
   .exp-rail {
     position: fixed;
     left: 0;
@@ -802,10 +1189,29 @@ html, body {
     position: static;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 16px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .top-titles h1 {
+    font-size: 21px;
+  }
+  .top-btns {
+    width: 100%;
   }
   .canvas-pad {
-    padding: 14px 16px 36px 16px;
+    padding: 14px 14px 36px 14px;
+  }
+  .editorial-mandate-strip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+  .editorial-photo-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .doc-photo-frame img {
+    height: 92px;
   }
   .kpi-strip {
     grid-template-columns: repeat(2, 1fr);
@@ -825,23 +1231,32 @@ html, body {
   .studio-split,
   .bracero-two-col,
   .c3-grid,
+  .c3-c4-compare-grid,
   .idea-compare {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+  .map-stage-box {
+    padding: 10px;
+  }
   .us-tile-grid {
     grid-auto-rows: 30px;
-    gap: 2.5px;
+    gap: 2px;
+  }
+  .state-tile {
+    padding: 2px;
   }
   .state-tile .st-code {
-    font-size: 9.5px;
+    font-size: 9px;
   }
   .state-tile .st-val {
-    font-size: 8px;
+    font-size: 7.8px;
   }
-  .data-table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .inp-search {
+    min-width: 0;
+    width: 100%;
+  }
+  .press-paper {
+    padding: 16px 14px;
   }
 }
 
@@ -856,121 +1271,5 @@ html, body {
     max-height: none !important;
     overflow: visible !important;
     padding: 0 !important;
-  }
-}
-
-/* Global LUPE Brand Masthead & 3-Portal Switcher (shared with State & Federal portals) */
-.lupe-global-masthead {
-  background: linear-gradient(90deg, var(--lupe-navy) 0%, var(--lupe-cobalt) 100%);
-  color: #FFFFFF;
-  border-bottom: 3px solid var(--lupe-gold);
-  padding: 9px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.lupe-brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none;
-  color: #FFFFFF;
-  min-width: 0;
-}
-
-.lupe-eagle-svg {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  display: block;
-}
-
-.lupe-wordmark-title {
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  line-height: 1.15;
-}
-
-.lupe-wordmark-sub {
-  font-family: var(--mono);
-  font-size: 10.2px;
-  color: #E2EBFA;
-  letter-spacing: 0.02em;
-  margin-top: 1px;
-}
-
-.portal-switcher {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.portal-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(20, 39, 94, 0.55);
-  color: #F4F7FC;
-  text-decoration: none;
-  font-family: var(--sans);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.portal-tab:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--lupe-gold);
-}
-
-.portal-tab.active {
-  background: var(--lupe-gold);
-  border-color: var(--lupe-gold);
-  color: var(--lupe-navy);
-  font-weight: 800;
-}
-
-.portal-tab .pt-sub {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-@media (max-width: 980px) {
-  .lupe-global-masthead {
-    padding: 9px 12px;
-    gap: 9px;
-  }
-  .lupe-wordmark-title {
-    font-size: 12px;
-  }
-  .lupe-wordmark-sub {
-    font-size: 9.5px;
-  }
-  .portal-switcher {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .portal-tab {
-    font-size: 11px;
-    padding: 5px 9px;
-  }
-  .portal-tab .pt-sub {
-    display: none;
   }
 }

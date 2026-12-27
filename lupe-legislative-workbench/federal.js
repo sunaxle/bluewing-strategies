@@ -440,7 +440,7 @@
           saveAllCustomBills(existingCustom);
           if (importedCount > 0) {
             setTimeout(function () {
-              showToast("⚡ Imported " + importedCount + " shared Federal Pop-Up bill(s) from team link!");
+              showToast("Imported " + importedCount + " shared Federal Pop-Up bill(s) from team link!");
             }, 350);
           }
         }
@@ -541,10 +541,19 @@
     return '<span class="stance-tag stance-Amend">◆ Amend / Fix</span>';
   }
 
+  const SVG_BOLT_XS =
+    '<svg class="btn-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+  const SVG_BOOKMARK_XS =
+    '<svg class="btn-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>';
+  const SVG_BOOKMARK_FILLED_XS =
+    '<svg class="btn-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>';
+  const SVG_USER_XS =
+    '<svg class="btn-svg-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
   function agendaTierBadgeHtml(b) {
-    if (isPopUpBill(b)) return '<span class="agenda-badge agenda-popup">⚡ POP-UP / OFF-AGENDA</span>';
-    if (b.agenda_status === "core_added") return '<span class="agenda-badge agenda-core">★ CORE AGENDA (ADDED)</span>';
-    return '<span class="agenda-badge agenda-core">★ FEDERAL AGENDA</span>';
+    if (isPopUpBill(b)) return '<span class="agenda-badge agenda-popup">' + SVG_BOLT_XS + " POP-UP / OFF-AGENDA</span>";
+    if (b.agenda_status === "core_added") return '<span class="agenda-badge agenda-core">CORE AGENDA (ADDED)</span>';
+    return '<span class="agenda-badge agenda-core">FEDERAL AGENDA</span>';
   }
 
   function updateWatchlistUiBadge() {
@@ -561,10 +570,10 @@
     if (!uid) return;
     if (watchlistSet.has(uid)) {
       watchlistSet.delete(uid);
-      if (!silent) showToast("Removed federal docket from ★ My Watchlist.");
+      if (!silent) showToast("Removed federal docket from My Watchlist.");
     } else {
       watchlistSet.add(uid);
-      if (!silent) showToast("★ Saved federal docket to My Watchlist!");
+      if (!silent) showToast("Saved federal docket to My Watchlist!");
     }
     saveWatchlistSet(watchlistSet);
     updateWatchlistUiBadge();
@@ -632,7 +641,7 @@
       updateWatchlistUiBadge();
       closeFinderDrawer();
       closePopupBillModal();
-      showToast("★ " + existing.bill_number + " is already tracked — starred in Watchlist!");
+      showToast(existing.bill_number + " is already tracked — saved in Watchlist!");
       renderFedRadar();
       return;
     }
@@ -653,7 +662,7 @@
       author: record.author || "Sponsor Pending",
       status: record.hearing_date
         ? "Hearing / Action: " + record.hearing_date
-        : record.status || (isPopup ? "⚡ Pop-Up Federal Docket" : "★ Added to Federal Agenda"),
+        : record.status || (isPopup ? "Pop-Up Federal Docket" : "Added to Federal Agenda"),
       last_action: record.whip_notes || "Added via Federal Rapid Intake",
       last_action_date: new Date().toISOString().slice(0, 10),
       committee: record.committee || "Pending Committee Referral",
@@ -704,7 +713,7 @@
     syncUrlState();
     switchView("fed_radar");
     renderFedRadar();
-    showToast("✓ Added " + (isPopup ? "⚡ Pop-Up " : "★ Core ") + newBill.bill_number + " to Federal Tracker!");
+    showToast("Added " + (isPopup ? "Pop-Up " : "Core ") + newBill.bill_number + " to Federal Tracker!");
   }
 
   // Render View 2 (Federal Radar)
@@ -720,7 +729,7 @@
     document.getElementById("mFedTotal").textContent =
       filtered.length === totalAll ? String(totalAll) : filtered.length + " / " + totalAll;
     document.getElementById("mFedSplit").textContent =
-      (filtered.length - ruleCount) + " Congress Bills · " + ruleCount + " APA Rules · " + popupCount + " ⚡ Pop-Ups";
+      (filtered.length - ruleCount) + " Congress Bills · " + ruleCount + " APA Rules · " + popupCount + " Pop-Ups";
     document.getElementById("mFedSupport").textContent = String(supCount);
     document.getElementById("mFedOppose").textContent = String(oppCount);
 
@@ -779,10 +788,10 @@
     const buckets = {
       "120th / 119th Congress Bills & Appropriations": 0,
       "Federal Register Rulemakings & Grant NOFOs": 0,
-      "⚡ Pop-Up / Emergent Federal Dockets": 0,
+      "Pop-Up / Emergent Federal Dockets": 0,
     };
     filtered.forEach(function (b) {
-      if (isPopUpBill(b)) buckets["⚡ Pop-Up / Emergent Federal Dockets"] += 1;
+      if (isPopUpBill(b)) buckets["Pop-Up / Emergent Federal Dockets"] += 1;
       else if (isRuleOrNofo(b)) buckets["Federal Register Rulemakings & Grant NOFOs"] += 1;
       else buckets["120th / 119th Congress Bills & Appropriations"] += 1;
     });
@@ -833,12 +842,12 @@
           "<div>" + agendaTierBadgeHtml(b) + "</div>" +
           '<button type="button" class="watch-star-btn' + (watchlistSet.has(b.bill_uid) ? " watching" : "") +
           '" data-fwatch-toggle="' + escHtml(b.bill_uid) + '">' +
-          (watchlistSet.has(b.bill_uid) ? "★ Tracking" : "☆ Track") +
+          (watchlistSet.has(b.bill_uid) ? SVG_BOOKMARK_FILLED_XS + " Tracking" : SVG_BOOKMARK_XS + " Track") +
           "</button>" +
           "</td>" +
           "<td>" +
           stanceBadgeHtml(b.stance) +
-          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">👤 ' + escHtml(assign.lead) + "</div>" : "") +
+          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">' + SVG_USER_XS + " " + escHtml(assign.lead) + "</div>" : "") +
           prioBadge +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' + escHtml(shortPillar) + "</td>" +
@@ -905,14 +914,16 @@
       "</div>" +
       "</div>" +
       '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
-      '<button class="btn teal" id="btnOpenGdocAgenda" type="button">📄 Sync / Import Google Doc (19aee5sOf...)</button>' +
+      '<button class="btn teal" id="btnOpenGdocAgenda" type="button">' +
+      '<svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>' +
+      " Sync / Import Google Doc (19aee5sOf...)</button>" +
       (syncedDoc ? '<button class="btn" id="btnExportGdocJson" type="button">Export Synced JSON</button>' : "") +
       "</div>" +
       "</div>";
 
     const syncedBox = syncedDoc && syncedDoc.raw_text
       ? '<div class="pueblo-ch-card" style="border-top-color:var(--lupe-emerald);background:#F3FBF7;">' +
-        '<div class="brand-kicker" style="color:var(--support-fg);">★ Staff-Synced Google Doc Addendum (' + escHtml(syncedDoc.updated_at) + ")</div>" +
+        '<div class="brand-kicker" style="color:var(--support-fg);">Staff-Synced Google Doc Addendum (' + escHtml(syncedDoc.updated_at) + ")</div>" +
         '<h3 style="font-family:var(--serif);font-size:22px;margin:2px 0 6px 0;">' + escHtml(syncedDoc.notes_title || "Imported Federal Agenda Updates") + "</h3>" +
         '<div style="font-size:12.6px;white-space:pre-wrap;line-height:1.5;color:var(--ink-2);">' + escHtml(syncedDoc.raw_text) + "</div>" +
         "</div>"
@@ -1023,7 +1034,7 @@
       '<div class="brand-kicker" style="color:var(--lupe-cobalt);">Google Doc Live Sync · Doc ID <code>19aee5sOf...</code></div>' +
       '<h2 id="gdocModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">Sync / Import LUPE Federal Agenda Google Doc</h2>' +
       "</div>" +
-      '<button class="btn" id="btnCloseGdocModal" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseGdocModal" type="button">Close</button>' +
       "</div>" +
       '<div class="field-grp"><label for="gdTitle">Update Label / Section Title</label>' +
       '<input id="gdTitle" type="text" value="' + escHtml(prev.notes_title || "120th Congress Federal Agenda Update") + '" /></div>' +
@@ -1033,7 +1044,7 @@
       "</textarea></div>" +
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">' +
       '<button class="btn" id="btnCancelGdocModal" type="button">Cancel</button>' +
-      '<button class="btn primary" id="btnSaveGdocModal" type="button">💾 Save Synced Federal Agenda</button>' +
+      '<button class="btn primary" id="btnSaveGdocModal" type="button">Save Synced Federal Agenda</button>' +
       "</div>";
 
     backdrop.classList.add("open");
@@ -1058,7 +1069,7 @@
       closeGdocSyncModal();
       renderFedAgenda();
       switchView("fed_agenda");
-      showToast("✓ Synced Federal Agenda Google Doc update!");
+      showToast("Synced Federal Agenda Google Doc update!");
     });
   }
 
@@ -1112,7 +1123,9 @@
           (statute ? '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:3px;"><strong>Posture:</strong> ' + escHtml(statute) + "</div>" : "") +
           "</div>" +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn primary" data-copy-fed-amend="' + idx + '">📋 Copy Congressional Amendment Pitch</button>' +
+          '<button type="button" class="btn primary" data-copy-fed-amend="' + idx + '">' +
+          '<svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+          " Copy Congressional Amendment Pitch</button>" +
           '<button type="button" class="btn" data-draft-fed-amend="' + idx + '">Open in HOLC Drafter →</button>' +
           "</div>" +
           "</div>" +
@@ -1259,7 +1272,9 @@
           "<div>" + escHtml(diag) + "</div>" +
           (plan ? '<div style="margin-top:4px;color:var(--lupe-cobalt);"><strong>Action Plan:</strong> ' + escHtml(plan) + "</div>" : "") +
           "</td>" +
-          '<td><button type="button" class="btn primary" data-copy-fed-champ="' + idx + '">📋 Copy Congressional Ask</button></td>' +
+          '<td><button type="button" class="btn primary" data-copy-fed-champ="' + idx + '">' +
+          '<svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+          " Copy Congressional Ask</button></td>" +
           "</tr>"
         );
       })
@@ -1342,8 +1357,12 @@
       '<div style="font-size:12.3px;color:#E2EBFA;">Tracks SB 4, DACA, Habeas / Detention, FIEL v. Paxton, and 287(g) federal challenges alongside the National Immigration War Room.</div>' +
       "</div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-      '<a class="btn gold" href="immigration.html">🌎 Open Immigration War Room ↗</a>' +
-      '<a class="btn" href="index.html?view=legal" style="background:#FFF;color:var(--lupe-navy);">🏛️ 14-County 287(g) Table →</a>' +
+      '<a class="btn gold" href="immigration.html">' +
+      '<svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>' +
+      " Open Immigration War Room ↗</a>" +
+      '<a class="btn" href="index.html?view=legal" style="background:#FFF;color:var(--lupe-navy);">' +
+      '<svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9"/><path d="M9 21V9"/><path d="M15 21V9"/><path d="M19 21V9"/><path d="M3 9h18"/><path d="M12 3 4 9h16L12 3z"/></svg>' +
+      " 14-County 287(g) Table →</a>" +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -1535,7 +1554,7 @@
       "</div>" +
       '<h2 style="font-family:var(--serif);font-size:24px;margin:0;line-height:1.12;">' + escHtml(bill.bill_number) + " — " + escHtml(bill.title) + "</h2>" +
       "</div>" +
-      '<button class="btn" id="btnCloseDrawer" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseDrawer" type="button">Close</button>' +
       "</div>" +
       renderFedPipelineHtml(bill) +
       '<div class="team-assign-box">' +
@@ -1567,7 +1586,7 @@
       "</ul>" +
       '<div class="drawer-rule-box" style="display:flex;gap:8px;flex-wrap:wrap;">' +
       '<button class="btn' + (watchlistSet.has(bill.bill_uid) ? " watchlist-active" : "") + '" id="btnDrawerWatch" type="button">' +
-      (watchlistSet.has(bill.bill_uid) ? "★ Tracking in Watchlist" : "☆ + Track in My Watchlist") +
+      (watchlistSet.has(bill.bill_uid) ? SVG_BOOKMARK_FILLED_XS + " Tracking in Watchlist" : SVG_BOOKMARK_XS + " + Track in My Watchlist") +
       "</button>" +
       '<button class="btn primary" id="btnDrawerToFedDrafter" type="button">Load HOLC / Appropriations Draft →</button>' +
       (bill.source_url ? '<a class="btn" href="' + escHtml(bill.source_url) + '" target="_blank" rel="noopener noreferrer">Congress.gov / FedReg ↗</a>' : "") +
@@ -1671,7 +1690,7 @@
       '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;line-height:1.12;">Find &amp; + Track Federal Bills &amp; Rules</h2>' +
       '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">Search by Congress bill (<code>H.R. 4367</code>, <code>S. 3348</code>) or keyword (<code>H-2A</code>, <code>colonia</code>, <code>CDBG</code>, <code>OSHA heat</code>).</div>' +
       "</div>" +
-      '<button class="btn" id="btnCloseFinder" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseFinder" type="button">Close</button>' +
       "</div>" +
       '<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">' +
       '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type H.R./S. # or topic (H-2A, colonia, asylum, CDBG)..." value="' +
@@ -1690,7 +1709,7 @@
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">FEDERAL BILL / DOCKET #</label>' +
       '<input id="qaBillNum" type="text" placeholder="e.g. H.R. 5210 or S. 412" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AGENDA STATUS</label>' +
-      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">⚡ Pop-Up / Off-Agenda</option><option value="core_added">★ Add to Federal Agenda</option></select></div>' +
+      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">Pop-Up / Off-Agenda</option><option value="core_added">Add to Federal Agenda</option></select></div>' +
       "</div>" +
       '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TITLE OR SUMMARY</label>' +
       '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="Paste title or Congress.gov summary..."></textarea></div>' +
@@ -1780,7 +1799,7 @@
                 '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml(item.summary) + "</div>" +
                 "</div>" +
                 '<button type="button" class="btn ' + (alreadyIn ? "watchlist-active" : "primary") + '" data-fcat="' + idx + '" style="flex-shrink:0;">' +
-                (alreadyIn ? "★ Tracked" : "+ Track") +
+                (alreadyIn ? SVG_BOOKMARK_FILLED_XS + " Tracked" : "+ Track") +
                 "</button>" +
                 "</div></div>"
               );
@@ -1891,10 +1910,10 @@
     modal.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid var(--lupe-navy);padding-bottom:10px;margin-bottom:12px;">' +
       "<div>" +
-      '<div class="brand-kicker" style="color:var(--popup-fg);">⚡ Rapid Federal Intake · 120th Congress / Agency Rule</div>' +
+      '<div class="brand-kicker" style="color:var(--popup-fg);">Rapid Federal Intake · 120th Congress / Agency Rule</div>' +
       '<h2 id="popupModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">+ Add Pop-Up / Off-Agenda Federal Bill</h2>' +
       "</div>" +
-      '<button class="btn" id="btnClosePopupModal" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnClosePopupModal" type="button">Close</button>' +
       "</div>" +
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="puBillNum">Bill / Docket # *</label>' +
@@ -1907,8 +1926,8 @@
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="puAgendaRel">Relationship to LUPE Federal Agenda</label>' +
       '<select id="puAgendaRel">' +
-      '<option value="popup" selected>⚡ Pop-Up / Emergent (Not on Original Agenda)</option>' +
-      '<option value="core_added">★ Add to LUPE Federal Core Agenda</option>' +
+      '<option value="popup" selected>Pop-Up / Emergent (Not on Original Agenda)</option>' +
+      '<option value="core_added">Add to LUPE Federal Core Agenda</option>' +
       "</select></div>" +
       '<div class="field-grp"><label for="puStance">LUPE Stance</label>' +
       '<select id="puStance">' +
@@ -1934,7 +1953,7 @@
       '<textarea id="puNotes" placeholder="CHC whip target, Senate companion ask, rapid-response press plan..."></textarea></div>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">' +
       '<button class="btn" id="btnCancelPopupModal" type="button">Cancel</button>' +
-      '<button class="btn gold" id="btnSubmitPopupModal" type="button">⚡ Save Pop-Up Bill to Federal Tracker</button>' +
+      '<button class="btn gold" id="btnSubmitPopupModal" type="button">' + SVG_BOLT_XS + " Save Pop-Up Bill to Federal Tracker</button>" +
       "</div>";
 
     backdrop.classList.add("open");
@@ -2172,7 +2191,7 @@
     modal.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
       '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Federal Strategy Canvas</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Add Note / Precedent Node</h2></div>' +
-      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">Close</button>' +
       "</div>" +
       '<div class="field-grp"><label for="cnTitle">Node Title</label><input type="text" id="cnTitle" placeholder="e.g., Senate Judiciary Hearing or CBO Colonia Cost Score"/></div>' +
       '<div class="form-grid-2">' +
@@ -2460,7 +2479,7 @@
       if (!combined.length) {
         sections.push({
           title: "My Assigned, Watchlisted & Noted Federal Dockets",
-          html: "No Federal dockets are starred, assigned to a LUPE Lead, or annotated locally yet. Click any row to assign an analyst or star ☆ Track!",
+          html: "No Federal dockets are saved, assigned to a LUPE Lead, or annotated locally yet. Click any row to assign an analyst or click Track!",
           plain: "- No assigned or watchlisted Federal dockets yet.",
         });
       } else {
@@ -2470,8 +2489,8 @@
             const asg = getBillAssignment(b);
             const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
             return "<li style='margin-bottom:5px;'>" + billLinkBtn(b) + " — <strong>" + escHtml(b.stance) + "</strong>" +
-              (asg.lead ? " · 👤 " + escHtml(asg.lead) : "") +
-              (watchlistSet.has(b.bill_uid) ? " · ★ Watchlisted" : "") +
+              (asg.lead ? " · " + SVG_USER_XS + " " + escHtml(asg.lead) : "") +
+              (watchlistSet.has(b.bill_uid) ? " · " + SVG_BOOKMARK_FILLED_XS + " Watchlisted" : "") +
               (note ? "<br><span style='font-size:11.8px;color:var(--ink-2);'>Note: " + escHtml(note.slice(0, 140)) + (note.length > 140 ? "…" : "") + "</span>" : "") +
               "</li>";
           }).join("") + "</ul>",
@@ -2524,7 +2543,7 @@
     modal.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
       '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Congressional Coverage Roster</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Log New Federal Hearing Notice</h2></div>' +
-      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">Close</button>' +
       "</div>" +
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="hnDate">Date &amp; Time</label><input type="text" id="hnDate" placeholder="e.g., Mar 4, 2027 · 10:00 AM ET"/></div>' +
@@ -2569,10 +2588,10 @@
     const stage = document.getElementById("fedBriefingStage");
     if (!stage) return;
     const prompts = [
-      { id: "full", label: "📋 Generate Full Session Briefing" },
-      { id: "moved", label: "⚡ What Just Moved & Procedural Priorities?" },
-      { id: "gaps", label: "🛡️ Where Are Our Champion Gaps & Red-Line Threats?" },
-      { id: "assigned", label: "★ Summarize My Assigned & Watchlist Bills" },
+      { id: "full", label: "Generate Full Session Briefing" },
+      { id: "moved", label: "What Just Moved & Procedural Priorities?" },
+      { id: "gaps", label: "Where Are Our Champion Gaps & Red-Line Threats?" },
+      { id: "assigned", label: "Summarize My Assigned & Watchlist Bills" },
     ];
     const activeMode = state.briefingQuery.trim() ? state.briefingQuery.trim() : state.briefingTopicKey;
     const brief = buildFedSessionBriefing(activeMode);
@@ -2614,14 +2633,14 @@
       '<div class="ask-session-box">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
       '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Live 120th Congress Intelligence Engine</div>' +
-      '<h2 class="chart-takeaway" style="margin-top:2px;">✨ Ask the Session — Live Federal Briefing Desk</h2>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">Ask the Session — Live Federal Briefing Desk</h2>' +
       '<p class="chart-sub">Synthesizes across ' + BUNDLE.bills.length + ' Federal bills &amp; APA rules, HOLC amendments, TX Senate gap champions, watchlists, and saved D.C. team notes.</p></div>' +
       '<button class="btn primary" id="btnCopyFedBriefing" type="button">Copy Briefing</button>' +
       "</div>" +
       '<div class="ask-prompt-pills">' + promptPillsHtml + "</div>" +
       '<form class="ask-input-row" id="askFedSessionForm">' +
       '<input type="text" id="askFedSessionInput" value="' + escHtml(state.briefingQuery) + '" placeholder="Ask anything across D.C. dockets (e.g., CDBG, FEMA BRIC, H.R. 3227, OSHA, Dream Act, Padilla)..." />' +
-      '<button class="btn gold" type="submit">✨ Ask Session</button>' +
+      '<button class="btn gold" type="submit">Ask Session</button>' +
       (state.briefingQuery ? '<button class="btn" id="btnClearFedAskQuery" type="button">Reset</button>' : "") +
       "</form>" +
       '<div class="briefing-output-card" id="fedBriefingOutputCard">' + brief.html + "</div>" +
@@ -2792,10 +2811,14 @@
     document.getElementById("btnOpenFinderInline").addEventListener("click", function () { openFinderDrawer(state.q); });
     document.getElementById("btnOpenGdocTop").addEventListener("click", openGdocSyncModal);
     document.getElementById("btnJumpFedAgendaHero").addEventListener("click", function () { switchView("fed_agenda"); });
+    const btnJumpAmend = document.getElementById("btnJumpFedAmendHero");
+    if (btnJumpAmend) btnJumpAmend.addEventListener("click", function () { switchView("fed_amendments"); });
+    const btnJumpChamps = document.getElementById("btnJumpFedChampsHero");
+    if (btnJumpChamps) btnJumpChamps.addEventListener("click", function () { switchView("fed_champions"); });
 
     document.getElementById("btnToggleWatchlistOnly").addEventListener("click", function () {
       if (!state.watchlistOnly && watchlistSet.size === 0) {
-        showToast("Tap ☆ Track on any Federal row to build your Watchlist!");
+        showToast("Click Track on any Federal row to build your Watchlist!");
         return;
       }
       state.watchlistOnly = !state.watchlistOnly;
@@ -2924,6 +2947,13 @@
   initClocks();
   populateFedDrafterSelects();
   initEvents();
+  (function centerActivePortalTab() {
+    const sw = document.querySelector(".portal-switcher");
+    const act = sw ? sw.querySelector(".portal-tab.active") : null;
+    if (sw && act && sw.scrollWidth > sw.clientWidth) {
+      sw.scrollLeft = Math.max(0, act.offsetLeft - Math.round((sw.clientWidth - act.offsetWidth) / 2));
+    }
+  })();
   renderFedRadar();
   renderFedAgenda();
   renderFedAmendments();
