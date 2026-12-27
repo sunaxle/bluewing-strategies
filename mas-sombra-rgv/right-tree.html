@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Árbol Correcto, Lugar Correcto · Right Tree, Right Place — Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <style>
+    .tree-spec-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .tree-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .tree-spec-card { grid-template-columns: 1fr; }
+      .tree-thumb { max-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: SVG Yard Spacing Blueprint + Printable Nursery Pass -->
+    <aside class="split-sticky">
+      <div class="paper-panel">
+        <div class="eyebrow">DIAGRAMA DE DISTANCIAS &bull; YARD SPACING BLUEPRINT</div>
+        <h2 class="serif-sec" style="margin-top:3px;">Árbol Correcto, Lugar Correcto / Right Tree, Right Place</h2>
+        <svg viewBox="0 0 460 270" width="100%" style="background:#F4EFE4;border-radius:8px;border:1px solid var(--border);margin:8px 0;">
+          <!-- Utility Pole & Overhead Wire -->
+          <line x1="38" y1="35" x2="38" y2="230" stroke="#57534E" stroke-width="5"/>
+          <line x1="22" y1="45" x2="54" y2="45" stroke="#57534E" stroke-width="4"/>
+          <path d="M 38 45 Q 115 58, 190 45" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="102" y="34" font-size="10.5" font-weight="800" fill="#991B1B" text-anchor="middle">⚡ CABLES / WIRES (22 ft)</text>
+
+          <!-- Zone A Small Tree (Anacahuita/Retama) -->
+          <circle cx="98" cy="158" r="36" fill="#10B981" fill-opacity="0.35" stroke="#047857" stroke-width="2"/>
+          <line x1="98" y1="194" x2="98" y2="230" stroke="#78350F" stroke-width="4"/>
+          <text x="98" y="154" font-size="10" font-weight="800" fill="#064E3B" text-anchor="middle">ZONA A</text>
+          <text x="98" y="168" font-size="9" font-weight="700" fill="#064E3B" text-anchor="middle">12–20 ft max</text>
+          <text x="98" y="246" font-size="9.5" font-weight="700" fill="#12261D" text-anchor="middle">Anacahuita / Retama</text>
+
+          <!-- House Slab -->
+          <rect x="172" y="142" width="105" height="88" fill="#E7E0D2" stroke="#44403C" stroke-width="2"/>
+          <polygon points="164,142 224,98 285,142" fill="#98382B"/>
+          <text x="224" y="190" font-size="11" font-weight="800" fill="#12261D" text-anchor="middle">CASA / HOUSE</text>
+
+          <!-- 15+ ft Distance Arrow -->
+          <line x1="280" y1="206" x2="342" y2="206" stroke="#164A38" stroke-width="2"/>
+          <text x="311" y="199" font-size="9.5" font-weight="800" fill="#164A38" text-anchor="middle">15–25+ ft</text>
+
+          <!-- Zone B/C Shade Canopy (Ebony / Anacua / Cypress) -->
+          <circle cx="378" cy="128" r="54" fill="#164A38" fill-opacity="0.36" stroke="#164A38" stroke-width="2.2"/>
+          <line x1="378" y1="176" x2="378" y2="230" stroke="#78350F" stroke-width="7"/>
+          <text x="378" y="124" font-size="11" font-weight="800" fill="#0D2D21" text-anchor="middle">ZONA B / C</text>
+          <text x="378" y="139" font-size="9.5" font-weight="700" fill="#0D2D21" text-anchor="middle">Sombra Oeste -30°F</text>
+          <text x="378" y="246" font-size="9.5" font-weight="700" fill="#12261D" text-anchor="middle">Ébano / Anacua / Ahuehuete</text>
+
+          <!-- Ground Line -->
+          <line x1="15" y1="230" x2="445" y2="230" stroke="#3D5247" stroke-width="2.5"/>
+        </svg>
+        <div style="font-size:0.81rem;color:var(--ink-soft);">
+          <strong>Tip de Oro / Golden Rule:</strong> Planta árboles medianos/grandes al <strong>oeste o suroeste (West/SW)</strong> de tu casa a <strong>15+ pies de la losa</strong> para bloquear el sol de la tarde en agosto y bajar el aire acondicionado hasta 20%–30% <a href="citations.html#CIT-05">[CIT-05]</a>.
+        </div>
+      </div>
+
+      <div class="paper-panel no-print">
+        <div class="eyebrow">PASE PARA EL VIVERO &bull; PRINTABLE NURSERY PASS</div>
+        <p style="margin:4px 0 10px 0;font-size:0.84rem;color:var(--ink-soft);">
+          Imprime o guarda en PDF esta guía bilingüe antes de ir este sábado a tu vivero nativo local.
+        </p>
+        <button type="button" class="btn primary" onclick="window.print()">🖨️ Imprimir Guía / Print Yard Guide</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: 8 Native Species Right-Tree Matrix -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">CATÁLOGO DE PATIO (FOTOS REALES CC0) &bull; 8 LOCAL RGV NATIVE TREES</div>
+        <h1 class="serif-hero">
+          El árbol nativo exacto para tu espacio—cero raíces problemáticas, pura sombra.<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.5rem;">
+            The exact native tree for your yard spot—zero pipe drama, pure South Texas shade.
+          </span>
+        </h1>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" class="chip active" data-zone="all">Todos / All 8 Species</button>
+        <button type="button" class="chip" data-zone="under_wires">⚡ Bajo Cables / Near Power Lines (12–22 ft)</button>
+        <button type="button" class="chip" data-zone="medium_yard">🏡 Patio Mediano / Medium Yard (25–40 ft)</button>
+        <button type="button" class="chip" data-zone="large_corner">🌳 Esquina Amplia / Big Lot Giants (40–70 ft)</button>
+      </div>
+
+      <div id="treesCatalog" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('right-tree');
+      var D = window.MAS_SOMBRA_DATA;
+
+      function renderTrees(zone) {
+        var items = D.trees.filter(function (t) { return zone === 'all' || t.zone === zone; });
+        document.getElementById('treesCatalog').innerHTML = items.map(function (t) {
+          return (
+            '<article class="paper-panel tree-spec-card">' +
+            '<img class="tree-thumb" src="' + t.photo + '" alt="' + t.name_es + '" />' +
+            '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:8px;">' +
+            '<div>' +
+            '<span class="lang-tag es">' + t.zone_badge_es + ' &middot; ' + t.zone_badge_en + '</span>' +
+            '<h3 style="margin:4px 0 2px 0;font-family:\'Fraunces\',serif;font-size:1.26rem;">' + t.name_es + ' &middot; ' + t.name_en + ' <em style="font-weight:400;font-size:0.95rem;color:var(--ink-muted);">(' + t.latin + ')</em></h3>' +
+            '</div>' +
+            '<a class="btn no-print" href="card-mixer.html?tree=' + t.id + '">🎨 Crear Tarjeta</a>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:0.79rem;font-weight:700;color:var(--forest);">' +
+            '<span>📏 Altura/Height: ' + t.height_ft + '</span>' +
+            '<span>🏠 Distancia losa/Slab: ' + t.slab_dist_ft + '</span>' +
+            '<span>⚡ Bajo cables/Wires: ' + (t.wire_safe ? 'Sí / Safe' : 'No (plantar libre / open sky)') + '</span>' +
+            '</div>' +
+            '<div class="bi-pair" style="font-size:0.86rem;margin-top:8px;">' +
+            '<div class="bi-es">' + t.blurb_es + '<div style="margin-top:4px;font-size:0.78rem;color:var(--ink-muted);"><strong>Riego:</strong> ' + t.water_es + ' &bull; <strong>Fauna:</strong> ' + t.wildlife_es + '</div></div>' +
+            '<div class="bi-en">' + t.blurb_en + '<div style="margin-top:4px;font-size:0.78rem;color:var(--ink-muted);"><strong>Water:</strong> ' + t.water_en + ' &bull; <strong>Wildlife:</strong> ' + t.wildlife_en + '</div></div>' +
+            '</div>' +
+            '<div style="margin-top:8px;font-size:0.72rem;color:var(--ink-muted);">📷 Foto real abierta: ' + t.cc0_source + '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-zone]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-zone]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderTrees(btn.getAttribute('data-zone'));
+        });
+      });
+
+      renderTrees('all');
+    });
+  </script>
+</body>
+</html>

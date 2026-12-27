@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mezclador Social (ES | EN) — Más Sombra RGV · Shade RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <style>
+    body.headless-export {
+      margin: 0; padding: 0; width: 1080px; height: 1350px; overflow: hidden; background: #0E2B20;
+    }
+    body.headless-export .site-header,
+    body.headless-export .site-footer,
+    body.headless-export .split-scroll,
+    body.headless-export .sticky-controls-hide {
+      display: none !important;
+    }
+    body.headless-export .split-layout {
+      display: block; max-width: none; margin: 0;
+    }
+    body.headless-export .split-sticky {
+      position: static; width: 1080px; height: 1350px; padding: 0; border: none; overflow: hidden;
+    }
+    body.headless-export .mix-card-stage {
+      max-width: none; width: 1080px; height: 1350px;
+    }
+    body.headless-export .mix-card {
+      width: 1080px; height: 1350px; border-radius: 0; box-shadow: none;
+    }
+    .picker-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;
+    }
+    .pick-btn {
+      text-align: left; padding: 11px 13px; border-radius: 9px;
+      border: 1.5px solid var(--border); background: var(--paper-card);
+      cursor: pointer; font-family: inherit; transition: all 0.12s ease;
+    }
+    .pick-btn:hover { border-color: var(--forest); }
+    .pick-btn.active {
+      border-color: var(--forest); background: var(--forest-light);
+      box-shadow: 0 0 0 1px var(--forest);
+    }
+    .pick-btn strong { display: block; font-size: 0.86rem; color: var(--ink); }
+    .pick-btn span { display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Live 4:5 Bilingual Card Preview + Caption Copy -->
+    <aside class="split-sticky">
+      <div class="sticky-controls-hide" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div class="eyebrow">VISTA PREVIA 4:5 (1080&times;1350)</div>
+          <strong style="font-size:0.9rem;">Español + English en la misma tarjeta</strong>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="chip active" data-style="ticket">1. Foto + Boleto</button>
+          <button type="button" class="chip" data-style="ribbon">2. Cinta Facebook</button>
+          <button type="button" class="chip" data-style="duotone">3. Duotono</button>
+        </div>
+      </div>
+
+      <div class="mix-card-stage" id="mixerStage"></div>
+
+      <div class="paper-panel sticky-controls-hide">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="eyebrow">TEXTO PARA FACEBOOK / INSTAGRAM (ES + EN)</span>
+          <button type="button" class="btn primary" id="btnCopyCaption" style="padding:5px 11px;font-size:0.76rem;">📋 Copiar Texto / Copy Caption</button>
+        </div>
+        <textarea id="autoCaptionBox" rows="5" style="width:100%;font-family:inherit;font-size:0.79rem;padding:8px;border-radius:6px;border:1px solid var(--border);background:var(--paper);color:var(--ink);" readonly></textarea>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: Modular Combinatorial Controls (Tree x Nursery x Hook) -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">MOTOR COMBINATORIO &bull; MIX &amp; MATCH COMPOSER</div>
+        <h1 class="serif-hero">
+          Combina Árbol Local + Vivero + Mensaje Juguetón<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.5rem;">
+            Mix a Local CC0 Tree + RGV Native Nursery + Backyard Santa Ana Hook
+          </span>
+        </h1>
+      </div>
+
+      <!-- STEP 1: TREE SPECIES -->
+      <div class="paper-panel">
+        <div class="eyebrow">PASO 1 &bull; ELIGE UN ÁRBOL NATIVO REAL DEL VALLE (FOTOS CC0)</div>
+        <h2 class="serif-sec">1. Árbol Nativo / Local Native Tree (8 Especies)</h2>
+        <div class="picker-grid" id="treePickerGrid" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- STEP 2: LOCAL NURSERY -->
+      <div class="paper-panel">
+        <div class="eyebrow">PASO 2 &bull; ¿DÓNDE LO PUEDE COMPRAR LA GENTE ESTE SÁBADO?</div>
+        <h2 class="serif-sec">2. Vivero Nativo Local / Where to Buy in the RGV</h2>
+        <div class="picker-grid" id="nurseryPickerGrid" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- STEP 3: PLAYFUL BILINGUAL HOOK -->
+      <div class="paper-panel">
+        <div class="eyebrow">PASO 3 &bull; MENSAJE SUTIL Y JUGUETÓN (ESPAÑOL + ENGLISH JUNTOS)</div>
+        <h2 class="serif-sec">3. Gancho Narrativo / Playful Behavioral Hook</h2>
+        <div id="hookPickerGrid" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="eyebrow" style="margin-bottom:6px;">EDICIÓN LIBRE OPCIONAL &bull; CUSTOM OVERRIDE</div>
+          <div class="bi-pair">
+            <div>
+              <label style="font-size:0.75rem;font-weight:700;">Titular en Español:</label>
+              <input type="text" id="customEsInput" placeholder="Escribe tu propia frase en Español..." style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border-strong);font-family:inherit;margin-top:3px;" />
+            </div>
+            <div>
+              <label style="font-size:0.75rem;font-weight:700;">English Headline:</label>
+              <input type="text" id="customEnInput" placeholder="Write custom English twin..." style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border-strong);font-family:inherit;margin-top:3px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/card_renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('mixer');
+      var D = window.MAS_SOMBRA_DATA;
+
+      var params = {};
+      window.location.search.replace(/^\?/, '').split('&').forEach(function (p) {
+        var kv = p.split('=');
+        if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+      });
+
+      var selTree = D.trees.find(function (t) { return t.id === params.tree; }) || D.trees[0];
+      var selNursery = params.nursery === 'any'
+        ? null
+        : (D.nurseries.find(function (n) { return n.id === params.nursery; }) || D.nurseries[0]);
+      var selHook = D.hooks.find(function (h) { return h.id === params.hook; }) || D.hooks[0];
+      var selStyle = params.style || 'ticket';
+
+      if (params.headless === '1') {
+        document.body.classList.add('headless-export');
+      }
+
+      function renderAll() {
+        var customEs = (document.getElementById('customEsInput').value || '').trim();
+        var customEn = (document.getElementById('customEnInput').value || '').trim();
+
+        document.getElementById('mixerStage').innerHTML = window.buildMixCardHtml({
+          tree: selTree,
+          nursery: selNursery,
+          hook: selHook,
+          style: selStyle,
+          customEs: customEs,
+          customEn: customEn
+        });
+
+        // Build ready-to-paste bilingual social caption
+        var nurLineEs = selNursery
+          ? ('📍 Cómpralo local: ' + selNursery.name + ' (' + selNursery.address + ' • ' + selNursery.phone + ')')
+          : '📍 Búscalo en viveros nativos del Valle (Harlingen, Weslaco, Mission, Linn y Rio Grande City).';
+        var nurLineEn = selNursery
+          ? ('📍 Buy local: ' + selNursery.name + ' (' + selNursery.city + ' • ' + selNursery.phone + ')')
+          : '📍 Available at local RGV native nurseries across all 4 counties.';
+
+        var cap =
+          '🌳 ' + (customEs || selHook.headline_es) + '\n' +
+          '🌿 ' + selTree.name_es + ' (' + selTree.latin + '): ' + selTree.blurb_es + '\n' +
+          nurLineEs + '\n\n' +
+          '—\n' +
+          '🌳 ' + (customEn || selHook.headline_en) + '\n' +
+          '🌿 ' + selTree.name_en + ': ' + selTree.blurb_en + '\n' +
+          nurLineEn + '\n\n' +
+          '#MasSombraRGV #OtroSantaAna #ArbolesNativos #ValleDelRioGrande #RightTreeRightPlace [' + selHook.cit_id + ']';
+        var box = document.getElementById('autoCaptionBox');
+        if (box) box.value = cap;
+      }
+
+      // Populate Tree Picker
+      function drawPickers() {
+        document.getElementById('treePickerGrid').innerHTML = D.trees.map(function (t) {
+          var act = selTree.id === t.id ? ' active' : '';
+          return (
+            '<button type="button" class="pick-btn' + act + '" data-tid="' + t.id + '">' +
+            '<strong>' + t.name_es + ' / ' + t.name_en.split(' (')[0] + '</strong>' +
+            '<span>' + t.zone_badge_es + ' (' + t.height_ft + ')</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var nButtons = D.nurseries.map(function (n) {
+          var act = (selNursery && selNursery.id === n.id) ? ' active' : '';
+          return (
+            '<button type="button" class="pick-btn' + act + '" data-nid="' + n.id + '">' +
+            '<strong>' + n.name + '</strong>' +
+            '<span>' + n.city + ' &bull; ' + n.phone + '</span>' +
+            '</button>'
+          );
+        });
+        nButtons.push(
+          '<button type="button" class="pick-btn' + (!selNursery ? ' active' : '') + '" data-nid="any">' +
+          '<strong>Todos los Viveros / All RGV Nurseries</strong>' +
+          '<span>Mensaje general para todo el Valle</span>' +
+          '</button>'
+        );
+        document.getElementById('nurseryPickerGrid').innerHTML = nButtons.join('');
+
+        document.getElementById('hookPickerGrid').innerHTML = D.hooks.map(function (h) {
+          var act = selHook.id === h.id ? ' active' : '';
+          return (
+            '<button type="button" class="pick-btn' + act + '" data-hid="' + h.id + '">' +
+            '<strong>ES: ' + h.headline_es + '</strong>' +
+            '<span>EN: ' + h.headline_en + ' &bull; [' + h.cit_id + ']</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-tid]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            selTree = D.trees.find(function (t) { return t.id === b.getAttribute('data-tid'); });
+            drawPickers(); renderAll();
+          });
+        });
+        document.querySelectorAll('[data-nid]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-nid');
+            selNursery = id === 'any' ? null : D.nurseries.find(function (n) { return n.id === id; });
+            drawPickers(); renderAll();
+          });
+        });
+        document.querySelectorAll('[data-hid]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            selHook = D.hooks.find(function (h) { return h.id === b.getAttribute('data-hid'); });
+            drawPickers(); renderAll();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-style]').forEach(function (chip) {
+        chip.classList.toggle('active', chip.getAttribute('data-style') === selStyle);
+        chip.addEventListener('click', function () {
+          selStyle = chip.getAttribute('data-style');
+          document.querySelectorAll('[data-style]').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          renderAll();
+        });
+      });
+
+      document.getElementById('customEsInput').addEventListener('input', renderAll);
+      document.getElementById('customEnInput').addEventListener('input', renderAll);
+
+      document.getElementById('btnCopyCaption').addEventListener('click', function () {
+        var box = document.getElementById('autoCaptionBox');
+        navigator.clipboard.writeText(box.value);
+        var btn = document.getElementById('btnCopyCaption');
+        btn.textContent = '✅ ¡Copiado! / Copied!';
+        setTimeout(function () { btn.textContent = '📋 Copiar Texto / Copy Caption'; }, 1800);
+      });
+
+      drawPickers();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

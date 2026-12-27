@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa GPS: 19 Árboles Nativos del Valle · Live RGV Species Finder — Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #speciesMap {
+      width: 100%;
+      height: 500px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      z-index: 1;
+    }
+    .sp-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .sp-btn {
+      padding: 7px 13px;
+      border: 1px solid #C9C0AE;
+      background: #FFFDF8;
+      color: #12261D;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sp-btn:hover {
+      border-color: #164A38;
+      background: #EEF5F0;
+    }
+    .sp-btn.active {
+      background: #164A38;
+      color: #FAF7F0;
+      border-color: #164A38;
+    }
+    .sp-card {
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      border-left: 5px solid #164A38;
+    }
+    .sp-card.selected {
+      border-left-color: #98382B;
+      background: #FFFDF7;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Interactive 805-Pin GPS Map of the 19 Indigenous RGV Trees -->
+    <aside class="split-sticky">
+      <div>
+        <div class="eyebrow">RADAR BOTÁNICO EN VIVO &bull; 19,268 REGISTROS VERIFICADOS EN EL RGV</div>
+        <h2 class="serif-sec" style="margin-top:2px;" id="mapTitle">Los 19 Árboles Indígenas en el Valle / All 19 Indigenous RGV Trees</h2>
+        <div style="font-size:0.81rem;color:var(--ink-soft);margin-bottom:10px;" id="mapSubtitle">
+          Haz clic en cualquier punto para ver la foto real del árbol, la fecha y abrir la ubicación exacta en Google Maps para visitarlo en persona.
+        </div>
+        <div id="speciesMap"></div>
+      </div>
+
+      <div class="paper-panel" id="activeSpeciesBox">
+        <div class="eyebrow">SEÑA DE CAMPO SIN FLORES &bull; ZERO-BLOOM FIELD TELL</div>
+        <div id="activeSpeciesDetail" style="margin-top:6px;font-size:0.88rem;">
+          Selecciona cualquiera de los <strong>19 árboles nativos</strong> a la derecha para filtrar sus coordenadas GPS exactas en Hidalgo, Cameron, Willacy y Starr.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: All 19 Shirt Species with RGV Counts, Field Tells & Google Maps Links -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">GUÍA DE UBICACIÓN EN EL VALLE &bull; WHERE TO FIND ALL 19 SPECIES IN PERSON</div>
+        <h1 class="serif-hero">
+          ¿Dónde crecen estos 19 árboles nativos en el Valle del Río Grande?<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.45rem;">
+            Exact GPS locations across Hidalgo, Cameron, Willacy &amp; Starr Counties (19,268 Research-Grade records).
+          </span>
+        </h1>
+        <div class="paper-panel" style="margin-top:12px;">
+          <p style="margin:0;font-size:0.91rem;line-height:1.48;">
+            <strong>Cómo vencer la “ceguera de plantas” en 15 minutos / How to beat plant-blindness on your block:</strong> Elige una especie abajo (por ejemplo <em>Tenaza</em>, <em>Coma</em>, <em>Colorín</em>, <em>Guayacán</em> o <em>Ébano Texano</em>), abre el pin más cercano a tu casa en <strong>Google Maps</strong> y toca su hoja y corteza en la vida real.
+          </p>
+        </div>
+
+        <div class="sp-pill-grid" id="speciesPills"></div>
+      </div>
+
+      <div id="speciesCardsList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/site_data.js"></script>
+  <script src="data/rgv_19_trees_gps.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('tree-finder-19');
+      var G = window.RGV_19_TREES_GPS || { species: [] };
+      var species = G.species || [];
+
+      var map = L.map('speciesMap').setView([26.19, -98.08], 9);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap &amp; CARTO'
+      }).addTo(map);
+
+      var layerGroup = L.layerGroup().addTo(map);
+      var PALETTE = [
+        '#164A38', '#98382B', '#1D4ED8', '#B45309', '#0F766E',
+        '#7C2D12', '#4338CA', '#15803D', '#A21CAF', '#9A3412'
+      ];
+
+      function renderPins(activeSlug) {
+        layerGroup.clearLayers();
+        var bounds = [];
+        species.forEach(function (sp, idx) {
+          if (activeSlug !== 'all' && sp.slug !== activeSlug) return;
+          var color = activeSlug === 'all' ? PALETTE[idx % PALETTE.length] : '#98382B';
+          (sp.pins || []).forEach(function (pin) {
+            var marker = L.circleMarker([pin.lat, pin.lng], {
+              radius: activeSlug === 'all' ? 5.5 : 8,
+              color: '#FAF7F0',
+              weight: 1.5,
+              fillColor: color,
+              fillOpacity: 0.9
+            });
+            var gmaps = 'https://www.google.com/maps?q=' + pin.lat + ',' + pin.lng;
+            var inat = 'https://www.inaturalist.org/observations/' + pin.id;
+            var imgHtml = pin.photo
+              ? '<img src="' + pin.photo + '" alt="' + sp.name_en + '" style="width:100%;height:125px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />'
+              : '';
+            marker.bindPopup(
+              '<div style="width:220px;font-family:Inter,sans-serif;">' +
+              imgHtml +
+              '<strong style="font-size:0.95rem;color:#12261D;">' + sp.name_es + '</strong><br/>' +
+              '<em style="font-size:0.78rem;color:#4A5C4E;">' + sp.latin + '</em><br/>' +
+              '<div style="font-size:0.78rem;margin:5px 0;">📍 ' + pin.where + (pin.date ? ' (' + pin.date + ')' : '') + '</div>' +
+              '<div style="display:flex;gap:8px;margin-top:6px;font-size:0.78rem;font-weight:700;">' +
+              '<a href="' + gmaps + '" target="_blank" rel="noopener" style="color:#164A38;">Abrir Google Maps &rarr;</a>' +
+              '<a href="' + inat + '" target="_blank" rel="noopener" style="color:#98382B;">iNat #' + pin.id + '</a>' +
+              '</div></div>'
+            );
+            marker.addTo(layerGroup);
+            bounds.push([pin.lat, pin.lng]);
+          });
+        });
+        if (bounds.length > 1) {
+          map.fitBounds(bounds, { padding: [24, 24], maxZoom: 13 });
+        }
+      }
+
+      function selectSpecies(slug) {
+        document.querySelectorAll('.sp-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-slug') === slug);
+        });
+        document.querySelectorAll('.sp-card').forEach(function (c) {
+          c.classList.toggle('selected', c.getAttribute('data-slug') === slug);
+        });
+
+        if (slug === 'all') {
+          document.getElementById('mapTitle').textContent = 'Los 19 Árboles Indígenas en el Valle (805 pines GPS cargados)';
+          document.getElementById('activeSpeciesDetail').innerHTML =
+            'Mostrando <strong>805 árboles geolocalizados</strong> de un total de <strong>19,268 registros verificados</strong> en los 4 condados del Valle. Haz clic en cualquier especie para aislar dónde verla hoy.';
+        } else {
+          var found = species.find(function (s) { return s.slug === slug; });
+          if (found) {
+            document.getElementById('mapTitle').textContent = found.name_es + ' · ' + found.name_en + ' (' + found.rgv_total_research_grade.toLocaleString() + ' en RGV)';
+            document.getElementById('activeSpeciesDetail').innerHTML =
+              '<strong>' + found.name_es + '</strong> (<em>' + found.latin + '</em>) &middot; Altura: <strong>' + (found.h || '') + '</strong> &middot; Espinas: <strong>' + (found.thorns || '') + '</strong><br/>' +
+              '<span style="color:#164A38;font-weight:700;">Seña sin flores:</span> ' + (found.tell || '') + '<br/>' +
+              '<span style="color:#98382B;font-weight:700;">Dónde verla en el RGV:</span> ' + (found.where_rgv || '');
+          }
+        }
+        renderPins(slug);
+      }
+
+      var pillsEl = document.getElementById('speciesPills');
+      var allBtn = '<button type="button" class="sp-btn active" data-slug="all">Todos (19 Especies · 19,268 RGV)</button>';
+      pillsEl.innerHTML = allBtn + species.map(function (sp) {
+        return '<button type="button" class="sp-btn" data-slug="' + sp.slug + '">' + sp.name_es.split(' (')[0] + ' (' + sp.rgv_total_research_grade + ')</button>';
+      }).join('');
+
+      pillsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.sp-btn');
+        if (btn) selectSpecies(btn.getAttribute('data-slug'));
+      });
+
+      var listEl = document.getElementById('speciesCardsList');
+      listEl.innerHTML = species.map(function (sp) {
+        var samplePins = (sp.pins || []).slice(0, 3).map(function (p) {
+          var gm = 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng;
+          return '<a href="' + gm + '" target="_blank" rel="noopener" style="font-size:0.78rem;color:#164A38;font-weight:700;text-decoration:underline;">📍 ' + p.where.split(',')[0] + ' (' + p.lat.toFixed(3) + ', ' + p.lng.toFixed(3) + ')</a>';
+        }).join(' &nbsp;&middot;&nbsp; ');
+
+        return (
+          '<article class="paper-panel sp-card" data-slug="' + sp.slug + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">' +
+          '<div>' +
+          '<span class="eyebrow">' + (sp.tier || 'RGV Native') + ' &bull; ' + (sp.h || '') + '</span>' +
+          '<h3 style="margin:2px 0 4px 0;font-family:\'Fraunces\',serif;font-size:1.18rem;">' + sp.name_es + ' &middot; <span style="font-weight:500;color:#3E5448;">' + sp.name_en + '</span> <em style="font-size:0.92rem;color:#6E675C;">(' + sp.latin + ')</em></h3>' +
+          '</div>' +
+          '<div style="font-size:0.84rem;font-weight:800;color:#98382B;">' + sp.rgv_total_research_grade.toLocaleString() + ' árboles verificados en RGV</div>' +
+          '</div>' +
+          '<p style="margin:4px 0 6px 0;font-size:0.88rem;"><strong>Seña sin flores / Zero-bloom tell:</strong> ' + (sp.tell || '') + '</p>' +
+          '<p style="margin:0 0 8px 0;font-size:0.85rem;color:var(--ink-soft);"><strong>Zonas clave del Valle:</strong> ' + (sp.where_rgv || '') + '</p>' +
+          '<div style="font-size:0.8rem;"><strong>Pines GPS directos:</strong> ' + samplePins + '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      listEl.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        var card = e.target.closest('.sp-card');
+        if (card) {
+          selectSpecies(card.getAttribute('data-slug'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      renderPins('all');
+    });
+  </script>
+</body>
+</html>

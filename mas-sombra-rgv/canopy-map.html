@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Dónde Falta Sombra? · Canopy-Light Map — Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #rgvMap {
+      width: 100%;
+      height: 460px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      z-index: 1;
+    }
+    .city-card {
+      border-left: 5px solid #C2410C;
+    }
+    .city-card.growing {
+      border-left-color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Live 4-County RGV Canopy-Light + Nurseries + Refuges Map -->
+    <aside class="split-sticky">
+      <div>
+        <div class="eyebrow">MAPA INTERACTIVO 4 CONDADOS &bull; CANOPY-LIGHT EXPLORER</div>
+        <h2 class="serif-sec" style="margin-top:2px;">¿Dónde está escasa la sombra? / Where is the canopy light?</h2>
+        <div style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:10px;">
+          Haz clic en cualquier ciudad (<span style="color:#C2410C;font-weight:800;">● Alerta Canopy-Light &lt;8%</span>), vivero nativo (<span style="color:#15803D;font-weight:800;">▲ Vivero Local</span>) o refugio (<span style="color:#B45309;font-weight:800;">★ Refugio Ancla</span>).
+        </div>
+        <div id="rgvMap"></div>
+      </div>
+
+      <div class="paper-panel" id="selectedCityPanel">
+        <div class="eyebrow">RETO DE TU CIUDAD &bull; NEIGHBORHOOD CHALLENGE</div>
+        <div id="cityChallengeDetail" style="margin-top:6px;font-size:0.88rem;">
+          Selecciona una ciudad en el mapa o en la lista derecha para ver su cobertura actual, su corredor histórico y el vivero nativo más cercano.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: City-by-City Canopy-Light Challenge Cards -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">RETO CALLE POR CALLE &bull; NEIGHBORHOOD CANOPY CHALLENGE</div>
+        <h1 class="serif-hero">
+          ¿Tu cuadra está “canopy-light”? Convierte calles ardientes en corredores frescos.<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.5rem;">
+            Is your street canopy-light? Turn baking subdivisions into living corridors.
+          </span>
+        </h1>
+        <div class="paper-panel" style="margin-top:14px;">
+          <div class="bi-pair">
+            <div class="bi-es">
+              <span class="lang-tag es">LA REGLA DE LOS 20 ÁRBOLES</span>
+              <p style="margin:4px 0 0 0;font-size:0.9rem;">
+                En muchas colonias y fraccionamientos nuevos del Valle, la sombra residencial está por debajo del <strong>6% al 8%</strong>. Basta que <strong>10 casas vecinas planten 2 árboles nativos cada una (20 árboles)</strong> para tejer <strong>1 acre completo de nuevo monte</strong> y bajar la calle hasta 30°F.
+              </p>
+            </div>
+            <div class="bi-en">
+              <span class="lang-tag en">THE 20-TREE BLOCK RULE</span>
+              <p style="margin:4px 0 0 0;font-size:0.9rem;">
+                Across fast-growing Valley subdivisions, residential tree cover sits below <strong>6% to 8%</strong>. All it takes is <strong>10 neighboring homes planting 2 native trees each (20 trees)</strong> to weave <strong>1 full acre of connected canopy</strong> and cool the street up to 30°F.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="chip active" data-filter="all">Todas las Ciudades / All 16 Cities</button>
+        <button type="button" class="chip" data-filter="canopy_light">🔥 Prioridad Canopy-Light (&lt;8%)</button>
+        <button type="button" class="chip" data-filter="growing">🌱 En Crecimiento / Growing (8%–11%)</button>
+      </div>
+
+      <div id="citiesList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('map');
+      var D = window.MAS_SOMBRA_DATA;
+
+      var map = L.map('rgvMap').setView([26.20, -98.02], 9);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap &amp; GIS Community',
+        maxZoom: 18
+      }).addTo(map);
+
+      function findNursery(id) {
+        return D.nurseries.find(function (n) { return n.id === id; }) || D.nurseries[0];
+      }
+
+      function showCityDetail(c) {
+        var nur = findNursery(c.nearest_nursery);
+        var treesFor5PctJump = Math.round(c.homes * 2);
+        var acresAdded = Math.round(treesFor5PctJump / 20);
+        document.getElementById('cityChallengeDetail').innerHTML =
+          '<h3 style="margin:0 0 4px 0;font-family:\'Fraunces\',serif;font-size:1.2rem;">' + c.name + ' (' + c.county + ' County) &mdash; ~' + c.est_canopy_pct + '% sombra actual</h3>' +
+          '<div style="font-size:0.82rem;color:var(--clay);font-weight:700;margin-bottom:6px;">Corredor histórico: ' + c.corridor_es + ' / ' + c.corridor_en + '</div>' +
+          '<p style="margin:0 0 8px 0;font-size:0.85rem;">Si cada uno de sus <strong>' + c.homes.toLocaleString() + ' hogares</strong> suma 2 árboles nativos, ' + c.name + ' agrega <strong>+' + acresAdded.toLocaleString() + ' acres de nuevo monte</strong> (equivalente a <strong>' + (acresAdded / 2088).toFixed(1) + '&times; Santa Ana NWR</strong>).</p>' +
+          '<div style="font-size:0.83rem;margin-bottom:10px;"><strong>🌱 Vivero nativo más cercano / Nearest native nursery:</strong> ' + nur.name + ' (' + nur.city + ' &bull; ' + nur.phone + ')</div>' +
+          '<a class="btn primary" href="card-mixer.html?nursery=' + nur.id + '&hook=canopy_light_challenge">🎨 Crear Tarjeta de Reto para ' + c.name + '</a>';
+      }
+
+      // Add Refuges
+      D.refuges.forEach(function (r) {
+        L.circleMarker([r.lat, r.lng], {
+          radius: 9, color: '#92400E', weight: 2.5, fillColor: '#FACC15', fillOpacity: 0.92
+        }).addTo(map).bindPopup('<strong>★ ' + r.name + ' (' + r.acres.toLocaleString() + ' ac)</strong><br/>' + r.note_es + '<br/><em>' + r.note_en + '</em>');
+      });
+
+      // Add Native Nurseries
+      D.nurseries.forEach(function (n) {
+        L.circleMarker([n.lat, n.lng], {
+          radius: 8, color: '#064E3B', weight: 2, fillColor: '#10B981', fillOpacity: 0.95
+        }).addTo(map).bindPopup('<strong>🌱 ' + n.name + '</strong><br/>' + n.address + '<br/>Tel: ' + n.phone);
+      });
+
+      // Add Cities
+      D.cities.forEach(function (c) {
+        var isLight = c.tier === 'canopy_light';
+        var marker = L.circleMarker([c.lat, c.lng], {
+          radius: isLight ? 11 : 10,
+          color: isLight ? '#9A3412' : '#166534',
+          weight: 2,
+          fillColor: isLight ? '#F97316' : '#22C55E',
+          fillOpacity: 0.80
+        }).addTo(map);
+        marker.bindPopup('<strong>' + c.name + '</strong>: ~' + c.est_canopy_pct + '% dosel residencial / residential canopy');
+        marker.on('click', function () { showCityDetail(c); });
+      });
+
+      function renderCities(filter) {
+        var list = D.cities.filter(function (c) {
+          return filter === 'all' || c.tier === filter;
+        });
+        document.getElementById('citiesList').innerHTML = list.map(function (c) {
+          var nur = findNursery(c.nearest_nursery);
+          var isLight = c.tier === 'canopy_light';
+          var badge = isLight
+            ? '<span class="lang-tag" style="background:#FFEDD5;color:#9A3412;">🔥 CANOPY-LIGHT (~' + c.est_canopy_pct + '% SOMBRA)</span>'
+            : '<span class="lang-tag es">🌱 EN CRECIMIENTO (~' + c.est_canopy_pct + '% SOMBRA)</span>';
+          return (
+            '<article class="paper-panel city-card ' + c.tier + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+            '<div>' + badge + '<h3 style="margin:4px 0 2px 0;font-family:\'Fraunces\',serif;font-size:1.2rem;">' + c.name + ', TX (' + c.county + ')</h3></div>' +
+            '<a class="btn" href="card-mixer.html?nursery=' + nur.id + '&hook=canopy_light_challenge">🎨 Tarjeta para ' + c.name + '</a>' +
+            '</div>' +
+            '<div class="bi-pair" style="margin-top:8px;font-size:0.86rem;">' +
+            '<div class="bi-es"><strong>Corredor original:</strong> ' + c.corridor_es + '<br/><strong>Vivero cercano:</strong> ' + nur.name + ' (' + nur.city + ' &bull; ' + nur.phone + ')</div>' +
+            '<div class="bi-en"><strong>Historic corridor:</strong> ' + c.corridor_en + '<br/><strong>Nearest native nursery:</strong> ' + nur.name + ' (' + nur.city + ')</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderCities(btn.getAttribute('data-filter'));
+        });
+      });
+
+      renderCities('all');
+      showCityDetail(D.cities[6]); // Default highlight Donna / Mid-Valley
+    });
+  </script>
+</body>
+</html>

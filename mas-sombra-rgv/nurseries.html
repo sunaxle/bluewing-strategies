@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viveros Nativos del Valle · Local RGV Nurseries — Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Practical Saturday Buying Guide (1-gal vs 5-gal & Local Provenance) -->
+    <aside class="split-sticky">
+      <div class="paper-panel forest-dark">
+        <div class="eyebrow" style="color:#6EE7B7;">GUÍA DE COMPRA DE SÁBADO &bull; SATURDAY BUYING TIPS</div>
+        <h2 class="serif-sec" style="color:#FFFFFF;margin-top:4px;">
+          3 secretos antes de comprar tu árbol / 3 secrets before buying your tree
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;font-size:0.86rem;line-height:1.42;">
+          <div style="background:rgba(255,255,255,0.07);padding:12px;border-radius:8px;">
+            <strong style="color:#A7F3D0;">1. Maceta de 1 o 5 galones le gana a la de 15 galones / 1-gal &amp; 5-gal beat oversized pots</strong>
+            <div style="margin-top:3px;color:#E2E8F0;">
+              Un árbol nativo joven (1 o 5 galones) cuesta poco, no tiene raíces enrolladas y en 3 veranos alcanza y supera al árbol caro de 15 galones. / Young 1-gal or 5-gal native saplings cost less, avoid root-bound shock, and outgrow pricey 15-gal trees within 3 summers.
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07);padding:12px;border-radius:8px;">
+            <strong style="color:#A7F3D0;">2. Semilla nacida en el Valle / Local RGV seed provenance</strong>
+            <div style="margin-top:3px;color:#E2E8F0;">
+              Los productores locales cultivan semilla adaptada al caliche, salinidad y calor de 105°F del sur de Texas. / Local RGV growers propagate regional genetics adapted to Valley soils, drought, and freezes.
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.07);padding:12px;border-radius:8px;">
+            <strong style="color:#A7F3D0;">3. Llama antes a viveros independientes / Call ahead for micro-nurseries</strong>
+            <div style="margin-top:3px;color:#E2E8F0;">
+               Varios productores legendarios del Valle trabajan por cita o inventario semanal—una llamada rápida de 1 minuto asegura tu viaje. / Independent native growers often keep flexible field hours—a 1-minute call guarantees what's in stock.
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: 7 Verified RGV Native Tree Nurseries Directory -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">DIRECTORIO VERIFICADO (4 CONDADOS) &bull; WHERE TO BUY NATIVE TREES</div>
+        <h1 class="serif-hero">
+          7 Viveros Nativos del Valle del Río Grande—compra cerca de tu casa.<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.5rem;">
+            7 Local Rio Grande Valley Native Plant Nurseries—from Harlingen to Rio Grande City.
+          </span>
+        </h1>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="chip active" data-corr="all">Todo el Valle / All 7 Nurseries</button>
+        <button type="button" class="chip" data-corr="cameron">Harlingen / Cameron</button>
+        <button type="button" class="chip" data-corr="mid_valley">Weslaco / Mid-Valley</button>
+        <button type="button" class="chip" data-corr="west_hidalgo">Mission / McAllen</button>
+        <button type="button" class="chip" data-corr="north_hidalgo">Linn / N. Hidalgo</button>
+        <button type="button" class="chip" data-corr="starr">Rio Grande City / Starr</button>
+      </div>
+
+      <div id="nurseriesList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('nurseries');
+      var D = window.MAS_SOMBRA_DATA;
+
+      function renderNurseries(corr) {
+        var items = D.nurseries.filter(function (n) { return corr === 'all' || n.corridor === corr; });
+        document.getElementById('nurseriesList').innerHTML = items.map(function (n) {
+          var mapsQuery = encodeURIComponent(n.name + ' ' + n.address);
+          var callBadge = n.call_ahead
+            ? '<span class="lang-tag" style="background:#FEF3C7;color:#92400E;">📞 Llama antes / Call ahead</span>'
+            : '<span class="lang-tag es">🌱 Abierto al público / Walk-in friendly</span>';
+          return (
+            '<article class="paper-panel">' +
+            '<div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px;">' +
+            '<div>' +
+            callBadge +
+            '<h3 style="margin:4px 0 2px 0;font-family:\'Fraunces\',serif;font-size:1.25rem;">' + n.name + '</h3>' +
+            '<div style="font-size:0.84rem;font-weight:700;color:var(--forest);">📍 ' + n.address + ' &bull; <a href="tel:' + n.phone.replace(/[^0-9]/g, '') + '">' + n.phone + '</a></div>' +
+            '</div>' +
+            '<div class="btn-row">' +
+            '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + mapsQuery + '">🗺️ Mapa / Directions</a>' +
+            '<a class="btn primary" href="card-mixer.html?nursery=' + n.id + '">🎨 Promocionar en Tarjeta</a>' +
+            '</div>' +
+            '</div>' +
+            '<div class="bi-pair" style="margin-top:10px;font-size:0.87rem;">' +
+            '<div class="bi-es"><span class="lang-tag es">' + n.corridor_label_es + '</span><div>' + n.notes_es + '</div></div>' +
+            '<div class="bi-en"><span class="lang-tag en">' + n.corridor_label_en + '</span><div>' + n.notes_en + '</div></div>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-corr]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-corr]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderNurseries(btn.getAttribute('data-corr'));
+        });
+      });
+
+      renderNurseries('all');
+    });
+  </script>
+</body>
+</html>

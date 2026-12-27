@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Más Sombra RGV · Shade RGV — Tu Patio Es Otro Santa Ana</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Persistent Featured Bilingual Card + Interactive Block Santa Ana Calculator -->
+    <aside class="split-sticky">
+      <div>
+        <div class="eyebrow">TARJETA SEMANAL &bull; WEEKLY MIX-AND-MATCH PREVIEW</div>
+        <div style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:10px;">
+          Español + English juntos: árbol real del Valle (<code>CC0</code>) + vivero local + mensaje juguetón.
+        </div>
+        <div class="mix-card-stage" id="homeFeaturedCard"></div>
+        <div style="text-align:center;margin-top:10px;">
+          <a class="btn primary" href="card-mixer.html">🎨 Abrir Mezclador de Tarjetas / Open Card Mixer</a>
+        </div>
+      </div>
+
+      <div class="paper-panel">
+        <div class="eyebrow">CALCULADORA DE CUADRA &bull; BLOCK CHALLENGE</div>
+        <h3 style="margin:4px 0 8px 0;font-family:'Fraunces',serif;font-size:1.15rem;">
+          ¿Cuántos árboles plantará tu cuadra? / How many trees will your block plant?
+        </h3>
+        <input type="range" id="blockTreesSlider" min="1" max="200" value="20" style="width:100%;accent-color:#164A38;" />
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--ink-muted);margin-bottom:10px;">
+          <span>1 árbol (tu casa)</span>
+          <span id="sliderTreesLabel" style="color:var(--forest);font-size:0.95rem;">20 árboles / trees</span>
+          <span>200 (tu colonia)</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-num" id="calcCanopyAcres">1.00 ac</div>
+            <div class="stat-lbl">Nuevo monte vivo</div>
+            <div class="stat-lbl-en">New connected canopy</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" id="calcShadeSqft">43,560 ft²</div>
+            <div class="stat-lbl">Sombra 30°F más fresca</div>
+            <div class="stat-lbl-en">30°F cooler shade footprint</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:0.79rem;color:var(--ink-soft);" id="calcSantaAnaNote">
+          <strong>20 árboles entre vecinos = 1 acre completo de nuevo bosque</strong> (con 2,088 acres entre todos construimos un Santa Ana entero gratis).
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: Side-by-Side Bilingual Manifesto, Math, 4-Season Storyboard & 5 Platform Modules -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">MOVIMIENTO VECINAL DEL SUR DE TEXAS &bull; SOUTH TEXAS BACKYARD CANOPY HUB</div>
+        <h1 class="serif-hero">
+          Compra un árbol nativo, construye otro Santa Ana gratis en tu propio patio.<br/>
+          <span style="color:var(--forest);font-weight:500;font-style:italic;font-size:1.65rem;">
+            Buy one native tree, build another Santa Ana free in your own backyard.
+          </span>
+        </h1>
+
+        <div class="paper-panel" style="margin-top:16px;">
+          <div class="bi-pair">
+            <div class="bi-es">
+              <span class="lang-tag es">ESPAÑOL</span>
+              <p style="margin:4px 0 0 0;font-size:0.95rem;">
+                Durante años escuchamos que más del 90%–95% del monte original desapareció y que en el bajo delta apenas queda alrededor del <strong>3%</strong>. Pero esos mapas oficiales cuentan nuestras ciudades como <em>concreto muerto para siempre</em>. En realidad, <strong>526,117 hogares del Valle</strong> guardan <strong>73,900 acres de tierra abierta en sus patios</strong>: espacio suficiente para crear <strong>23 nuevos refugios Santa Ana</strong> frente a nuestra ventana—sin esperar los 150 años que tardarían los viveros federales solos.
+              </p>
+            </div>
+            <div class="bi-en">
+              <span class="lang-tag en">ENGLISH</span>
+              <p style="margin:4px 0 0 0;font-size:0.95rem;">
+                For decades we’ve heard that over 90%–95% of our thornscrub vanished and parts of the lower delta are down to <strong>~3%</strong>. Yet agency maps count our neighborhoods as <em>dead concrete forever</em>. In reality, <strong>526,117 Rio Grande Valley homes</strong> sit on <strong>73,900 acres of open yard soil</strong>—enough ground to grow <strong>23 new Santa Ana Refuges</strong> right outside our doors, skipping the 150-year conservation nursery bottleneck.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 EVIDENCE PILLARS -->
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-num">73,900 AC</div>
+          <div class="stat-lbl">Tierra abierta en patios del Valle</div>
+          <div class="stat-lbl-en">Open plantable RGV yard soil <a href="citations.html#CIT-04">[CIT-04]</a></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">23&times;</div>
+          <div class="stat-lbl">Nuevos Santa Anas posibles en casa</div>
+          <div class="stat-lbl-en">Santa Ana Refuges (2,088 ac each) <a href="citations.html#CIT-04">[CIT-04]</a></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">150+ YRS</div>
+          <div class="stat-lbl">Espera si dejamos todo a agencias</div>
+          <div class="stat-lbl-en">Agency nursery bottleneck we skip <a href="citations.html#CIT-03">[CIT-03]</a></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">7 VIVEROS</div>
+          <div class="stat-lbl">Productores nativos reales en el RGV</div>
+          <div class="stat-lbl-en">Local RGV native growers ready now <a href="nurseries.html">&rarr;</a></div>
+        </div>
+      </div>
+
+      <!-- QUICK ARCHITECTURE NAVIGATION CARDS -->
+      <div>
+        <div class="eyebrow">HERRAMIENTAS DEL SITIO &bull; FIVE LIVING MODULES</div>
+        <h2 class="serif-sec">Todo conectado en un solo lugar / One cohesive multi-year toolkit</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:12px;">
+          <a class="paper-panel" href="card-mixer.html" style="text-decoration:none;color:inherit;">
+            <div class="eyebrow">01 &bull; MEZCLADOR SOCIAL</div>
+            <h3 style="margin:4px 0 6px 0;font-size:1.08rem;">Árbol + Vivero + Mensaje (ES | EN)</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-soft);">Combina fotos reales CC0 de árboles del Valle con viveros locales y frases juguetonas en formato 4:5 (1080&times;1350).</p>
+          </a>
+          <a class="paper-panel" href="canopy-map.html" style="text-decoration:none;color:inherit;">
+            <div class="eyebrow">02 &bull; MAPA INTERACTIVO</div>
+            <h3 style="margin:4px 0 6px 0;font-size:1.08rem;">¿Dónde Falta Sombra? / Canopy-Light Map</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-soft);">Explora las 16 ciudades del Valle, los 5 corredores históricos del monte y el vivero nativo más cercano a tu cuadra.</p>
+          </a>
+          <a class="paper-panel" href="right-tree.html" style="text-decoration:none;color:inherit;">
+            <div class="eyebrow">03 &bull; GUÍA DE PATIO</div>
+            <h3 style="margin:4px 0 6px 0;font-size:1.08rem;">Árbol Correcto, Lugar Correcto</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-soft);">Qué plantar bajo cables eléctricos, cerca de banquetas o en esquinas amplias—con pase imprimible para llevar al vivero.</p>
+          </a>
+          <a class="paper-panel" href="nurseries.html" style="text-decoration:none;color:inherit;">
+            <div class="eyebrow">04 &bull; DIRECTORIO LOCAL</div>
+            <h3 style="margin:4px 0 6px 0;font-size:1.08rem;">7 Viveros Nativos del Valle</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-soft);">Desde Harlingen y Weslaco hasta Mission, Linn y Rio Grande City: direcciones, teléfonos y consejos de compra.</p>
+          </a>
+          <a class="paper-panel" href="citations.html" style="text-decoration:none;color:inherit;">
+            <div class="eyebrow">05 &bull; BIBLIOTECA Y ARCHIVO</div>
+            <h3 style="margin:4px 0 6px 0;font-size:1.08rem;">Citas Científicas y Portafolio PDF</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-soft);">Respaldo completo de USFWS (1988), American Forests (2022), Censo y descarga directa de todos los lookbooks PDF.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-SEASON / 52-WEEK STORYBOARD -->
+      <div>
+        <div class="eyebrow">STORYBOARD ANUAL (52 SEMANAS) &bull; YEAR-ROUND SUBTLE NUDGE CALENDAR</div>
+        <h2 class="serif-sec">Presión amable todo el año / Gentle seasonal rhythm across the Valley</h2>
+        <div id="storyboardGrid" style="display:flex;flex-direction:column;gap:14px;margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/card_renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('home');
+      var D = window.MAS_SOMBRA_DATA;
+
+      // Render Featured Weekly Mix Card (Anacahuita + Heep's + Another Santa Ana)
+      var stage = document.getElementById('homeFeaturedCard');
+      if (stage && window.buildMixCardHtml) {
+        stage.innerHTML = window.buildMixCardHtml({
+          tree: D.trees[0],
+          nursery: D.nurseries[0],
+          hook: D.hooks[0],
+          style: 'ticket'
+        });
+      }
+
+      // Interactive Block Slider
+      var slider = document.getElementById('blockTreesSlider');
+      function updateCalc() {
+        var n = parseInt(slider.value, 10) || 20;
+        document.getElementById('sliderTreesLabel').textContent = n + ' árboles / trees';
+        var ac = (n / D.meta.trees_per_canopy_acre);
+        document.getElementById('calcCanopyAcres').textContent = ac.toFixed(2) + ' ac';
+        var sqft = Math.round(ac * 43560);
+        document.getElementById('calcShadeSqft').textContent = sqft.toLocaleString() + ' ft²';
+        document.getElementById('calcSantaAnaNote').innerHTML =
+          '<strong>' + n + ' árboles nativos = ' + ac.toFixed(2) + ' acres de dosel vivo</strong> &bull; ' +
+          'Enfría techos y calles hasta 30°F mientras alimenta aves del corredor de Santa Ana.';
+      }
+      slider.addEventListener('input', updateCalc);
+      updateCalc();
+
+      // Render 4-Season Storyboard
+      var sbEl = document.getElementById('storyboardGrid');
+      sbEl.innerHTML = D.storyboard.map(function (s) {
+        return (
+          '<article class="paper-panel">' +
+          '<div class="eyebrow">' + s.season_es + ' &nbsp;|&nbsp; ' + s.season_en + '</div>' +
+          '<div class="bi-pair" style="margin-top:8px;">' +
+          '<div class="bi-es">' +
+          '<h3 style="margin:0 0 6px 0;font-family:\'Fraunces\',serif;font-size:1.14rem;">' + s.title_es + '</h3>' +
+          '<p style="margin:0 0 6px 0;font-size:0.88rem;">' + s.goal_es + '</p>' +
+          '<div style="font-size:0.8rem;font-weight:700;color:var(--forest);">Formato clave: ' + s.weekly_mix_es + '</div>' +
+          '</div>' +
+          '<div class="bi-en">' +
+          '<h3 style="margin:0 0 6px 0;font-family:\'Fraunces\',serif;font-size:1.14rem;">' + s.title_en + '</h3>' +
+          '<p style="margin:0 0 6px 0;font-size:0.88rem;">' + s.goal_en + '</p>' +
+          '<div style="font-size:0.8rem;font-weight:700;color:var(--forest);">Key mix: ' + s.weekly_mix_en + '</div>' +
+          '</div>' +
+          '</div>' +
+          '</article>'
+        );
+      }).join('');
+    });
+  </script>
+</body>
+</html>

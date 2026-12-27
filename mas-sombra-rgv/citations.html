@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Citas Científicas y Archivo PDF · Citations &amp; Archive — Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY PANE: Portfolio Lookbook PDFs + Evidence Methodology -->
+    <aside class="split-sticky">
+      <div class="paper-panel">
+        <div class="eyebrow">PORTAFOLIO GRÁFICO DESCARGABLE &bull; CAMPAIGN PDF LOOKBOOKS</div>
+        <h2 class="serif-sec" style="margin-top:4px;">Colecciones listas para compartir / Ready-to-share PDF decks</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+          <a class="btn primary" href="assets/pdfs/South_Texas_Native_Trees_Bilingual_12Page_ES_EN.pdf" target="_blank">
+            📄 6 Árboles Nativos del Sur de Texas (12p ES/EN PDF)
+          </a>
+          <a class="btn" href="assets/pdfs/Real_RGV_Birds_4_Designs_Bilingual_ES_EN.pdf" target="_blank">
+            🐦 Aves Reales del Valle CC0 (8p ES/EN PDF)
+          </a>
+          <a class="btn" href="assets/pdfs/Thornscrub_3Pct_Counterbalance_Corridors_and_YardMaxing_EN_ES.pdf" target="_blank">
+            📊 Más Allá del 3% y Cuello de 150 Años (14p EN/ES PDF)
+          </a>
+        </div>
+      </div>
+
+      <div class="paper-panel">
+        <div class="eyebrow">ARQUITECTURA DE EVIDENCIA &bull; CLEAN CARDS, RIGOROUS RECEIPTS</div>
+        <div class="bi-pair" style="margin-top:6px;font-size:0.83rem;">
+          <div class="bi-es">
+            Cada tarjeta social muestra un código corto como <code>[CIT-02]</code> o <code>[CIT-04]</code> para mantener el diseño limpio y amigable mientras cualquiera puede verificar la fuente primaria exacta aquí.
+          </div>
+          <div class="bi-en">
+            Every social graphic carries a lightweight <code>[CIT-02]</code> or <code>[CIT-04]</code> tag—keeping visual posts clean and playful while anchoring every number to primary scientific reports here.
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE PANE: Numbered Citations Registry [CIT-01] .. [CIT-08] -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">BIBLIOTECA DE EVIDENCIA VERIFICADA &bull; NUMBERED CITATION VAULT</div>
+        <h1 class="serif-hero">
+          De dónde sale cada cifra: del 95% de 1988 al Plan 2022 y los 73,900 acres en patios.<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.48rem;">
+            Every primary source behind our numbers: from the 1988 USFWS study to the 2022 GIS audit &amp; backyard math.
+          </span>
+        </h1>
+      </div>
+
+      <div id="citationsList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/site_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('citations');
+      var D = window.MAS_SOMBRA_DATA;
+
+      document.getElementById('citationsList').innerHTML = D.citations.map(function (c) {
+        return (
+          '<article class="paper-panel" id="' + c.id + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+          '<span class="lang-tag es" style="font-size:0.76rem;">[' + c.id + '] &bull; ' + c.year + '</span>' +
+          '<a href="' + c.url + '" target="_blank" rel="noopener" style="font-size:0.79rem;font-weight:700;">🔗 Fuente Primaria / Primary Source &rarr;</a>' +
+          '</div>' +
+          '<h3 style="margin:0 0 6px 0;font-family:\'Fraunces\',serif;font-size:1.15rem;">' + c.short_es + ' <span style="color:var(--ink-muted);font-weight:400;">| ' + c.short_en + '</span></h3>' +
+          '<div style="background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:8px 11px;font-size:0.8rem;color:var(--ink-soft);margin-bottom:10px;">' +
+          c.citation +
+          '</div>' +
+          '<div class="bi-pair" style="font-size:0.86rem;">' +
+          '<div class="bi-es"><span class="lang-tag es">RESUMEN ES</span><div>' + c.takeaway_es + '</div></div>' +
+          '<div class="bi-en"><span class="lang-tag en">SUMMARY EN</span><div>' + c.takeaway_en + '</div></div>' +
+          '</div>' +
+          '</article>'
+        );
+      }).join('');
+    });
+  </script>
+</body>
+</html>

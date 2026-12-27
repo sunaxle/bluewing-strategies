@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archivo de Campo #001–#050 · Field Archive : Más Sombra RGV</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <style>
+    .insp-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .insp-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      padding: 3px 11px 2px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+    .insp-card-frame {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      background: #0D2D21;
+      box-shadow: 0 12px 28px rgba(18, 38, 29, 0.16);
+      position: relative;
+    }
+    .insp-card-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+    .insp-fallback-note {
+      display: none;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(18, 38, 29, 0.90);
+      color: #FAF7F0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      border: 1px solid rgba(250, 247, 240, 0.25);
+    }
+    .specimen-plate {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(18, 38, 29, 0.08);
+    }
+    .specimen-hero-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 3px solid var(--clay);
+    }
+    .specimen-metric-band {
+      background: var(--forest-deep);
+      color: #FAF7F0;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid var(--clay);
+    }
+    .specimen-metric-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.35rem;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      color: #F4EFE6;
+    }
+    .specimen-metric-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid rgba(250, 247, 240, 0.35);
+      flex-shrink: 0;
+    }
+    .specimen-body {
+      padding: 16px 18px;
+    }
+    .fact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .fact-row {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 0.81rem;
+      line-height: 1.38;
+    }
+    .fact-k {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clay);
+      margin-bottom: 2px;
+    }
+    .fact-v {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .archive-controls {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .archive-search {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    .archive-search:focus {
+      border-color: var(--forest);
+      background: #FFFFFF;
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .archive-card {
+      text-align: left;
+      appearance: none;
+      font-family: inherit;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      align-items: start;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      color: var(--ink);
+    }
+    .archive-card:hover {
+      border-color: var(--forest);
+      background: #FCFDFC;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(18, 38, 29, 0.08);
+    }
+    .archive-card.active {
+      border-color: var(--forest);
+      background: var(--forest-light);
+      box-shadow: 0 0 0 2px rgba(22, 74, 56, 0.18);
+    }
+    .ac-thumb-wrap {
+      width: 68px;
+      height: 85px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--forest-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .ac-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ac-stamp-tile {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      text-align: center;
+      color: #FAF7F0;
+      background: linear-gradient(155deg, #164A38 0%, #0D2D21 100%);
+    }
+    .ac-stamp-tile.clay {
+      background: linear-gradient(155deg, #98382B 0%, #632219 100%);
+    }
+    .ac-stamp-tile.resaca {
+      background: linear-gradient(155deg, #154A60 0%, #0C2B38 100%);
+    }
+    .ac-stamp-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.38rem;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+    .ac-stamp-sub {
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E3A36B;
+      margin-top: 3px;
+      line-height: 1.15;
+    }
+    .ac-meta {
+      min-width: 0;
+    }
+    .ac-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .ac-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: var(--clay);
+      line-height: 1;
+    }
+    .ac-cat {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--paper-warm);
+      color: var(--ink-soft);
+    }
+    .archive-card.active .ac-cat {
+      background: #FFFFFF;
+      color: var(--forest);
+    }
+    .ac-title-es {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .ac-title-en {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .ac-excerpt {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="split-layout">
+    <!-- LEFT STICKY INSPECTOR PANE -->
+    <aside class="split-sticky" id="inspectorPane">
+      <div class="insp-topbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="insp-num-pill" id="inspNumBadge">#001</span>
+          <span class="eyebrow" id="inspCatLabel">LÁMINA EDITORIAL V4</span>
+        </div>
+        <button type="button" class="chip" id="copyHashBtn">🔗 Copiar enlace #001</button>
+      </div>
+
+      <div id="inspVisualStage"></div>
+
+      <div class="btn-row" style="justify-content:space-between;">
+        <button type="button" class="btn" id="prevEntryBtn">&larr; Anterior / Prev</button>
+        <button type="button" class="btn" id="nextEntryBtn">Siguiente / Next &rarr;</button>
+      </div>
+
+      <div class="paper-panel" id="inspDetailsPanel"></div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE ARCHIVE CATALOG -->
+    <section class="split-scroll">
+      <div>
+        <div class="eyebrow">ARCHIVO COLECCIONABLE #001–#050 &bull; TIMELESS COLLECTOR'S FIELD ARCHIVE</div>
+        <h1 class="serif-hero">
+          Archivo de Campo #001 a #050<br/>
+          <span style="color:var(--forest);font-style:italic;font-weight:500;font-size:1.48rem;">
+            The RGV Backyard Ecology Field Archive
+          </span>
+        </h1>
+        <div class="bi-pair" style="font-size:0.87rem;margin-top:8px;">
+          <div class="bi-es">
+            Cada lámina, seña botánica sin flor, vivero local, regla contra el calor de 100°F+ y cálculo de Santa Ana tiene su número permanente (<code>#001</code> a <code>#050</code>) y enlace directo compartible.
+          </div>
+          <div class="bi-en">
+            Every editorial print, no-bloom field ID, local nursery, 100°F+ yard physics tip, and Santa Ana benchmark carries a permanent index number (<code>#001</code> to <code>#050</code>) and shareable anchor link.
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-controls">
+        <div class="search-row">
+          <input
+            type="search"
+            id="archiveSearch"
+            class="archive-search"
+            placeholder="Buscar #011, anacahuita, colima, vivero, 30°F, Santa Ana..."
+            aria-label="Buscar en el archivo #001 a #050 / Search field archive"
+          />
+          <button type="button" class="btn" id="clearSearchBtn" style="display:none;">Limpiar</button>
+        </div>
+        <div class="btn-row" id="categoryChips"></div>
+        <div id="archiveCountBar" style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">
+          Mostrando 50 de 50 fichas · Showing 50 of 50 entries
+        </div>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="data/archive_50_data.js"></script>
+  <script src="js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.renderSiteChrome('field-archive');
+
+      var ARCH = window.MAS_SOMBRA_ARCHIVE;
+      var entries = ARCH.entries || [];
+      var categories = ARCH.categories || [];
+
+      var state = {
+        activeCategory: 'all',
+        searchQuery: '',
+        selectedNum: '001'
+      };
+
+      var chipsEl = document.getElementById('categoryChips');
+      var gridEl = document.getElementById('archiveGrid');
+      var countBarEl = document.getElementById('archiveCountBar');
+      var searchInput = document.getElementById('archiveSearch');
+      var clearBtn = document.getElementById('clearSearchBtn');
+      var inspNumBadge = document.getElementById('inspNumBadge');
+      var inspCatLabel = document.getElementById('inspCatLabel');
+      var inspVisualStage = document.getElementById('inspVisualStage');
+      var inspDetailsPanel = document.getElementById('inspDetailsPanel');
+      var copyHashBtn = document.getElementById('copyHashBtn');
+      var prevBtn = document.getElementById('prevEntryBtn');
+      var nextBtn = document.getElementById('nextEntryBtn');
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeHashToNum(hashStr) {
+        if (!hashStr) return null;
+        var m = String(hashStr).match(/(\d{1,3})/);
+        if (!m) return null;
+        var padded = ('000' + m[1]).slice(-3);
+        var found = entries.some(function (e) { return e.num === padded; });
+        return found ? padded : null;
+      }
+
+      function getEntryByNum(num) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].num === num) return entries[i];
+        }
+        return entries[0];
+      }
+
+      function getFilteredEntries() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return entries.filter(function (e) {
+          if (state.activeCategory !== 'all' && e.category !== state.activeCategory) {
+            return false;
+          }
+          if (!q) return true;
+          var haystack = [
+            '#' + e.num,
+            e.num,
+            e.title_es,
+            e.title_en,
+            e.latin,
+            e.category_label_es,
+            e.category_label_en,
+            e.summary_es,
+            e.summary_en,
+            e.badge,
+            e.metric_hero || ''
+          ].concat((e.facts || []).map(function (f) { return f.k + ' ' + f.v; })).join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = categories.map(function (cat) {
+          var cls = 'chip' + (state.activeCategory === cat.id ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-cat="' + esc(cat.id) + '">' + esc(cat.label) + '</button>';
+        }).join('');
+
+        chipsEl.querySelectorAll('button[data-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeCategory = btn.getAttribute('data-cat');
+            renderChips();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderInspector(entry) {
+        inspNumBadge.textContent = '#' + entry.num;
+        inspCatLabel.textContent = entry.category_label_es.toUpperCase() + ' · ' + entry.category_label_en.toUpperCase();
+        copyHashBtn.textContent = '🔗 Copiar enlace #' + entry.num;
+
+        // Visual stage
+        if (entry.type === 'card' && entry.image) {
+          var dlName = 'Mas_Sombra_RGV_' + entry.num + '.jpg';
+          inspVisualStage.innerHTML =
+            '<div class="insp-card-frame">' +
+              '<img id="inspCardImg" src="' + esc(entry.image) + '" alt="' + esc(entry.title_es) + ' / ' + esc(entry.title_en) + '" />' +
+              '<div class="insp-fallback-note" id="inspFallbackNote">' +
+                'Vista previa con foto CC0 de respaldo mientras se copia <code>' + esc(entry.image) + '</code> al sitio.' +
+              '</div>' +
+            '</div>' +
+            '<div class="btn-row" style="justify-content:center;margin-top:12px;">' +
+              '<a class="btn primary" href="' + esc(entry.image) + '" download="' + esc(dlName) + '">&#11015; Descargar Lámina #' + esc(entry.num) + ' (.jpg) / Download Card</a>' +
+              '<a class="btn" href="' + esc(entry.image) + '" target="_blank" rel="noopener">Abrir HD &rarr;</a>' +
+            '</div>';
+
+          var imgEl = document.getElementById('inspCardImg');
+          var noteEl = document.getElementById('inspFallbackNote');
+          if (imgEl && entry.fallback_photo) {
+            imgEl.onerror = function () {
+              if (imgEl.dataset.fallbackApplied) return;
+              imgEl.dataset.fallbackApplied = '1';
+              imgEl.src = entry.fallback_photo;
+              if (noteEl) noteEl.style.display = 'block';
+            };
+          }
+        } else {
+          // Specimen / Nursery / Heat Physics / Valley Math Index Plate
+          var plateHeader = '';
+          if (entry.image) {
+            plateHeader =
+              '<img class="specimen-hero-photo" src="' + esc(entry.image) + '" alt="' + esc(entry.title_es) + '" />';
+          } else {
+            var thumbHtml = entry.fallback_photo
+              ? '<img class="specimen-metric-thumb" src="' + esc(entry.fallback_photo) + '" alt="' + esc(entry.title_es) + '" />'
+              : '';
+            plateHeader =
+              '<div class="specimen-metric-band">' +
+                '<div>' +
+                  '<div style="font-size:0.68rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#E3A36B;">' + esc(entry.badge || ('FICHA #' + entry.num)) + '</div>' +
+                  '<div class="specimen-metric-num">' + esc(entry.metric_hero || ('#' + entry.num)) + '</div>' +
+                '</div>' +
+                thumbHtml +
+              '</div>';
+          }
+
+          inspVisualStage.innerHTML =
+            '<div class="specimen-plate">' +
+              plateHeader +
+              '<div class="specimen-body">' +
+                '<div class="eyebrow">' + esc(entry.latin || '') + '</div>' +
+                '<h2 class="serif-sec" style="margin-top:4px;">' + esc(entry.title_es) + '</h2>' +
+                '<div style="font-size:0.9rem;font-style:italic;color:var(--forest);font-weight:600;margin-bottom:8px;">' + esc(entry.title_en) + '</div>' +
+                (entry.related_page
+                  ? '<a class="btn primary" href="' + esc(entry.related_page) + '" style="margin-top:4px;">' + esc(entry.related_label_es) + ' / ' + esc(entry.related_label_en) + ' &rarr;</a>'
+                  : '') +
+              '</div>' +
+            '</div>';
+        }
+
+        // Details & bilingual summary + structured facts
+        var factsHtml = (entry.facts || []).map(function (f) {
+          return (
+            '<div class="fact-row">' +
+              '<div class="fact-k">' + esc(f.k) + '</div>' +
+              '<div class="fact-v">' + esc(f.v) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        inspDetailsPanel.innerHTML =
+          (entry.type === 'card'
+            ? '<div class="eyebrow" style="margin-bottom:4px;">' + esc(entry.latin || entry.badge) + '</div>' +
+              '<h2 class="serif-sec" style="font-size:1.22rem;">' + esc(entry.title_es) + '</h2>' +
+              '<div style="font-size:0.86rem;font-style:italic;color:var(--forest);font-weight:600;margin-bottom:10px;">' + esc(entry.title_en) + '</div>'
+            : '<div class="eyebrow" style="margin-bottom:8px;">NOTAS DE CAMPO BILINGÜES &bull; BILINGUAL FIELD NOTES</div>') +
+          '<div class="bi-pair" style="font-size:0.83rem;">' +
+            '<div class="bi-es"><span class="lang-tag es">ESPAÑOL</span><div>' + esc(entry.summary_es) + '</div></div>' +
+            '<div class="bi-en"><span class="lang-tag en">ENGLISH</span><div>' + esc(entry.summary_en) + '</div></div>' +
+          '</div>' +
+          '<div class="fact-list">' + factsHtml + '</div>' +
+          (entry.type === 'card' && entry.related_page
+            ? '<div style="margin-top:12px;"><a href="' + esc(entry.related_page) + '" style="font-size:0.81rem;font-weight:700;">🔗 ' + esc(entry.related_label_es) + ' / ' + esc(entry.related_label_en) + ' &rarr;</a></div>'
+            : '');
+      }
+
+      function renderGrid() {
+        var list = getFilteredEntries();
+        countBarEl.textContent = 'Mostrando ' + list.length + ' de ' + entries.length + ' fichas · Showing ' + list.length + ' of ' + entries.length + ' entries';
+
+        if (!list.length) {
+          gridEl.innerHTML =
+            '<div class="paper-panel" style="grid-column:1/-1;text-align:center;">' +
+              '<strong>Sin resultados / No matching entries.</strong> Prueba otro término o haz clic en "Todos (50)".' +
+            '</div>';
+          return;
+        }
+
+        gridEl.innerHTML = list.map(function (e) {
+          var isActive = e.num === state.selectedNum;
+          var thumbMarkup = '';
+          if (e.image) {
+            var fb = e.fallback_photo ? ' onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(e.fallback_photo) + '\';}"' : '';
+            thumbMarkup = '<img src="' + esc(e.image) + '" alt="#' + esc(e.num) + '"' + fb + ' loading="lazy" />';
+          } else {
+            var tileCls = 'ac-stamp-tile';
+            if (e.category === 'nurseries') tileCls += ' clay';
+            else if (e.category === 'heat_physics' || e.category === 'valley_math') tileCls += ' resaca';
+            thumbMarkup =
+              '<div class="' + tileCls + '">' +
+                '<div class="ac-stamp-num">#' + esc(e.num) + '</div>' +
+                '<div class="ac-stamp-sub">' + esc(e.metric_hero || e.badge) + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<button type="button" class="archive-card' + (isActive ? ' active' : '') + '" id="entry-' + esc(e.num) + '" data-num="' + esc(e.num) + '">' +
+              '<div class="ac-thumb-wrap">' + thumbMarkup + '</div>' +
+              '<div class="ac-meta">' +
+                '<div class="ac-head">' +
+                  '<span class="ac-num">#' + esc(e.num) + '</span>' +
+                  '<span class="ac-cat">' + esc(e.category_label_es) + '</span>' +
+                '</div>' +
+                '<div class="ac-title-es">' + esc(e.title_es) + '</div>' +
+                '<div class="ac-title-en">' + esc(e.title_en) + '</div>' +
+                '<div class="ac-excerpt">' + esc(e.summary_es) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        gridEl.querySelectorAll('button[data-num]').forEach(function (cardBtn) {
+          cardBtn.addEventListener('click', function () {
+            var num = cardBtn.getAttribute('data-num');
+            selectEntry(num, { updateHash: true, scrollMobile: true });
+          });
+        });
+      }
+
+      function selectEntry(num, opts) {
+        opts = opts || {};
+        var entry = getEntryByNum(num);
+        state.selectedNum = entry.num;
+        renderInspector(entry);
+
+        // Update active state in grid without full re-render if present
+        gridEl.querySelectorAll('.archive-card').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-num') === entry.num);
+        });
+
+        if (opts.updateHash) {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + entry.num);
+          } else {
+            window.location.hash = '#' + entry.num;
+          }
+        }
+
+        if (opts.scrollIntoView) {
+          var rowEl = document.getElementById('entry-' + entry.num);
+          if (rowEl && rowEl.scrollIntoView) {
+            rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        if (opts.scrollMobile && window.innerWidth <= 1024) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = searchInput.value;
+        clearBtn.style.display = state.searchQuery ? 'inline-flex' : 'none';
+        renderGrid();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.style.display = 'none';
+        renderGrid();
+      });
+
+      prevBtn.addEventListener('click', function () {
+        var idx = parseInt(state.selectedNum, 10) - 1;
+        var prevIdx = (idx - 1 + entries.length) % entries.length;
+        selectEntry(entries[prevIdx].num, { updateHash: true, scrollIntoView: true });
+      });
+
+      nextBtn.addEventListener('click', function () {
+        var idx = parseInt(state.selectedNum, 10) - 1;
+        var nextIdx = (idx + 1) % entries.length;
+        selectEntry(entries[nextIdx].num, { updateHash: true, scrollIntoView: true });
+      });
+
+      copyHashBtn.addEventListener('click', function () {
+        var url = window.location.href.split('#')[0] + '#' + state.selectedNum;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            copyHashBtn.textContent = '✓ ¡Enlace #' + state.selectedNum + ' copiado!';
+            setTimeout(function () {
+              copyHashBtn.textContent = '🔗 Copiar enlace #' + state.selectedNum;
+            }, 1800);
+          });
+        } else {
+          window.prompt('Copia este enlace directo / Copy direct link:', url);
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        var hashNum = normalizeHashToNum(window.location.hash);
+        if (hashNum) {
+          selectEntry(hashNum, { updateHash: false, scrollIntoView: true });
+        }
+      });
+
+      // Initialize from URL hash if present (e.g., field-archive.html#011)
+      var initialNum = normalizeHashToNum(window.location.hash) || '001';
+      renderChips();
+      renderGrid();
+      selectEntry(initialNum, { updateHash: false, scrollIntoView: initialNum !== '001' });
+    });
+  </script>
+</body>
+</html>
