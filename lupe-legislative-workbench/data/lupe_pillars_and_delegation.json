@@ -1,0 +1,697 @@
+{
+  "metadata": {
+    "organization": "La Unión del Pueblo Entero (LUPE)",
+    "headquarters": "San Juan, Texas (Rio Grande Valley)",
+    "websites": [
+      "https://lupenet.org",
+      "https://lupevotos.org"
+    ],
+    "governance_process": "Bottom-up community focus groups and juntas caseras (house meetings) culminating in member-voted resolutions at the biennial Cumbre de Miembros (formerly Cumbre de Colonias)",
+    "verified_as_of": "2026-12-27",
+    "legislative_cycles": [
+      "90th Texas Legislature (2027-2028)",
+      "120th U.S. Congress (2027-2029)"
+    ]
+  },
+  "pillars": [
+    {
+      "id": "luz_para_todos_streetlights_subdivision",
+      "name_en": "Colonia Streetlights & County Subdivision Authority",
+      "name_es": "Alumbrado Público en Colonias y Autoridad de Subdivisión del Condado",
+      "campaign_brand": "Luz Para Todos (Light for All)",
+      "core_demands": [
+        "Expand state and county funding and streamlined petition rules for public street lighting in unincorporated colonias across Hidalgo, Cameron, Starr, and Willacy counties",
+        "Protect and expand county commissioners court authority to install, operate, and maintain streetlights and assess transparent, affordable utility fees or allocate CDBG/state colonia funds",
+        "Strengthen county subdivision platting enforcement and Model Subdivision Rules to prevent unlit, unplatted colonia developments while bringing legacy colonias up to basic safety standards"
+      ],
+      "key_statutes_tx": [
+        "Texas Transportation Code Ch. 280 (§ 280.003: Border county streetlight authority within 150 miles of international border)",
+        "Texas Local Government Code Ch. 232, Subchapter B (Border county subdivision platting & Model Subdivision Rules)",
+        "Texas Local Government Code Ch. 232, Subchapter E (Infrastructure planning provisions in certain urban/border counties)",
+        "Texas Government Code Ch. 2306 (TDHCA Colonia Self-Help Centers & Colonia Initiatives)"
+      ],
+      "key_statutes_dc": [
+        "42 U.S.C. § 5306 / Cranston-Gonzalez National Affordable Housing Act § 916 (HUD CDBG Colonia Set-Aside)",
+        "USDA Rural Development Community Facilities Direct Loan & Grant Program (7 U.S.C. § 1926)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Local Government",
+          "Water, Agriculture & Rural Affairs",
+          "Transportation",
+          "Finance"
+        ],
+        "house": [
+          "Intergovernmental Affairs",
+          "Land & Resource Management",
+          "Transportation",
+          "Appropriations"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Banking, Housing, and Urban Affairs",
+          "Appropriations (Transportation, Housing and Urban Development Subcommittee)",
+          "Agriculture, Nutrition, and Forestry"
+        ],
+        "house": [
+          "Financial Services",
+          "Appropriations (Transportation, Housing and Urban Development Subcommittee)",
+          "Agriculture"
+        ]
+      }
+    },
+    {
+      "id": "colonia_drainage_flood_mitigation",
+      "name_en": "Colonia Drainage, Clean Water & Flood Mitigation",
+      "name_es": "Drenaje en Colonias, Agua Limpia y Mitigación de Inundaciones",
+      "campaign_brand": "Colonias Seguras / Dignidad e Infraestructura",
+      "core_demands": [
+        "Guarantee dedicated state grant and zero-interest funding for stormwater drainage, paved streets, and wastewater hookups in unincorporated colonias",
+        "Reform Flood Infrastructure Fund (FIF) and Economically Distressed Areas Program (EDAP) scoring and local-match waivers so low-income colonias are not priced out by wealthier municipalities",
+        "Require coordinated regional drainage master planning across county drainage districts, irrigation districts, and TxDOT/state highway culverts"
+      ],
+      "key_statutes_tx": [
+        "Texas Water Code Ch. 17, Subchapter K (§ 17.921 et seq.: Economically Distressed Areas Program — EDAP)",
+        "Texas Water Code Ch. 15, Subchapter I/J (Flood Infrastructure Fund — FIF & Texas Infrastructure Resiliency Fund)",
+        "Texas Water Code Ch. 16, Subchapter K (State & Regional Flood Planning)",
+        "Texas Local Government Code Ch. 552 (Municipal & County Utility/Drainage Systems)"
+      ],
+      "key_statutes_dc": [
+        "Water Resources Development Act (WRDA — U.S. Army Corps of Engineers Rio Grande / South Texas flood risk projects)",
+        "Robert T. Stafford Disaster Relief and Emergency Assistance Act (FEMA BRIC & Flood Mitigation Assistance — 42 U.S.C. § 5133)",
+        "HUD CDBG-DR & CDBG-MIT (Disaster Recovery & Mitigation)",
+        "Infrastructure Investment and Jobs Act (Clean Water & Drinking Water State Revolving Funds)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Water, Agriculture & Rural Affairs",
+          "Disaster Preparedness & Flooding (Select)",
+          "Finance"
+        ],
+        "house": [
+          "Natural Resources",
+          "Disaster Preparedness & Flooding (Select)",
+          "Appropriations"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Environment and Public Works",
+          "Homeland Security and Governmental Affairs",
+          "Appropriations (Energy & Water; Homeland Security; THUD)"
+        ],
+        "house": [
+          "Transportation and Infrastructure",
+          "Appropriations (Energy & Water; Homeland Security; THUD)"
+        ]
+      }
+    },
+    {
+      "id": "broadband_digital_inclusion",
+      "name_en": "Rural & Colonia Broadband and Digital Inclusion",
+      "name_es": "Internet de Banda Ancha e Inclusión Digital en Colonias",
+      "campaign_brand": "Conectividad para Nuestras Familias",
+      "core_demands": [
+        "Prioritize unserved and underserved colonias in Texas Broadband Development Office (BDO) and BEAD grant awards with mandatory low-cost affordability tiers",
+        "Eliminate digital deserts preventing colonia students from completing homework and working families from accessing telehealth and government services",
+        "Support community anchor institutions, bilingual digital literacy training, and public Wi-Fi infrastructure in rural South Texas"
+      ],
+      "key_statutes_tx": [
+        "Texas Government Code Ch. 490I (Texas Broadband Development Office & Broadband Infrastructure Fund — BIF)",
+        "Texas Utilities Code Ch. 58 & Ch. 59 (Universal Service Fund & broadband infrastructure deployment)",
+        "Texas Constitution Art. III, § 49-d-16 (Broadband Infrastructure Fund)"
+      ],
+      "key_statutes_dc": [
+        "Infrastructure Investment and Jobs Act (IIJA, Pub. L. 117-58: BEAD Program & Digital Equity Act, 47 U.S.C. § 1702 et seq.)",
+        "Telecommunications Act of 1996 (FCC Universal Service Fund / E-Rate — 47 U.S.C. § 254)",
+        "USDA ReConnect Loan and Grant Program (Consolidated Appropriations Act)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Business & Commerce",
+          "Education K-16",
+          "Finance"
+        ],
+        "house": [
+          "State Affairs",
+          "Trade, Workforce & Economic Development",
+          "Appropriations"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Commerce, Science, and Transportation",
+          "Agriculture, Nutrition, and Forestry",
+          "Appropriations (CJS)"
+        ],
+        "house": [
+          "Energy and Commerce",
+          "Agriculture",
+          "Appropriations (CJS)"
+        ]
+      }
+    },
+    {
+      "id": "immigrant_rights_border_accountability",
+      "name_en": "Immigrant Rights, Driver Permits & Anti-Border-Militarization Accountability",
+      "name_es": "Derechos de los Inmigrantes, Permisos de Conducir y Rendición de Cuentas en la Frontera",
+      "campaign_brand": "No Más SB 4 / Fin a Operation Lone Star / Driver Permits for All",
+      "core_demands": [
+        "Repeal Texas Senate Bill 4 (88th 4th C.S.) and end racial profiling, state-level immigration arrests, and 287(g) local-federal enforcement agreements",
+        "Halt state appropriations for Operation Lone Star (OLS) border militarization and redirect billions in state funds to RGV schools, healthcare, and colonia infrastructure",
+        "Establish state driver permits for all Texas residents regardless of immigration status so working families can drive safely to work, school, and medical appointments",
+        "Pass federal pathways to citizenship (Dream and Promise Act) and rein in ICE/CBP enforcement budgets through strict congressional oversight"
+      ],
+      "key_statutes_tx": [
+        "Texas Penal Code Ch. 51 & Code of Criminal Procedure Ch. 5B (SB 4, 88th 4th C.S. — targeted for repeal)",
+        "Texas Government Code Ch. 752, Subchapter C (SB 4, 85th R.S. — anti-sanctuary / 287(g) mandates targeted for repeal)",
+        "General Appropriations Act — Operation Lone Star border security riders & DPS/TMD funding",
+        "Texas Transportation Code Ch. 521 (Driver's Licenses & Permits eligibility reform)"
+      ],
+      "key_statutes_dc": [
+        "American Dream and Promise Act",
+        "Immigration and Nationality Act § 287(g) (8 U.S.C. § 1357(g) — repeal/limitation)",
+        "DHS Appropriations Act (ICE detention/enforcement funding reductions & CBP oversight conditions)",
+        "Border Tunnel/Wall & Environmental/Civil Rights Waiver Accountability provisions"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Border Security",
+          "Homeland & Border Security (Select)",
+          "State Affairs",
+          "Criminal Justice",
+          "Transportation",
+          "Finance"
+        ],
+        "house": [
+          "Homeland Security, Public Safety & Veterans' Affairs",
+          "State Affairs",
+          "Criminal Jurisprudence",
+          "Transportation",
+          "Appropriations"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Judiciary",
+          "Homeland Security and Governmental Affairs",
+          "Appropriations (Homeland Security Subcommittee)"
+        ],
+        "house": [
+          "Judiciary",
+          "Homeland Security",
+          "Appropriations (Homeland Security Subcommittee)"
+        ]
+      }
+    },
+    {
+      "id": "worker_rights_heat_protections",
+      "name_en": "Worker Dignity, Wage Theft Prevention & Outdoor Heat-Illness Protections",
+      "name_es": "Dignidad Laboral, Contra el Robo de Salarios y Protección Contra el Calor Extremo",
+      "campaign_brand": "Sí Se Puede / Justicia Laboral y Protección Contra el Calor",
+      "core_demands": [
+        "Mandate statewide heat-safety standards for outdoor agricultural, construction, and service workers—requiring shaded rest breaks, cool drinking water, and heat-illness training",
+        "Repeal HB 2127 (88th R.S.) preemption provisions that stripped Texas cities and counties of authority to enforce local rest-break and worker protection ordinances",
+        "Strengthen Texas Payday Law enforcement and penalties against wage theft, protect workers from pesticide exposure, and defend farmworker safety and overtime rights"
+      ],
+      "key_statutes_tx": [
+        "HB 2127 (88th R.S. — Texas Regulatory Consistency Act preemption provisions targeted for repeal/carveout)",
+        "Texas Labor Code Ch. 61 (Texas Payday Law — wage theft recovery & TWC enforcement)",
+        "Texas Labor Code Ch. 62 (Minimum Wage) & Ch. 408 (Workers' Compensation)",
+        "Texas Agriculture Code Ch. 125 (Agricultural Hazard Communication Act — pesticide right-to-know)"
+      ],
+      "key_statutes_dc": [
+        "Occupational Safety and Health Act of 1970 (29 U.S.C. § 654 — OSHA Heat Injury and Illness Prevention Standard)",
+        "Asunción Valdivia Heat Illness, Injury, and Fatality Prevention Act",
+        "Fair Labor Standards Act (29 U.S.C. § 201 et seq. — agricultural worker wage/overtime parity)",
+        "Migrant and Seasonal Agricultural Worker Protection Act (AWPA, 29 U.S.C. § 1801 et seq.)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Business & Commerce",
+          "Natural Resources & Economic Development",
+          "Local Government"
+        ],
+        "house": [
+          "Trade, Workforce & Economic Development (Subcommittee on Workforce)",
+          "Agriculture & Livestock",
+          "State Affairs"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Health, Education, Labor, and Pensions (HELP)",
+          "Agriculture, Nutrition, and Forestry"
+        ],
+        "house": [
+          "Education and Workforce",
+          "Agriculture"
+        ]
+      }
+    },
+    {
+      "id": "healthcare_medicaid_community_health",
+      "name_en": "Healthcare, Medicaid Access & Promotora/Community Health",
+      "name_es": "Acceso a la Salud, Medicaid y Salud Comunitaria (Promotoras)",
+      "campaign_brand": "Salud Para Todos / Embajadores de Medicaid",
+      "core_demands": [
+        "Close the Texas coverage gap by expanding Medicaid under the ACA and protecting continuous Medicaid/CHIP enrollment for children and postpartum mothers",
+        "Streamline Texas Medicaid redetermination and bilingual application systems to prevent eligible RGV families and children with disabilities from losing coverage",
+        "Fund Community Health Workers (promotoras/promotores) and Federally Qualified Health Centers (FQHCs) serving low-income colonias regardless of immigration status"
+      ],
+      "key_statutes_tx": [
+        "Texas Human Resources Code Ch. 32 (Medicaid eligibility, continuous coverage & ACA expansion authority)",
+        "Texas Health & Safety Code Ch. 48 (Promotores / Community Health Workers training & certification)",
+        "Texas Health & Safety Code Ch. 61 (Indigent Health Care and Treatment Act)",
+        "Texas Health & Safety Code Ch. 62 (Child Health Plan — CHIP)"
+      ],
+      "key_statutes_dc": [
+        "Social Security Act Title XIX (Medicaid — 42 U.S.C. § 1396 et seq.) & Title XXI (CHIP)",
+        "Patient Protection and Affordable Care Act (42 U.S.C. § 18001 et seq. — Medicaid expansion incentives & enhanced Marketplace PTCs)",
+        "Public Health Service Act § 330 (42 U.S.C. § 254b — Community Health Centers / FQHCs)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "Health & Human Services",
+          "Finance"
+        ],
+        "house": [
+          "Public Health",
+          "Human Services",
+          "Appropriations (Article II)"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Finance",
+          "Health, Education, Labor, and Pensions (HELP)",
+          "Appropriations (Labor-HHS-Education)"
+        ],
+        "house": [
+          "Energy and Commerce",
+          "Ways and Means",
+          "Appropriations (Labor-HHS-Education)"
+        ]
+      }
+    },
+    {
+      "id": "housing_contract_for_deed_voting_language_access",
+      "name_en": "Contract-for-Deed Housing Protections & Voting / Language Access",
+      "name_es": "Protección de Vivienda (Contratos de Escritura) y Acceso al Voto y al Idioma",
+      "campaign_brand": "LUPE Vota / Defensa del Voto y Vivienda Digna",
+      "core_demands": [
+        "Strengthen enforcement and buyer remedies under Texas Property Code Chapter 5, Subchapter D to protect colonia homeowners from predatory contracts for deed and illegal forfeitures",
+        "Repeal voter-suppression provisions of SB 1 (87th 2nd C.S.) that criminalize or restrict bilingual voter assistance for elderly, disabled, and limited-English-proficiency voters",
+        "Expand bilingual ballot access, online voter registration, and community election protection across South Texas counties, and pass federal voting rights protections"
+      ],
+      "key_statutes_tx": [
+        "Texas Property Code Ch. 5, Subchapter D (§ 5.061 et seq.: Executory Contracts for Conveyance / Contract-for-Deed protections)",
+        "Texas Business & Commerce Code Ch. 17 (Deceptive Trade Practices Act remedies for colonia utility/title fraud)",
+        "Texas Election Code Ch. 272 (Bilingual Election Materials), Ch. 64 (Voter Assistance), & Ch. 13 (Voter Registration)",
+        "SB 1 (87th 2nd C.S. — Election Integrity Protection Act restrictions targeted for repeal/reform)"
+      ],
+      "key_statutes_dc": [
+        "Voting Rights Act of 1965 (52 U.S.C. § 10503 § 203 Language Minority Assistance; § 208 Voter Assistance)",
+        "John R. Lewis Voting Rights Advancement Act",
+        "Freedom to Vote Act",
+        "Real Estate Settlement Procedures Act (RESPA) & Truth in Lending Act (TILA — CFPB land-contract protections)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "State Affairs",
+          "Local Government",
+          "Jurisprudence"
+        ],
+        "house": [
+          "Elections",
+          "Judiciary & Civil Jurisprudence",
+          "Intergovernmental Affairs"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Judiciary",
+          "Rules and Administration",
+          "Banking, Housing, and Urban Affairs"
+        ],
+        "house": [
+          "Judiciary",
+          "House Administration",
+          "Financial Services"
+        ]
+      }
+    }
+  ],
+  "delegation": {
+    "texas_senate": [
+      {
+        "chamber": "Texas Senate",
+        "district": "SD-20",
+        "name": "Juan \"Chuy\" Hinojosa",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)",
+          "Brooks",
+          "Jim Wells",
+          "Nueces (part)"
+        ],
+        "key_committees": [
+          "Finance (Vice Chair)",
+          "Homeland & Border Security, Select (Vice Chair)",
+          "Border Security",
+          "Criminal Justice",
+          "Jurisprudence",
+          "Transportation"
+        ],
+        "role_note": "Senior RGV Democratic senator (re-elected 2024; term through 2028; not on 2026 ballot). Vice Chair of Senate Finance and key state budget negotiator for South Texas infrastructure and colonias."
+      },
+      {
+        "chamber": "Texas Senate",
+        "district": "SD-27",
+        "name": "Adam Hinojosa",
+        "party": "R",
+        "counties": [
+          "Cameron",
+          "Willacy",
+          "Kenedy",
+          "Kleberg",
+          "Hidalgo (part)",
+          "Bee",
+          "San Patricio",
+          "Nueces (part)"
+        ],
+        "key_committees": [
+          "Nominations (Chair)",
+          "Water, Agriculture & Rural Affairs",
+          "Disaster Preparedness & Flooding, Select",
+          "Business & Commerce",
+          "State Affairs",
+          "Border Security",
+          "Education K-16"
+        ],
+        "role_note": "Elected 2024 (term through 2028; not on 2026 ballot). Appointed Chair of Senate Nominations in 2026; sits on Water/Rural Affairs and Select Disaster Preparedness & Flooding committees."
+      }
+    ],
+    "texas_house": [
+      {
+        "chamber": "Texas House",
+        "district": "HD-31",
+        "name": "Ryan Guillen",
+        "party": "R",
+        "counties": [
+          "Starr",
+          "Hidalgo (part)",
+          "Zapata",
+          "Jim Hogg",
+          "Brooks (part / adjacent South Texas under H2316)"
+        ],
+        "key_committees": [
+          "Agriculture & Livestock (Chair)"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (62.0%). Represents Starr County and western Hidalgo colonias; chaired House Agriculture & Livestock in 89R."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-35",
+        "name": "Oscar Longoria",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)",
+          "Cameron (part)"
+        ],
+        "key_committees": [
+          "Trade, Workforce & Economic Development (Subcommittee on Workforce, Chair)",
+          "Licensing & Administrative Procedures (Subcommittee on International Relations, Vice Chair)"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (uncontested). Represents Mid-Valley/western Cameron and Hidalgo communities (including La Feria, La Joya, Peñitas, and parts of San Benito/Pharr)."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-36",
+        "name": "Sergio Muñoz Jr.",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)"
+        ],
+        "key_committees": [
+          "Agriculture & Livestock",
+          "Ways & Means"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (uncontested). Represents Mission and southwestern Hidalgo County communities."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-37",
+        "name": "Oziel \"Ozzie\" Ochoa Jr.",
+        "party": "D",
+        "counties": [
+          "Willacy",
+          "Cameron (part)"
+        ],
+        "key_committees": [
+          "Incoming 90th Legislature freshman (2027 committee assignments pending Speaker organization)"
+        ],
+        "role_note": "Elected Nov 3, 2026 (58.0%), flipping HD-37 from Republican incumbent Janie Lopez. Harlingen educator representing all of Willacy County plus Harlingen, San Benito, South Padre Island, and parts of Brownsville."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-38",
+        "name": "Erin Elizabeth Gámez",
+        "party": "D",
+        "counties": [
+          "Cameron (part)"
+        ],
+        "key_committees": [
+          "General Investigating (Vice Chair)",
+          "Natural Resources",
+          "Transportation"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (75.1%). Represents Brownsville and southern Cameron County; key member on House Natural Resources and Transportation."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-39",
+        "name": "Armando \"Mando\" Martinez",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)"
+        ],
+        "key_committees": [
+          "Appropriations (Subcommittee on Article III, Vice Chair)",
+          "Natural Resources (Vice Chair)",
+          "House Administration",
+          "Disaster Preparedness & Flooding, Select (Vice Chair)"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (100% unopposed). Represents Mid-Valley Hidalgo County including San Juan (LUPE HQ), Alamo, Donna, Weslaco, and Mercedes; Vice Chair of Natural Resources and Select Flooding."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-40",
+        "name": "Terry Canales",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)"
+        ],
+        "key_committees": [
+          "Transportation (Subcommittee on Transportation Funding, Chair)",
+          "Calendars",
+          "Homeland Security, Public Safety & Veterans' Affairs"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (74.6%). Represents Pharr, San Juan/Edinburg area; influential Calendars member and Chair of Subcommittee on Transportation Funding."
+      },
+      {
+        "chamber": "Texas House",
+        "district": "HD-41",
+        "name": "Julio Salinas",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)"
+        ],
+        "key_committees": [
+          "Incoming 90th Legislature freshman (2027 committee assignments pending Speaker organization)"
+        ],
+        "role_note": "Elected Nov 3, 2026 (68.0%), succeeding retiring Rep. Bobby Guerra in open McAllen/Edinburg-anchored seat."
+      }
+    ],
+    "us_congress": [
+      {
+        "chamber": "U.S. House",
+        "district": "TX-15",
+        "name": "Bobby Pulido",
+        "party": "D",
+        "counties": [
+          "Hidalgo (part)",
+          "Brooks",
+          "Jim Wells",
+          "Live Oak",
+          "Karnes",
+          "Wilson",
+          "Guadalupe / Gonzales corridor (2025 HB 4 map)"
+        ],
+        "key_committees": [
+          "Incoming 120th Congress freshman (Jan 2027 committee assignments pending House organization)"
+        ],
+        "role_note": "Elected Nov 3, 2026 (62.3%), defeating Republican incumbent Monica De La Cruz to flip TX-15 back to Democrats despite the 2025 mid-decade redistricting map."
+      },
+      {
+        "chamber": "U.S. House",
+        "district": "TX-28",
+        "name": "Henry Cuellar",
+        "party": "D",
+        "counties": [
+          "Starr",
+          "Hidalgo (part)",
+          "Webb",
+          "Zapata",
+          "Jim Hogg",
+          "Duval",
+          "McMullen",
+          "Atascosa",
+          "Frio",
+          "Bexar (part)",
+          "Guadalupe (part)"
+        ],
+        "key_committees": [
+          "Appropriations (Ranking Member, Subcommittee on Homeland Security; Defense; Military Construction & VA — 119th Congress baseline)"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (65.8%). Covers Starr County and western Hidalgo under the 2025 HB 4 map; top Democrat on House Homeland Security Appropriations."
+      },
+      {
+        "chamber": "U.S. House",
+        "district": "TX-34",
+        "name": "Vicente Gonzalez",
+        "party": "D",
+        "counties": [
+          "Cameron",
+          "Willacy",
+          "Kenedy",
+          "Kleberg",
+          "Hidalgo (part, coastal/eastern corridor under 2025 HB 4 map)"
+        ],
+        "key_committees": [
+          "Financial Services (Capital Markets; National Security, Illicit Finance & International Financial Institutions — 119th Congress baseline)"
+        ],
+        "role_note": "Re-elected Nov 3, 2026 (55.7%). Anchors the Lower Rio Grande Valley (Cameron and Willacy counties) in Congress; Financial Services member relevant to HUD/CDBG housing and banking."
+      },
+      {
+        "chamber": "U.S. Senate",
+        "district": "TX (Class 1)",
+        "name": "Ted Cruz",
+        "party": "R",
+        "counties": [
+          "Statewide (all 254 Texas counties)"
+        ],
+        "key_committees": [
+          "Commerce, Science, and Transportation (Chair in 119th Congress; senior Republican in 120th)",
+          "Judiciary",
+          "Foreign Relations"
+        ],
+        "role_note": "Re-elected in 2024 (term through Jan 3, 2031). Key jurisdiction over federal broadband (BEAD/NTIA), transportation, and immigration/judiciary legislation."
+      },
+      {
+        "chamber": "U.S. Senate",
+        "district": "TX (Class 2)",
+        "name": "James Talarico",
+        "party": "D",
+        "counties": [
+          "Statewide (all 254 Texas counties)"
+        ],
+        "key_committees": [
+          "Incoming 120th Congress freshman (Jan 2027 Senate committee assignments pending organizing resolution)"
+        ],
+        "role_note": "Elected Nov 3, 2026 (55.1%), defeating Republican nominee Ken Paxton (who defeated John Cornyn in the May 26 GOP runoff). First Texas Democratic U.S. Senator since 1988; takes office Jan 3, 2027."
+      }
+    ]
+  },
+  "calendar_90r": {
+    "session_name": "90th Texas Legislature (Regular Session)",
+    "convening_date": "2027-01-12",
+    "sine_die": "2027-05-31",
+    "duration_days": 140,
+    "milestones": [
+      {
+        "date": "2026-11-09",
+        "milestone": "Bill Pre-Filing Opens",
+        "detail": "First day legislators and legislators-elect may pre-file bills for the 90th Regular Session."
+      },
+      {
+        "date": "2027-01-12",
+        "milestone": "Opening Day (Convening at Noon)",
+        "detail": "90th Texas Legislature convenes (2nd Tuesday in January); House elects Speaker and both chambers adopt rules."
+      },
+      {
+        "date": "2027-03-12",
+        "milestone": "60-Day Bill Filing Deadline",
+        "detail": "Constitutional 60th calendar day; last day for unrestricted filing of general bills and joint resolutions (requires 4/5 vote to introduce general bills thereafter, excluding local bills and governor emergency items)."
+      },
+      {
+        "date": "2027-05-10",
+        "milestone": "House Committee Report Distribution Window (119th Day)",
+        "detail": "Last day House committees may report House bills/joint resolutions in time to meet House printing and 2nd-reading calendar rules before the May 13/14 deadlines."
+      },
+      {
+        "date": "2027-05-13",
+        "milestone": "House Last Day to Consider House Bills on 2nd Reading",
+        "detail": "Projected 122nd day deadline under House rules for 2nd reading consideration of House bills on the Daily/Supplemental House Calendar."
+      },
+      {
+        "date": "2027-05-14",
+        "milestone": "House Last Day to Consider House Bills on 3rd Reading",
+        "detail": "House-origin bills failing to pass 3rd reading by this date are generally dead for the regular session."
+      },
+      {
+        "date": "2027-05-25",
+        "milestone": "House Last Day to Consider Senate Bills on 2nd Reading",
+        "detail": "Projected deadline for House 2nd-reading consideration of Senate-origin bills (Local & Consent and Regular Calendars)."
+      },
+      {
+        "date": "2027-05-26",
+        "milestone": "House Last Day to Consider Senate Bills on 3rd Reading / Senate Final Passage Window",
+        "detail": "Final House deadline to pass Senate bills on 3rd reading; 135th day final regular passage cutoff."
+      },
+      {
+        "date": "2027-05-30",
+        "milestone": "Last Day for Conference Committee Reports & Concurrences",
+        "detail": "139th day deadline for either chamber to adopt conference committee reports or concur in amendments."
+      },
+      {
+        "date": "2027-05-31",
+        "milestone": "Sine Die (Final Adjournment)",
+        "detail": "140th day constitutional adjournment of the 90th Texas Legislature; starts Governor's 20-day post-session signing/veto period."
+      },
+      {
+        "date": "2027-06-20",
+        "milestone": "Governor's Veto / Signing Deadline",
+        "detail": "20th day after final adjournment; last day for Governor to sign or veto bills passed in the final 10 days of session."
+      }
+    ],
+    "congress_120th": {
+      "session_name": "120th U.S. Congress (1st Session)",
+      "convening_date": "2027-01-03",
+      "fy2028_cpf_cds_window": "Early 2027 (typically February–April 2027) for House Community Project Funding (CPF) and Senate Congressionally Directed Spending (CDS) submissions, running alongside immediate Jan–Mar 2027 carryover negotiations on unfinished FY2027 appropriations.",
+      "milestones": [
+        {
+          "date": "2027-01-03",
+          "milestone": "120th Congress Convenes",
+          "detail": "Constitutional noon convening of the 120th U.S. Congress; swearing-in of newly elected House members (incl. Bobby Pulido) and Senators (incl. James Talarico)."
+        },
+        {
+          "date": "2027-01-15 to 2027-03-31",
+          "milestone": "FY2027 Appropriations Wrap-Up & Committee Organization",
+          "detail": "Completion of pending FY2027 federal appropriations bills and adoption of 120th Congress House and Senate committee rosters."
+        },
+        {
+          "date": "2027-02-01 to 2027-04-30",
+          "milestone": "FY2028 CPF / CDS Submission Window",
+          "detail": "Member offices (TX-15, TX-28, TX-34, and U.S. Senate TX) open intake portals for local governments and eligible nonprofits to submit FY2028 Community Project Funding / Congressionally Directed Spending requests (drainage, water/wastewater, colonia streetlights, health clinics) ahead of House and Senate Appropriations subcommittee deadlines."
+        },
+        {
+          "date": "2027-09-30",
+          "milestone": "Federal Fiscal Year 2027 Ends / FY2028 Begins Oct 1, 2027",
+          "detail": "Statutory deadline for FY2028 federal appropriations enactment."
+        }
+      ]
+    }
+  }
+}

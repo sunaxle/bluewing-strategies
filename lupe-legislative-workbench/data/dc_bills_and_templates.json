@@ -1,0 +1,633 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "generated_date": "2026-12-27",
+    "congress_cycles": [
+      "119th Congress (2025-2026)",
+      "120th Congress (convening January 3, 2027)"
+    ],
+    "organization": "La Unión del Pueblo Entero (LUPE)",
+    "service_region": "Rio Grande Valley, South Texas (Hidalgo, Cameron, Starr, and Willacy Counties)",
+    "scope": "U.S. Congress Federal Legislation, Appropriations Programs & Riders, Executive Rulemakings, and HOLC / Appropriations / APA Drafting Templates",
+    "verification_note": "All bill numbers, Public Laws, U.S. Code citations, Federal Register RINs/dockets, sponsors, and late-2026 statuses are verified against 119th Congress records and federal agency actions. Note on 120th Congress transition: un-enacted 119th Congress bills expire sine die at the end of the 119th Congress and must be reintroduced with new H.R./S. numbers when the 120th Congress convenes on January 3, 2027."
+  },
+  "policy_domains": [
+    {
+      "id": "colonia-infrastructure",
+      "name": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "item_ids": ["FED-01", "FED-02", "FED-03", "FED-04", "FED-05"]
+    },
+    {
+      "id": "worker-heat-safety",
+      "name": "Worker Heat Protections & OSHA Rulemaking",
+      "item_ids": ["FED-06", "FED-07"]
+    },
+    {
+      "id": "immigrant-rights-border-oversight",
+      "name": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
+      "item_ids": ["FED-08", "FED-09", "FED-10", "FED-11"]
+    },
+    {
+      "id": "healthcare-nutrition-broadband-voting",
+      "name": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
+      "item_ids": ["FED-12", "FED-13", "FED-14", "FED-15"]
+    }
+  ],
+  "federal_legislation_and_rulemakings": [
+    {
+      "id": "FED-01",
+      "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 4498",
+      "companion_bill": null,
+      "congress": "119th Congress (2025-2026) / 120th Congress Reintroduction Priority",
+      "title": "Ensuring Continued Access to Funding for Colonias Act",
+      "sponsors": [
+        "Rep. Tony Gonzales [R-TX-23] (Sponsor)",
+        "Rep. Henry Cuellar [D-TX-28] (Original Bipartisan Cosponsor)",
+        "Rep. Monica De La Cruz [R-TX-15] (Original Bipartisan Cosponsor)",
+        "Rep. Veronica Escobar [D-TX-16] (Original Bipartisan Cosponsor)",
+        "Rep. Vicente Gonzalez [D-TX-34] (Original Bipartisan Cosponsor)"
+      ],
+      "introduced_or_effective_date": "2025-07-17",
+      "committee_or_agency": "House Committee on Financial Services",
+      "statutory_citations": [
+        "Section 916(e)(4) of the Cranston-Gonzalez National Affordable Housing Act (Public Law 101-625; 42 U.S.C. 5306 note)"
+      ],
+      "status_as_of_dec_2026": "Referred to House Financial Services Committee; eligible for reintroduction/advancement in 120th Congress.",
+      "120th_congress_outlook": "Strong bipartisan South/West Texas border delegation support; prime vehicle to pair with CDBG Colonia Set-Aside modernization (Template DC-1).",
+      "lupe_position": "Support",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Amends Section 916(e)(4) of the Cranston-Gonzalez National Affordable Housing Act (42 U.S.C. 5306 note) by striking '1,000,000' and inserting '2,000,000' for the metropolitan statistical area (MSA) population ceiling governing Community Development Block Grant (CDBG) Colonia Set-Aside eligibility.",
+      "rgv_colonia_impact": "Protects fast-growing Rio Grande Valley and Texas border MSAs (such as McAllen-Edinburg-Mission and neighboring border metros) from aging out of the mandatory 10% State CDBG Colonia Set-Aside as regional populations approach or surpass 1 million residents.",
+      "key_provisions": [
+        "Raises the statutory MSA population eligibility cap from 1,000,000 to 2,000,000 in Section 916(e)(4) of the Cranston-Gonzalez National Affordable Housing Act.",
+        "Preserves continuous access to the up-to-10% State CDBG Colonia Set-Aside for unincorporated border settlements located inside expanding border MSAs."
+      ],
+      "action_levers": [
+        "Urge RGV delegation (Reps. De La Cruz, Gonzalez, Cuellar) and Texas Senators to reintroduce immediately in January 2027 (120th Congress).",
+        "Attach Template DC-1 language expanding Section 916(b) eligible activities to explicitly cover streetlighting, stormwater drainage, and broadband conduit."
+      ]
+    },
+    {
+      "id": "FED-02",
+      "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "type": "Appropriations Program & Statutory Set-Aside",
+      "bill_number_or_citation": "42 U.S.C. 5306 note (Sec. 916) / FY2026 THUD Appropriations",
+      "companion_bill": "HUD Community Development Fund - Economic Development Initiatives (EDI) CPF",
+      "congress": "119th Congress (FY2026 Enacted) / 120th Congress (FY2027-FY2028)",
+      "title": "HUD CDBG 10% Colonia Set-Aside & THUD Community Project Funding (EDI)",
+      "sponsors": [
+        "House & Senate Appropriations Committees, Subcommittees on Transportation, Housing and Urban Development (THUD)"
+      ],
+      "introduced_or_effective_date": "1990-11-28 (P.L. 101-625); FY2026 THUD enacted 2026",
+      "committee_or_agency": "U.S. Department of Housing and Urban Development (HUD) / House & Senate Appropriations (THUD)",
+      "statutory_citations": [
+        "Section 916 of the Cranston-Gonzalez National Affordable Housing Act (P.L. 101-625, 104 Stat. 4396; 42 U.S.C. 5306 note)",
+        "Title I of the Housing and Community Development Act of 1974 (42 U.S.C. 5301 et seq.; Sections 105 and 106(d), 42 U.S.C. 5305, 5306(d))"
+      ],
+      "status_as_of_dec_2026": "FY2026 enacted HUD total reached $77.3B, maintaining the CDBG formula program at $3.3B plus additional funding for THUD EDI Community Project Funding / Congressionally Directed Spending.",
+      "120th_congress_outlook": "Annual FY2027-FY2028 THUD appropriations cycle opens in Spring 2027; Members of Congress may submit up to 15 House CPF requests across all subcommittees.",
+      "lupe_position": "Support & Expand",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Mandates that Arizona, California, New Mexico, and Texas set aside up to 10% of their annual State CDBG non-entitlement allocation for colonias lacking potable water, adequate sewage systems, or decent, safe, and sanitary housing, while THUD EDI Community Project Funding enables direct earmarked capital grants to counties and cities for public facilities and neighborhood infrastructure.",
+      "rgv_colonia_impact": "Primary federal funding backbone for Texas Department of Agriculture (TDA) Colonia Fund and Hidalgo/Cameron/Starr/Willacy County colonia water hookups, septic-to-sewer conversions, streetlighting, and drainage improvements.",
+      "key_provisions": [
+        "42 U.S.C. 5306 note (Sec. 916(a)-(b)): Requires border states to reserve up to 10% of State CDBG funds for potable water, sewage systems, housing, and Sec. 105 eligible improvements in colonias.",
+        "THUD EDI CPF (42 U.S.C. 5305): Supports local government public infrastructure, drainage, streetlighting, and community center capital projects without requiring a universal statutory local match under EDI (subject to annual subcommittee rules)."
+      ],
+      "action_levers": [
+        "Submit Template DC-2 CPF/CDS packages to TX-15, TX-28, TX-34, and U.S. Senators for FY2027/FY2028 THUD EDI funding.",
+        "Advance Template DC-1 statutory amendment to Section 916(b) so streetlighting, stormwater drainage, and broadband conduit are explicitly enumerated alongside water and sewage."
+      ]
+    },
+    {
+      "id": "FED-03",
+      "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "type": "Appropriations Program & Statutory Authorization",
+      "bill_number_or_citation": "7 U.S.C. § 1926c (Sec. 306C) & 7 U.S.C. § 1926(a)(19)",
+      "companion_bill": "FY2026-FY2027 Agriculture, Rural Development, FDA Appropriations",
+      "congress": "119th Congress / 120th Congress Carryover",
+      "title": "USDA Rural Development Section 306C Colonia Water/Wastewater Grants & Section 306(a)(19) Community Facilities Grants",
+      "sponsors": [
+        "House & Senate Appropriations Committees, Subcommittees on Agriculture, Rural Development, Food and Drug Administration, and Related Agencies"
+      ],
+      "introduced_or_effective_date": "Consolidated Farm and Rural Development Act (CONACT); implementing rules at 7 CFR Part 1777",
+      "committee_or_agency": "USDA Rural Development (Rural Utilities Service) / House & Senate Agriculture Appropriations",
+      "statutory_citations": [
+        "Section 306C of the Consolidated Farm and Rural Development Act (7 U.S.C. § 1926c) — Water and Waste Facility Loans and Grants to Alleviate Health Risks",
+        "Section 306(a)(19) of the Consolidated Farm and Rural Development Act (7 U.S.C. § 1926(a)(19)) — Community Facilities Grant Program",
+        "7 CFR Part 1777 (Section 306C WWD Loans and Grants)"
+      ],
+      "status_as_of_dec_2026": "Active federal statutory program subject to annual Agriculture Appropriations funding levels and statutory appropriations riders conditioning county grants on enforceable anti-colonia-subdivision ordinances.",
+      "120th_congress_outlook": "Annual programmatic funding and report-language requests needed in the 120th Congress to restore/increase dedicated Sec. 306C colonia allocations and protect individual household hookup grants under Sec. 306C(b).",
+      "lupe_position": "Support & Protect Appropriations",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Authorizes USDA Rural Utilities Service grants and loans to alleviate significant health risks from inadequate drinking water and waste disposal in rural communities and recognized colonias (7 U.S.C. § 1926c(a)(2)(B)), including direct household plumbing and hookup grants to colonia residents (Sec. 306C(b)) and essential rural community facilities grants (7 U.S.C. § 1926(a)(19)).",
+      "rgv_colonia_impact": "Delivers last-mile water line extensions, household sewer connections, indoor plumbing, and rural community facilities in unincorporated Starr, Willacy, Cameron, and Hidalgo County colonias—even where county-wide income metrics might otherwise disqualify residents.",
+      "key_provisions": [
+        "7 U.S.C. § 1926c(a)(2)(B): Statutory colonia exception allowing water/waste grants in colonias recognized as of Oct. 1, 1989 without meeting standard county-wide distress cutoffs.",
+        "7 U.S.C. § 1926c(b): Authorizes direct grants/loans to individuals residing in colonias for service-line extensions, home plumbing, and hookups.",
+        "7 U.S.C. § 1926c(c): Mandates statutory preference for entities serving colonias lacking basic water, waste, roads, and drainage.",
+        "7 U.S.C. § 1926(a)(19): Authorizes Community Facilities Grants (graduated federal share based on population and median household income) for essential rural public facilities."
+      ],
+      "action_levers": [
+        "Submit Template DC-3 programmatic and report language request to House/Senate Agriculture Appropriations Subcommittees for FY2027/FY2028."
+      ]
+    },
+    {
+      "id": "FED-04",
+      "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "type": "Appropriations Program & Companion Bills",
+      "bill_number_or_citation": "P.L. 119-74 (Div. C) / H.R. 6938; H.R. 4357 / S. 2260",
+      "companion_bill": "EPA-NADBank Border Water Infrastructure Program (BWIP) & EPA STAG",
+      "congress": "119th Congress (2025-2026) / 120th Congress Carryover",
+      "title": "EPA-NADBank Border Water Infrastructure Program (BWIP) & Border Water Quality Restoration and Protection Act",
+      "sponsors": [
+        "Rep. Juan Vargas [D-CA-52] (H.R. 4357)",
+        "Sen. Alex Padilla [D-CA] (S. 2260)",
+        "House & Senate Interior-Environment Appropriations Subcommittees (P.L. 119-74)"
+      ],
+      "introduced_or_effective_date": "H.R. 4357 / S. 2260 introduced July 2025; P.L. 119-74 enacted FY2026",
+      "committee_or_agency": "U.S. Environmental Protection Agency (EPA) / North American Development Bank (NADBank) / House & Senate Interior-Environment Appropriations",
+      "statutory_citations": [
+        "Public Law 119-74, Division C (FY2026 Interior, Environment, and Related Agencies Appropriations)",
+        "EPA Border Water Infrastructure Program (BWIP) / NADBank Border Environment Infrastructure Fund (BEIF)",
+        "Clean Water Act / Safe Drinking Water Act (EPA STAG CWSRF & DWSRF)"
+      ],
+      "status_as_of_dec_2026": "P.L. 119-74 rejected steep proposed EPA cuts and enacted ~$8.82B for EPA overall (with House FY2026 Interior proposals allocating $45M for BWIP against a >$200M unfunded border backlog); H.R. 4357 / S. 2260 remain in committee.",
+      "120th_congress_outlook": "Carryover fight in 120th Congress to scale BWIP appropriations to clear the >$200M project backlog and pair with NADBank's $300M Access to Financing Program and Water Resiliency Fund.",
+      "lupe_position": "Support & Expand Texas Rio Grande Basin Allocation",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Funds drinking water, wastewater, and sanitation infrastructure within 100 km of the U.S.-Mexico border through EPA's BWIP and NADBank's BEIF, while H.R. 4357 / S. 2260 designate EPA as lead coordinator for border watershed water-quality programs.",
+      "rgv_colonia_impact": "Provides vital capital grants for first-time water and wastewater connections in Texas border colonias within 100 km of the Rio Grande, reducing raw-sewage exposure and groundwater contamination while bridging local affordability gaps.",
+      "key_provisions": [
+        "BWIP grants target projects within 100 km north and south of the U.S.-Mexico border via NADBank technical and grant administration.",
+        "EPA STAG Community Project Funding requires CWSRF/DWSRF eligibility and a standard minimum 20% non-federal match.",
+        "H.R. 4357 / S. 2260 establish EPA lead-agency accountability to eliminate multi-agency bottlenecks on transboundary water pollution."
+      ],
+      "action_levers": [
+        "Use Template DC-3 to request increased FY2027/FY2028 BWIP appropriations and report language prioritizing Rio Grande Valley colonias alongside western border projects.",
+        "Use Template DC-2 for EPA STAG CPF water/drainage requests with verified 20% local/state match."
+      ]
+    },
+    {
+      "id": "FED-05",
+      "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
+      "type": "Federal Bill & Court-Reinstated Grant Program",
+      "bill_number_or_citation": "H.R. 4669 (FEMA Act) & FEMA BRIC (Washington v. FEMA)",
+      "companion_bill": "Stafford Act Sec. 203 (42 U.S.C. § 5133)",
+      "congress": "119th Congress (2025-2026) / 120th Congress Carryover",
+      "title": "Fixing Emergency Management for Americans (FEMA) Act & FEMA BRIC Rural/Impoverished Match Protections",
+      "sponsors": [
+        "Rep. Sam Graves [R-MO-06] & Rep. Rick Larsen [D-WA-02] (H.R. 4669)"
+      ],
+      "introduced_or_effective_date": "H.R. 4669 advanced 57-3 in T&I Committee; BRIC terminated Apr. 4, 2025, enjoined Dec. 11, 2025, reinstated Mar. 25, 2026",
+      "committee_or_agency": "House Committee on Transportation and Infrastructure / FEMA",
+      "statutory_citations": [
+        "Robert T. Stafford Disaster Relief and Emergency Assistance Act, Section 203 (42 U.S.C. § 5133 — Predisaster Hazard Mitigation / BRIC)",
+        "H.R. 4669 (119th Congress)"
+      ],
+      "status_as_of_dec_2026": "After FEMA unlawfully terminated BRIC in April 2025, a federal court in Washington v. FEMA issued a permanent injunction (Dec. 11, 2025) and restoration order (Mar. 2026). FEMA released a combined $1B FY2024-FY2025 BRIC NOFO (Mar. 25–July 23, 2026), currently under agency review; standalone FY2026 NOFO unscheduled. H.R. 4669 passed House T&I 57-3.",
+      "120th_congress_outlook": "High-priority 120th Congress oversight and legislation to codify BRIC permanence, preserve 90/10 federal-local match (or 100% match waiver) for small impoverished communities, and enact FEMA reform.",
+      "lupe_position": "Support BRIC Reinstatement & Rural Match Waivers; Monitor H.R. 4669",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Tracks both the judicial reinstatement of FEMA's $1B Building Resilient Infrastructure and Communities (BRIC) hazard mitigation grant program—which provides an enhanced 90% federal / 10% local match for Small Impoverished Communities—and H.R. 4669's bipartisan overhaul of FEMA independence and Stafford Act cost-share rules.",
+      "rgv_colonia_impact": "Critical for financing colonia stormwater detention, flood-control drainage channels, and extreme-heat resilience hubs in Hidalgo, Cameron, Starr, and Willacy Counties, where chronic street flooding traps families and 25% standard local matches lock out unincorporated areas.",
+      "key_provisions": [
+        "Stafford Act Sec. 203 (42 U.S.C. § 5133(g)(2)): Allows up to 90% federal cost share (vs. standard 75%) for small, impoverished communities (population <= 3,000 and per capita income <= 80% of national average).",
+        "Court-ordered FY2024-FY2025 $1B BRIC NOFO shifted toward shovel-ready projects with conceptual designs already established.",
+        "H.R. 4669 re-establishes FEMA as an independent cabinet-level agency and proposes tiered cost-shares and simplified block/estimate grants for smaller disasters ($1M-$10M)."
+      ],
+      "action_levers": [
+        "Demand Congress protect Stafford Act Sec. 203 funding and expand Small Impoverished Community match waivers (up to 100% for colonias) in 120th Congress FEMA legislation.",
+        "Ensure RGV counties pair CDBG/CPF engineering funds to make colonia drainage projects 'shovel-ready' for future BRIC cycles."
+      ]
+    },
+    {
+      "id": "FED-06",
+      "category": "Worker Heat Protections & OSHA Rulemaking",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 4443",
+      "companion_bill": "S. 2298",
+      "congress": "119th Congress (2025-2026) / 120th Congress Reintroduction Priority",
+      "title": "Asunción Valdivia Heat Illness, Injury, and Fatality Prevention Act of 2025",
+      "sponsors": [
+        "Rep. Judy Chu [D-CA-28] (H.R. 4443 Sponsor)",
+        "Sen. Alex Padilla [D-CA] (S. 2298 Sponsor)"
+      ],
+      "introduced_or_effective_date": "2025-07-16",
+      "committee_or_agency": "House Committee on Education and Workforce / Senate Committee on Health, Education, Labor, and Pensions (HELP)",
+      "statutory_citations": [
+        "Occupational Safety and Health Act of 1970 (29 U.S.C. § 651 et seq.)"
+      ],
+      "status_as_of_dec_2026": "Introduced July 16, 2025 in both chambers; referred to House Education & Workforce and Senate HELP Committees.",
+      "120th_congress_outlook": "Anchor labor priority for reintroduction in the 120th Congress, especially given delays in finalizing OSHA's administrative heat standard and Texas state preemption (H.B. 2127).",
+      "lupe_position": "Support",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Directs the Secretary of Labor to promulgate an enforceable federal OSHA occupational safety and health standard establishing mandatory hydration, paid cool-down rest breaks, shade/climate-controlled break areas, acclimatization protocols, medical monitoring, and anti-retaliation protections for indoor and outdoor workers exposed to hazardous heat.",
+      "rgv_colonia_impact": "Directly protects RGV agricultural harvesters, construction laborers, landscapers, warehouse workers, and colonia families whose municipal rest-break ordinances were preempted by Texas state law.",
+      "key_provisions": [
+        "Mandates enforceable interim and final federal heat standards covering both outdoor and indoor workplaces regardless of state preemption laws.",
+        "Requires paid rest breaks, cool potable drinking water, shade or cooled indoor recovery spaces, and worker acclimatization schedules.",
+        "Includes whistleblower and anti-retaliation protections in languages understood by workers (including Spanish)."
+      ],
+      "action_levers": [
+        "Mobilize RGV farmworkers and construction workers for 120th Congress co-sponsorship drive and Congressional testimony."
+      ]
+    },
+    {
+      "id": "FED-07",
+      "category": "Worker Heat Protections & OSHA Rulemaking",
+      "type": "Federal Rulemaking",
+      "bill_number_or_citation": "29 CFR § 1910.148 (RIN 1218-AD39)",
+      "companion_bill": "OSHA Heat National Emphasis Program (NEP) & OSH Act Sec. 5(a)(1) General Duty Clause",
+      "congress": "Executive Rulemaking (2024-2026+)",
+      "title": "OSHA Heat Injury and Illness Prevention in Outdoor and Indoor Work Settings (NPRM)",
+      "sponsors": [
+        "U.S. Department of Labor — Occupational Safety and Health Administration (OSHA)"
+      ],
+      "introduced_or_effective_date": "NPRM published Aug. 30, 2024; public hearings June 16-July 2, 2025; post-hearing comment period closed Oct. 30, 2025",
+      "committee_or_agency": "U.S. Department of Labor / OSHA",
+      "statutory_citations": [
+        "29 CFR § 1910.148 (Proposed)",
+        "RIN 1218-AD39",
+        "29 U.S.C. § 654(a)(1) (General Duty Clause) & 29 U.S.C. § 655"
+      ],
+      "status_as_of_dec_2026": "Final rule NOT yet issued as of December 2026. Regulatory agenda indicates potential modifications or a supplemental notice of proposed rulemaking (SNPRM) following industry pushback on the 80°F initial heat trigger and compliance costs. OSHA currently enforces via the General Duty Clause and Heat NEP.",
+      "120th_congress_outlook": "If OSHA issues a Supplemental NPRM or weakens the 80°F/90°F triggers in 2027, immediate Administrative Procedure Act (5 U.S.C. § 553) public comments and Congressional oversight against defunding riders will be essential.",
+      "lupe_position": "Support Strong Final Rule (Oppose Weakening Triggers or Small-Farm Exemptions)",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "OSHA's proposed federal standard establishing a two-tier heat index framework (80°F initial heat trigger for water, shade, and acclimatization; 90°F high heat trigger for mandatory paid 15-minute rest breaks every 2 hours and buddy-system observation) across general industry, agriculture, construction, and maritime.",
+      "rgv_colonia_impact": "In South Texas, heat indices routinely exceed 95°F–110°F for months each year; a binding federal OSHA standard overrides state preemption gaps and gives colonia farmworkers and day laborers enforceable federal rights.",
+      "key_provisions": [
+        "Initial Heat Trigger (Heat Index >= 80°F or WBGT): Cool drinking water, shaded/air-conditioned break areas, indoor cooling controls, and written Heat Injury and Illness Prevention Plan (HIIPP).",
+        "High Heat Trigger (Heat Index >= 90°F): Mandatory minimum 15-minute paid rest breaks every 2 hours, hazard alerts, and buddy-system monitoring.",
+        "Mandatory multilingual (Spanish) worker and supervisor training and strict non-retaliation."
+      ],
+      "action_levers": [
+        "Prepare Template DC-4 APA public comment template for immediate filing if OSHA opens a Supplemental NPRM in 2027, and file Heat NEP hazard complaints locally."
+      ]
+    },
+    {
+      "id": "FED-08",
+      "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 1589",
+      "companion_bill": "S. 3348 (Dream Act of 2025)",
+      "congress": "119th Congress (2025-2026) / 120th Congress Reintroduction Priority",
+      "title": "American Dream and Promise Act of 2025 (H.R. 1589) & Dream Act of 2025 (S. 3348)",
+      "sponsors": [
+        "Rep. Sylvia Garcia [D-TX-29] (H.R. 1589 Sponsor)",
+        "Rep. María Elvira Salazar [R-FL-27] (H.R. 1589 Bipartisan Co-Lead)",
+        "Sen. Dick Durbin [D-IL] & Sen. Lisa Murkowski [R-AK] (S. 3348 Sponsors)"
+      ],
+      "introduced_or_effective_date": "H.R. 1589 introduced 2025-02-26; S. 3348 introduced 2025-12-04",
+      "committee_or_agency": "House & Senate Committees on the Judiciary",
+      "statutory_citations": [
+        "Immigration and Nationality Act (8 U.S.C. § 1101 et seq.)"
+      ],
+      "status_as_of_dec_2026": "Referred to House and Senate Judiciary Committees; neither received a floor vote in the 119th Congress.",
+      "120th_congress_outlook": "Bipartisan Senate (Durbin-Murkowski) and House (Garcia-Salazar) sponsorship positions both bills as anchor Dreamer/TPS legislation for the 120th Congress.",
+      "lupe_position": "Support",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "H.R. 1589 provides a pathway to conditional permanent residence and U.S. citizenship for Dreamers (including DACA recipients), Temporary Protected Status (TPS) holders, and Deferred Enforced Departure (DED) recipients; S. 3348 creates an 8-year conditional permanent resident pathway to citizenship for Dreamers and Documented Dreamers.",
+      "rgv_colonia_impact": "Protects thousands of RGV DACA recipients, mixed-status colonia families, and TPS-holding workers from deportation, family separation, and loss of work authorization.",
+      "key_provisions": [
+        "H.R. 1589 grants 10-year conditional LPR status to Dreamers who entered before age 18 and met education/work/military criteria, plus LPR adjustment for long-term TPS/DED holders.",
+        "S. 3348 covers Dreamers brought to the U.S. at age 18 or younger with at least 4 years of continuous residence, including Documented Dreamers aging out at 21.",
+        "Requires background checks, educational/military/employment fulfillment, and removes threats to mixed-status household stability."
+      ],
+      "action_levers": [
+        "Anchor RGV congressional visits around TX-15, TX-28, and TX-34 bipartisan support for clean Dream Act / Dream and Promise reintroduction in 120th Congress."
+      ]
+    },
+    {
+      "id": "FED-09",
+      "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 3227",
+      "companion_bill": null,
+      "congress": "119th Congress (2025-2026) / 120th Congress Reintroduction Priority",
+      "title": "Farm Workforce Modernization Act of 2025",
+      "sponsors": [
+        "Rep. Zoe Lofgren [D-CA-18] (Sponsor)",
+        "Rep. Dan Newhouse [R-WA-04] (Lead Republican Cosponsor)",
+        "Reps. Mike Simpson [R-ID-02], Jim Costa [D-CA-21], David Valadao [R-CA-22], Adam Gray [D-CA-13]"
+      ],
+      "introduced_or_effective_date": "2025-05-07",
+      "committee_or_agency": "House Committee on the Judiciary (with Ways & Means, Education & Workforce, Agriculture)",
+      "statutory_citations": [
+        "Immigration and Nationality Act, Section 218 (8 U.S.C. § 1188 — H-2A Temporary Agricultural Workers)"
+      ],
+      "status_as_of_dec_2026": "Referred to House Judiciary Committee; carries strong bipartisan agricultural coalition backing into the 120th Congress.",
+      "120th_congress_outlook": "Top bipartisan vehicle for stabilizing the agricultural labor force in 2027, though LUPE must monitor H-2A wage and E-Verify provisions.",
+      "lupe_position": "Support with Farmworker Wage/Labor Safeguards",
+      "priority_tier": "Tier 2 - High",
+      "summary": "Establishes Certified Agricultural Worker (CAW) renewable legal status and an earned pathway to Lawful Permanent Residence for undocumented farmworkers who have worked in U.S. agriculture, while reforming the H-2A temporary agricultural visa program and housing access.",
+      "rgv_colonia_impact": "Directly benefits RGV farmworker families residing in Hidalgo, Cameron, Starr, and Willacy colonias who harvest citrus, onions, melons, and row crops—while requiring advocacy against adverse wage freezes or abusive E-Verify mandates.",
+      "key_provisions": [
+        "Creates Certified Agricultural Worker (CAW) 5.5-year renewable work/travel status for experienced farmworkers and their spouses/children.",
+        "Establishes earned green-card path after 4–8 additional years of qualifying agricultural work and fine payment.",
+        "Reforms H-2A electronic filing, year-round agricultural visa pilots, and USDA rural farmworker housing funding—paired with agricultural E-Verify phase-in."
+      ],
+      "action_levers": [
+        "Submit LUPE farmworker wage, anti-retaliation, and housing amendments during 120th Congress committee markup."
+      ]
+    },
+    {
+      "id": "FED-10",
+      "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 4393",
+      "companion_bill": null,
+      "congress": "119th Congress (2025-2026) / 120th Congress Debate Framework",
+      "title": "Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)",
+      "sponsors": [
+        "Rep. María Elvira Salazar [R-FL-27] (Co-Lead)",
+        "Rep. Veronica Escobar [D-TX-16] (Co-Lead)"
+      ],
+      "introduced_or_effective_date": "2025-07-15",
+      "committee_or_agency": "House Committees on Judiciary, Homeland Security, Ways and Means, Education & Workforce, Foreign Affairs, Energy & Commerce",
+      "statutory_citations": [
+        "Immigration and Nationality Act (8 U.S.C. § 1101 et seq.)"
+      ],
+      "status_as_of_dec_2026": "Introduced July 15, 2025 with bipartisan cosponsors; active negotiating benchmark entering 120th Congress.",
+      "120th_congress_outlook": "Likely centerpiece of bipartisan House immigration negotiations in 2027; requires strict LUPE guardrails on border enforcement, 60-day asylum adjudication, and Dignity Program citizenship exclusion.",
+      "lupe_position": "Monitor & Amend (Support Dreamer/Family Unity; Oppose Mandatory E-Verify, Restitution Barriers & No-Citizenship Cap)",
+      "priority_tier": "Tier 2 - High",
+      "summary": "Bipartisan comprehensive immigration package combining border infrastructure and expedited 60-day asylum processing (Division A), a 7-year renewable 'Dignity Program' work/travel status without a citizenship path plus Dream Act LPR eligibility (Division B), and visa backlog / American Families United Act reforms (Division C).",
+      "rgv_colonia_impact": "Mixed impact on RGV colonias: Dreamers and mixed-status families gain critical relief, while border militarization, mandatory nationwide E-Verify, expedited asylum timelines, and high restitution fees without citizenship for long-term Dignity enrollees pose serious harms to working-poor colonia residents.",
+      "key_provisions": [
+        "Division A: Authorizes border barriers/technology, 60-day expedited asylum adjudications, and mandatory nationwide E-Verify.",
+        "Division B: Establishes 7-year Dignity Program (work authorization + deportation protection for pre-Dec. 31, 2020 arrivals, with restitution fees and no direct green card path) alongside Dream Act conditional LPR.",
+        "Division C: Reduces legal immigration backlogs and incorporates American Families United Act protections."
+      ],
+      "action_levers": [
+        "Brief TX border delegation on RGV colonia objections to mandatory E-Verify, high restitution fees, and expedited border detention/asylum rules; push clean Dream Act (H.R. 1589) first."
+      ]
+    },
+    {
+      "id": "FED-11",
+      "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
+      "type": "Federal Bills",
+      "bill_number_or_citation": "H.R. 1061 / S. 455 & H.R. 11080 / S. 3683",
+      "companion_bill": "H. Res. 815",
+      "congress": "119th Congress (2025-2026) / 120th Congress Carryover",
+      "title": "Protecting Sensitive Locations Act (H.R. 1061 / S. 455) & DHS Body-Worn Camera / Use-of-Force Accountability Acts (H.R. 11080 / S. 3683)",
+      "sponsors": [
+        "Rep. Adriano Espaillat [D-NY-13] & Sen. Richard Blumenthal [D-CT] (H.R. 1061 / S. 455)",
+        "Rep. Bennie G. Thompson [D-MS-02] (H.R. 11080)"
+      ],
+      "introduced_or_effective_date": "H.R. 1061 / S. 455 introduced Feb. 2025; H.R. 11080 introduced Nov. 19, 2026",
+      "committee_or_agency": "House & Senate Committees on Judiciary and Homeland Security",
+      "statutory_citations": [
+        "Homeland Security Act of 2002 (6 U.S.C. § 101 et seq.)",
+        "Immigration and Nationality Act, Sec. 287 (8 U.S.C. § 1357)"
+      ],
+      "status_as_of_dec_2026": "Referred to Judiciary and Homeland Security Committees in response to the Jan. 2025 rescission of DHS Protected Areas guidance and GAO findings on CBP/ICE camera cutbacks.",
+      "120th_congress_outlook": "Key oversight and appropriations-rider priorities in the 120th Congress DHS Appropriations bill to protect schools, FQHCs, churches, and disaster shelters and mandate CBP/ICE body-worn cameras.",
+      "lupe_position": "Support",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "H.R. 1061 / S. 455 codify a 1,000-foot enforcement buffer prohibiting ICE and CBP arrests, searches, and surveillance near schools, hospitals/FQHCs, churches, food banks, disaster relief sites, and courthouses; H.R. 11080 & S. 3683 mandate always-on body-worn and dash cameras across DHS/CBP/ICE, ban real-time facial recognition on BWC feeds, and expand DHS OIG/CRCL use-of-force oversight.",
+      "rgv_colonia_impact": "Protects colonia families in heavily policed border counties (Hidalgo, Cameron, Starr, Willacy) so parents can safely attend elementary schools, community health clinics, hurricane shelters, and food distributions without CBP/ICE ambushes, and creates verifiable video accountability at checkpoints and roving patrols.",
+      "key_provisions": [
+        "1,000-foot buffer zone around schools, school bus stops, FQHCs/hospitals, places of worship, childcare centers, food banks, disaster relief sites, and courthouses (exigent-circumstance exceptions only).",
+        "H.R. 11080 mandates automated-trigger body-worn and dashboard cameras with 30-second pre-event buffering, prohibits premature deactivation, bans real-time biometric/facial recognition, and sets 3-year/75-year retention rules.",
+        "S. 3683 & H. Res. 815 require visible officer identification, prohibit identity-obscuring masks in routine operations, and strengthen CRCL/OIG/DOJ oversight."
+      ],
+      "action_levers": [
+        "Demand DHS Appropriations bill riders conditioning CBP/ICE funding on Protected Areas compliance and mandatory body-worn camera activation in 120th Congress.",
+        "File Template DC-4 APA comments on any DHS/CBP enforcement, detention, or checkpoint rulemakings."
+      ]
+    },
+    {
+      "id": "FED-12",
+      "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
+      "type": "Enacted Law & Counter-Legislation",
+      "bill_number_or_citation": "P.L. 119-21 (H.R. 1) & H.R. 11194 / S. 2556 / H.R. 11321 (H.R. 2290)",
+      "companion_bill": "S. 5988 (Connecting Community Behavioral Health Act)",
+      "congress": "119th Congress (2025-2026) / 120th Congress Implementation & Repeal Battle",
+      "title": "Medicaid Reconciliation Cuts (P.L. 119-21), KEEP Medicaid Coverage Act (H.R. 11194), Protecting Health Care & Lowering Costs Act (S. 2556) & FQHC Extenders",
+      "sponsors": [
+        "Rep. Raul Ruiz [D-CA-25] (H.R. 11194 Sponsor)",
+        "Sen. Chuck Schumer [D-NY] (S. 2556 Sponsor)",
+        "Rep. Brett Guthrie [R-KY-02] (H.R. 11321 / H.R. 2290 Extenders)"
+      ],
+      "introduced_or_effective_date": "P.L. 119-21 enacted July 4, 2025; H.R. 11194 & H.R. 11321 introduced Dec. 2026",
+      "committee_or_agency": "House Energy & Commerce / Senate Finance / HHS (CMS & HRSA)",
+      "statutory_citations": [
+        "Public Law 119-21 (signed July 4, 2025; reconciliation pursuant to H. Con. Res. 14)",
+        "Social Security Act, Title XIX (42 U.S.C. § 1396 et seq. — Medicaid)",
+        "Public Health Service Act, Section 330 (42 U.S.C. § 254b — Community Health Centers / FQHCs)"
+      ],
+      "status_as_of_dec_2026": "P.L. 119-21 enacted >$1T in 10-year federal health cuts including Medicaid work requirements (ages 19-64) and stricter redeterminations. Mandatory Community Health Center Fund (CHCF) faced a Dec. 31, 2026 cliff, addressed via late-December 2026 health care extender legislation (H.R. 11321 / H.R. 2290) extending FQHC/NHSC funding and delaying Medicaid DSH cuts; H.R. 11194 & S. 2556 remain repeal markers.",
+      "120th_congress_outlook": "Major 2027 battle over multi-year mandatory FQHC reauthorization (avoiding another short-term cliff), state implementation of P.L. 119-21 Medicaid work requirements, and efforts to repeal redetermination barriers.",
+      "lupe_position": "Support FQHC Multi-Year Funding & H.R. 11194 / S. 2556; Oppose P.L. 119-21 Medicaid Work Barriers",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Public Law 119-21 enacted sweeping federal Medicaid spending reductions, mandatory work/community engagement rules for adults 19–64, and Section 1115 waiver restrictions; counter-bills H.R. 11194 and S. 2556 seek to repeal those coverage barriers, while late-2026 extenders (H.R. 11321 / H.R. 2290) prevented an immediate Dec. 31, 2026 Community Health Center Fund (FQHC) shutdown.",
+      "rgv_colonia_impact": "In the RGV—already one of the nation's highest-uninsured regions—FQHCs (such as Nuestra Clínica del Valle and Su Clinica) are the primary medical safety net for uninsured and Medicaid colonia residents; work-reporting red tape and frequent redeterminations risk stripping coverage from seasonal workers and caregivers.",
+      "key_provisions": [
+        "P.L. 119-21: Mandates state Medicaid work/community engagement requirements (ages 19-64), delays federal eligibility/enrollment streamlining rules, and tightens Section 1115 waiver budget neutrality.",
+        "H.R. 11194: Eliminates federally mandated Medicaid work requirements and establishes re-enrollment guidance.",
+        "H.R. 11321 / H.R. 2290: Extends mandatory Community Health Center Fund (FQHC) and National Health Service Corps funding past Dec. 31, 2026 and delays Medicaid DSH cuts."
+      ],
+      "action_levers": [
+        "Advocate in 120th Congress for permanent/5-year mandatory FQHC funding increases and repeal of P.L. 119-21 Medicaid redetermination traps.",
+        "Submit Template DC-4 APA comments on CMS Medicaid work-requirement and Section 1115 implementing regulations."
+      ]
+    },
+    {
+      "id": "FED-13",
+      "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
+      "type": "Federal Bill (Repeal of P.L. 119-21 SNAP Cuts)",
+      "bill_number_or_citation": "H.R. 6088 / S. 3281",
+      "companion_bill": "Farm Bill Reauthorization / P.L. 119-21 Title I Subtitle A",
+      "congress": "119th Congress (2025-2026) / 120th Congress Farm Bill Priority",
+      "title": "Restoring Food Security for American Families and Farmers Act",
+      "sponsors": [
+        "Rep. Jahana Hayes [D-CT-05] & Rep. Angie Craig [D-MN-02] (H.R. 6088)",
+        "Sen. Ben Ray Luján [D-NM] (S. 3281)"
+      ],
+      "introduced_or_effective_date": "Late 2025 (following July 4, 2025 enactment of P.L. 119-21)",
+      "committee_or_agency": "House Committee on Agriculture / Senate Committee on Agriculture, Nutrition, and Forestry",
+      "statutory_citations": [
+        "Food and Nutrition Act of 2008 (7 U.S.C. § 2011 et seq.)",
+        "Public Law 119-21, Title I, Subtitle A (SNAP cuts)"
+      ],
+      "status_as_of_dec_2026": "Pending in House and Senate Agriculture Committees; central marker in ongoing Farm Bill negotiations to reverse or delay P.L. 119-21's ~$187B 10-year SNAP reductions.",
+      "120th_congress_outlook": "Top nutrition fight in the 120th Congress Farm Bill as states confront unfunded cost-shifting and local food banks absorb surges in demand.",
+      "lupe_position": "Support Repeal of P.L. 119-21 SNAP Cuts",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Repeals Title I nutrition cuts enacted under Public Law 119-21—estimated at ~$187 billion over 10 years (roughly 20% of SNAP)—restoring Thrifty Food Plan adequacy, repealing expanded ABAWD work/time limits up to age 64, restoring standard utility and household internet deductions, reversing non-citizen eligibility restrictions, and eliminating state benefit cost-sharing mandates.",
+      "rgv_colonia_impact": "Colonia households rely heavily on SNAP to offset low seasonal wages and high food/utility costs; P.L. 119-21's expanded work-reporting penalties up to age 64, utility/internet deduction cuts, and non-citizen restrictions directly increase childhood hunger across South Texas.",
+      "key_provisions": [
+        "Repeals P.L. 119-21's Thrifty Food Plan rollback and restores inflation/nutritional adjustments.",
+        "Reverses expanded SNAP work requirements and time limits on adults up to age 64 and caregivers.",
+        "Restores standard utility allowances, household internet expense deductions, prior non-citizen SNAP eligibility, and federal administrative/benefit cost shares."
+      ],
+      "action_levers": [
+        "Deliver RGV food bank and colonia family impact data to House/Senate Agriculture Committees during 120th Congress Farm Bill markup."
+      ]
+    },
+    {
+      "id": "FED-14",
+      "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
+      "type": "Court-Reinstated Grant Program & IIJA Broadband Deployment",
+      "bill_number_or_citation": "47 U.S.C. § 1702 (BEAD) & 47 U.S.C. § 1721 et seq. (Digital Equity Act / NDIA v. Trump)",
+      "companion_bill": "Infrastructure Investment and Jobs Act (P.L. 117-58, Div. F)",
+      "congress": "119th Congress Oversight / 120th Congress Implementation",
+      "title": "Digital Equity Act Reinstatement (NDIA v. Trump) & BEAD Rural Broadband Deployment",
+      "sponsors": [
+        "NTIA (U.S. Department of Commerce) / House Energy & Commerce / Senate Commerce Committees"
+      ],
+      "introduced_or_effective_date": "DEA cancelled May 2025; D.D.C. ruling July 2026; BEAD all 56 Final Proposals approved Aug. 2026; DEA Competitive NOFO targeted Dec. 2026",
+      "committee_or_agency": "National Telecommunications and Information Administration (NTIA)",
+      "statutory_citations": [
+        "47 U.S.C. § 1702 (Broadband Equity, Access, and Deployment — BEAD Program)",
+        "47 U.S.C. § 1721 et seq. (Digital Equity Act of 2021)"
+      ],
+      "status_as_of_dec_2026": "Following the May 2025 termination of the $2.75B Digital Equity Act, a federal judge in NDIA v. Trump (July 2026) severed the racial/ethnic covered-population clause and barred total cancellation, leading NTIA to reinstate the Digital Equity Competitive Grant Program (targeted Dec. 2026 NOFO reopening). Separately, by Aug. 2026, NTIA approved BEAD Final Proposals ($42.45B) for all 56 states and territories.",
+      "120th_congress_outlook": "Critical 2027 execution window as Texas Broadband Development Office deploys BEAD fiber/last-mile grants and nonprofits/coalitions apply under the reopened Digital Equity Competitive Grant cycle.",
+      "lupe_position": "Support Full BEAD Colonia Deployment & Reinstated DEA Grants",
+      "priority_tier": "Tier 2 - High",
+      "summary": "Tracks the $42.45B BEAD broadband infrastructure rollout—now approved across all 56 jurisdictions—and the court-ordered reinstatement of the Digital Equity Competitive Grant Program for low-income households, rural residents, older adults, and individuals with language barriers.",
+      "rgv_colonia_impact": "Many unincorporated colonias remain unserved or underserved broadband deserts; BEAD construction paired with Digital Equity digital-literacy and device grants enables telehealth, student homework, and civic participation—reinforced by Template DC-1's broadband-conduit CDBG amendment.",
+      "key_provisions": [
+        "BEAD ($42.45B): All 56 state/territory Final Proposals approved by NTIA/NIST as of August 2026, unlocking last-mile infrastructure awards.",
+        "Digital Equity Competitive Grant Program: Reinstated post-NDIA v. Trump (July 2026) for low-income, rural, aging, veteran, disability, and limited-English-proficiency populations (without the severed racial/ethnic category)."
+      ],
+      "action_levers": [
+        "Coordinate RGV municipal/nonprofit applications for the reinstated Digital Equity Competitive Grant cycle and track Texas BEAD subgrantee awards to unserved colonia census blocks.",
+        "Advance Template DC-1 to authorize CDBG Colonia Set-Aside co-trenching of underground broadband conduit."
+      ]
+    },
+    {
+      "id": "FED-15",
+      "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
+      "type": "Federal Bill",
+      "bill_number_or_citation": "H.R. 14",
+      "companion_bill": "S. 2523",
+      "congress": "119th Congress (2025-2026) / 120th Congress Reintroduction Priority",
+      "title": "John R. Lewis Voting Rights Advancement Act of 2025",
+      "sponsors": [
+        "Rep. Terri A. Sewell [D-AL-07] (H.R. 14 Sponsor)",
+        "Sen. Richard J. Durbin [D-IL] (S. 2523 Sponsor)"
+      ],
+      "introduced_or_effective_date": "H.R. 14 introduced 2025-03-05; S. 2523 introduced 2025-07-29",
+      "committee_or_agency": "House & Senate Committees on the Judiciary",
+      "statutory_citations": [
+        "Voting Rights Act of 1965 (52 U.S.C. § 10301 et seq.)",
+        "Voting Rights Act Section 203 (52 U.S.C. § 10503 — Bilingual Election Requirements)"
+      ],
+      "status_as_of_dec_2026": "Referred to House and Senate Judiciary Committees; anchor voting-rights marker entering the 120th Congress.",
+      "120th_congress_outlook": "Top civil-rights priority for reintroduction in the 120th Congress ahead of the 2028 presidential/redistricting cycle.",
+      "lupe_position": "Support",
+      "priority_tier": "Tier 1 - Urgent",
+      "summary": "Restores and modernizes Voting Rights Act Section 4/5 preclearance through a rolling geographic and practice-based coverage formula, strengthens Section 2 vote-dilution remedies, and reinforces Section 203 (52 U.S.C. § 10503) bilingual ballot, voter assistance, and language-minority access protections.",
+      "rgv_colonia_impact": "Safeguards Spanish-speaking and limited-English-proficient voters across Hidalgo, Cameron, Starr, and Willacy Counties against polling-place closures in colonias, mail-ballot rejections, voter-assistance restrictions, and discriminatory redistricting.",
+      "key_provisions": [
+        "Establishes a modern, nationwide rolling preclearance formula triggered by recent voting-rights violations and practice-based triggers (polling-location changes, redistricting, voter-roll purges, language-access cuts).",
+        "Protects and enforces Section 203 (52 U.S.C. § 10503) bilingual election materials and assistance for covered language minorities.",
+        "Expands DOJ and private rights of action and pre-enactment public notice transparency for election changes."
+      ],
+      "action_levers": [
+        "Submit RGV colonia polling-site closure and bilingual ballot-access records to House/Senate Judiciary Committees in the 120th Congress."
+      ]
+    }
+  ],
+  "drafting_templates": [
+    {
+      "template_id": "DC-1",
+      "name": "Federal Statutory Amendment (HOLC U.S. Code / Statutes-at-Large Style): CDBG 10% Colonia Set-Aside Modernization",
+      "format_standard": "U.S. House Office of the Legislative Counsel (HOLC) Manual on Drafting Style — Non-Positive Law Title (42 U.S.C.) Amendatory Format",
+      "target_audience": "U.S. House of Representatives / U.S. Senate Legislative Staff & House Financial Services / Senate Banking Committees",
+      "statutory_or_procedural_authority": "Section 916 of the Cranston-Gonzalez National Affordable Housing Act (Public Law 101-625; 42 U.S.C. 5306 note) and Section 105(a) of the Housing and Community Development Act of 1974 (42 U.S.C. 5305(a))",
+      "drafting_rules": [
+        "Non-Positive Law Rule: Title 42, United States Code, has NOT been enacted into positive law; therefore, HOLC style requires amending the underlying Public Law / Act (Section 916 of the Cranston-Gonzalez National Affordable Housing Act), with the U.S. Code note cited in parentheses.",
+        "Strict Separation ('Outside the Quotes' vs. 'Inside the Quotes'): Imperative amendatory verbs ('striking', 'inserting', 'adding at the end') stay outside quotation marks; exact enacted statutory text stays inside double quotation marks.",
+        "HOLC Hierarchy: Section (Sec. X.) -> Subsection ((a)) -> Paragraph ((1)) -> Subparagraph ((A)) -> Clause ((i)) -> Subclause ((I)).",
+        "Mandatory/Permissive Verbs: Use 'shall' strictly for duties/obligations and 'may' strictly for discretionary authority; use 'means' for exhaustive definitions and 'includes' for illustrative definitions."
+      ],
+      "variables": [
+        { "key": "CONGRESS_NUMBER", "label": "Congress Number", "default": "120TH", "required": true },
+        { "key": "SESSION_NUMBER", "label": "Session", "default": "1ST", "required": true },
+        { "key": "SPONSOR_NAME", "label": "Sponsor Member Name", "default": "Mr./Ms. [REPRESENTATIVE LAST NAME]", "required": true },
+        { "key": "COSPONSOR_LIST", "label": "Original Cosponsors", "default": "[COSPONSOR NAMES]", "required": false },
+        { "key": "SHORT_TITLE", "label": "Act Short Title", "default": "Colonia Infrastructure and Broadband Modernization Act of 2027", "required": true },
+        { "key": "MIN_SET_ASIDE_PCT", "label": "Minimum/Cap Set-Aside Percentage", "default": "10 percent", "required": true },
+        { "key": "MSA_POP_CAP", "label": "Updated MSA Population Ceiling (H.R. 4498 alignment)", "default": "2,000,000", "required": true }
+      ],
+      "template_text": "{{CONGRESS_NUMBER}} CONGRESS\n{{SESSION_NUMBER}} SESSION\n\nH. R. ____\n\nIN THE HOUSE OF REPRESENTATIVES\n\n[Date]\n\n{{SPONSOR_NAME}} (for themselves and {{COSPONSOR_LIST}}) introduced the following bill; which was referred to the Committee on Financial Services\n\n_______________________________________________________________________\n\nA BILL\n\nTo amend section 916 of the Cranston-Gonzalez National Affordable Housing Act to modernize eligible activities under the Community Development Block Grant Colonia Set-Aside Program to explicitly include streetlighting, stormwater drainage, and broadband conduit, and to update metropolitan statistical area population eligibility thresholds.\n\n    Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,\n\nSECTION 1. SHORT TITLE.\n\n    This Act may be cited as the \"{{SHORT_TITLE}}\".\n\nSEC. 2. MODERNIZATION OF COLONIA SET-ASIDE ELIGIBLE ACTIVITIES.\n\n    (a) IN GENERAL.—Section 916 of the Cranston-Gonzalez National Affordable Housing Act (Public Law 101-625; 42 U.S.C. 5306 note) is amended—\n        (1) in subsection (a), in the matter preceding paragraph (1), by inserting \"stormwater drainage, public streetlighting, underground broadband conduit,\" after \"sewage,\";\n        (2) in subsection (b)—\n            (A) in paragraph (2), by striking \"and\" at the end;\n            (B) by redesignating paragraph (3) as paragraph (6); and\n            (C) by inserting after paragraph (2) the following new paragraphs:\n        \"(3) stormwater drainage, flood mitigation, and street drainage infrastructure necessary to prevent standing water, septic overflow, and impassable roadways in colonias;\n        \"(4) public streetlighting and energy-efficient roadway illumination necessary to protect pedestrian safety, school bus stops, and public health in colonias;\n        \"(5) installation of open-access underground broadband conduit, fiber-ready vaults, and related utility trenching coordinated with water, sewage, or roadway projects in colonias; and\";\n        (3) in subsection (c), by inserting \"stormwater drainage, public streetlighting, broadband conduit,\" after \"sewage,\"; and\n        (4) in subsection (e)(4), by striking \"1,000,000\" and inserting \"{{MSA_POP_CAP}}\".\n\n    (b) CONFORMING CLARIFICATION UNDER HOUSING AND COMMUNITY DEVELOPMENT ACT OF 1974.—Section 105(a)(2) of the Housing and Community Development Act of 1974 (42 U.S.C. 5305(a)(2)) is amended by inserting \"(including colonia stormwater drainage, public streetlighting, and underground broadband conduit under section 916 of the Cranston-Gonzalez National Affordable Housing Act)\" after \"public works, facilities, and site or other improvements\".\n\n    (c) APPLICABILITY.—The amendments made by this section shall apply with respect to fiscal years beginning after the date of the enactment of this Act."
+    },
+    {
+      "template_id": "DC-2",
+      "name": "House/Senate Appropriations Community Project Funding (CPF) / Congressionally Directed Spending (CDS) Request",
+      "format_standard": "House Appropriations Committee CPF Guidance (15-request Member limit; strict Federal Nexus & No-Financial-Interest rules) & Senate Appropriations Committee CDS Format",
+      "target_audience": "U.S. House of Representatives (THUD-EDI or Interior-EPA STAG) & U.S. Senate Appropriations Offices",
+      "statutory_or_procedural_authority": "House THUD Subcommittee (HUD Community Development Fund — Economic Development Initiatives [EDI], 42 U.S.C. 5305) / House Interior-Environment Subcommittee (EPA State and Tribal Assistance Grants [STAG], Clean Water / Drinking Water SRF)",
+      "drafting_rules": [
+        "Eligible Recipient Rule: For-profit entities are strictly prohibited. Under THUD-EDI, verify current subcommittee rules (most recent cycles restrict EDI public-infrastructure grants to units of local government/public entities rather than 501(c)(3) nonprofits).",
+        "Federal Nexus Mandatory: Explicitly cite the statutory federal nexus (42 U.S.C. 5305(a)(2) for HUD EDI; Clean Water Act / Safe Drinking Water Act CWSRF/DWSRF for EPA STAG).",
+        "Cost-Share / Match Rule: The Appropriations Committee will NOT waive statutory matching requirements. For EPA STAG water/drainage requests, document the verified 20% non-federal match source upfront.",
+        "Public Transparency & Ethics: Every House CPF request is posted publicly on the Member's website alongside a signed Financial Interest Certification."
+      ],
+      "variables": [
+        { "key": "FISCAL_YEAR", "label": "Target Fiscal Year", "default": "FY 2028", "required": true },
+        { "key": "SUBCOMMITTEE_ACCOUNT", "label": "Appropriations Subcommittee & Account", "default": "Transportation, Housing and Urban Development (THUD) — HUD Community Development Fund (EDI)", "required": true },
+        { "key": "MEMBER_OFFICE", "label": "Representative or Senator Name", "default": "The Honorable [MEMBER NAME]", "required": true },
+        { "key": "CHAMBER", "label": "Chamber", "default": "House of Representatives", "required": true },
+        { "key": "COUNTY_NAME", "label": "Target RGV County", "default": "Hidalgo County", "required": true },
+        { "key": "COLONIA_NAMES", "label": "Specific Colonia Names & Census Tracts", "default": "[e.g., Indian Hills / Las Milpas / Muniz / Cameron Park / Las Lomas, Census Tract XXXX.XX]", "required": true },
+        { "key": "RECIPIENT_ENTITY", "label": "Eligible Public Recipient Entity & UEI", "default": "[County / Municipality / Drainage District Name] (SAM.gov UEI: [XXXXXXXXXXXX])", "required": true },
+        { "key": "FEDERAL_REQUEST_AMOUNT", "label": "Federal CPF/CDS Request ($)", "default": "$2,500,000", "required": true },
+        { "key": "LOCAL_MATCH_AMOUNT", "label": "Non-Federal Match Amount & Source", "default": "$625,000 (County Drainage / CDBG / Local Capital Funds — 20% match)", "required": true },
+        { "key": "HOUSEHOLDS_BENEFITED", "label": "Colonia Households / Residents Benefited & LMI %", "default": "[XXX] households ([X,XXX] residents; [XX.X]% Low- and Moderate-Income)", "required": true }
+      ],
+      "template_text": "COMMUNITY PROJECT FUNDING (CPF) / CONGRESSIONALLY DIRECTED SPENDING (CDS) REQUEST\n{{FISCAL_YEAR}} APPROPRIATIONS SUBMISSION\n\nTO: {{MEMBER_OFFICE}}, U.S. {{CHAMBER}}\nSUBCOMMITTEE & ACCOUNT: {{SUBCOMMITTEE_ACCOUNT}}\n\n1. PROJECT TITLE:\n{{COUNTY_NAME}} Colonia Stormwater Drainage & Public Streetlighting Resilience Project ({{COLONIA_NAMES}})\n\n2. ELIGIBLE RECIPIENT ENTITY:\nLegal Entity Name: {{RECIPIENT_ENTITY}}\nEntity Type: Unit of General Local Government / Special Purpose Political Subdivision (Non-Profit/For-Profit Exclusion Confirmed)\nPoint of Contact: [Name, Title, Email, Phone]\n\n3. FUNDING REQUEST SUMMARY:\n• Federal CPF/CDS Amount Requested: {{FEDERAL_REQUEST_AMOUNT}}\n• Total Project Cost: [Total Cost]\n• Non-Federal Cost-Share / Match (Verified Available): {{LOCAL_MATCH_AMOUNT}}\n• Note on Match Policy: Applicant confirms full readiness to satisfy any applicable statutory non-federal match (e.g., 20% non-federal match if submitted under EPA STAG) and acknowledges that the Appropriations Committee will not waive statutory match requirements.\n\n4. PROJECT LOCATION & COLONIA DEMOGRAPHICS:\nLocation: {{COLONIA_NAMES}}, {{COUNTY_NAME}}, Texas\nBeneficiaries: {{HOUSEHOLDS_BENEFITED}}\n\n5. PROJECT DESCRIPTION & SCOPE OF WORK (CAPITAL CONSTRUCTION ONLY):\nThis capital project constructs engineered stormwater drainage conveyance, roadside culverts, detention capacity, and dark-sky LED public streetlighting across unlit, flood-prone residential streets in {{COLONIA_NAMES}}. Chronic sheet flooding in these unincorporated colonias routinely submerges septic drainfields, cuts off emergency EMS and school bus access, and traps working families in standing stormwater. Combined with zero-visibility unlit streets, residents face acute public health and pedestrian safety hazards. Funds will be expended strictly on engineering design completion, stormwater pipe/culvert installation, streetlighting poles/fixtures, and construction inspection (no general administrative operations).\n\n6. STATUTORY FEDERAL NEXUS STATEMENT:\n• [If HUD THUD-EDI]: This project fulfills the statutory purposes of Title I of the Housing and Community Development Act of 1974 (42 U.S.C. 5305(a)(2) and 5305(a)(4)) and the national objective of benefiting Low- and Moderate-Income (LMI) persons in a distressed colonia community by constructing essential public drainage and streetlighting improvements.\n• [If EPA Interior-STAG]: This project meets Clean Water State Revolving Fund (CWSRF) stormwater management eligibility under Title VI of the Clean Water Act (33 U.S.C. 1383(c)) by mitigating polluted stormwater runoff and protecting septic/wastewater integrity.\n\n7. READINESS, TIMELINE & COMMUNITY SUPPORT:\n• Environmental Review / Permitting Status: [NEPA / HUD 24 CFR Part 58 / County Engineering Status]\n• Shovel-Ready Timeline: Obligation within 12 months of award; construction completion within 24 months.\n• Community Support Attachments Included: (a) County Commissioners Court Resolution; (b) La Unión del Pueblo Entero (LUPE) Colonia Resident Petition & Support Letter; (c) Local School District / EMS Access Impact Letter; (d) Certified Local Match Commitment Letter.\n\n8. FINANCIAL DISCLOSURE & TRANSPARENCY ACKNOWLEDGMENT:\nApplicant understands this request is subject to public disclosure on the Member's official Congressional website and requires a signed Member certification confirming neither the Member nor their immediate family has a financial interest in the project."
+    },
+    {
+      "template_id": "DC-3",
+      "name": "Federal Appropriations Programmatic Funding & Report Language Request (USDA Sec. 306C + EPA-NADBank BWIP)",
+      "format_standard": "House & Senate Appropriations Committee Programmatic & Report Language Request Format (Agriculture-FDA & Interior-Environment Subcommittees)",
+      "target_audience": "House & Senate Appropriations Subcommittees on Agriculture, Rural Development, FDA & Interior, Environment, and Related Agencies",
+      "statutory_or_procedural_authority": "7 U.S.C. § 1926c (USDA Sec. 306C Colonias Water/Waste), 7 U.S.C. § 1926(a)(19) (USDA Community Facilities), & EPA-NADBank Border Water Infrastructure Program (BWIP / P.L. 119-74 Div. C)",
+      "drafting_rules": [
+        "Distinguish Programmatic Requests from CPF/CDS: Programmatic requests fund national/regional competitive accounts and include suggested Committee Report ('H. Rept.' / 'S. Rept.') directive language rather than naming a single local grantee.",
+        "Cite Exact Statutory Authorities: Anchor USDA requests in Section 306C of CONACT (7 U.S.C. § 1926c) and 7 U.S.C. § 1926(a)(19); anchor BWIP in EPA STAG / Border Water Infrastructure Program.",
+        "Highlight Unfunded Backlog & Colonia Ordinances: Address the >$200M BWIP border water backlog and confirm local county colonia-prevention ordinance compliance."
+      ],
+      "variables": [
+        { "key": "FISCAL_YEAR", "label": "Target Fiscal Year", "default": "FY 2028", "required": true },
+        { "key": "DATE", "label": "Submission Date", "default": "[Month Day, Year]", "required": true },
+        { "key": "COMMITTEE_CHAIRS", "label": "Subcommittee Chair & Ranking Member", "default": "Chair [NAME] and Ranking Member [NAME]", "required": true },
+        { "key": "USDA_306C_AMOUNT", "label": "Requested USDA Sec. 306C Colonia Grants ($)", "default": "$35,000,000", "required": true },
+        { "key": "USDA_CF_AMOUNT", "label": "Requested USDA Sec. 306(a)(19) Community Facilities ($)", "default": "$25,000,000", "required": true },
+        { "key": "EPA_BWIP_AMOUNT", "label": "Requested EPA-NADBank BWIP Funding ($)", "default": "$65,000,000", "required": true }
+      ],
+      "template_text": "{{DATE}}\n\nThe Honorable {{COMMITTEE_CHAIRS}}\nCommittee on Appropriations\nUnited States House of Representatives / United States Senate\nWashington, DC 20515 / 20510\n\nRE: {{FISCAL_YEAR}} Programmatic Funding and Report Language Request — Colonias Water, Wastewater, and Community Infrastructure (USDA Section 306C & EPA-NADBank BWIP)\n\nDear Chair and Ranking Member:\n\nOn behalf of La Unión del Pueblo Entero (LUPE) and the tens of thousands of working families residing in South Texas colonias across Hidalgo, Cameron, Starr, and Willacy Counties, we respectfully request robust {{FISCAL_YEAR}} programmatic appropriations and accompanying Committee Report language for two foundational border infrastructure accounts:\n\nPART I — SUBCOMMITTEE ON AGRICULTURE, RURAL DEVELOPMENT, FOOD AND DRUG ADMINISTRATION, AND RELATED AGENCIES\n• Account: Rural Utilities Service — Water and Waste Disposal Grants to Alleviate Health Risks (Section 306C, 7 U.S.C. § 1926c) & Rural Community Facilities Grants (7 U.S.C. § 1926(a)(19))\n• Requested {{FISCAL_YEAR}} Funding Levels:\n  - Section 306C Colonias Water and Waste Disposal Grants (7 U.S.C. § 1926c): {{USDA_306C_AMOUNT}}\n  - Community Facilities Grant Program (7 U.S.C. § 1926(a)(19)): {{USDA_CF_AMOUNT}}\n• Justification: Section 306C(a)(2)(B) and (b) provide irreplaceable grants to rural water districts and directly to colonia households for first-time potable water connections, septic-to-sewer hookups, and indoor plumbing in unincorporated settlements facing acute public health risks.\n• Requested Committee Report Language:\n  \"Water and Waste Disposal Grants for Colonias (7 U.S.C. 1926c).—The Committee provides {{USDA_306C_AMOUNT}} for grants under section 306C of the Consolidated Farm and Rural Development Act to alleviate severe health risks in colonias lacking adequate drinking water or wastewater disposal. The Committee directs Rural Development to prioritize unincorporated border counties in compliance with anti-subdivision ordinances, streamline direct household hookup assistance under section 306C(b), and coordinate technical assistance with local community-based organizations.\"\n\nPART II — SUBCOMMITTEE ON INTERIOR, ENVIRONMENT, AND RELATED AGENCIES\n• Account: Environmental Protection Agency — State and Tribal Assistance Grants (STAG) / U.S.–Mexico Border Water Infrastructure Program (BWIP)\n• Requested {{FISCAL_YEAR}} Funding Level: {{EPA_BWIP_AMOUNT}}\n• Justification: The U.S.–Mexico border faces an unfunded water and wastewater project backlog exceeding $200,000,000. While recent appropriations preserved baseline EPA funding, flat or reduced BWIP allocations leave Lower Rio Grande Valley colonias without reliable potable water pressure or sanitary sewer collection. Administered in partnership with the North American Development Bank (NADBank) Border Environment Infrastructure Fund (BEIF), BWIP grants unlock matching financing and eliminate raw-sewage exposure within 100 kilometers of the international border.\n• Requested Committee Report Language:\n  \"U.S.–Mexico Border Water Infrastructure Program.—The Committee includes {{EPA_BWIP_AMOUNT}} for the Border Water Infrastructure Program to reduce the backlog of high-priority drinking water and wastewater projects within 100 kilometers of the U.S.–Mexico border. The Committee directs the EPA and the North American Development Bank to maintain an equitable geographic distribution of grant funds across the Texas Rio Grande Basin, prioritizing economically distressed colonias and first-time household sewer connections.\"\n\nWe appreciate the Committee's leadership in ensuring rural border families have access to clean drinking water and basic sanitation.\n\nRespectfully submitted,\n\n[Executive Director / Advocacy Director Name]\nLa Unión del Pueblo Entero (LUPE)\nSan Juan, Texas"
+    },
+    {
+      "template_id": "DC-4",
+      "name": "Federal Agency Administrative Procedure Act (5 U.S.C. § 553) Formal Public Comment & Colonia Impact Testimony",
+      "format_standard": "APA Notice-and-Comment Rulemaking Standard (5 U.S.C. § 553(c) / Regulations.gov Docket Submission)",
+      "target_audience": "OSHA (29 CFR 1910.148), HUD (24 CFR Part 570), EPA, DHS/CBP, or HHS/CMS",
+      "statutory_or_procedural_authority": "Administrative Procedure Act, 5 U.S.C. § 553(c); Executive Orders on Regulatory Planning & Review",
+      "drafting_rules": [
+        "Preserve Administrative Record Issues: Under Motor Vehicle Mfrs. Ass'n v. State Farm (463 U.S. 29), agencies must respond to significant public comments raising material facts, alternatives, or disproportionate harms. Every policy critique must be backed by specific local data or lived testimony to become part of the judicial review record.",
+        "Always Include Exact Docket ID & RIN: Place Docket No., RIN, and CFR citation prominently at the top of the filing.",
+        "Propose Concrete Regulatory Text: Pair impact testimony with exact proposed redlines ('Strike...', 'Insert...') so the agency cannot dismiss comments as vague."
+      ],
+      "variables": [
+        { "key": "AGENCY_NAME", "label": "Federal Agency", "default": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor", "required": true },
+        { "key": "DOCKET_NUMBER", "label": "Regulations.gov Docket Number", "default": "Docket No. OSHA-2021-0009", "required": true },
+        { "key": "RIN_NUMBER", "label": "Regulation Identifier Number (RIN)", "default": "RIN 1218-AD39", "required": true },
+        { "key": "CFR_CITATION", "label": "Target CFR Citation", "default": "29 CFR § 1910.148", "required": true },
+        { "key": "RULE_TITLE", "label": "Rulemaking Title", "default": "Heat Injury and Illness Prevention in Outdoor and Indoor Work Settings", "required": true },
+        { "key": "COMMENT_DATE", "label": "Submission Date", "default": "[Month Day, Year]", "required": true },
+        { "key": "SPECIFIC_ASK", "label": "Core Regulatory Redline / Demand", "default": "Retain the 80°F initial heat trigger and 90°F high-heat mandatory paid 15-minute rest breaks without small-farm or agricultural exemptions, and mandate Spanish-language training.", "required": true }
+      ],
+      "template_text": "VIA ELECTRONIC SUBMISSION (https://www.regulations.gov)\n\n{{COMMENT_DATE}}\n\n{{AGENCY_NAME}}\n200 Constitution Avenue, NW\nWashington, DC 20210\n\nRE: Formal Public Comment Pursuant to the Administrative Procedure Act (5 U.S.C. § 553(c))\nRulemaking: {{RULE_TITLE}}\nCitation: {{CFR_CITATION}} | {{DOCKET_NUMBER}} | {{RIN_NUMBER}}\n\nDear Acting Assistant Secretary / Regulatory Affairs Officer:\n\nLa Unión del Pueblo Entero (LUPE), a membership-based community and worker rights union founded in the Rio Grande Valley by César Chávez and Dolores Huerta, submits these formal comments under 5 U.S.C. § 553(c) regarding {{RULE_TITLE}} ({{CFR_CITATION}}, {{DOCKET_NUMBER}}, {{RIN_NUMBER}}). Representing thousands of farmworkers, construction laborers, domestic workers, and low-income families across colonias in Hidalgo, Cameron, Starr, and Willacy Counties, Texas, LUPE urges the Agency to adopt strong, enforceable protections and strictly avoid weakening regulatory thresholds.\n\nI. STANDING & REGIONAL COLONIA WORKER PROFILE\nLUPE members live in unincorporated border colonias—many lacking tree canopy, adequate indoor air conditioning, or storm drainage—and labor outdoors in South Texas where summer heat indices regularly exceed 95°F to 110°F. Following state-level preemption of local municipal rest-break ordinances in Texas, federal administrative standards represent the sole enforceable baseline protecting RGV workers from heat stroke, kidney injury, and fatality.\n\nII. EMPIRICAL IMPACT & SIGNIFICANT COMMENTS FOR THE ADMINISTRATIVE RECORD\n1. Why {{SPECIFIC_ASK}}:\n[Insert local RGV empirical evidence: (a) seasonal summer heat-index days >= 80°F and >= 90°F in Hidalgo/Cameron/Starr/Willacy Counties; (b) documented worker stories of denied water/shade or retaliation; (c) compounding nighttime heat-island stress in poorly insulated colonia housing.]\n2. Rejection of Industry Exemptions & Weakened Triggers:\nAny regulatory rollback—such as raising the initial heat trigger above 80°F, eliminating mandatory paid 15-minute breaks at 90°F, or exempting small agricultural employers—would arbitrarily exclude the highest-risk seasonal harvest and construction workers in South Texas without a reasoned statutory basis under 29 U.S.C. § 655(b)(5).\n\nIII. REQUESTED REGULATORY TEXT MODIFICATIONS\nLUPE specifically requests that the Final Rule:\n1. {{SPECIFIC_ASK}};\n2. Require all heat illness prevention plans (HIIPPs), warning signage, and emergency medical procedures to be delivered orally and in writing in Spanish and other languages spoken by the workforce;\n3. Establish explicit anti-retaliation protections barring employers from threatening immigration-status reporting or firing workers who request water, shade, or medical cooling.\n\nIV. ADMINISTRATIVE RECORD EXHIBITS ATTACHED\n• Exhibit A: Signed Testimony of RGV Colonia Agricultural and Construction Workers (Spanish & Certified English Translation)\n• Exhibit B: Regional Summer Heat Index & Colonia Vulnerability Summary (Hidalgo, Cameron, Starr, and Willacy Counties)\n\nPursuant to 5 U.S.C. § 553(c), LUPE requests that the Agency address each material issue raised herein in the Final Rule's concise general statement of basis and purpose.\n\nRespectfully submitted,\n\n[Executive Director / Advocacy Director Name]\nLa Unión del Pueblo Entero (LUPE)\n1601 E. Business Highway 83, San Juan, TX 78589"
+    }
+  ]
+}

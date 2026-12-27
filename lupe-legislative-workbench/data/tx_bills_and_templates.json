@@ -1,0 +1,778 @@
+{
+  "metadata": {
+    "title": "LUPE Texas Legislative Tracker & TLC Statutory Drafting Blueprints",
+    "generated_date": "2026-12-27",
+    "sessions_covered": [
+      "90R",
+      "89R Benchmark"
+    ],
+    "session_context": {
+      "90R": "90th Texas Legislature, Regular Session (pre-filing opened November 9, 2026; convenes January 12, 2027; filing deadline March 12, 2027).",
+      "89R Benchmark": "89th Texas Legislature, Regular Session (2025) enacted laws, budget baselines, and stalled bills defining the 2027 carryover and implementation agenda."
+    },
+    "tlc_manual_reference": "Texas Legislative Council Drafting Manual (enacting clause per Tex. Const. Art. III, § 29; full amendable-unit requirement per Tex. Const. Art. III, § 36; effective date rules per Tex. Const. Art. III, § 39; LBB/GAA rider syntax)."
+  },
+  "pillars": [
+    {
+      "id": "colonia_streetlights",
+      "label": "Colonia Streetlights & Property Protections (Luz Para Todos)"
+    },
+    {
+      "id": "colonia_drainage_water",
+      "label": "Colonia Drainage, Flood Infrastructure (FIF) & EDAP Water"
+    },
+    {
+      "id": "worker_heat_preemption",
+      "label": "Outdoor Worker Heat Safety & HB 2127 Preemption Repeal"
+    },
+    {
+      "id": "immigration_enforcement",
+      "label": "Immigration Enforcement, 287(g) & Operation Lone Star"
+    },
+    {
+      "id": "broadband_access",
+      "label": "Rural & Colonia Broadband Access"
+    },
+    {
+      "id": "healthcare_medicaid",
+      "label": "Healthcare, Medicaid Expansion & Maternal Health"
+    },
+    {
+      "id": "bilingual_education",
+      "label": "Bilingual Education & Public School Finance"
+    },
+    {
+      "id": "voting_language_access",
+      "label": "Voting Rights & Polling Place Language Access"
+    }
+  ],
+  "tlc_conventions": {
+    "enacting_clause": "BE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:",
+    "constitutional_basis": {
+      "article_iii_section_29": "Mandatory exact wording in ALL CAPS ending with a colon immediately after the caption/title.",
+      "article_iii_section_36": "Prohibits blind amendments; requires quoting full amendable units (complete sentences/subsections) using 'is amended to read as follows:' with [bracketed strikethrough] for deletions and underlined text for additions.",
+      "article_iii_section_39": "Standard effective date is September 1 following regular session (e.g., September 1, 2027) unless immediate effect receives a two-thirds record vote in each chamber."
+    },
+    "gaa_rider_syntax": {
+      "existing_funds": "Rider [No.]. [Title]. Out of funds appropriated above in Strategy [X.X.X], [Agency] shall...",
+      "contingency_rider": "Rider [No.]. Contingency for [H.B./S.B.] No. [Number]. Contingent on enactment of [H.B./S.B.] No. [Number], or similar legislation of the 90th Legislature, Regular Session, 2027...",
+      "unexpended_balance": "Any unexpended balances remaining as of August 31, 2028, are appropriated for the same purpose for the fiscal year beginning September 1, 2028."
+    },
+    "floor_amendment_syntax": "FLOOR AMENDMENT NO. ___ / BY: ___ / Amend C.S.H.B. No. ___ (house/senate committee printing) on page ___, line ___, by striking/inserting/adding..."
+  },
+  "bills": [
+    {
+      "id": "90R-SB61",
+      "session": "90R",
+      "bill_number": "SB 61",
+      "chamber": "Senate",
+      "author": "Sen. Judith Zaffirini",
+      "rvg_coauthors": [],
+      "caption": "Relating to certain contracts for the purchase of residential real property located in a colonia.",
+      "pillar_id": "colonia_streetlights",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Mandates certified Spanish-language translations upon purchaser request for executory contracts (contracts for deed) conveying residential property in border colonias defined under Water Code § 17.921, protecting Spanish-speaking colonia families from predatory contract terms.",
+      "action_needed": "Support in Senate committee and pair with county colonia infrastructure & streetlight assessment transparency notices in Spanish.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB61"
+    },
+    {
+      "id": "90R-SB432",
+      "session": "90R",
+      "bill_number": "SB 432",
+      "chamber": "Senate",
+      "author": "Sen. Juan \"Chuy\" Hinojosa",
+      "rvg_coauthors": [],
+      "caption": "Relating to the eligibility of certain political subdivisions to receive state grants or loans following failure to comply with certain financial reporting requirements.",
+      "pillar_id": "colonia_drainage_water",
+      "lupe_stance": "Amend",
+      "urgency": "Watch",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-18",
+      "colonia_impact_summary": "Governs when local political subdivisions lose eligibility for state grants or loans after financial reporting lapses; small rural utility/drainage districts serving colonias risk losing TWDB EDAP/FIF or streetlight grant access unless cure windows and technical assistance carve-outs are included.",
+      "action_needed": "Coordinate with Sen. Hinojosa's office to add a distress/cure-period carve-out protecting small RGV water supply corporations and drainage districts serving colonias.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB432"
+    },
+    {
+      "id": "89R-SB1967",
+      "session": "89R Benchmark",
+      "bill_number": "SB 1967",
+      "chamber": "Senate",
+      "author": "Sen. Juan \"Chuy\" Hinojosa",
+      "rvg_coauthors": [
+        "Sen. Adam Hinojosa",
+        "Rep. Armando \"Mando\" Martínez"
+      ],
+      "caption": "Relating to projects eligible for financial assistance from the flood infrastructure fund and the Texas Water Development Board.",
+      "pillar_id": "colonia_drainage_water",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Enacted (Effective 2025-09-01)",
+      "committee": "Senate Water, Agriculture & Rural Affairs",
+      "last_action_date": "2025-05-20",
+      "colonia_impact_summary": "Allows RGV drainage districts without retail water service to qualify for TWDB Water Loan Assistance Fund (WLAF) and SWIFT financing when pairing flood mitigation with stormwater reclamation, unlocking regional drainage relief for flood-prone colonias.",
+      "action_needed": "Monitor 90R implementation and pursue GAA riders dedicating non-repayable FIF/EDAP grant match waivers for unincorporated colonias tied into regional drainage projects.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1967"
+    },
+    {
+      "id": "89R-SB7",
+      "session": "89R Benchmark",
+      "bill_number": "SB 7",
+      "chamber": "Senate",
+      "author": "Sen. Charles Perry",
+      "rvg_coauthors": [],
+      "caption": "Relating to the oversight and financing of certain water infrastructure matters under the jurisdiction of the Texas Water Development Board (paired with HJR 7).",
+      "pillar_id": "colonia_drainage_water",
+      "lupe_stance": "Amend",
+      "urgency": "Critical",
+      "status_stage": "Enacted (Signed 2025-06-20; HJR 7 $1B/yr begins 2027-09-01)",
+      "committee": "Senate Finance / House Natural Resources",
+      "last_action_date": "2025-06-20",
+      "colonia_impact_summary": "Establishes the statutory framework for the Texas Water Fund ahead of $1B/year constitutional sales tax dedication starting Sept. 1, 2027; creates major funding opportunity for EDAP and FIF, but risks leaving colonias behind without statutory set-asides and local match waivers.",
+      "action_needed": "File 90R trailer legislation and GAA Article VI riders mandating dedicated EDAP/FIF colonia set-asides and 100% grant-match waivers under Water Code Ch. 15 & Ch. 17.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB7"
+    },
+    {
+      "id": "89R-SB2204",
+      "session": "89R Benchmark",
+      "bill_number": "SB 2204",
+      "chamber": "Senate",
+      "author": "Sen. Brian Birdwell",
+      "rvg_coauthors": [],
+      "caption": "Relating to the applicability of uniform grant and contract management standards to certain Texas Water Development Board programs.",
+      "pillar_id": "colonia_drainage_water",
+      "lupe_stance": "Amend",
+      "urgency": "Watch",
+      "status_stage": "Enacted (Effective 2025-09-01)",
+      "committee": "Senate Water, Agriculture & Rural Affairs",
+      "last_action_date": "2025-05-19",
+      "colonia_impact_summary": "Modifies TWDB grant and contract management rules affecting Water Code Ch. 17 economically distressed areas and nonborder colonias, impacting procurement compliance timelines for local water and wastewater extensions.",
+      "action_needed": "Track TWDB rulemaking and protect simplified local procurement paths for RGV colonia water/drainage engineering grants under Water Code § 15.407.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2204"
+    },
+    {
+      "id": "90R-HB151",
+      "session": "90R",
+      "bill_number": "HB 151",
+      "chamber": "House",
+      "author": "Rep. Maria Luisa \"Lulu\" Flores",
+      "rvg_coauthors": [],
+      "caption": "Relating to workplace heat illness prevention, including the creation of a heat illness prevention advisory board; imposing administrative penalties (Antelmo Ramirez Heat Safety Act).",
+      "pillar_id": "worker_heat_preemption",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Establishes statewide TWC workplace heat standards requiring potable drinking water, paid rest breaks, shade/cooling areas, acclimatization, and anti-retaliation protections—vital for RGV agricultural, landscaping, and construction workers living in colonias.",
+      "action_needed": "Mobilize RGV farmworker and construction worker testimony, push for bilingual Spanish safety signage mandates, and coordinate with HB 1394/SB 120 preemption repeal.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB151"
+    },
+    {
+      "id": "90R-HB1394",
+      "session": "90R",
+      "bill_number": "HB 1394",
+      "chamber": "House",
+      "author": "Rep. Rafael Anchía",
+      "rvg_coauthors": [],
+      "caption": "Relating to the repeal of the Texas Regulatory Consistency Act (repeal of 88R HB 2127 preemption).",
+      "pillar_id": "worker_heat_preemption",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-12-07",
+      "colonia_impact_summary": "Repeals HB 2127 field preemption across Labor Code § 1.005 and eight other Texas codes, restoring city and county authority to enforce local heat rest-break ordinances, wage-theft protections, and local utility/tenant safeguards.",
+      "action_needed": "Support full repeal alongside Senate companion SB 120 (Sen. José Menéndez) and prepare fallback Labor Code § 1.005 heat-safety carve-out floor amendments.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1394"
+    },
+    {
+      "id": "89R-HB3982",
+      "session": "89R Benchmark",
+      "bill_number": "HB 3982",
+      "chamber": "House",
+      "author": "Rep. Armando Walle",
+      "rvg_coauthors": [],
+      "caption": "Relating to workplace heat illness prevention, including the creation of a heat illness prevention advisory board; imposing administrative penalties.",
+      "pillar_id": "worker_heat_preemption",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Died in Committee (89R Carryover Benchmark)",
+      "committee": "House Workforce Subcommittee",
+      "last_action_date": "2025-03-27",
+      "colonia_impact_summary": "89R benchmark version of the Antelmo Ramirez Heat Safety Act; stalled in House Workforce Subcommittee without a floor vote, establishing the 2027 legislative roadmap now carried forward by 90R HB 151.",
+      "action_needed": "Use 89R committee record to pre-empt employer coalition objections on 90R HB 151 and secure early House Workforce hearing.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB3982"
+    },
+    {
+      "id": "89R-SB8",
+      "session": "89R Benchmark",
+      "bill_number": "SB 8",
+      "chamber": "Senate",
+      "author": "Sen. Charles Schwertner",
+      "rvg_coauthors": [],
+      "caption": "Relating to agreements between sheriffs and the United States Immigration and Customs Enforcement to enforce federal immigration law.",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Oppose",
+      "urgency": "Critical",
+      "status_stage": "Enacted (Effective 2026-01-01; Compliance Deadline 2026-12-01)",
+      "committee": "Senate State Affairs / House Intergovernmental Affairs",
+      "last_action_date": "2025-06-20",
+      "colonia_impact_summary": "Forces eligible county sheriffs operating jails to enter ICE 287(g) agreements backed by Comptroller grants and AG litigation; chills crime reporting and emergency trust in mixed-status RGV colonia households.",
+      "action_needed": "Monitor county implementation following the Dec. 1, 2026 deadline, oppose any 90R expansion beyond county jails (e.g., constables/municipal police), and build Know-Your-Rights & GAA oversight riders.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB8"
+    },
+    {
+      "id": "89R-SB1",
+      "session": "89R Benchmark",
+      "bill_number": "SB 1",
+      "chamber": "Senate",
+      "author": "Sen. Joan Huffman",
+      "rvg_coauthors": [],
+      "caption": "General Appropriations Bill (2026–2027 Biennium).",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Amend",
+      "urgency": "Critical",
+      "status_stage": "Enacted (Signed 2025-06-22; Effective 2025-09-01)",
+      "committee": "Senate Finance / House Appropriations",
+      "last_action_date": "2025-06-22",
+      "colonia_impact_summary": "Appropriated over $3.3B for Operation Lone Star border security across Office of the Governor Trusteed Programs, DPS, and TMD while leaving chronic gaps in TWDB colonia water/drainage and rural healthcare appropriations.",
+      "action_needed": "Draft 90R GAA Article III, VI, and IX budget riders redirecting unobligated/reimbursed border funds toward colonia streetlights, EDAP/FIF water-drainage match waivers, and bilingual access.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1"
+    },
+    {
+      "id": "90R-HB111",
+      "session": "90R",
+      "bill_number": "HB 111",
+      "chamber": "House",
+      "author": "Rep. Eddie Morales",
+      "rvg_coauthors": [],
+      "caption": "Relating to a prohibition on the installation or construction of border security infrastructure on state park property.",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Protects public state parks—including Valley ecological and community greenspaces like Bentsen-Rio Grande Valley and Estero Llano Grande—from border wall/barrier construction (companion SB 273 filed by Sen. César Blanco).",
+      "action_needed": "Support HB 111 / SB 273 alongside RGV environmental and colonia flood-plain advocacy coalitions.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB111"
+    },
+    {
+      "id": "90R-HB869",
+      "session": "90R",
+      "bill_number": "HB 869",
+      "chamber": "House",
+      "author": "Rep. Brooks Landgraf",
+      "rvg_coauthors": [],
+      "caption": "Relating to the provision of broadband service in certain rural counties.",
+      "pillar_id": "broadband_access",
+      "lupe_stance": "Amend",
+      "urgency": "Watch",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Targets rural county broadband expansion; needs amendment so unincorporated colonias in border counties (including Hidalgo, Cameron, Starr, and Willacy) are explicitly eligible under Gov't Code Ch. 490I mapping and pole-attachment relief.",
+      "action_needed": "Offer committee amendment adding colonia census-block priority scoring and Utilities Code Ch. 252/§ 54.204 pole-attachment make-ready timelines.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB869"
+    },
+    {
+      "id": "90R-HB1298",
+      "session": "90R",
+      "bill_number": "HB 1298",
+      "chamber": "House",
+      "author": "Rep. Barbara Gervin-Hawkins",
+      "rvg_coauthors": [],
+      "caption": "Relating to first responder broadband network services used by first responders during natural disasters and other emergencies.",
+      "pillar_id": "broadband_access",
+      "lupe_stance": "Support",
+      "urgency": "Watch",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-30",
+      "colonia_impact_summary": "Strengthens emergency first-responder broadband reliability during hurricanes and severe flooding events that routinely isolate low-lying RGV colonias.",
+      "action_needed": "Support and request inclusion of unincorporated colonia emergency-shelter and community-hub connectivity.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1298"
+    },
+    {
+      "id": "89R-SB1405",
+      "session": "89R Benchmark",
+      "bill_number": "SB 1405",
+      "chamber": "Senate",
+      "author": "Sen. Robert Nichols",
+      "rvg_coauthors": [],
+      "caption": "Relating to increasing access to and reducing taxation of Internet services.",
+      "pillar_id": "broadband_access",
+      "lupe_stance": "Amend",
+      "urgency": "Watch",
+      "status_stage": "Enacted (Effective 2025-07-01)",
+      "committee": "Senate Business & Commerce",
+      "last_action_date": "2025-06-20",
+      "colonia_impact_summary": "Updated Texas Broadband Development Office (Gov't Code Ch. 490I) definitions, mapping, and internet tax rules; leaves multi-unit, multi-lot colonia affordability and pole-attachment make-ready bottlenecks unresolved.",
+      "action_needed": "Build on Ch. 490I baseline in 90R with last-mile colonia pole-attachment & affordability provisions.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1405"
+    },
+    {
+      "id": "90R-HB101",
+      "session": "90R",
+      "bill_number": "HB 101",
+      "chamber": "House",
+      "author": "Rep. John H. Bucy III",
+      "rvg_coauthors": [],
+      "caption": "Relating to the expansion of eligibility for Medicaid to certain individuals under the federal Patient Protection and Affordable Care Act (contingent on HJR 21; companion SB 31 by Sen. Judith Zaffirini).",
+      "pillar_id": "healthcare_medicaid",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Expands Medicaid eligibility to low-income adults up to 138% FPL (paired with HJR 21 constitutional vote and Senate companion SB 31), directly closing the massive uninsured gap in RGV colonias.",
+      "action_needed": "Support HB 101, SB 31, and HB 102; rally RGV community health workers (promotoras) and county hospital districts to testify on uncompensated care relief.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101"
+    },
+    {
+      "id": "90R-HB581",
+      "session": "90R",
+      "bill_number": "HB 581",
+      "chamber": "House",
+      "author": "Rep. Suleman Lalani",
+      "rvg_coauthors": [],
+      "caption": "Relating to a maternal health care workforce campaign.",
+      "pillar_id": "healthcare_medicaid",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Expands maternal health care workforce recruitment and bilingual/culturally responsive outreach covering pregnancy, labor, delivery, and postpartum care in medically underserved regions including South Texas colonias.",
+      "action_needed": "Support in House Public Health and advocate for Spanish-language outreach materials and rural/border clinic placements.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB581"
+    },
+    {
+      "id": "90R-HB267",
+      "session": "90R",
+      "bill_number": "HB 267",
+      "chamber": "House",
+      "author": "Rep. Mary González",
+      "rvg_coauthors": [],
+      "caption": "Relating to public school bilingual education programs, dual language immersion programs, and special language programs.",
+      "pillar_id": "bilingual_education",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Strengthens quality monitoring, dual-language immersion standards, and educator support across Texas public schools serving emergent bilingual students in RGV colonia school districts.",
+      "action_needed": "Coordinate testimony with RGV school districts and bilingual parent leaders; pair with increased bilingual education allotment weights.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB267"
+    },
+    {
+      "id": "89R-SB2185",
+      "session": "89R Benchmark",
+      "bill_number": "SB 2185",
+      "chamber": "Senate",
+      "author": "Sen. Adam Hinojosa",
+      "rvg_coauthors": [
+        "Sen. Adam Hinojosa"
+      ],
+      "caption": "Relating to the bilingual education allotment under the public school finance system.",
+      "pillar_id": "bilingual_education",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Enacted (Signed 2025-06-20; Effective 2025-09-01)",
+      "committee": "Senate Education K-16 / House Public Education",
+      "last_action_date": "2025-06-20",
+      "colonia_impact_summary": "Protected bilingual education allotment weights for school districts using TEA-approved alternative language education methods during bilingual teacher shortages, stabilizing funding for Valley districts.",
+      "action_needed": "Defend allotment stability in 90R school finance negotiations and ensure HB 2 District of Innovation certification rules do not penalize border districts.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2185"
+    },
+    {
+      "id": "90R-HB472",
+      "session": "90R",
+      "bill_number": "HB 472",
+      "chamber": "House",
+      "author": "Rep. John H. Bucy III",
+      "rvg_coauthors": [],
+      "caption": "Relating to the establishment of countywide polling places for a primary or runoff primary election.",
+      "pillar_id": "voting_language_access",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Expands countywide vote center access to primary and runoff elections, reducing travel barriers and confusion for working-class colonia voters across large border counties.",
+      "action_needed": "Support in House Elections and pair with Election Code Ch. 272 bilingual ballot and voter-assistance protections.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB472"
+    },
+    {
+      "id": "89R-SB16",
+      "session": "89R Benchmark",
+      "bill_number": "SB 16",
+      "chamber": "Senate",
+      "author": "Sen. Bryan Hughes",
+      "rvg_coauthors": [],
+      "caption": "Relating to requiring proof of citizenship to register to vote; creating criminal offenses.",
+      "pillar_id": "voting_language_access",
+      "lupe_stance": "Oppose",
+      "urgency": "Critical",
+      "status_stage": "Died in House Calendars (89R Carryover Threat)",
+      "committee": "Senate State Affairs / House Elections",
+      "last_action_date": "2025-05-25",
+      "colonia_impact_summary": "Would have required documentary proof of citizenship (passport/birth certificate) at voter registration and relegated non-matching Texans to 'limited federal ballots,' disproportionately disenfranchising naturalized and low-income colonia citizens.",
+      "action_needed": "Prepare rapid-response opposition and defensive floor amendments ahead of expected 90R refiling; safeguard Election Code Ch. 272 bilingual assistance.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB16"
+    }
+  ],
+  "tlc_templates": [
+    {
+      "id": "tlc-luz-para-todos-streetlights",
+      "template_name": "Unincorporated Colonia Streetlight & Assessment Authority Act (Luz Para Todos)",
+      "template_type": "Statutory Bill",
+      "pillar_id": "colonia_streetlights",
+      "target_statutes": [
+        "Transportation Code § 280.003",
+        "Local Government Code § 232.021",
+        "Local Government Code § 552.001",
+        "Tax Code § 31.01"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recital ('is amended by amending Subsection ... and adding Subsection ... to read as follows:') with [bracketed deletions] and _underlined additions_",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date or immediate-effect clause"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "COUNTY_BORDER_RADIUS_MILES",
+          "label": "Border County Radius (Miles)",
+          "default": "150",
+          "description": "Distance from international border qualifying counties under Transportation Code § 280.003."
+        },
+        {
+          "key": "MAX_ANNUAL_LOT_ASSESSMENT_USD",
+          "label": "Max Annual Lot Assessment ($)",
+          "default": "36",
+          "description": "Statutory annual cap per benefited residential lot in an economically distressed colonia."
+        },
+        {
+          "key": "LOW_INCOME_WAIVER_FPL_PCT",
+          "label": "Low-Income Exemption (% FPL)",
+          "default": "150",
+          "description": "Household Federal Poverty Level threshold exempt from assessment fee via county energy/CDBG funds."
+        },
+        {
+          "key": "UTILITY_INTERCONNECTION_DEADLINE_DAYS",
+          "label": "Utility Connection Deadline (Days)",
+          "default": "60",
+          "description": "Maximum days for electric utility or municipal utility to energize approved county streetlight poles."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to county authority to install, finance, and maintain street lights in unincorporated subdivisions and economically distressed areas; authorizing an assessment and fee waiver.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 280.003, Transportation Code, is amended by amending Subsection (a) and adding Subsections (d-1), (d-2), and (g) to read as follows:\n\n(a)  This section applies only to the unincorporated area of a county:\n\n(1)  any part of which is located within {{COUNTY_BORDER_RADIUS_MILES}} miles of an international border; or\n\n(2)  that has a population of more than [2.2] _1.5_ million.\n\n_(d-1)  A fee imposed on a residential lot in an economically distressed area, as defined by Section 17.921, Water Code, or Section 232.021, Local Government Code, may not exceed ${{MAX_ANNUAL_LOT_ASSESSMENT_USD}} per year. The commissioners court shall waive the fee for any owner-occupied household with an income at or below {{LOW_INCOME_WAIVER_FPL_PCT}} percent of the federal poverty guidelines and may offset waived fees using federal community development block grant funds, county general funds, or state colonia lighting grants._\n\n_(d-2)  All petitions, public hearing notices, and tax-bill line-item explanations issued under this section or Section 31.01, Tax Code, must be provided in English and Spanish._\n\n_(g)  An electric utility, electric cooperative, or municipally owned utility operating under Section 552.001, Local Government Code, that serves a subdivision approved for street lights under this section shall complete pole attachment review and energize approved street lights not later than the {{UTILITY_INTERCONNECTION_DEADLINE_DAYS}}th day after the date the county submits a complete installation notice._\n\nSECTION 2.  Subchapter B, Chapter 232, Local Government Code, is amended by adding Section 232.0235 to read as follows:\n\n_Sec. 232.0235.  STREET LIGHT INFRASTRUCTURE IN COLONIAS.  (a)  In this section, \"colonia\" means an economically distressed area as defined by Section 17.921, Water Code._\n\n_(b)  A commissioners court may establish a countywide colonia street light maintenance and energy fund to accept state appropriations, federal grant funds, and municipal utility interlocal contributions for the installation and ongoing electricity costs of street lights along county roads serving colonias platted before September 1, 1995._\n\nSECTION 3.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-colonia-edap-fif-waiver",
+      "template_name": "Colonia Stormwater & TWDB EDAP/FIF Grant Match Waiver Bill",
+      "template_type": "Statutory Bill",
+      "pillar_id": "colonia_drainage_water",
+      "target_statutes": [
+        "Water Code § 15.407",
+        "Water Code § 15.531",
+        "Water Code § 15.534",
+        "Water Code § 17.921"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory enacting clause",
+        "Tex. Const. Art. III, § 36 full amendable-unit quoting with underline/bracket markup",
+        "Cross-chapter Water Code harmonization (Ch. 15 Flood Infrastructure Fund + Ch. 17 EDAP)"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "S.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Senator or Representative."
+        },
+        {
+          "key": "GRANT_SHARE_PCT",
+          "label": "Minimum Grant Share (%)",
+          "default": "100",
+          "description": "Percentage of project cost eligible for non-repayable grant / zero-match waiver."
+        },
+        {
+          "key": "DISTRESS_MHI_THRESHOLD_PCT",
+          "label": "Distress MHI Threshold (%)",
+          "default": "75",
+          "description": "Maximum median household income as percentage of state median household income."
+        },
+        {
+          "key": "PRE_ENGINEERING_ADVANCE_USD",
+          "label": "Facility Engineering Cap ($)",
+          "default": "500000",
+          "description": "Upfront engineering grant cap per colonia drainage/water project under Water Code § 15.407."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Effective date aligned with HJR 7 / Texas Water Fund infusion."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to Texas Water Development Board grant match waivers and facility engineering assistance for flood mitigation, drainage, water, and wastewater projects in economically distressed areas and colonias.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 15.407, Water Code, is amended by adding Subsection (h) to read as follows:\n\n_(h)  In awarding money for facility engineering under this section for an economically distressed area as defined by Section 17.921, the board shall provide up to ${{PRE_ENGINEERING_ADVANCE_USD}} per project in advance grant funding without requiring a local cash match if the political subdivision serves an area whose median household income is not more than {{DISTRESS_MHI_THRESHOLD_PCT}} percent of the state median household income._\n\nSECTION 2.  Subchapter I, Chapter 15, Water Code, is amended by adding Section 15.5345 to read as follows:\n\n_Sec. 15.5345.  COLONIA FLOOD MITIGATION GRANT MATCH WAIVER.  (a)  In this section, \"economically distressed area\" has the meaning assigned by Section 17.921._\n\n_(b)  Notwithstanding any local match requirement under Section 15.534 or board rule, the board shall waive the local matching funds requirement and award up to {{GRANT_SHARE_PCT}} percent of total project costs as a grant from the flood infrastructure fund for a stormwater drainage, detention, or flood mitigation project that primarily serves one or more unincorporated economically distressed areas or colonias, including projects implemented by a drainage district eligible under Section 15.531._\n\n_(c)  The board shall prioritize applications under this section that document recurring structural street flooding, septic system inundation, or isolation of emergency medical vehicles._\n\nSECTION 3.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-heat-safety-carveout",
+      "template_name": "Outdoor & Construction Worker Heat-Illness Rest/Water Standard",
+      "template_type": "Statutory Bill",
+      "pillar_id": "worker_heat_preemption",
+      "target_statutes": [
+        "Labor Code § 1.005",
+        "Labor Code Title 2, Subtitle B (New Ch. 53)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 enacting clause",
+        "Tex. Const. Art. III, § 36 explicit amendment of Labor Code § 1.005 (HB 2127 field preemption) plus addition of substantive Labor Code chapter",
+        "Administrative penalty and anti-retaliation drafting per TLC Labor Code conventions"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "HEAT_INDEX_TRIGGER_F",
+          "label": "Heat Index Trigger (°F)",
+          "default": "80",
+          "description": "Heat index threshold activating mandatory rest/water/shade protections."
+        },
+        {
+          "key": "BREAK_MINUTES",
+          "label": "Paid Rest Break (Minutes)",
+          "default": "10",
+          "description": "Minimum paid cool-down rest duration."
+        },
+        {
+          "key": "BREAK_INTERVAL_HOURS",
+          "label": "Work Interval (Hours)",
+          "default": "2",
+          "description": "Maximum continuous work hours before mandatory rest break."
+        },
+        {
+          "key": "PENALTY_PER_VIOLATION_USD",
+          "label": "Admin Penalty ($/Violation)",
+          "default": "1000",
+          "description": "TWC administrative penalty per affected employee per day."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to outdoor and construction workplace heat illness prevention standards and municipal authority to enforce worker heat protections; imposing administrative penalties.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 1.005, Labor Code, is amended by adding Subsection (d) to read as follows:\n\n_(d)  This section does not prohibit a municipality or county from adopting or enforcing an ordinance, order, or rule that requires rest breaks, potable drinking water, shade, or heat illness prevention measures for outdoor, agricultural, or construction workers that are at least as protective as Chapter 53._\n\nSECTION 2.  Subtitle B, Title 2, Labor Code, is amended by adding Chapter 53 to read as follows:\n\n_CHAPTER 53. WORKPLACE HEAT ILLNESS PREVENTION_\n\n_Sec. 53.001.  DEFINITIONS.  In this chapter, \"commission\" means the Texas Workforce Commission._\n\n_Sec. 53.002.  MANDATORY HEAT PROTECTIONS.  Whenever the outdoor heat index equals or exceeds {{HEAT_INDEX_TRIGGER_F}} degrees Fahrenheit, an employer of outdoor, agricultural, landscaping, delivery, or construction workers shall provide at no cost to each employee:_\n\n_(1)  continuous access to cool, potable drinking water located as close as practicable to the work area;_\n\n_(2)  a shaded or climate-controlled rest area;_\n\n_(3)  a paid preventive cool-down rest break of not less than {{BREAK_MINUTES}} minutes in every {{BREAK_INTERVAL_HOURS}}-hour work period; and_\n\n_(4)  bilingual English and Spanish training on heat exhaustion and heat stroke symptoms and emergency 9-1-1 procedures._\n\n_Sec. 53.003.  RETALIATION PROHIBITED; PENALTIES.  An employer may not discharge or retaliate against an employee for requesting water, shade, or a rest break under this chapter. The commission may assess an administrative penalty of not more than ${{PENALTY_PER_VIOLATION_USD}} per affected employee for each day a violation continues._\n\nSECTION 3.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-colonia-broadband-pole-row",
+      "template_name": "Colonia Broadband Last-Mile Pole-Attachment & Right-of-Way Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "broadband_access",
+      "target_statutes": [
+        "Government Code § 490I.0101",
+        "Government Code Ch. 490I",
+        "Utilities Code Ch. 252",
+        "Utilities Code § 54.204"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 enacting clause",
+        "Tex. Const. Art. III, § 36 cross-code amendments to Government Code Ch. 490I and Utilities Code § 54.204 / Ch. 252",
+        "Standard definitions cross-referencing Water Code § 17.921 colonias"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "POLE_MAKEREADY_DAYS",
+          "label": "Pole Make-Ready Deadline (Days)",
+          "default": "45",
+          "description": "Maximum days for utility pole owner to complete make-ready for colonia last-mile fiber."
+        },
+        {
+          "key": "COLONIA_SCORING_BONUS_PCT",
+          "label": "BDO Grant Priority Weight (%)",
+          "default": "20",
+          "description": "Minimum scoring bonus in Broadband Development Office grants for unserved colonias."
+        },
+        {
+          "key": "MIN_DOWNLOAD_MBPS",
+          "label": "Min Download Speed (Mbps)",
+          "default": "100",
+          "description": "Broadband threshold speed under Gov't Code § 490I.0101."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to broadband development office grant prioritization and expedited utility pole attachments and right-of-way access for unserved colonias.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Chapter 490I, Government Code, is amended by adding Section 490I.01065 to read as follows:\n\n_Sec. 490I.01065.  COLONIAS LAST-MILE PRIORITY AND AFFORDABILITY.  (a)  In awarding grants or other financial assistance for broadband service meeting the threshold speeds under Section 490I.0101 (at least {{MIN_DOWNLOAD_MBPS}} megabits per second download), the broadband development office shall award a priority weight of not less than {{COLONIA_SCORING_BONUS_PCT}} percent to projects serving unserved or underserved residential lots within an economically distressed area as defined by Section 17.921, Water Code._\n\n_(b)  A grant recipient serving an economically distressed area shall offer a low-income household subscription tier and provide bilingual English and Spanish enrollment assistance._\n\nSECTION 2.  Section 54.204, Utilities Code, is amended by adding Subsection (e) to read as follows:\n\n_(e)  A municipality, municipally owned utility, or electric cooperative subject to Chapter 252 or 253 shall complete pole attachment make-ready engineering and physical access approvals for a state-funded or county-sponsored last-mile broadband deployment serving an economically distressed area not later than the {{POLE_MAKEREADY_DAYS}}th day after receiving a complete attachment request, at rates not exceeding the maximum rate permitted under 47 U.S.C. Section 224(e)._\n\nSECTION 3.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-gaa-colonia-budget-rider",
+      "template_name": "GAA Article III / VI / IX Colonia Infrastructure Budget Rider",
+      "template_type": "GAA Budget Rider",
+      "pillar_id": "colonia_drainage_water",
+      "target_statutes": [
+        "General Appropriations Act (GAA) Article VI (TWDB)",
+        "GAA Article III (TEA Bilingual Allotment)",
+        "GAA Article IX (General Provisions / Trusteed Programs)"
+      ],
+      "tlc_rules_applied": [
+        "LBB / GAA Rider phrasing: 'Out of funds appropriated above in Strategy...'",
+        "LBB / GAA Contingency Rider phrasing: 'Contingent on the enactment of...'",
+        "Unexpended Balance (UB) carry-forward authority across fiscal years 2028–2029",
+        "Mandatory LBB and Office of the Governor reporting clause"
+      ],
+      "parameters": [
+        {
+          "key": "ARTICLE_NUMBER",
+          "label": "GAA Article",
+          "default": "Article VI",
+          "description": "GAA Article (e.g., Article III, Article VI, or Article IX)."
+        },
+        {
+          "key": "AGENCY_NAME",
+          "label": "State Agency",
+          "default": "Water Development Board",
+          "description": "Target state agency bill pattern."
+        },
+        {
+          "key": "STRATEGY_CODE",
+          "label": "GAA Strategy",
+          "default": "Strategy B.1.2, Economically Distressed Areas",
+          "description": "Exact GAA strategy line item."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "Biennial Allocation ($)",
+          "default": "75,000,000",
+          "description": "Dollar amount directed for FY 2028–2029 biennium."
+        },
+        {
+          "key": "COMPANION_BILL_NO",
+          "label": "Companion Bill (Optional)",
+          "default": "H.B. No. ____",
+          "description": "Substantive bill referenced in Contingency Rider variant."
+        },
+        {
+          "key": "FTE_COUNT",
+          "label": "Authorized FTEs",
+          "default": "4.0",
+          "description": "Additional technical assistance FTEs authorized."
+        }
+      ],
+      "template_text": "{{ARTICLE_NUMBER}} — {{AGENCY_NAME}}\n\n____.  Colonia Drainage, Water, and Streetlight Infrastructure Grants. Out of funds appropriated above in {{STRATEGY_CODE}}, the {{AGENCY_NAME}} shall allocate ${{ALLOCATION_USD}} for the 2028–2029 state fiscal biennium for non-repayable grants and 100 percent local-match waivers for unincorporated colonias (as defined by Section 17.921, Water Code) to complete stormwater drainage, flood mitigation, potable water/wastewater connections, and county colonia street light energization partnerships under Section 280.003, Transportation Code.\n\n(a) Unexpended Balances. Any unexpended balances of these funds remaining as of August 31, 2028, are appropriated for the same purpose for the fiscal year beginning September 1, 2028.\n\n(b) Technical Assistance FTEs. In addition to the number of Full-Time-Equivalent (FTE) employees authorized above, the {{AGENCY_NAME}} is allocated {{FTE_COUNT}} FTEs in each fiscal year to provide on-site bilingual engineering and grant administration support to border counties and rural water/drainage districts.\n\n(c) Reporting Requirement. Not later than December 1, 2028, the {{AGENCY_NAME}} shall submit a report to the Legislative Budget Board and the Office of the Governor detailing colonia households served, match waivers granted, and funds expended by county.\n\n[OPTIONAL CONTINGENCY RIDER VARIANT FOR ARTICLE IX / AGENCY BILL PATTERN]\n____.  Contingency for {{COMPANION_BILL_NO}}. Contingent on the enactment and becoming law of {{COMPANION_BILL_NO}}, or similar legislation of the Ninetieth Legislature, Regular Session, 2027, relating to colonia infrastructure and grant match waivers, out of General Revenue or Texas Water Fund allocations appropriated above, the {{AGENCY_NAME}} is allocated ${{ALLOCATION_USD}} for the 2028–2029 biennium to implement the legislation."
+    },
+    {
+      "id": "tlc-defensive-floor-amendment",
+      "template_name": "Defensive Floor Amendment / Preemption Carve-Out",
+      "template_type": "Floor Amendment / Committee Substitute",
+      "pillar_id": "voting_language_access",
+      "target_statutes": [
+        "Election Code Ch. 272",
+        "Labor Code § 1.005",
+        "Local Government Code Ch. 232",
+        "Transportation Code § 280.003"
+      ],
+      "tlc_rules_applied": [
+        "Exact TLC Floor Amendment header: 'FLOOR AMENDMENT NO. ___ / BY: ___'",
+        "Page-and-line targeting convention: 'Amend C.S.H.B./C.S.S.B. No. ___ (house/senate committee printing) on page ___, line ___, by...'",
+        "Savings / Carve-out clause preserving bilingual access, colonia protections, and local ordinances"
+      ],
+      "parameters": [
+        {
+          "key": "MEMBER_NAME",
+          "label": "Offering Member",
+          "default": "________________",
+          "description": "Representative or Senator offering the floor amendment."
+        },
+        {
+          "key": "TARGET_BILL",
+          "label": "Target Committee Print",
+          "default": "C.S.S.B. No. ____",
+          "description": "Target bill/committee substitute (e.g., C.S.S.B. No. 16 or C.S.H.B. No. ____)."
+        },
+        {
+          "key": "PRINTING_STAGE",
+          "label": "Printing Stage",
+          "default": "house committee printing",
+          "description": "e.g., 'house committee printing' or 'senate committee report'."
+        },
+        {
+          "key": "PAGE_NO",
+          "label": "Page Number",
+          "default": "__",
+          "description": "Page number in committee printing."
+        },
+        {
+          "key": "LINE_NO",
+          "label": "Line Number",
+          "default": "__",
+          "description": "Line number in committee printing."
+        },
+        {
+          "key": "CARVEOUT_DOMAIN",
+          "label": "Protected Domain",
+          "default": "bilingual voting assistance under Chapter 272, Election Code, outdoor worker heat-safety ordinances, and unincorporated colonia infrastructure programs under Section 280.003, Transportation Code, or Chapter 232, Local Government Code",
+          "description": "Specific statutory rights or local authorities carved out from restriction or preemption."
+        }
+      ],
+      "template_text": "FLOOR AMENDMENT NO. ___\nBY: {{MEMBER_NAME}}\n\nAmend {{TARGET_BILL}} ({{PRINTING_STAGE}}) on page {{PAGE_NO}}, line {{LINE_NO}}, by adding the following appropriately numbered SECTION to the bill and renumbering subsequent SECTIONS of the bill accordingly:\n\nSECTION ____.  SAVINGS PROVISION; PROTECTION OF COLONIA, WORKER, AND LANGUAGE ACCESS RIGHTS.  Nothing in this Act may be construed to:\n\n(1)  restrict, penalize, or preempt {{CARVEOUT_DOMAIN}};\n\n(2)  prohibit a county elections administrator or presiding election judge from providing bilingual Spanish-language ballot materials, interpreter assistance, or voter registration cure notices required under Chapter 272, Election Code, or federal law; or\n\n(3)  limit a county's authority to waive fees, administer streetlight assessments under Section 280.003, Transportation Code, or accept state or federal grant funds for an economically distressed area as defined by Section 17.921, Water Code."
+    }
+  ]
+}
