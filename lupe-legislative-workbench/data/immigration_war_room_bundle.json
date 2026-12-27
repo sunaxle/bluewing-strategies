@@ -1,30 +1,44 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_utc": "2026-12-27T16:23:12Z",
+    "generated_utc": "2026-12-27T16:23:47Z",
     "brief_date": "2026-12-27",
-    "mode": "offline_seeded",
+    "mode": "live_fetch",
     "researchers": {
       "researcher_01": {
         "id": "researcher_01",
         "name": "Floor, H-2A & Federal Register Docket Monitor",
         "focus": "Federal Register immigration/H-2A dockets, GovTrack/Congress.gov floor bills, and action-tier triage",
         "status": "completed",
-        "fetch_live": false,
+        "fetch_live": true,
         "sources_checked": [
           {
-            "source": "live_apis",
-            "url": "offline_mode",
-            "status": "skipped_offline_mode",
+            "source": "federal_register_api",
+            "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=12&order=newest&conditions[term]=immigration+OR+H-2A+OR+asylum+OR+border",
+            "status": "ok",
+            "items": 12,
+            "detail": "Fetched live Federal Register immigration/H-2A/asylum/border documents."
+          },
+          {
+            "source": "govtrack_api",
+            "url": "https://www.govtrack.us/api/v2/bill?congress=119&q=immigration&limit=10",
+            "status": "offline_or_unreachable",
             "items": 0,
-            "detail": "Run with --fetch-live to query Federal Register, GovTrack, and Congress.gov."
+            "detail": "HTTP 403: Forbidden"
+          },
+          {
+            "source": "congress_gov_v3",
+            "url": "https://api.congress.gov/v3/bill/119?limit=20&sort=updateDate+desc&format=json",
+            "status": "skipped_no_key",
+            "items": 0,
+            "detail": "CONGRESS_API_KEY not set; Federal Register and GovTrack public endpoints used."
           }
         ],
-        "items_produced": 7,
+        "items_produced": 19,
         "action_tier_breakdown": {
           "RAPID_REBUTTAL": 1,
-          "HEAT_SINK_WHIP": 3,
-          "COMMENT_DEADLINE": 1,
+          "HEAT_SINK_WHIP": 7,
+          "COMMENT_DEADLINE": 9,
           "ALLY_AMPLIFY": 2
         }
       },
@@ -58,14 +72,14 @@
       "states_with_reps": 12,
       "national_floor_vehicles": 12,
       "persuasion_zones": 5,
-      "live_dispatches": 11,
+      "live_dispatches": 23,
       "idea_board_solutions": 10,
       "rapid_response_kits": 6,
       "calendar_2027": 15,
       "action_tiers": {
         "RAPID_REBUTTAL": 2,
-        "HEAT_SINK_WHIP": 5,
-        "COMMENT_DEADLINE": 2,
+        "HEAT_SINK_WHIP": 9,
+        "COMMENT_DEADLINE": 10,
         "ALLY_AMPLIFY": 2
       }
     }
@@ -252,6 +266,70 @@
       "researcher_name": "Floor, H-2A & Federal Register Docket Monitor"
     },
     {
+      "id": "r01_fr_98bb4eed08",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2024-12-18",
+      "comments_close_on": null,
+      "title": "[FR 2024-29353] Modernizing H-2 Program Requirements, Oversight, and Worker Protections",
+      "summary": "The Department of Homeland Security (DHS) is amending its regulations affecting temporary agricultural (H-2A) and temporary nonagricultural (H-2B) nonimmigrant workers (H-2 programs) and their employers. This rulemaking is intended to better ensure the integrity of the H-2 programs and enhance protections for workers.",
+      "url": "https://www.federalregister.gov/documents/2024/12/18/2024-29353/modernizing-h-2-program-requirements-oversight-and-worker-protections",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "HEAT_SINK_WHIP",
+      "tier_rationale": "Active legislative/appropriations vehicle requiring member whip pressure.",
+      "urgency_score": 84,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_422fc673b6",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2024-12-18",
+      "comments_close_on": null,
+      "title": "[FR 2024-29354] Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers",
+      "summary": "The U.S. Department of Homeland Security (DHS) is issuing this final rule to modernize and improve the efficiency of the H-1B program, add benefits and flexibilities, and improve integrity measures. These provisions mainly amend the regulations governing H-1B specialty occupation workers, although some of the provisions narrowly impact other nonimmigrant classifications, including: H-2, H-3, F-1, L-1, O, P, Q-1, R-1, E-3, and TN.",
+      "url": "https://www.federalregister.gov/documents/2024/12/18/2024-29354/modernizing-h-1b-requirements-providing-flexibility-in-the-f-1-program-and-program-improvements",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "HEAT_SINK_WHIP",
+      "tier_rationale": "Active legislative/appropriations vehicle requiring member whip pressure.",
+      "urgency_score": 84,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_3013bec1a4",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2026-12-11",
+      "comments_close_on": null,
+      "title": "[FR 2026-25257] Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
+      "summary": "The Secretary of Homeland Security, after consultation with the Secretary of Labor, is exercising time-limited Fiscal Year 2027 authority to issue up to, but not more than, 64,716 additional visas for the fiscal year. All of these supplemental visas will be available only to American businesses that are suffering or will suffer impending irreparable harm (i.e., permanent and severe financial loss), as attested by the employer. Additionally, they will be limited to nationals of designated countries. These supplemental visas will be distributed in three allocations based on the petitioner's start date of need through the end of the fiscal year.",
+      "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25257/exercise-of-time-limited-authority-to-increase-the-fiscal-year-2027-numerical-limitation-for-the",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Homeland Security Department",
+        "Labor Department"
+      ],
+      "action_tier": "HEAT_SINK_WHIP",
+      "tier_rationale": "Active legislative/appropriations vehicle requiring member whip pressure.",
+      "urgency_score": 84,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
       "id": "r01_veh_6f7b6dca77",
       "title": "VEHICLE-2: Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)",
       "summary": "Pairs border enforcement, 60-day expedited border asylum adjudication, and mandatory nationwide E-Verify (Division A) with a 7-year 'Dignity Program' work/travel permit lacking a direct citizenship track plus Dream Act LPR eligibility (Division B) and legal visa backlog relief (Division C).",
@@ -288,9 +366,201 @@
       "urgency_score": 80,
       "researcher": "researcher_01",
       "researcher_name": "Floor, H-2A & Federal Register Docket Monitor"
+    },
+    {
+      "id": "r01_fr_5868d8ba1f",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Proposed Rule",
+      "date": "2025-08-28",
+      "comments_close_on": null,
+      "title": "[FR 2025-16554] Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
+      "summary": "Unlike most nonimmigrant classifications, which are admitted for a fixed time period, aliens in the F (academic student), J (exchange visitor), and most I (representatives of foreign information media) classifications, with limited exceptions, are currently admitted into the United States for the period of time that they are complying with the terms and conditions of their nonimmigrant classification (\"duration of status\"). The U.S. Department of Homeland Security (DHS) proposes to amend its regulations by changing the admission period in the F, J, and I classifications from duration of status to an admission for a fixed time period.",
+      "url": "https://www.federalregister.gov/documents/2025/08/28/2025-16554/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant",
+      "tags": [
+        "Federal Register",
+        "Proposed Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_ccafe30327",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2025-09-29",
+      "comments_close_on": null,
+      "title": "[FR 2025-18869] Restoring Integrity to the Issuance of Non-Domiciled Commercial Drivers Licenses (CDL)",
+      "summary": "FMCSA amends the Federal regulations for State Driver's Licensing Agencies (SDLAs) issuing commercial driving credentials to foreign-domiciled individuals. Through this interim final rule (IFR), FMCSA restores the integrity of the commercial driver's license (CDL) issuance processes by significantly limiting the authority for SDLAs to issue and renew non-domiciled commercial learner's permits (CLPs) and CDLs to individuals domiciled in a foreign jurisdiction. This change strengthens the security of the CDL issuance process and enhances the safety of commercial motor vehicle (CMV) operations.",
+      "url": "https://www.federalregister.gov/documents/2025/09/29/2025-18869/restoring-integrity-to-the-issuance-of-non-domiciled-commercial-drivers-licenses-cdl",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Transportation Department",
+        "Federal Motor Carrier Safety Administration"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_ccddfd0f8f",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Proposed Rule",
+      "date": "2025-11-03",
+      "comments_close_on": null,
+      "title": "[FR 2025-19747] Collection and Use of Biometrics by U.S. Citizenship and Immigration Services",
+      "summary": "The U.S. Department of Homeland Security (DHS) proposes to amend its regulations governing biometrics use and collection. DHS proposes to require submission of biometrics by any individual, regardless of age, filing or associated with an immigration benefit request, other request, or collection of information, unless exempted; expand biometrics collection authority upon alien arrest; define \"biometrics;\" codify reuse requirements; codify and expand DNA testing, use and storage; establish an \"extraordinary circumstances\" standard to excuse a failure to appear at a biometric services appointment; modify how VAWA self-petitioners and T nonimmigrant status applicants demonstrate good moral character; and clarify biometrics collection purposes.",
+      "url": "https://www.federalregister.gov/documents/2025/11/03/2025-19747/collection-and-use-of-biometrics-by-us-citizenship-and-immigration-services",
+      "tags": [
+        "Federal Register",
+        "Proposed Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_d704499d1b",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2026-02-13",
+      "comments_close_on": null,
+      "title": "[FR 2026-02965] Restoring Integrity to the Issuance of Non-Domiciled Commercial Drivers Licenses (CDL)",
+      "summary": "FMCSA amends the Federal regulations for State Driver's Licensing Agencies (SDLAs) issuing commercial driving credentials to non-domiciled individuals. This final rule reaffirms, with minor changes, the provisions of the interim final rule (IFR) published on September 29, 2025. Specifically, this final rule limits eligibility for non-domiciled Commercial Learner's Permits (CLPs) and Commercial Driver's Licenses (CDLs) for foreign-domiciled individuals to those who hold specific, verifiable employment-based nonimmigrant status. This rule reaffirms the IFR requirements, aligning the issuance of non- domiciled CDLs with FMCSA's statutory mandate to ensure the fitness of all drivers who operate a CMV. By limiting eligibility to statuses subject to enhanced consular vetting of driver history and interagency screening, FMCSA restores the integrity of the CDL system, closes a significant safety gap, and enhances the safety of the traveling public.",
+      "url": "https://www.federalregister.gov/documents/2026/02/13/2026-02965/restoring-integrity-to-the-issuance-of-non-domiciled-commercial-drivers-licenses-cdl",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Transportation Department",
+        "Federal Motor Carrier Safety Administration"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_841d03ed1f",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2026-07-17",
+      "comments_close_on": null,
+      "title": "[FR 2026-14439] Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
+      "summary": "The Department of Homeland Security (DHS) is amending its regulations to change the admission period in the F, J, and I classifications from duration of status to an admission for a fixed time period, and additional changes to admission and extension requirements. This final rule will provide additional protections and oversight of these nonimmigrant categories and will allow DHS to better evaluate whether these nonimmigrants are maintaining status while temporarily in the United States. This final rule provides amendments to the proposed rule covering this topic that was published in the Federal Register on August 28, 2025.",
+      "url": "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_0f886bab86",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Rule",
+      "date": "2026-08-11",
+      "comments_close_on": null,
+      "title": "[FR 2026-16313] Mandatory Electronic Filing (e-Filing)",
+      "summary": "This interim final rule (IFR) amends U.S. Department of Homeland Security (DHS) regulations to provide: USCIS may require mandatory electronic filing (e-filing) of certain benefit requests; the process USCIS will follow to require a benefit request to be e-filed; and how a waiver of the e-filing requirement for those individuals unable to file electronically may be requested. This rule is intended to increase digital intake and processing to move USCIS and requestors from a mostly paper process to an electronic process and further enhance the integrity of the immigration system and the security of the United States.",
+      "url": "https://www.federalregister.gov/documents/2026/08/11/2026-16313/mandatory-electronic-filing-e-filing",
+      "tags": [
+        "Federal Register",
+        "Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_9020e917b3",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Proposed Rule",
+      "date": "2026-08-25",
+      "comments_close_on": null,
+      "title": "[FR 2026-17324] Fee for Certain H-1B Petitions",
+      "summary": "The Department of Homeland Security (DHS) proposes to establish a $103,265 fee, payable at the time of filing, for all H-1B cap-subject petitions, including those eligible for the advanced degree exemption, which would be imposed in addition to all other applicable fees or payments. This fee would serve as a dedicated revenue mechanism to help recover a portion of the federal government's costs of administering the lawful immigration system, including activities carried out by DHS, the U.S. Department of Justice (DOJ), the U.S. Department of State (DOS), and the U.S. Department of Labor (DOL).",
+      "url": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions",
+      "tags": [
+        "Federal Register",
+        "Proposed Rule",
+        "Homeland Security Department"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_1d511170e4",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Proposed Rule",
+      "date": "2026-11-17",
+      "comments_close_on": null,
+      "title": "[FR 2026-23370] Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program",
+      "summary": "The Department of Labor (Department or DOL) proposes to amend its regulations regarding the certification of job opportunities offered by employers seeking to employ aliens on a permanent basis in the United States. This Notice of Proposed Rulemaking (NPRM or proposed rule) strengthens the standards by which the Department receives and reviews employers' applications for permanent labor certification and improves the integrity of the overall employment-based immigrant visa program to more effectively protect the wages and job opportunities of U.S. workers similarly employed in the United States. Among the issues addressed in this proposed rule are eliminating further administration of Schedule A, which exempts certain job opportunities from the statutorily required labor market test; strengthening the minimum standards of recruitment to ensure all employers seeking labor certification access the broadest pool of high-quality U.S. workers using the latest technologies and methods; enhancing safeguards for U.S. workers impacted by layoffs, including those laid off by employers using third-party staffing companies and establishing standards for employers to report layoffs; expanding requirements for employers to provide U.S. workers with notice of filing (NOF) applications for permanent labor certification; improving employer compliance with program requirements and consideration of qualified U.S. workers that is comparable to job opportunities for which permanent labor certification is not required; and codifying the Department's practice of electronically receiving, processing, and issuing final determinations on employer requests for prevailing wages and permanent labor certifications. The changes in this proposed rule are consistent with the Secretary of Labor's (Secretary) statutory responsibilities to certify that there are not sufficient workers in the United States who are able, willing, qualified, and available to fill the petitioning employer's job opportunity at the time of application for a visa and admission to the United States, and that the employment of such alien will not adversely affect the wages and working conditions of similarly employed workers in the United States.",
+      "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
+      "tags": [
+        "Federal Register",
+        "Proposed Rule",
+        "Labor Department",
+        "Employment and Training Administration"
+      ],
+      "action_tier": "COMMENT_DEADLINE",
+      "tier_rationale": "Federal Register / APA regulatory or comment-window action detected.",
+      "urgency_score": 78,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
+    },
+    {
+      "id": "r01_fr_b16fcbe769",
+      "researcher": "researcher_01",
+      "researcher_name": "Floor, H-2A & Federal Register Docket Monitor",
+      "source": "federal_register_api",
+      "doc_type": "Notice",
+      "date": "2026-08-14",
+      "comments_close_on": null,
+      "title": "[FR 2026-16603] Introduction to the Unified Agenda of Federal Regulatory and Deregulatory Actions-2026",
+      "summary": "Publication of the 2026 Unified Agenda of Federal Regulatory and Deregulatory Actions represents a key component of the regulatory planning mechanism prescribed in Executive Order (\"E.O.\") 12866, \"Regulatory Planning and Review,\" (58 FR 51735, as amended) and reaffirmed in E.O. 13563, \"Improving Regulation and Regulatory Review,\" (76 FR 3821) and E.O. 14192, \"Unleashing Prosperity Through Deregulation.\" The Regulatory Flexibility Act requires that agencies publish semiannual regulatory agendas in the Federal Register describing regulatory actions they are developing that may have a significant economic impact on a substantial number of small entities (5 U.S.C. 602). The Unified Agenda of Federal Regulatory and Deregulatory Actions (Unified Agenda) helps agencies fulfill all of these requirements. All Federal regulatory agencies have chosen to publish their regulatory agendas as part of this publication. The complete publication of the 2026 Unified Agenda contains 78 Federal agency regulatory agendas available to the public at www.reginfo.gov. The 2026 Unified Agenda publication appearing in the Federal Register includes the agency Regulatory Flexibility Agendas, in accordance with the publication requirements of the Regulatory Flexibility Act. Agency Regulatory Flexibility Agendas contain only those Agenda entries for rules that are likely to have a significant economic impact on a substantial number of small entities and entries that have been selected for periodic review under section 610 of the Regulatory Flexibility Act.",
+      "url": "https://www.federalregister.gov/documents/2026/08/14/2026-16603/introduction-to-the-unified-agenda-of-federal-regulatory-and-deregulatory-actions-2026",
+      "tags": [
+        "Federal Register",
+        "Notice",
+        "Regulatory Information Service Center"
+      ],
+      "action_tier": "HEAT_SINK_WHIP",
+      "tier_rationale": "General immigration legislative/docket item queued for whip tracking.",
+      "urgency_score": 70,
+      "recommended_action": "Review docket notice for H-2A, asylum, or border enforcement impacts."
     }
   ],
-  "daily_brief_markdown": "# LUPE Immigration War Room — Daily Research & Rapid-Response Briefing\n\n- **Brief Date:** `2026-12-27`\n- **Desk Mode:** `offline_seeded`\n- **Active Researchers:** Researcher 01 (`Floor, H-2A & Federal Register Docket Monitor`) & Researcher 02 (`Member Persuasion & Daily Briefing Desk Writer`)\n- **Researcher 01 Triage Counts:** RAPID_REBUTTAL=1 | HEAT_SINK_WHIP=3 | COMMENT_DEADLINE=1 | ALLY_AMPLIFY=2\n\n## 1. Today's Top 3 Rapid-Response Priorities\n\n### Priority 1 [RAPID_REBUTTAL] — Counter Bracero 2.0 / H-2A Wage-Freeze & Enforcement Riders\n- **Primary Target:** Rick Crawford (AR-01)\n- **Rapid-Response Kit:** Bracero 2.0 & H-2A Wage-Cut Rebuttal Kit\n- **Briefing Directive:** Monitor Department of Labor H-2A rulemaking and congressional riders seeking to freeze farmworker AEWR wages or expand year-round employer-tied guestworker visas.\n\n### Priority 2 [HEAT_SINK_WHIP] — Whip Heat-Sink Swing & Appropriations Gatekeepers on Dignity / DHS Guardrails\n- **Primary Target:** Maria Elvira Salazar (FL-27)\n- **Rapid-Response Kit:** Heat-Sink District Whip Memo\n- **Briefing Directive:** Anchor district pressure around Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform), Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025), Farm Workforce Modernization Act of 2025; block mandatory nationwide E-Verify, expedited asylum cuts, and detention bed surges.\n\n### Priority 3 [COMMENT_DEADLINE] — Mobilize APA Comment Docket & Sensitive Locations Coalition Amplification\n- **Primary Target:** Coalition Legal & Community Partners\n- **Rapid-Response Kit:** APA Comment & Sensitive Locations Kit\n- **Briefing Directive:** DHS / USCIS Asylum, TPS & Fee Rulemaking Comment Docket Scan — Queue 48-hour coalition APA comment template if a new NPRM drops.\n\n## 2. Top Heat-Sink Swing & Guestworker Wedge Targets\n\n| Member | District / State | Zone | Ally Score | Heat-Sink Urgency | Whip Angle |\n|---|---|---|---:|---:|---|\n| Maria Elvira Salazar (R) | FL-27 | `heat_sink_swing` | 54.0 | 96 | District economic & family-unity accountability |\n| Lisa Murkowski (R) | AK (Statewide) | `heat_sink_swing` | 58.0 | 93 | District economic & family-unity accountability |\n| Tony Gonzales (R) | TX-23 | `heat_sink_swing` | 38.0 | 88 | District economic & family-unity accountability |\n| David Valadao (R) | CA-22 | `heat_sink_swing` | 46.0 | 85 | District economic & family-unity accountability |\n| Dan Newhouse (R) | WA-04 | `heat_sink_swing` | 44.0 | 84 | District economic & family-unity accountability |\n| Juan Ciscomani (R) | AZ-06 | `heat_sink_swing` | 41.0 | 84 | District economic & family-unity accountability |\n| Mike Lawler (R) | NY-17 | `heat_sink_swing` | 42.0 | 82 | District economic & family-unity accountability |\n| Young Kim (R) | CA-40 | `heat_sink_swing` | 40.0 | 78 | District economic & family-unity accountability |\n| Rick Crawford (R) | AR-01 | `guestworker_wedge` | 24.0 | 79 | District economic & family-unity accountability |\n| Monica De La Cruz (R) | TX-15 | `guestworker_wedge` | 28.0 | 74 | District economic & family-unity accountability |\n\n## 3. Active Floor Vehicles & Bracero 2.0 / H-2A Watch\n\n### Spotlight: Bracero 2.0 / H-2A (Risk: HIGH)\n\n\n### Tracked National Floor Vehicles\n\n- **Vehicle — Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)** (`HEAT_SINK_WHIP`):  *Posture:* Expands H-2A to year-round and greenhouse work, extends contracts to 12 months, and slashes farmworker wages by replacing AEWR with state minimum wage + $2.00/hr (or reduced BLS tiers) with zero pathway to permanent residency.\n- **Vehicle — Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)** (`HEAT_SINK_WHIP`):  *Posture:* Pairs border enforcement, 60-day expedited border asylum adjudication, and mandatory nationwide E-Verify (Division A) with a 7-year 'Dignity Program' work/travel permit lacking a direct citizenship track plus Dream Act LPR eligibility (Division B) and legal visa backlog relief (Division C).\n- **Vehicle — Farm Workforce Modernization Act of 2025** (`HEAT_SINK_WHIP`):  *Posture:* Establishes 5.5-year renewable Certified Agricultural Worker (CAW) status and an earned green-card path for current undocumented farmworkers while creating year-round H-2A pilots, AEWR stabilization, USDA housing funds, and phased agricultural E-Verify.\n- **Vehicle — American Dream and Promise Act of 2025 & Dream Act of 2025** (`HEAT_SINK_WHIP`):  *Posture:* H.R. 1589 creates a permanent pathway to Lawful Permanent Residence and citizenship for Dreamers (including DACA recipients and Documented Dreamers), TPS holders, and DED recipients; S. 3348 provides an 8-year conditional LPR pathway for Dreamers.\n- **Vehicle — Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)** (`HEAT_SINK_WHIP`):  *Posture:* Updates the 1929 Registry cutoff (frozen at January 1, 1972 since 1986) to a rolling 7-year continuous physical presence requirement, allowing an estimated 8 million+ long-term undocumented residents, Dreamers, and TPS holders to apply for green cards.\n- **Vehicle — Protecting Sensitive Locations Act** (`HEAT_SINK_WHIP`):  *Posture:* Codifies into federal statute strict prohibitions against ICE and CBP immigration arrests, searches, and surveillance within 1,000 feet of schools, hospitals, churches, food banks, shelters, courthouses, and disaster relief sites.\n- **Vehicle — Laken Riley Act (Enacted — Mandatory Detention & State AG Standing Defense)** (`HEAT_SINK_WHIP`):  *Posture:* Requires mandatory federal detention without bond for undocumented immigrants merely arrested or charged (without conviction) for theft, shoplifting, burglary, or larceny, and grants state attorneys general standing to sue DHS over parole and visa decisions.\n- **Vehicle — Secure the Border Act Framework (Asylum Ban, Mandatory Detention & Parole Cutoffs)** (`HEAT_SINK_WHIP`):  *Posture:* Terminates humanitarian parole programs, imposes near-total bars on asylum claims between ports of entry, mandates family detention expansion, resumes border wall construction, and forces nationwide E-Verify.\n- **Vehicle — DHS Enforcement, ICE Bed Quotas & Detention Oversight Riders** (`HEAT_SINK_WHIP`):  *Posture:* Appropriations riders and reconciliation implementation channels seeking historic ICE detention bed minimums, GPS/electronic ankle-shackle mandates, sanctuary-city funding cuts, and rollbacks of DHS civil-rights and detention inspection offices.\n- **Vehicle — SAVE Act (Safeguard American Voter Eligibility Act)** (`HEAT_SINK_WHIP`):  *Posture:* Amends the National Voter Registration Act to require in-person documentary proof of U.S. citizenship (such as a passport or certified birth certificate) for every federal voter registration or update, effectively dismantling mail, online, and community voter registration drives.\n- **Vehicle — Work Permit Reform Act & TPS / Parole Protection Bills** (`HEAT_SINK_WHIP`):  *Posture:* Establishes automatic work permit (EAD) extensions during USCIS renewal backlogs, requires timely TPS designation reviews, and reverses punitive 2025-2026 cuts to TPS and parole work-authorization validity periods.\n- **Vehicle — DHS Body-Worn Camera & CBP/ICE Use-of-Force Accountability Acts** (`HEAT_SINK_WHIP`):  *Posture:* Mandates continuous body-worn camera activation, unedited footage preservation, public reporting of border deaths and vehicle pursuits, and independent use-of-force standards for CBP and ICE agents operating in border communities.\n\n## 4. Researcher 01 & 02 Dispatch Feed (By Action Tier)\n\n### `RAPID_REBUTTAL` (2)\n- **DOL H-2A Adverse Effect Wage Rate (AEWR) & Bracero 2.0 Rider Watch** *(Source: `researcher_01_seeded_docket` | Urgency: 95 | Date: 2026-12-27)* — Pre-stage APA wage impact comments and brief Guestworker Wedge offices on portability red lines.\n- **[Priority #1] Counter Bracero 2.0 / H-2A Wage-Freeze & Enforcement Riders** *(Source: `researcher_02_briefing_desk` | Urgency: 96 | Date: 2026-12-27)* — Deploy Bracero 2.0 & H-2A Wage-Cut Rebuttal Kit toward Rick Crawford (AR-01)\n\n### `HEAT_SINK_WHIP` (5)\n- **VEHICLE-1: Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n- **VEHICLE-3: Farm Workforce Modernization Act of 2025** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n- **VEHICLE-5: Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n- **[Priority #2] Whip Heat-Sink Swing & Appropriations Gatekeepers on Dignity / DHS Guardrails** *(Source: `researcher_02_briefing_desk` | Urgency: 94 | Date: 2026-12-27)* — Deploy Heat-Sink District Whip Memo toward Maria Elvira Salazar (FL-27)\n- **Daily Heat-Sink & Guestworker Wedge Whip Slate (10 Targets)** *(Source: `researcher_02_persuasion_desk` | Urgency: 91 | Date: 2026-12-27)* — Assign rapid district whip calls and economic fact sheets.\n\n### `COMMENT_DEADLINE` (2)\n- **DHS / USCIS Asylum, TPS & Fee Rulemaking Comment Docket Scan** *(Source: `researcher_01_seeded_docket` | Urgency: 88 | Date: 2026-12-27)* — Queue 48-hour coalition APA comment template if a new NPRM drops.\n- **[Priority #3] Mobilize APA Comment Docket & Sensitive Locations Coalition Amplification** *(Source: `researcher_02_briefing_desk` | Urgency: 92 | Date: 2026-12-27)* — Deploy APA Comment & Sensitive Locations Kit toward Coalition Legal & Community Partners\n\n### `ALLY_AMPLIFY` (2)\n- **VEHICLE-2: Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)** *(Source: `researcher_01_floor_monitor` | Urgency: 80 | Date: 2026-12-27)* — Pro-worker or pro-immigrant affirmative protection vehicle for coalition amplification.\n- **VEHICLE-4: American Dream and Promise Act of 2025 & Dream Act of 2025** *(Source: `researcher_01_floor_monitor` | Urgency: 80 | Date: 2026-12-27)* — Pro-worker or pro-immigrant affirmative protection vehicle for coalition amplification.\n\n## 5. 50-State Heat-Sink Map Snapshot\n\nStates with active tracked members: **12** / 50 (all 50 states indexed in `states_summary`).\n\n- **Texas (TX)**: 12 member(s), dominant zone `champion_co_leads`, avg ally `62.7`, max urgency `96`\n- **Florida (FL)**: 1 member(s), dominant zone `heat_sink_swing`, avg ally `54.0`, max urgency `96`\n- **Alaska (AK)**: 1 member(s), dominant zone `heat_sink_swing`, avg ally `58.0`, max urgency `93`\n- **New Mexico (NM)**: 2 member(s), dominant zone `border_frontline_allies`, avg ally `83.5`, max urgency `89`\n- **Nevada (NV)**: 1 member(s), dominant zone `border_frontline_allies`, avg ally `79.0`, max urgency `86`\n- **California (CA)**: 5 member(s), dominant zone `heat_sink_swing`, avg ally `57.0`, max urgency `85`\n- **Arizona (AZ)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `63.0`, max urgency `84`\n- **Washington (WA)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `71.0`, max urgency `84`\n- **New York (NY)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `68.5`, max urgency `82`\n- **Arkansas (AR)**: 1 member(s), dominant zone `guestworker_wedge`, avg ally `24.0`, max urgency `79`\n\n## 6. 2027 Strategic Calendar Checkpoints\n\n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**:\n",
+  "daily_brief_markdown": "# LUPE Immigration War Room — Daily Research & Rapid-Response Briefing\n\n- **Brief Date:** `2026-12-27`\n- **Desk Mode:** `live_fetch`\n- **Active Researchers:** Researcher 01 (`Floor, H-2A & Federal Register Docket Monitor`) & Researcher 02 (`Member Persuasion & Daily Briefing Desk Writer`)\n- **Researcher 01 Triage Counts:** RAPID_REBUTTAL=1 | HEAT_SINK_WHIP=7 | COMMENT_DEADLINE=9 | ALLY_AMPLIFY=2\n\n## 1. Today's Top 3 Rapid-Response Priorities\n\n### Priority 1 [RAPID_REBUTTAL] — Counter Bracero 2.0 / H-2A Wage-Freeze & Enforcement Riders\n- **Primary Target:** Rick Crawford (AR-01)\n- **Rapid-Response Kit:** Bracero 2.0 & H-2A Wage-Cut Rebuttal Kit\n- **Briefing Directive:** Monitor Department of Labor H-2A rulemaking and congressional riders seeking to freeze farmworker AEWR wages or expand year-round employer-tied guestworker visas.\n\n### Priority 2 [HEAT_SINK_WHIP] — Whip Heat-Sink Swing & Appropriations Gatekeepers on Dignity / DHS Guardrails\n- **Primary Target:** Maria Elvira Salazar (FL-27)\n- **Rapid-Response Kit:** Heat-Sink District Whip Memo\n- **Briefing Directive:** Anchor district pressure around Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform), Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025), Farm Workforce Modernization Act of 2025; block mandatory nationwide E-Verify, expedited asylum cuts, and detention bed surges.\n\n### Priority 3 [COMMENT_DEADLINE] — Mobilize APA Comment Docket & Sensitive Locations Coalition Amplification\n- **Primary Target:** Coalition Legal & Community Partners\n- **Rapid-Response Kit:** APA Comment & Sensitive Locations Kit\n- **Briefing Directive:** DHS / USCIS Asylum, TPS & Fee Rulemaking Comment Docket Scan — Queue 48-hour coalition APA comment template if a new NPRM drops.\n\n## 2. Top Heat-Sink Swing & Guestworker Wedge Targets\n\n| Member | District / State | Zone | Ally Score | Heat-Sink Urgency | Whip Angle |\n|---|---|---|---:|---:|---|\n| Maria Elvira Salazar (R) | FL-27 | `heat_sink_swing` | 54.0 | 96 | District economic & family-unity accountability |\n| Lisa Murkowski (R) | AK (Statewide) | `heat_sink_swing` | 58.0 | 93 | District economic & family-unity accountability |\n| Tony Gonzales (R) | TX-23 | `heat_sink_swing` | 38.0 | 88 | District economic & family-unity accountability |\n| David Valadao (R) | CA-22 | `heat_sink_swing` | 46.0 | 85 | District economic & family-unity accountability |\n| Dan Newhouse (R) | WA-04 | `heat_sink_swing` | 44.0 | 84 | District economic & family-unity accountability |\n| Juan Ciscomani (R) | AZ-06 | `heat_sink_swing` | 41.0 | 84 | District economic & family-unity accountability |\n| Mike Lawler (R) | NY-17 | `heat_sink_swing` | 42.0 | 82 | District economic & family-unity accountability |\n| Young Kim (R) | CA-40 | `heat_sink_swing` | 40.0 | 78 | District economic & family-unity accountability |\n| Rick Crawford (R) | AR-01 | `guestworker_wedge` | 24.0 | 79 | District economic & family-unity accountability |\n| Monica De La Cruz (R) | TX-15 | `guestworker_wedge` | 28.0 | 74 | District economic & family-unity accountability |\n\n## 3. Active Floor Vehicles & Bracero 2.0 / H-2A Watch\n\n### Spotlight: Bracero 2.0 / H-2A (Risk: HIGH)\n\n\n### Tracked National Floor Vehicles\n\n- **Vehicle — Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)** (`HEAT_SINK_WHIP`):  *Posture:* Expands H-2A to year-round and greenhouse work, extends contracts to 12 months, and slashes farmworker wages by replacing AEWR with state minimum wage + $2.00/hr (or reduced BLS tiers) with zero pathway to permanent residency.\n- **Vehicle — Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)** (`HEAT_SINK_WHIP`):  *Posture:* Pairs border enforcement, 60-day expedited border asylum adjudication, and mandatory nationwide E-Verify (Division A) with a 7-year 'Dignity Program' work/travel permit lacking a direct citizenship track plus Dream Act LPR eligibility (Division B) and legal visa backlog relief (Division C).\n- **Vehicle — Farm Workforce Modernization Act of 2025** (`HEAT_SINK_WHIP`):  *Posture:* Establishes 5.5-year renewable Certified Agricultural Worker (CAW) status and an earned green-card path for current undocumented farmworkers while creating year-round H-2A pilots, AEWR stabilization, USDA housing funds, and phased agricultural E-Verify.\n- **Vehicle — American Dream and Promise Act of 2025 & Dream Act of 2025** (`HEAT_SINK_WHIP`):  *Posture:* H.R. 1589 creates a permanent pathway to Lawful Permanent Residence and citizenship for Dreamers (including DACA recipients and Documented Dreamers), TPS holders, and DED recipients; S. 3348 provides an 8-year conditional LPR pathway for Dreamers.\n- **Vehicle — Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)** (`HEAT_SINK_WHIP`):  *Posture:* Updates the 1929 Registry cutoff (frozen at January 1, 1972 since 1986) to a rolling 7-year continuous physical presence requirement, allowing an estimated 8 million+ long-term undocumented residents, Dreamers, and TPS holders to apply for green cards.\n- **Vehicle — Protecting Sensitive Locations Act** (`HEAT_SINK_WHIP`):  *Posture:* Codifies into federal statute strict prohibitions against ICE and CBP immigration arrests, searches, and surveillance within 1,000 feet of schools, hospitals, churches, food banks, shelters, courthouses, and disaster relief sites.\n- **Vehicle — Laken Riley Act (Enacted — Mandatory Detention & State AG Standing Defense)** (`HEAT_SINK_WHIP`):  *Posture:* Requires mandatory federal detention without bond for undocumented immigrants merely arrested or charged (without conviction) for theft, shoplifting, burglary, or larceny, and grants state attorneys general standing to sue DHS over parole and visa decisions.\n- **Vehicle — Secure the Border Act Framework (Asylum Ban, Mandatory Detention & Parole Cutoffs)** (`HEAT_SINK_WHIP`):  *Posture:* Terminates humanitarian parole programs, imposes near-total bars on asylum claims between ports of entry, mandates family detention expansion, resumes border wall construction, and forces nationwide E-Verify.\n- **Vehicle — DHS Enforcement, ICE Bed Quotas & Detention Oversight Riders** (`HEAT_SINK_WHIP`):  *Posture:* Appropriations riders and reconciliation implementation channels seeking historic ICE detention bed minimums, GPS/electronic ankle-shackle mandates, sanctuary-city funding cuts, and rollbacks of DHS civil-rights and detention inspection offices.\n- **Vehicle — SAVE Act (Safeguard American Voter Eligibility Act)** (`HEAT_SINK_WHIP`):  *Posture:* Amends the National Voter Registration Act to require in-person documentary proof of U.S. citizenship (such as a passport or certified birth certificate) for every federal voter registration or update, effectively dismantling mail, online, and community voter registration drives.\n- **Vehicle — Work Permit Reform Act & TPS / Parole Protection Bills** (`HEAT_SINK_WHIP`):  *Posture:* Establishes automatic work permit (EAD) extensions during USCIS renewal backlogs, requires timely TPS designation reviews, and reverses punitive 2025-2026 cuts to TPS and parole work-authorization validity periods.\n- **Vehicle — DHS Body-Worn Camera & CBP/ICE Use-of-Force Accountability Acts** (`HEAT_SINK_WHIP`):  *Posture:* Mandates continuous body-worn camera activation, unedited footage preservation, public reporting of border deaths and vehicle pursuits, and independent use-of-force standards for CBP and ICE agents operating in border communities.\n\n## 4. Researcher 01 & 02 Dispatch Feed (By Action Tier)\n\n### `RAPID_REBUTTAL` (2)\n- **DOL H-2A Adverse Effect Wage Rate (AEWR) & Bracero 2.0 Rider Watch** *(Source: `researcher_01_seeded_docket` | Urgency: 95 | Date: 2026-12-27)* — Pre-stage APA wage impact comments and brief Guestworker Wedge offices on portability red lines.\n- **[Priority #1] Counter Bracero 2.0 / H-2A Wage-Freeze & Enforcement Riders** *(Source: `researcher_02_briefing_desk` | Urgency: 96 | Date: 2026-12-27)* — Deploy Bracero 2.0 & H-2A Wage-Cut Rebuttal Kit toward Rick Crawford (AR-01)\n\n### `HEAT_SINK_WHIP` (9)\n- **[FR 2026-25257] Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program** *(Source: `federal_register_api` | Urgency: 84 | Date: 2026-12-11)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2024-29354] Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers** *(Source: `federal_register_api` | Urgency: 84 | Date: 2024-12-18)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2024-29353] Modernizing H-2 Program Requirements, Oversight, and Worker Protections** *(Source: `federal_register_api` | Urgency: 84 | Date: 2024-12-18)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **VEHICLE-1: Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n- **VEHICLE-3: Farm Workforce Modernization Act of 2025** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n- **VEHICLE-5: Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.\n\n### `COMMENT_DEADLINE` (10)\n- **DHS / USCIS Asylum, TPS & Fee Rulemaking Comment Docket Scan** *(Source: `researcher_01_seeded_docket` | Urgency: 88 | Date: 2026-12-27)* — Queue 48-hour coalition APA comment template if a new NPRM drops.\n- **[FR 2026-23370] Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-11-17)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2026-17324] Fee for Certain H-1B Petitions** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-08-25)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2026-16313] Mandatory Electronic Filing (e-Filing)** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-08-11)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2026-14439] Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-07-17)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n- **[FR 2026-02965] Restoring Integrity to the Issuance of Non-Domiciled Commercial Drivers Licenses (CDL)** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-02-13)* — Review docket notice for H-2A, asylum, or border enforcement impacts.\n\n### `ALLY_AMPLIFY` (2)\n- **VEHICLE-2: Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)** *(Source: `researcher_01_floor_monitor` | Urgency: 80 | Date: 2026-12-27)* — Pro-worker or pro-immigrant affirmative protection vehicle for coalition amplification.\n- **VEHICLE-4: American Dream and Promise Act of 2025 & Dream Act of 2025** *(Source: `researcher_01_floor_monitor` | Urgency: 80 | Date: 2026-12-27)* — Pro-worker or pro-immigrant affirmative protection vehicle for coalition amplification.\n\n## 5. 50-State Heat-Sink Map Snapshot\n\nStates with active tracked members: **12** / 50 (all 50 states indexed in `states_summary`).\n\n- **Texas (TX)**: 12 member(s), dominant zone `champion_co_leads`, avg ally `62.7`, max urgency `96`\n- **Florida (FL)**: 1 member(s), dominant zone `heat_sink_swing`, avg ally `54.0`, max urgency `96`\n- **Alaska (AK)**: 1 member(s), dominant zone `heat_sink_swing`, avg ally `58.0`, max urgency `93`\n- **New Mexico (NM)**: 2 member(s), dominant zone `border_frontline_allies`, avg ally `83.5`, max urgency `89`\n- **Nevada (NV)**: 1 member(s), dominant zone `border_frontline_allies`, avg ally `79.0`, max urgency `86`\n- **California (CA)**: 5 member(s), dominant zone `heat_sink_swing`, avg ally `57.0`, max urgency `85`\n- **Arizona (AZ)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `63.0`, max urgency `84`\n- **Washington (WA)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `71.0`, max urgency `84`\n- **New York (NY)**: 2 member(s), dominant zone `heat_sink_swing`, avg ally `68.5`, max urgency `82`\n- **Arkansas (AR)**: 1 member(s), dominant zone `guestworker_wedge`, avg ally `24.0`, max urgency `79`\n\n## 6. 2027 Strategic Calendar Checkpoints\n\n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**: \n- **2027 — Checkpoint**:\n",
   "bracero_2_spotlight": {
     "headline": "Bracero Program 2.0 (H.R. 4367) & H-2A Wage-Cut Proposals: Why Guestworker-Only 'Reforms' Threaten South Texas Farmworkers",
     "proponents": [

@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "last_synced_utc": "2026-12-27T16:23:12Z",
+    "last_synced_utc": "2026-12-27T16:23:47Z",
     "sessions": [
       "90R",
       "89R"
@@ -34,6 +34,76 @@
         "source": "seed_dc",
         "status": "ok",
         "items": 19
+      },
+      {
+        "source": "tlo_house_meetings_90R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=HouseUpcomingMeetings&LegSess=90R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "tlo_senate_meetings_90R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=SenateUpcomingMeetings&LegSess=90R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "tlo_bill_filings_90R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=TodaysFilings&LegSess=90R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "tlo_house_meetings_89R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=HouseUpcomingMeetings&LegSess=89R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "tlo_senate_meetings_89R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=SenateUpcomingMeetings&LegSess=89R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "tlo_bill_filings_89R",
+        "url": "https://capitol.texas.gov/MyTLO/RSS/RSS.aspx?Type=TodaysFilings&LegSess=89R",
+        "status": "non_rss_response",
+        "detail": "TLO returned HTML notice or inactive session feed",
+        "items": 0
+      },
+      {
+        "source": "congress_gov_v3",
+        "url": "https://api.congress.gov/v3/bill",
+        "status": "skipped_no_key",
+        "detail": "CONGRESS_API_KEY not set; falling back to public RSS/Federal Register/GovTrack",
+        "items": 0
+      },
+      {
+        "source": "federal_register_public",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=colonia+OR+CDBG+OR+border+water+OR+NADBank&per_page=10&order=newest",
+        "status": "ok",
+        "detail": "fetched public Federal Register notices",
+        "items": 0
+      },
+      {
+        "source": "govtrack_public",
+        "url": "https://www.govtrack.us/api/v2/bill?congress=120&order_by=-current_status_date&limit=20",
+        "status": "offline_or_unreachable",
+        "detail": "HTTP 403: Forbidden",
+        "items": 0
+      },
+      {
+        "source": "legiscan_api",
+        "url": "https://api.legiscan.com/",
+        "status": "skipped_no_key",
+        "detail": "LEGISCAN_API_KEY not set; skipping LegiScan",
+        "items": 0
       }
     ]
   },
@@ -734,7 +804,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-12",
         "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
@@ -816,7 +886,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB16",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB16",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB16",
         "session": "89R Benchmark",
@@ -883,7 +953,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB8",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB8",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB8",
         "session": "89R Benchmark",
@@ -954,7 +1024,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-07",
         "category": "Worker Heat Protections & OSHA Rulemaking",
@@ -1044,7 +1114,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-02",
         "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
@@ -1133,7 +1203,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-03",
         "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
@@ -1224,7 +1294,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1061",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-11",
         "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
@@ -1316,7 +1386,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/4443",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-06",
         "category": "Worker Heat Protections & OSHA Rulemaking",
@@ -1405,7 +1475,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/4669",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-05",
         "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
@@ -1495,7 +1565,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/6938",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-04",
         "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
@@ -1591,7 +1661,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB151",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB151",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB151",
         "session": "90R",
@@ -1666,7 +1736,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB1",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB1",
         "session": "89R Benchmark",
@@ -1738,7 +1808,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB7",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB7",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB7",
         "session": "89R Benchmark",
@@ -1814,7 +1884,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/14",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-15",
         "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
@@ -1897,7 +1967,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1589",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-08",
         "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
@@ -1990,7 +2060,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/3227",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-09",
         "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
@@ -2077,7 +2147,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/4498",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-01",
         "category": "Colonia Water, Drainage, Lighting & Disaster Resilience",
@@ -2164,7 +2234,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/6088",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-13",
         "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
@@ -2248,7 +2318,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1394",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1394",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB1394",
         "session": "90R",
@@ -2325,7 +2395,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/4393",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-10",
         "category": "Immigrant Rights, Farmworkers & DHS/CBP Oversight",
@@ -2414,7 +2484,7 @@
       "source": "seed_json",
       "source_url": "https://www.congress.gov/",
       "tlo_lookup_url": "",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "FED-14",
         "category": "Medicaid/FQHC, SNAP, Broadband & Voting Rights",
@@ -2502,7 +2572,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB869",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB869",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB869",
         "session": "90R",
@@ -2575,7 +2645,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1967",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB1967",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB1967",
         "session": "89R Benchmark",
@@ -2655,7 +2725,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2204",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB2204",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB2204",
         "session": "89R Benchmark",
@@ -2724,7 +2794,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB1405",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB1405",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB1405",
         "session": "89R Benchmark",
@@ -2799,7 +2869,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB61",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB61",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-SB61",
         "session": "90R",
@@ -2865,7 +2935,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB101",
         "session": "90R",
@@ -2929,7 +2999,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB111",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB111",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB111",
         "session": "90R",
@@ -2993,7 +3063,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1298",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1298",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB1298",
         "session": "90R",
@@ -3057,7 +3127,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB267",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB267",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB267",
         "session": "90R",
@@ -3114,7 +3184,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB3982",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=HB3982",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-HB3982",
         "session": "89R Benchmark",
@@ -3181,7 +3251,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB472",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB472",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB472",
         "session": "90R",
@@ -3247,7 +3317,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB581",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB581",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-HB581",
         "session": "90R",
@@ -3310,7 +3380,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB2185",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R+BENCHMARK&Bill=SB2185",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "89R-SB2185",
         "session": "89R Benchmark",
@@ -3379,7 +3449,7 @@
       "source": "seed_json",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB432",
       "tlo_lookup_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB432",
-      "updated_utc": "2026-12-27T16:23:12Z",
+      "updated_utc": "2026-12-27T16:23:43Z",
       "raw": {
         "id": "90R-SB432",
         "session": "90R",
@@ -4118,7 +4188,7 @@
       "severity": "critical",
       "title": "SB 8 (89R BENCHMARK) — Defensive Threat Watch",
       "detail": "DEFENSIVE_THREAT: Local-federal immigration enforcement mandate",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "threat_TX_89R_BENCHMARK_89R-SB16",
@@ -4127,7 +4197,7 @@
       "severity": "critical",
       "title": "SB 16 (89R BENCHMARK) — Defensive Threat Watch",
       "detail": "DEFENSIVE_THREAT: Voter registration barrier",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "threat_DC_119th_120th_FED-10",
@@ -4136,7 +4206,7 @@
       "severity": "critical",
       "title": "H.R. 4393 (119th/120th) — Defensive Threat Watch",
       "detail": "DEFENSIVE_THREAT: Mandatory E-Verify workplace burden",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "threat_DC_119th_120th_FED-12",
@@ -4145,7 +4215,7 @@
       "severity": "critical",
       "title": "P.L. 119-21 (H.R. 1) & H.R. 11194 / S. 2556 / H.R. 11321 (H.R. 2290) (119th/120th) — Defensive Threat Watch",
       "detail": "DEFENSIVE_THREAT: Statutory repeal watch",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_89R_BENCHMARK_89R-SB7",
@@ -4154,7 +4224,7 @@
       "severity": "high",
       "title": "SB 7 (89R BENCHMARK) — Hearing / Deadline Alert",
       "detail": "File 90R trailer legislation and GAA Article VI riders mandating dedicated EDAP/FIF colonia set-asides and 100% grant-match waivers under Water Code Ch. 15 & Ch. 17.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_90R_90R-HB151",
@@ -4163,7 +4233,7 @@
       "severity": "high",
       "title": "HB 151 (90R) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Local ordinance preemption risk; DEFENSIVE_THREAT: Statutory repeal watch",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_90R_90R-HB1394",
@@ -4172,7 +4242,7 @@
       "severity": "high",
       "title": "HB 1394 (90R) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Local ordinance preemption risk; DEFENSIVE_THREAT: Statutory repeal watch",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_89R_BENCHMARK_89R-SB8",
@@ -4181,7 +4251,7 @@
       "severity": "high",
       "title": "SB 8 (89R BENCHMARK) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Local-federal immigration enforcement mandate",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_89R_BENCHMARK_89R-SB1",
@@ -4190,7 +4260,7 @@
       "severity": "high",
       "title": "SB 1 (89R BENCHMARK) — Hearing / Deadline Alert",
       "detail": "Draft 90R GAA Article III, VI, and IX budget riders redirecting unobligated/reimbursed border funds toward colonia streetlights, EDAP/FIF water-drainage match waivers, and bilingual access.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_TX_89R_BENCHMARK_89R-SB16",
@@ -4199,7 +4269,7 @@
       "severity": "high",
       "title": "SB 16 (89R BENCHMARK) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Voter registration barrier",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-01",
@@ -4208,7 +4278,7 @@
       "severity": "high",
       "title": "H.R. 4498 (119th/120th) — Hearing / Deadline Alert",
       "detail": "Urge RGV delegation (Reps. De La Cruz, Gonzalez, Cuellar) and Texas Senators to reintroduce immediately in January 2027 (120th Congress).",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-02",
@@ -4217,7 +4287,7 @@
       "severity": "high",
       "title": "42 U.S.C. 5306 note (Sec. 916) / FY2026 THUD Appropriations (119th/120th) — Hearing / Deadline Alert",
       "detail": "Submit Template DC-2 CPF/CDS packages to TX-15, TX-28, TX-34, and U.S. Senators for FY2027/FY2028 THUD EDI funding.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-03",
@@ -4226,7 +4296,7 @@
       "severity": "high",
       "title": "7 U.S.C. § 1926c (Sec. 306C) & 7 U.S.C. § 1926(a)(19) (119th/120th) — Hearing / Deadline Alert",
       "detail": "Submit Template DC-3 programmatic and report language request to House/Senate Agriculture Appropriations Subcommittees for FY2027/FY2028.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-04",
@@ -4235,7 +4305,7 @@
       "severity": "high",
       "title": "P.L. 119-74 (Div. C) / H.R. 6938; H.R. 4357 / S. 2260 (119th/120th) — Hearing / Deadline Alert",
       "detail": "Use Template DC-3 to request increased FY2027/FY2028 BWIP appropriations and report language prioritizing Rio Grande Valley colonias alongside western border projects.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-05",
@@ -4244,7 +4314,7 @@
       "severity": "high",
       "title": "H.R. 4669 (FEMA Act) & FEMA BRIC (Washington v. FEMA) (119th/120th) — Hearing / Deadline Alert",
       "detail": "Demand Congress protect Stafford Act Sec. 203 funding and expand Small Impoverished Community match waivers (up to 100% for colonias) in 120th Congress FEMA legislation.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-06",
@@ -4253,7 +4323,7 @@
       "severity": "high",
       "title": "H.R. 4443 (119th/120th) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Local ordinance preemption risk",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_120th_FED-07",
@@ -4262,7 +4332,7 @@
       "severity": "high",
       "title": "29 CFR § 1910.148 (RIN 1218-AD39) (120th) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Local ordinance preemption risk",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-08",
@@ -4271,7 +4341,7 @@
       "severity": "high",
       "title": "H.R. 1589 (119th/120th) — Hearing / Deadline Alert",
       "detail": "Anchor RGV congressional visits around TX-15, TX-28, and TX-34 bipartisan support for clean Dream Act / Dream and Promise reintroduction in 120th Congress.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-09",
@@ -4280,7 +4350,7 @@
       "severity": "high",
       "title": "H.R. 3227 (119th/120th) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Mandatory E-Verify workplace burden; URGENT_HEARING: Federal committee markup scheduled",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-11",
@@ -4289,7 +4359,7 @@
       "severity": "high",
       "title": "H.R. 1061 / S. 455 & H.R. 11080 / S. 3683 (119th/120th) — Hearing / Deadline Alert",
       "detail": "Demand DHS Appropriations bill riders conditioning CBP/ICE funding on Protected Areas compliance and mandatory body-worn camera activation in 120th Congress.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-12",
@@ -4298,7 +4368,7 @@
       "severity": "high",
       "title": "P.L. 119-21 (H.R. 1) & H.R. 11194 / S. 2556 / H.R. 11321 (H.R. 2290) (119th/120th) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Statutory repeal watch",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-13",
@@ -4307,7 +4377,7 @@
       "severity": "high",
       "title": "H.R. 6088 / S. 3281 (119th/120th) — Hearing / Deadline Alert",
       "detail": "DEFENSIVE_THREAT: Statutory repeal watch; URGENT_HEARING: Federal committee markup scheduled",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     },
     {
       "alert_id": "hearing_DC_119th_120th_FED-15",
@@ -4316,7 +4386,7 @@
       "severity": "high",
       "title": "H.R. 14 (119th/120th) — Hearing / Deadline Alert",
       "detail": "Submit RGV colonia polling-site closure and bilingual ballot-access records to House/Senate Judiciary Committees in the 120th Congress.",
-      "detected_utc": "2026-12-27T16:23:12Z"
+      "detected_utc": "2026-12-27T16:23:47Z"
     }
   ]
 }
