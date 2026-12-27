@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Global LUPE Brand Masthead & 3-Portal Switcher -->
+  <!-- Global LUPE Brand Masthead & 4-Portal Switcher -->
   <header class="lupe-global-masthead" role="banner">
     <a class="lupe-brand-lockup" href="index.html">
       <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
@@ -25,6 +25,7 @@
       </div>
     </a>
     <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab" href="pueblo-agenda.html">📢 PUBLIC AGENDA SITE <span class="pt-sub">(lupenet.org Campaign)</span></a>
       <a class="portal-tab active" href="index.html" aria-current="page">🏛️ TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></a>
       <a class="portal-tab" href="federal.html">🇺🇸 FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></a>
       <a class="portal-tab" href="immigration.html">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
@@ -79,8 +80,21 @@
             <span>09 · 5-Agent Swarm &amp; Live Sync</span>
             <span class="nav-count">SQLite</span>
           </button>
+          <button class="nav-btn" data-view="canvas" type="button">
+            <span>10 · 🗺️ Strategy &amp; Precedent Canvas</span>
+            <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">3 Maps</span>
+          </button>
+          <button class="nav-btn" data-view="briefing" type="button">
+            <span>11 · ✨ Ask the Session &amp; Hearings</span>
+            <span class="nav-count" style="color:var(--support-fg);font-weight:700;">Live</span>
+          </button>
 
           <div style="border-top:1px solid var(--rule);margin:6px 4px;"></div>
+
+          <a class="nav-btn" href="pueblo-agenda.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
+            <span>📢 Public Agenda Site ↗</span>
+            <span class="nav-count" style="color:var(--lupe-navy);font-weight:700;">PUBLIC</span>
+          </a>
 
           <a class="nav-btn" href="federal.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-cobalt);background:#EDF3FC;color:var(--lupe-navy);font-weight:700;">
             <span>🇺🇸 Federal 120th Congress Portal ↗</span>
@@ -366,6 +380,16 @@
           </div>
           <div id="swarmArchitectureStage"></div>
         </section>
+
+        <!-- VIEW 10: STRATEGY & PRECEDENT 2D ANALYSIS CANVAS -->
+        <section class="view-panel" id="view-canvas">
+          <div id="stateCanvasStage"></div>
+        </section>
+
+        <!-- VIEW 11: ASK THE SESSION LIVE BRIEFING & HEARINGS COVERAGE ROSTER -->
+        <section class="view-panel" id="view-briefing">
+          <div id="stateBriefingStage"></div>
+        </section>
       </div>
     </main>
   </div>
@@ -380,6 +404,11 @@
   <!-- Custom Pop-Up / Non-Agenda Bill Modal -->
   <div class="modal-backdrop" id="popupModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="popupModalTitle">
     <div class="popup-modal" id="popupModal"></div>
+  </div>
+
+  <!-- Hearing Notice & Canvas Node Modal -->
+  <div class="modal-backdrop" id="canvasHearingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="canvasHearingModalTitle">
+    <div class="popup-modal" id="canvasHearingModal"></div>
   </div>
 
   <script src="data/lupe_legislative_bundle.js"></script>

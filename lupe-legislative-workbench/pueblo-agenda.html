@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pueblo Agenda — La Unión del Pueblo Entero (LUPE) | 90th Texas Session &amp; 120th Congress</title>
+  <meta name="description" content="The Pueblo Agenda: Divest from Harm, Invest in El Pueblo. Built by hundreds of Rio Grande Valley working families at LUPE's 2026 Cumbre de Miembros." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314275E' stroke='%23F2B705' stroke-width='3'/%3E%3Cpath d='M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z' fill='%23F2B705'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pueblo-agenda.css" />
+</head>
+<body>
+  <!-- Global LUPE Brand Masthead & 4-Portal Switcher -->
+  <header class="lupe-global-masthead" role="banner">
+    <a class="lupe-brand-lockup" href="pueblo-agenda.html">
+      <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
+        <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
+        <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="lupe-wordmark-title">LUPE · LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
+      </div>
+    </a>
+    <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab active" href="pueblo-agenda.html" aria-current="page">📢 PUBLIC AGENDA PAGE <span class="pt-sub">(lupenet.org Campaign)</span></a>
+      <a class="portal-tab" href="index.html">🏛️ TEXAS 90R TRACKER <span class="pt-sub">(Austin Workbench)</span></a>
+      <a class="portal-tab" href="federal.html">🇺🇸 FEDERAL 120th TRACKER <span class="pt-sub">(D.C. Workbench)</span></a>
+      <a class="portal-tab" href="immigration.html">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
+    </nav>
+  </header>
+
+  <!-- Sticky Campaign Sub-Navigation & 1-Click Bilingual Toggle -->
+  <div class="campaign-sticky-bar" role="navigation" aria-label="Campaign Section Navigation">
+    <div class="campaign-sticky-inner">
+      <nav class="sticky-links" aria-label="On-page sections">
+        <a class="sticky-link" href="#section-preamble" data-i18n="nav_preamble">Why It Connects</a>
+        <a class="sticky-link" href="#section-divest-invest" data-i18n="nav_ledger">Divest vs. Invest</a>
+        <a class="sticky-link" href="#section-issues" data-i18n="nav_issues">Issues We Push</a>
+        <a class="sticky-link" href="#section-red-lines" data-i18n="nav_redlines">6 Red Lines</a>
+        <a class="sticky-link" href="#section-timeline" data-i18n="nav_mandate">Cumbre Mandate</a>
+      </nav>
+      <div class="sticky-controls">
+        <div class="lang-toggle-group" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" id="btnLangEn" data-lang="en" type="button">ENGLISH</button>
+          <button class="lang-btn" id="btnLangEs" data-lang="es" type="button">ESPAÑOL</button>
+        </div>
+        <button class="btn-sticky-print" id="btnStickyPrint" type="button" data-i18n="btn_print_short">PRINT / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- SECTION A: GRASSROOTS HERO BANNER -->
+    <section class="hero-banner" aria-labelledby="heroHeadline">
+      <div class="hero-inner">
+        <div class="hero-top-row">
+          <div class="hero-eyebrow" id="heroEyebrow">LA UNIÓN DEL PUEBLO ENTERO · 90TH TEXAS LEGISLATIVE SESSION &amp; 120TH CONGRESS</div>
+          <div class="hero-marker-pill" id="heroMarkerAccent">¡El Pueblo Decide! · Built by RGV Working Families</div>
+        </div>
+
+        <h1 class="hero-headline" id="heroHeadline">
+          THE PUEBLO AGENDA:<br />
+          <span class="hero-hl-gold">DIVEST FROM HARM,</span><br />
+          INVEST IN EL PUEBLO
+        </h1>
+
+        <p class="hero-lead" id="heroLead">
+          Forged through democratic yellow-ballot votes at LUPE's 2026 <em>Cumbre de Miembros</em> by hundreds of colonia residents, farmworkers, youth, and immigrant families organizing across Hidalgo, Cameron, Starr, and Willacy Counties.
+        </p>
+
+        <blockquote class="hero-quote" id="heroQuote">
+          <p class="hero-quote-text" id="heroQuoteText">“We have already won together. We have already demonstrated our strength. And we have the power to achieve much more.”</p>
+          <footer class="hero-quote-cite" id="heroQuoteCite">— Tania Chávez Camacho, President &amp; Executive Director · Cumbre de Miembros, Pharr, TX (Aug. 29, 2026)</footer>
+        </blockquote>
+
+        <div class="hero-cta-row">
+          <a class="cta-btn cta-gold" href="#section-issues" id="ctaExplorePriorities">EXPLORE OUR 7 PRIORITIES ↓</a>
+          <button class="cta-btn cta-cobalt" id="ctaToggleLang" type="button">CAMBIAR A ESPAÑOL</button>
+          <button class="cta-btn cta-emerald" id="ctaPrintReport" type="button">PRINT / SAVE REPORT PDF</button>
+          <a class="cta-btn cta-outline" href="index.html" id="ctaTrackBills">TRACK LIVE BILLS →</a>
+        </div>
+
+        <div class="hero-mandate-strip" id="heroMandateStrip" aria-label="Agenda Overview Metrics">
+          <div class="mandate-metric">
+            <span class="mm-num">07</span>
+            <span class="mm-label" data-i18n="metric_tx_chapters">Texas 90R Priority Chapters</span>
+          </div>
+          <div class="mandate-metric">
+            <span class="mm-num">27</span>
+            <span class="mm-label" data-i18n="metric_tx_demands">Member-Voted Policy Demands</span>
+          </div>
+          <div class="mandate-metric">
+            <span class="mm-num">06</span>
+            <span class="mm-label" data-i18n="metric_dc_chapters">Federal 120th Congress Chapters</span>
+          </div>
+          <div class="mandate-metric">
+            <span class="mm-num">06</span>
+            <span class="mm-label" data-i18n="metric_red_lines">Non-Negotiable Red Lines</span>
+          </div>
+          <div class="mandate-metric">
+            <span class="mm-num">04</span>
+            <span class="mm-label" data-i18n="metric_counties">RGV Counties Organizing Together</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B1: WHY POLICIES INTERSECT IN OUR COLONIAS (5-PARAGRAPH PREAMBLE) -->
+    <section class="band band-stone" id="section-preamble" aria-labelledby="preambleTitle">
+      <div class="section-wrap">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="preamble_kicker">01 · THE MANDATE FROM SOUTH TEXAS</div>
+          <h2 class="section-title" id="preambleTitle" data-i18n="preamble_title">Why Policies Intersect in Our Colonias</h2>
+          <p class="section-subtitle" id="preambleSubtitle" data-i18n="preamble_subtitle">Working families do not live in policy silos. Every dollar diverted into border militarization is a dollar stolen from our streetlights, clinics, classrooms, and wages.</p>
+        </div>
+
+        <div class="preamble-grid" id="preambleCards"></div>
+      </div>
+    </section>
+
+    <!-- SECTION B2: DIVEST FROM HARM -> INVEST IN EL PUEBLO INTERACTIVE LEDGER -->
+    <section class="band band-white" id="section-divest-invest" aria-labelledby="ledgerTitle">
+      <div class="section-wrap">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="ledger_kicker">02 · FISCAL &amp; MORAL RECKONING</div>
+          <h2 class="section-title" id="ledgerTitle" data-i18n="ledger_title">The Divest-vs.-Invest Interactive Ledger</h2>
+          <p class="section-subtitle" data-i18n="ledger_subtitle">Click any harmful policy on the left to trace the exact community reinvestment El Pueblo demands on the right.</p>
+        </div>
+
+        <div class="ledger-filter-row" id="ledgerFilterRow" role="group" aria-label="Filter Divest vs Invest pairs"></div>
+
+        <div class="ledger-split" id="ledgerSplit">
+          <div class="ledger-col ledger-col-divest">
+            <div class="ledger-col-head ledger-head-divest">
+              <span class="ledger-badge-tag">✕ DIVEST FROM HARM</span>
+              <h3 data-i18n="divest_col_title">Punitive Spending &amp; Preemption We End</h3>
+            </div>
+            <div class="ledger-items" id="divestList"></div>
+          </div>
+
+          <div class="ledger-col ledger-col-invest">
+            <div class="ledger-col-head ledger-head-invest">
+              <span class="ledger-badge-tag">✓ INVEST IN EL PUEBLO</span>
+              <h3 data-i18n="invest_col_title">Community Reinvestment We Win</h3>
+            </div>
+            <div class="ledger-items" id="investList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: INTERACTIVE ISSUE EXPLORER (STATE 90R + FEDERAL 120TH) -->
+    <section class="band band-stone" id="section-issues" aria-labelledby="issuesTitle">
+      <div class="section-wrap">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="issues_kicker">03 · LEGISLATIVE &amp; BUDGET DEMANDS</div>
+          <h2 class="section-title" id="issuesTitle" data-i18n="issues_title">The Issues We Are Pushing in Austin &amp; Washington, D.C.</h2>
+          <p class="section-subtitle" data-i18n="issues_subtitle">Switch between our Texas 90th Session priorities and our 120th U.S. Congress demands, explore live linked bills, draft statutory language, or mobilize your comité.</p>
+        </div>
+
+        <!-- Jurisdiction / Agenda Scope Switcher -->
+        <div class="scope-switcher" role="tablist" aria-label="Agenda Jurisdiction">
+          <button class="scope-tab active" id="tabScopeTx" data-scope="tx" role="tab" aria-selected="true" type="button">
+            🏛️ <span data-i18n="scope_tx_label">Texas 90th Session Agenda (7 Chapters · 27 Demands)</span>
+          </button>
+          <button class="scope-tab" id="tabScopeDc" data-scope="dc" role="tab" aria-selected="false" type="button">
+            🇺🇸 <span data-i18n="scope_dc_label">Federal 120th Congress Agenda (6 Chapters)</span>
+          </button>
+        </div>
+
+        <!-- Quick Jump-Filter Pills -->
+        <div class="issue-filter-bar" id="issueFilterBar" role="navigation" aria-label="Filter by Issue Chapter"></div>
+
+        <!-- Chapters Render Stage -->
+        <div class="chapters-stage" id="chaptersStage"></div>
+      </div>
+    </section>
+
+    <!-- SECTION D: HOLDING THE LINE — 6 NON-NEGOTIABLE RED LINES -->
+    <section class="band band-navy" id="section-red-lines" aria-labelledby="redLinesTitle">
+      <div class="section-wrap">
+        <div class="section-header section-header-dark">
+          <div class="section-kicker kicker-gold" data-i18n="redlines_kicker">04 · DEFENSIVE MOBILIZATION MANDATE</div>
+          <h2 class="section-title title-white" id="redLinesTitle" data-i18n="redlines_title">Holding the Line: LUPE's 6 Non-Negotiable Red Lines</h2>
+          <p class="section-subtitle subtitle-light" id="redLinesIntro"></p>
+        </div>
+
+        <div class="redlines-grid" id="redLinesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION E: GRASSROOTS MANDATE TIMELINE & OFFICIAL LUPE CONTACT FOOTER -->
+    <section class="band band-white" id="section-timeline" aria-labelledby="timelineTitle">
+      <div class="section-wrap">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="timeline_kicker">05 · DEMOCRATIC PROCESS &amp; GRASSROOTS POWER</div>
+          <h2 class="section-title" id="timelineTitle" data-i18n="timeline_title">From Juntas Caseras to Austin &amp; Washington: Our Mandate</h2>
+          <p class="section-subtitle" data-i18n="timeline_subtitle">Every priority on this page was debated, testimonies heard, and voted on with yellow ballots by LUPE members across the Rio Grande Valley.</p>
+        </div>
+
+        <div class="process-steps-grid" id="processStepsGrid"></div>
+
+        <div class="timeline-track" id="mandateTimeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official LUPE Contact & Portal Footer -->
+  <footer class="lupe-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand-lockup">
+          <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
+            <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
+            <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
+          </svg>
+          <div>
+            <div class="footer-org-name">LA UNIÓN DEL PUEBLO ENTERO (LUPE)</div>
+            <div class="footer-org-sub" data-i18n="footer_founded">Founded by César Chávez &amp; Dolores Huerta · San Juan, Texas</div>
+          </div>
+        </div>
+        <p class="footer-hq" data-i18n="footer_hq">
+          <strong>LUPE San Juan Headquarters:</strong> 1601 US-83 BUS, San Juan, TX 78589 · Organizing across Hidalgo, Cameron, Starr, and Willacy Counties.
+        </p>
+        <div class="footer-links-row">
+          <a class="footer-ext-btn" href="https://lupenet.org/" target="_blank" rel="noopener noreferrer">lupenet.org ↗</a>
+          <a class="footer-ext-btn" href="https://lupenet.org/2026/09/10/cumbre-de-miembros-2026/" target="_blank" rel="noopener noreferrer" data-i18n="footer_cumbre_link">2026 Cumbre Recap ↗</a>
+          <a class="footer-ext-btn" href="https://lupenet.org/marcha-del-pueblo-2027/" target="_blank" rel="noopener noreferrer">Marcha del Pueblo 2027 ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-contacts-col">
+        <div class="footer-col-title" data-i18n="footer_contacts_title">Official Pueblo Agenda Contacts</div>
+        <div class="contacts-grid" id="footerContactsGrid"></div>
+      </div>
+
+      <div class="footer-portals-col">
+        <div class="footer-col-title" data-i18n="footer_portals_title">Legislative Workbenches</div>
+        <ul class="footer-portal-list">
+          <li><a href="index.html">🏛️ <span data-i18n="portal_tx">Texas 90R Bill Tracker &amp; TLC Drafter</span></a></li>
+          <li><a href="federal.html">🇺🇸 <span data-i18n="portal_dc">Federal 120th Congress &amp; HOLC Workbench</span></a></li>
+          <li><a href="immigration.html">🌎 <span data-i18n="portal_imm">National Immigration War Room &amp; 287(g) Map</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <span data-i18n="footer_bottom_note">The Pueblo Agenda — 90th Texas Legislative Session &amp; 120th U.S. Congress · Divest from Harm, Invest in El Pueblo</span>
+    </div>
+  </footer>
+
+  <!-- Constituent Advocacy Script Modal -->
+  <div class="advocacy-modal-backdrop" id="advocacyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="advocacyModalTitle" hidden>
+    <div class="advocacy-modal" id="advocacyModal">
+      <div class="advocacy-modal-head">
+        <div>
+          <div class="modal-kicker" id="advocacyModalKicker">CONSTITUENT MOBILIZATION SCRIPT</div>
+          <h3 class="modal-title" id="advocacyModalTitle">Message Your Legislator</h3>
+        </div>
+        <button class="modal-close-btn" id="btnCloseAdvocacyModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="advocacy-modal-body" id="advocacyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="lupe-toast" id="lupeToast" role="status" aria-live="polite"></div>
+
+  <script src="data/lupe_legislative_bundle.js"></script>
+  <script src="data/lupe_cumbres.js"></script>
+  <script src="data/pueblo_agenda_90r.js"></script>
+  <script src="data/lupe_amendments_champions_and_legal.js"></script>
+  <script src="pueblo-agenda.js"></script>
+</body>
+</html>

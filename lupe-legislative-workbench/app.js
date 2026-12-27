@@ -247,7 +247,116 @@
     "cumbres",
     "delegation",
     "swarm",
+    "canvas",
+    "briefing",
   ];
+
+  const LUPE_TEAM_ANALYSTS = [
+    "Tania Chávez (Executive Strategy)",
+    "Dani Marrero Hi (Deputy Dir. / Policy)",
+    "Michael Mireles (Civic Engagement)",
+    "LUPE Policy Fellow",
+    "Valle Fuerte Organizing Lead",
+    "Legal & Coalition Partner",
+  ];
+
+  const LUPE_IMPACT_PRIORITIES = [
+    "Standard Watch",
+    "High Priority",
+    "Critical / Red-Line",
+    "Background",
+  ];
+
+  const LS_ASSIGN_PREFIX = "lupe_bill_assign_";
+  const LS_TX_CANVAS_NODES_KEY = "lupe_tx_canvas_nodes_v1";
+  const LS_TX_HEARING_COV_KEY = "lupe_tx_hearing_cov_v1";
+  const LS_TX_CUSTOM_HEARINGS_KEY = "lupe_tx_custom_hearings_v1";
+
+  function getBillAssignment(bill) {
+    const defLead = (bill && bill.assigned_lead) || "";
+    const defPrio = (bill && bill.urgent_flag) ? "Critical / Red-Line" : "Standard Watch";
+    if (!bill || !window.localStorage) return { lead: defLead, priority: defPrio };
+    try {
+      const raw = window.localStorage.getItem(LS_ASSIGN_PREFIX + bill.bill_uid);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          lead: parsed.lead !== undefined ? parsed.lead : defLead,
+          priority: parsed.priority || defPrio,
+        };
+      }
+    } catch (_) {}
+    return { lead: defLead, priority: defPrio };
+  }
+
+  function saveBillAssignment(uid, lead, priority) {
+    if (!window.localStorage) return;
+    try {
+      window.localStorage.setItem(LS_ASSIGN_PREFIX + uid, JSON.stringify({ lead: lead || "", priority: priority || "Standard Watch" }));
+    } catch (_) {}
+  }
+
+  const TX_PIPELINE_STAGES = [
+    "FILED",
+    "IN COMMITTEE",
+    "OUT OF COMMITTEE",
+    "ON CALENDAR",
+    "PASSED CHAMBER",
+    "TO EXEC",
+    "LAW",
+  ];
+
+  function computeTxPipelineStage(bill) {
+    const st = ((bill.status || "") + " " + (bill.session || "") + " " + (bill.last_action || "")).toLowerCase();
+    if (st.includes("enacted") || st.includes("signed") || st.includes("effective 20")) return 6;
+    if (st.includes("to governor") || st.includes("enrolled") || st.includes("veto")) return 5;
+    if (st.includes("passed house") || st.includes("passed senate") || st.includes("engrossed") || st.includes("crossover")) return 4;
+    if (st.includes("calendar") || st.includes("died in house calendars") || st.includes("floor")) return 3;
+    if (st.includes("out of committee") || st.includes("reported") || st.includes("voted out") || st.includes("committee substitute")) return 2;
+    if (st.includes("committee") || st.includes("referred") || st.includes("hearing") || st.includes("injunction")) return 1;
+    return 0;
+  }
+
+  function getTxProceduralContext(bill, stageIdx) {
+    const contexts = [
+      "60-Day Unrestricted Filing Window: Bills pre-filed before Jan 12 or filed before the Mar 12, 2027 Day-60 cutoff do not require a 4/5 floor suspension vote. Lock RGV co-authors, confirm LBB fiscal posture, and prepare witness packets before Speaker/Lt. Gov committee referral.",
+      "In Standing Committee: The Committee Chair has unilateral control over setting public hearings and holding a bill in a subcommittee. LUPE organizers can submit written public comments, mobilize colonia members to Austin Capitol hearings, or request committee-substitute edits.",
+      "Voted Out of Committee: Cleared committee markup (often as CSHB/CSSB) and awaiting formal committee report distribution + Legislative Budget Board (LBB) fiscal note certification before moving to Calendars.",
+      "Calendars Committee Bottleneck: In the Texas House, the Calendars Committee decides whether a bill ever reaches the floor (historically killing both community bills and hostile measures like SB 16). In the Senate, bills require 3/5 (19 votes) to suspend the blocker rule.",
+      "Passed One Chamber (Crossover): Cleared its originating chamber and crossed to the opposite chamber, where it must survive a fresh committee referral and beat strict May 2027 House/Senate sine die deadlines.",
+      "Enrolled & Sent to Governor (10-Day / 20-Day Rule): While in session, the Governor has 10 days (excluding Sundays) to sign, veto, or let become law without signature; after sine die, 20 days. Line-item vetoes apply to GAA budget riders.",
+      "Enacted Texas Statute: Law is in force (typically effective Sept. 1). Organizing shifts to state agency rulemaking (TWDB, TxDOT, HHSC, TEA), county-level compliance monitoring, or 90R repeal/amendment vehicles.",
+    ];
+    let base = contexts[stageIdx] || contexts[0];
+    if ((bill.status || "").toLowerCase().includes("repeal") || (bill.session || "").toLowerCase().includes("repeal")) {
+      base = "Enacted Prior-Session Target for 90R Repeal / Guardrail: Because this measure is already on the books from 88R/89R, advancing LUPE's remedy requires filing a clean 90R repeal bill or attaching a GAA budget rider defunding enforcement.";
+    }
+    return base;
+  }
+
+  function renderTxPipelineHtml(bill) {
+    const curIdx = computeTxPipelineStage(bill);
+    const stepsHtml = TX_PIPELINE_STAGES.map(function (label, idx) {
+      const cls = idx < curIdx ? "done" : idx === curIdx ? "current" : "";
+      const dotText = idx < curIdx ? "✓" : String(idx + 1);
+      return (
+        '<div class="pipeline-step ' + cls + '">' +
+        '<div class="pipeline-dot">' + dotText + "</div>" +
+        '<div class="pipeline-label">' + escHtml(label) + "</div>" +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="pipeline-card">' +
+      '<div class="drawer-kicker" style="margin:0;">7-Stage Texas Legislative Pipeline</div>' +
+      '<div class="pipeline-stepper">' + stepsHtml + "</div>" +
+      '<div class="procedural-context-box">' +
+      '<div class="procedural-context-kicker">LUPE PROCEDURAL CONTEXT · STAGE ' + (curIdx + 1) + " OF 7 (" + escHtml(TX_PIPELINE_STAGES[curIdx]) + ")</div>" +
+      "<div>" + escHtml(getTxProceduralContext(bill, curIdx)) + "</div>" +
+      "</div>" +
+      "</div>"
+    );
+  }
 
   const state = {
     view: "radar",
@@ -267,6 +376,10 @@
     draftTab: "bill",
     legalCountySearch: "",
     legalModelFilter: "ALL",
+    canvasBoardId: "tx_dream_act",
+    canvasSelectedNodeId: null,
+    briefingQuery: "",
+    briefingTopicKey: "full",
   };
 
   const pillarById = {};
@@ -1658,6 +1771,13 @@
           b.title && b.title !== b.bill_number && b.title !== b.caption
             ? "<strong>" + escHtml(b.title) + ":</strong> " + escHtml(b.caption)
             : "<strong>" + escHtml(b.caption) + "</strong>";
+        const assign = getBillAssignment(b);
+        const prioBadge =
+          assign.priority === "Critical / Red-Line"
+            ? '<div class="priority-pill priority-critical">● CRITICAL / RED-LINE</div>'
+            : assign.priority === "High Priority"
+              ? '<div class="priority-pill priority-high">▲ HIGH PRIORITY</div>'
+              : "";
         return (
           '<tr data-bill-uid="' + escHtml(b.bill_uid) + '" class="' + (isSel ? "selected-row" : "") + '">' +
           "<td>" +
@@ -1675,8 +1795,8 @@
           "</td>" +
           "<td>" +
           stanceBadgeHtml(b.stance) +
-          (b.assigned_lead ? '<div class="num" style="font-size:10px;color:var(--lupe-cobalt);margin-top:4px;font-weight:700;">Lead: ' + escHtml(b.assigned_lead) + "</div>" : "") +
-          (b.urgent_flag ? '<div class="num" style="font-size:10px;color:var(--urgent-fg);margin-top:3px;font-weight:700;">● PRIORITY TIER</div>' : "") +
+          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">👤 ' + escHtml(assign.lead) + "</div>" : "") +
+          prioBadge +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' +
           "<div>" + escHtml(shortPillar) + "</div>" +
@@ -1728,7 +1848,10 @@
     const pillar = pillarById[bill.primary_pillar] || { name: bill.primary_pillar, name_es: "" };
     const cBadge = (CUMBRES.pillar_to_cumbre_badge && CUMBRES.pillar_to_cumbre_badge[bill.primary_pillar]) || null;
     const noteKey = "lupe_note_" + bill.bill_uid;
+    const noteTsKey = "lupe_note_ts_" + bill.bill_uid;
     const savedNote = window.localStorage ? window.localStorage.getItem(noteKey) || "" : "";
+    const savedNoteTs = window.localStorage ? window.localStorage.getItem(noteTsKey) || "" : "";
+    const assign = getBillAssignment(bill);
 
     const statutes =
       raw.statutory_citations ||
@@ -1737,6 +1860,16 @@
     const levers =
       raw.action_levers ||
       (raw.action_needed ? [raw.action_needed] : bill.last_action ? [bill.last_action] : []);
+
+    const leadOptionsHtml =
+      '<option value="">Unassigned</option>' +
+      LUPE_TEAM_ANALYSTS.map(function (name) {
+        return '<option value="' + escHtml(name) + '"' + (assign.lead === name ? " selected" : "") + ">" + escHtml(name) + "</option>";
+      }).join("");
+
+    const prioOptionsHtml = LUPE_IMPACT_PRIORITIES.map(function (p) {
+      return '<option value="' + escHtml(p) + '"' + (assign.priority === p ? " selected" : "") + ">" + escHtml(p) + "</option>";
+    }).join("");
 
     const drawer = document.getElementById("billDrawer");
     drawer.innerHTML =
@@ -1754,6 +1887,21 @@
       "</div>" +
       '<button class="btn" id="btnCloseDrawer" type="button">✕ Close</button>' +
       "</div>" +
+      renderTxPipelineHtml(bill) +
+      '<div class="team-assign-box">' +
+      '<div class="drawer-kicker" style="margin:0;color:var(--lupe-navy);">LUPE Team Assignment &amp; Impact Priority (Saved Locally)</div>' +
+      '<div class="team-assign-grid">' +
+      '<div>' +
+      '<label class="num" for="drawerAssignLead" style="display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-bottom:3px;">Assigned LUPE Lead / Analyst</label>' +
+      '<select id="drawerAssignLead">' + leadOptionsHtml + "</select>" +
+      "</div>" +
+      '<div>' +
+      '<label class="num" for="drawerAssignPriority" style="display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-bottom:3px;">Impact Priority Tier</label>' +
+      '<select id="drawerAssignPriority">' + prioOptionsHtml + "</select>" +
+      "</div>" +
+      "</div>" +
+      (bill.hearing_date ? '<div class="num" style="font-size:11px;color:var(--ink-2);margin-top:6px;"><strong>Hearing / Action Window:</strong> ' + escHtml(bill.hearing_date) + "</div>" : "") +
+      "</div>" +
       '<div class="drawer-kicker">Priority Pillar &amp; Official Cumbre Mandate (lupenet.org)</div>' +
       '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
       (pillar.name_es ? '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;">' + escHtml(pillar.name_es) + "</div>" : "") +
@@ -1761,11 +1909,6 @@
         ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) +
           '</span> <a href="' + escHtml(cBadge.res2024_url || cBadge.url) +
           '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:11px;color:var(--lupe-red);margin-left:6px;">Read Cumbre Resolution on lupenet.org ↗</a></div>'
-        : "") +
-      (bill.assigned_lead || bill.hearing_date
-        ? '<div class="drawer-kicker">Team Assignment &amp; Hearing Window</div>' +
-          '<div style="font-size:12.5px;"><strong>LUPE Lead:</strong> ' + escHtml(bill.assigned_lead || "Unassigned") +
-          (bill.hearing_date ? " · <strong>Hearing/Action:</strong> " + escHtml(bill.hearing_date) : "") + "</div>"
         : "") +
       '<div class="drawer-kicker">Official Caption / Scope</div>' +
       '<div style="font-size:13px;line-height:1.5;">' + escHtml(bill.caption) + "</div>" +
@@ -1803,16 +1946,34 @@
         : "") +
       "</div>" +
       '<div class="drawer-rule-box">' +
-      '<label class="drawer-kicker" for="drawerOrganizerNote" style="display:block;margin-top:0;">Organizer &amp; Lobbyist Field Notes (Saved Locally)</label>' +
-      '<textarea id="drawerOrganizerNote" style="width:100%;min-height:68px;border:1px solid var(--rule);padding:8px;font-family:var(--sans);font-size:12.5px;" placeholder="Log committee whip count, witness assignments, or amendment requests...">' +
+      '<label class="drawer-kicker" for="drawerOrganizerNote" style="display:block;margin-top:0;">Private / Team Analysis Notes &amp; Verified Stakeholder Insights</label>' +
+      '<textarea id="drawerOrganizerNote" style="width:100%;min-height:76px;border:1px solid var(--rule);padding:8px;font-family:var(--sans);font-size:12.5px;" placeholder="Log committee whip count, coalition stakeholder feedback, witness assignments, or amendment requests...">' +
       escHtml(savedNote) +
       "</textarea>" +
+      '<div class="note-save-row">' +
+      '<span class="num" id="drawerNoteStatus" style="font-size:10.5px;color:var(--ink-muted);">' +
+      (savedNoteTs ? "Saved " + escHtml(savedNoteTs) : "Stored locally in browser") +
+      "</span>" +
+      '<button class="btn primary" id="btnSaveDrawerNote" type="button">Save Note</button>' +
+      "</div>" +
       "</div>";
 
     document.getElementById("drawerBackdrop").classList.add("open");
     drawer.classList.add("open");
 
     document.getElementById("btnCloseDrawer").addEventListener("click", closeBillDrawer);
+    document.getElementById("drawerAssignLead").addEventListener("change", function (e) {
+      const curPrio = document.getElementById("drawerAssignPriority").value;
+      saveBillAssignment(bill.bill_uid, e.target.value, curPrio);
+      renderRadar();
+      showToast(e.target.value ? "Assigned " + bill.bill_number + " to " + e.target.value : "Cleared analyst assignment.");
+    });
+    document.getElementById("drawerAssignPriority").addEventListener("change", function (e) {
+      const curLead = document.getElementById("drawerAssignLead").value;
+      saveBillAssignment(bill.bill_uid, curLead, e.target.value);
+      renderRadar();
+      showToast("Updated priority for " + bill.bill_number + " → " + e.target.value);
+    });
     const btnDW = document.getElementById("btnDrawerWatch");
     if (btnDW) {
       btnDW.addEventListener("click", function () {
@@ -1832,10 +1993,22 @@
         showToast("Removed custom TX bill from tracker.");
       });
     }
-    document.getElementById("drawerOrganizerNote").addEventListener("input", function (e) {
+    function persistDrawerNote(showBanner) {
+      const val = document.getElementById("drawerOrganizerNote").value;
+      const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       if (window.localStorage) {
-        window.localStorage.setItem(noteKey, e.target.value);
+        window.localStorage.setItem(noteKey, val);
+        window.localStorage.setItem(noteTsKey, ts);
       }
+      const stEl = document.getElementById("drawerNoteStatus");
+      if (stEl) stEl.textContent = "Saved locally at " + ts;
+      if (showBanner) showToast("Saved team analysis note for " + bill.bill_number + ".");
+    }
+    document.getElementById("drawerOrganizerNote").addEventListener("input", function () {
+      persistDrawerNote(false);
+    });
+    document.getElementById("btnSaveDrawerNote").addEventListener("click", function () {
+      persistDrawerNote(true);
     });
     document.getElementById("btnDrawerToDrafter").addEventListener("click", function () {
       const targetTmpl = PILLAR_DEFAULT_TEMPLATE[bill.primary_pillar] || "tlc-luz-para-todos-streetlights";
@@ -2462,6 +2635,695 @@
     }
   }
 
+  // ============================================================================
+  // FEATURE B: 2D NODE-AND-EDGE STRATEGY & PRECEDENT CANVAS (TX STATE)
+  // ============================================================================
+  const STATE_CANVAS_BOARDS = [
+    {
+      id: "tx_dream_act",
+      title: "Board 1: Texas Dream Act & School Access Defense",
+      subtitle: "Mapping SB 498 threats vs. Plyler v. Doe, AL HB 56 & AZ SB 1070 judicial precedents, and LUPE's 90R Modernized Dream Act vehicle.",
+      columns: ["Tracked TX Bills & Vehicles", "LBB Fiscal Notes & Gatekeepers", "Judicial & Cross-State Precedents"],
+      nodes: [
+        { id: "n1", col: 0, kind: "bill", kicker: "TX 90R · OPPOSE", title: "SB 498 (Pre-Filed)", body: "Targets Texas Higher Ed in-state tuition & school access barriers for immigrant youth; pre-filed ahead of 90R.", billUid: "TX_90R_90R-SB498" },
+        { id: "n2", col: 0, kind: "bill", kicker: "TX 90R · SUPPORT", title: "Modernized Texas Dream Act & CDL", body: "LUPE Pueblo Agenda proactive vehicle expanding TASFA equity, in-state tuition, and commercial licensing.", billUid: "TX_90R_90R-PUEBLO-DREAM-ACT" },
+        { id: "n3", col: 1, kind: "gatekeeper", kicker: "LBB FISCAL NOTE", title: "LBB Tuition & Workforce Loss Score", body: "Texas Dream Act repeals trigger measurable state tuition revenue drops & RGV nurse/teacher pipeline shortages in LBB dynamic notes." },
+        { id: "n4", col: 1, kind: "gatekeeper", kicker: "CHAMBER GATEKEEPER", title: "House Higher Ed & House Calendars", body: "House Calendars Committee + Sen. Juan 'Chuy' Hinojosa / RGV Higher Ed allies hold procedural leverage to stall SB 498." },
+        { id: "n5", col: 2, kind: "precedent", kicker: "SCOTUS PRECEDENT", title: "Plyler v. Doe (457 U.S. 202)", body: "Bars states from denying K-12 public education or creating an undocumented underclass; anchors constitutional defense against school access restrictions." },
+        { id: "n6", col: 2, kind: "precedent", kicker: "STRUCK DOWN (11TH CIR.)", title: "AL HB 56 & AZ SB 1070 Precedents", body: "Federal courts struck down Alabama HB 56 school enrollment checks & Arizona SB 1070 preemption clauses—fatal federal supremacy & Equal Protection flaws." },
+      ],
+      edges: [
+        { from: "n1", to: "n3" },
+        { from: "n2", to: "n3" },
+        { from: "n1", to: "n4" },
+        { from: "n3", to: "n5" },
+        { from: "n4", to: "n6" },
+      ],
+    },
+    {
+      id: "tx_luz_water",
+      title: "Board 2: Colonia Luz Para Todos & $1B TX Water Fund Zero-Match",
+      subtitle: "Connecting SB 7 ($1B/yr HJR 7 Water Fund), Transp. Code § 280.003 streetlight mandate, and Hidalgo/Cameron drainage districts.",
+      columns: ["Tracked TX Bills & Statutes", "TWDB / LBB Gatekeepers", "Enacted & Local Precedents"],
+      nodes: [
+        { id: "w1", col: 0, kind: "bill", kicker: "TX 89R -> 90R AMEND", title: "SB 7 / HJR 7 ($1B/yr Water Fund)", body: "Enacted 89R water infrastructure framework; must be amended in 90R to lock mandatory 0% local match for colonias.", billUid: "TX_89R_BENCHMARK_89R-SB7" },
+        { id: "w2", col: 0, kind: "bill", kicker: "TX 90R · SUPPORT", title: "Luz Para Todos Streetlight & Drainage Fund", body: "Pueblo Agenda priority pairing Transp. Code § 280.003 / Loc. Gov. Code Ch. 280 with permanent state streetlight & drainage appropriations.", billUid: "TX_90R_90R-PUEBLO-COLONIA-STREETLIGHT-FUND" },
+        { id: "w3", col: 1, kind: "gatekeeper", kicker: "AGENCY RULEMAKING", title: "TWDB Economically Distressed (EDAP) Rules", body: "Texas Water Development Board scoring rules often penalize unincorporated colonias without matching county tax bonds." },
+        { id: "w4", col: 1, kind: "gatekeeper", kicker: "BUDGET RIDER", title: "GAA Article VI & VII Colonia Proviso", body: "Senate Finance & House Appropriations (Rep. Longoria / Rep. Martinez) can embed 100% match-waiver riders." },
+        { id: "w5", col: 2, kind: "precedent", kicker: "LOCAL GOVERNANCE", title: "Hidalgo & Cameron Drainage Districts", body: "Drainage District No. 1 (Hidalgo) & Cameron County Drainage District #3 provide proven regional delivery vehicles once 0% match is cleared." },
+        { id: "w6", col: 2, kind: "precedent", kicker: "STATUTORY PRECEDENT", title: "Transp. Code § 280.003 & Loc. Gov. § 232", body: "Existing county streetlight & colonia model subdivision rules establish precedent for mandatory utility & plat enforcement." },
+      ],
+      edges: [
+        { from: "w1", to: "w3" },
+        { from: "w2", to: "w4" },
+        { from: "w3", to: "w5" },
+        { from: "w4", to: "w5" },
+        { from: "w2", to: "w6" },
+      ],
+    },
+    {
+      id: "tx_stop_287g",
+      title: "Board 3: Stop 287(g) & SB 4 Enforcement Infrastructure",
+      subtitle: "Tracing SB 8 (89R mandate), SB 4 (88-4) repeal targets, LBB Operation Lone Star divestment, and 5th Circuit litigation.",
+      columns: ["Enforcement & Repeal Dockets", "Fiscal & County Gatekeepers", "5th Circuit & Sheriff Watch"],
+      nodes: [
+        { id: "s1", col: 0, kind: "bill", kicker: "TX 89R · OPPOSE", title: "SB 8 (Mandatory 287(g) Contracts)", body: "Enacted 89R mandate requiring county sheriffs to pursue ICE 287(g) agreements by Dec. 1, 2026.", billUid: "TX_89R_BENCHMARK_89R-SB8" },
+        { id: "s2", col: 0, kind: "bill", kicker: "TX 90R REPEAL TARGET", title: "SB 4 (88-4) / SB 4 (85R) / SB 602 Repeal", body: "Omnibus Pueblo Agenda repeal of state deportation crimes, sanctuary bans, and Border Patrol state-arrest authority.", billUid: "TX_89R_TARGET_FOR_90R_REPEAL_89R-IMM-SB4-SB602-REPEAL" },
+        { id: "s3", col: 1, kind: "gatekeeper", kicker: "OLS DIVESTMENT", title: "SB 1 GAA ($5.1B+ Border Spending)", body: "Diverting Operation Lone Star funds into RGV specialty hospital, colonia flood control, and public education.", billUid: "TX_89R_BENCHMARK_89R-SB1" },
+        { id: "s4", col: 1, kind: "gatekeeper", kicker: "COUNTY IMPLEMENTATION", title: "14-County RGV & Border Sheriff Watch", body: "Tracking Hidalgo, Cameron, Starr, Willacy & Maverick sheriff 287(g) Task Force vs. Warrant Service Officer status." },
+        { id: "s5", col: 2, kind: "precedent", kicker: "5TH CIRCUIT INJUNCTION", title: "U.S. v. Texas / Las Americas v. McCraw", body: "5th Circuit & SCOTUS federal preemption doctrine against state-level immigration arrest schemes (Arizona v. United States)." },
+        { id: "s6", col: 2, kind: "precedent", kicker: "COALITION PRECEDENT", title: "TxILC & LUPE Know-Your-Rights Rapid Response", body: "Paired legal injunctions + community KYR checkpoints reduce unlawful detention & document Fourth Amendment violations." },
+      ],
+      edges: [
+        { from: "s1", to: "s4" },
+        { from: "s2", to: "s3" },
+        { from: "s2", to: "s5" },
+        { from: "s4", to: "s6" },
+        { from: "s3", to: "s6" },
+      ],
+    },
+  ];
+
+  function loadCustomCanvasNodes() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_TX_CANVAS_NODES_KEY) : null;
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomCanvasNodes(list) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_TX_CANVAS_NODES_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function getActiveStateCanvasBoard() {
+    const base = STATE_CANVAS_BOARDS.find(function (b) { return b.id === state.canvasBoardId; }) || STATE_CANVAS_BOARDS[0];
+    const customNodes = loadCustomCanvasNodes().filter(function (n) { return n.boardId === base.id; });
+    const nodes = base.nodes.concat(customNodes);
+    const edges = base.edges.slice();
+    customNodes.forEach(function (cn) {
+      if (cn.linkFrom) edges.push({ from: cn.linkFrom, to: cn.id, custom: true });
+    });
+    return { id: base.id, title: base.title, subtitle: base.subtitle, columns: base.columns, nodes: nodes, edges: edges };
+  }
+
+  function drawStateCanvasEdges() {
+    const svg = document.getElementById("stateCanvasEdgesSvg");
+    const stage = document.getElementById("stateCanvasStageWrap");
+    if (!svg || !stage) return;
+    const board = getActiveStateCanvasBoard();
+    const sRect = stage.getBoundingClientRect();
+    if (!sRect.width || !sRect.height) return;
+    svg.setAttribute("viewBox", "0 0 " + Math.round(sRect.width) + " " + Math.round(sRect.height));
+
+    const defs =
+      '<defs><marker id="txArrowHead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">' +
+      '<polygon points="0 0, 8 3, 0 6" fill="#033E8C"/></marker>' +
+      '<marker id="txArrowHeadGold" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">' +
+      '<polygon points="0 0, 8 3, 0 6" fill="#C82333"/></marker></defs>';
+
+    const paths = board.edges
+      .map(function (edge) {
+        const fromEl = stage.querySelector('[data-node-id="' + edge.from + '"]');
+        const toEl = stage.querySelector('[data-node-id="' + edge.to + '"]');
+        if (!fromEl || !toEl) return "";
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+        const isSameCol = Math.abs(r1.left - r2.left) < 30;
+        let x1, y1, x2, y2, d;
+        if (isSameCol) {
+          x1 = r1.left - sRect.left + r1.width * 0.5;
+          y1 = r1.bottom - sRect.top;
+          x2 = r2.left - sRect.left + r2.width * 0.5;
+          y2 = r2.top - sRect.top;
+          d = "M " + x1 + " " + y1 + " C " + (x1 + 26) + " " + ((y1 + y2) / 2) + ", " + (x2 + 26) + " " + ((y1 + y2) / 2) + ", " + x2 + " " + y2;
+        } else {
+          x1 = r1.right - sRect.left;
+          y1 = r1.top - sRect.top + r1.height * 0.5;
+          x2 = r2.left - sRect.left;
+          y2 = r2.top - sRect.top + r2.height * 0.5;
+          const dx = Math.max(36, Math.abs(x2 - x1) * 0.48);
+          d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+        }
+        const activeEdge = state.canvasSelectedNodeId && (edge.from === state.canvasSelectedNodeId || edge.to === state.canvasSelectedNodeId);
+        const stroke = activeEdge ? "#C82333" : edge.custom ? "#7A4B00" : "#033E8C";
+        const marker = activeEdge ? "url(#txArrowHeadGold)" : "url(#txArrowHead)";
+        return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (activeEdge ? "2.6" : "1.8") + '" stroke-dasharray="' + (edge.custom ? "5 3" : "none") + '" marker-end="' + marker + '" opacity="' + (activeEdge ? "1" : "0.75") + '"/>';
+      })
+      .join("");
+    svg.innerHTML = defs + paths;
+  }
+
+  function openAddCanvasNodeModal() {
+    const board = getActiveStateCanvasBoard();
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    const modal = document.getElementById("canvasHearingModal");
+    if (!backdrop || !modal) return;
+    const nodeOpts = board.nodes.map(function (n) {
+      return '<option value="' + escHtml(n.id) + '">' + escHtml(n.title) + "</option>";
+    }).join("");
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
+      '<div><div class="brand-kicker">Strategy &amp; Precedent Canvas</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Add Note / Precedent Node</h2></div>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      "</div>" +
+      '<div class="field-grp"><label for="cnTitle">Node Title</label><input type="text" id="cnTitle" placeholder="e.g., RGV Colonia Drainage Precedent or LBB Fiscal Note Memo"/></div>' +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="cnCol">Board Column</label><select id="cnCol">' +
+      board.columns.map(function (c, i) { return '<option value="' + i + '">' + escHtml(c) + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field-grp"><label for="cnLinkFrom">Connect Edge From</label><select id="cnLinkFrom"><option value="">No Incoming Connector</option>' + nodeOpts + "</select></div>" +
+      "</div>" +
+      '<div class="field-grp"><label for="cnKicker">Tag / Role</label><input type="text" id="cnKicker" value="LUPE TEAM NOTE"/></div>' +
+      '<div class="field-grp"><label for="cnBody">Analysis / Precedent Citation</label><textarea id="cnBody" placeholder="Summarize legal precedent, fiscal note trigger, or coalition action..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
+      '<button class="btn" id="btnCancelCHModal" type="button">Cancel</button>' +
+      '<button class="btn primary" id="btnSaveCanvasNode" type="button">Add Node to Board</button>' +
+      "</div>";
+    backdrop.classList.add("open");
+    document.getElementById("btnCloseCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnCancelCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnSaveCanvasNode").addEventListener("click", function () {
+      const title = document.getElementById("cnTitle").value.trim();
+      const body = document.getElementById("cnBody").value.trim();
+      if (!title) { showToast("Enter a node title first."); return; }
+      const newNode = {
+        id: "cn_" + Date.now(),
+        boardId: board.id,
+        col: Number(document.getElementById("cnCol").value) || 0,
+        kind: "note",
+        kicker: document.getElementById("cnKicker").value.trim() || "LUPE TEAM NOTE",
+        title: title,
+        body: body || "Team strategy note added locally.",
+        linkFrom: document.getElementById("cnLinkFrom").value || "",
+        custom: true,
+      };
+      const all = loadCustomCanvasNodes();
+      all.push(newNode);
+      saveCustomCanvasNodes(all);
+      state.canvasSelectedNodeId = newNode.id;
+      closeCanvasHearingModal();
+      renderStateCanvas();
+      showToast("Added node to Strategy Canvas.");
+    });
+  }
+
+  function closeCanvasHearingModal() {
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  function renderStateCanvas() {
+    const stage = document.getElementById("stateCanvasStage");
+    if (!stage) return;
+    const board = getActiveStateCanvasBoard();
+    if (!state.canvasSelectedNodeId || !board.nodes.some(function (n) { return n.id === state.canvasSelectedNodeId; })) {
+      state.canvasSelectedNodeId = board.nodes[0] ? board.nodes[0].id : null;
+    }
+    const selNode = board.nodes.find(function (n) { return n.id === state.canvasSelectedNodeId; }) || null;
+
+    const tabsHtml = STATE_CANVAS_BOARDS.map(function (b) {
+      return '<button type="button" class="canvas-board-tab' + (b.id === board.id ? " active" : "") + '" data-canvas-board="' + escHtml(b.id) + '">' + escHtml(b.title) + "</button>";
+    }).join("");
+
+    const colsHtml = board.columns.map(function (colTitle, colIdx) {
+      const colNodes = board.nodes.filter(function (n) { return Number(n.col) === colIdx; });
+      const cardsHtml = colNodes.map(function (n) {
+        const isSel = n.id === state.canvasSelectedNodeId;
+        return (
+          '<div class="canvas-node node-' + escHtml(n.kind || "note") + (isSel ? " selected" : "") + '" data-node-id="' + escHtml(n.id) + '">' +
+          '<div class="canvas-node-kicker"><span>' + escHtml(n.kicker) + "</span>" +
+          (n.billUid ? '<span class="num" style="color:var(--lupe-cobalt);">LINKED BILL</span>' : "") +
+          "</div>" +
+          '<div class="canvas-node-title">' + escHtml(n.title) + "</div>" +
+          '<div class="canvas-node-body">' + escHtml(n.body) + "</div>" +
+          "</div>"
+        );
+      }).join("");
+      return '<div class="canvas-col"><div class="canvas-col-hdr">' + escHtml(colTitle) + "</div>" + cardsHtml + "</div>";
+    }).join("");
+
+    const inspectorHtml = selNode
+      ? '<div class="canvas-inspector">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
+        '<div><div class="num" style="font-size:10px;font-weight:700;color:var(--lupe-cobalt);">SELECTED NODE · ' + escHtml(selNode.kicker) + "</div>" +
+        '<h3 style="font-family:var(--serif);font-size:21px;margin:2px 0 4px 0;">' + escHtml(selNode.title) + "</h3>" +
+        '<p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;">' + escHtml(selNode.body) + "</p></div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        (selNode.billUid ? '<button class="btn primary" id="btnCanvasOpenBill" type="button">Open Bill Detail Drawer →</button>' : "") +
+        (selNode.custom ? '<button class="btn" id="btnCanvasDeleteNode" type="button" style="color:var(--oppose-fg);border-color:var(--oppose-fg);">Delete Custom Node</button>' : "") +
+        "</div></div></div>"
+      : "";
+
+    stage.innerHTML =
+      '<div class="canvas-toolbar">' +
+      '<div class="canvas-board-tabs">' + tabsHtml + "</div>" +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+      '<button class="btn gold" id="btnAddCanvasNode" type="button">+ Add Note / Precedent Node</button>' +
+      '<button class="btn" id="btnExportCanvasJson" type="button">Export Board JSON</button>' +
+      "</div>" +
+      "</div>" +
+      '<div style="margin-bottom:10px;font-size:12.5px;color:var(--ink-2);">' + escHtml(board.subtitle) + "</div>" +
+      '<div class="canvas-stage-wrap" id="stateCanvasStageWrap">' +
+      '<svg class="canvas-edges-svg" id="stateCanvasEdgesSvg" aria-hidden="true"></svg>' +
+      '<div class="canvas-columns">' + colsHtml + "</div>" +
+      "</div>" +
+      inspectorHtml;
+
+    stage.querySelectorAll("[data-canvas-board]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.canvasBoardId = btn.getAttribute("data-canvas-board");
+        state.canvasSelectedNodeId = null;
+        renderStateCanvas();
+      });
+    });
+    stage.querySelectorAll("[data-node-id]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        state.canvasSelectedNodeId = card.getAttribute("data-node-id");
+        renderStateCanvas();
+      });
+    });
+    const btnAdd = document.getElementById("btnAddCanvasNode");
+    if (btnAdd) btnAdd.addEventListener("click", openAddCanvasNodeModal);
+    const btnExp = document.getElementById("btnExportCanvasJson");
+    if (btnExp) {
+      btnExp.addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(board, null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "LUPE_TX_Canvas_" + board.id + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Exported " + board.title + " JSON.");
+      });
+    }
+    const btnOpenBill = document.getElementById("btnCanvasOpenBill");
+    if (btnOpenBill && selNode && selNode.billUid) {
+      btnOpenBill.addEventListener("click", function () { openBillDrawer(selNode.billUid); });
+    }
+    const btnDelNode = document.getElementById("btnCanvasDeleteNode");
+    if (btnDelNode && selNode && selNode.custom) {
+      btnDelNode.addEventListener("click", function () {
+        saveCustomCanvasNodes(loadCustomCanvasNodes().filter(function (n) { return n.id !== selNode.id; }));
+        state.canvasSelectedNodeId = null;
+        renderStateCanvas();
+        showToast("Removed custom node from canvas.");
+      });
+    }
+
+    requestAnimationFrame(drawStateCanvasEdges);
+  }
+
+  // ============================================================================
+  // FEATURE C: "ASK THE SESSION" LIVE BRIEFING ENGINE & HEARINGS COVERAGE ROSTER
+  // ============================================================================
+  const DEFAULT_TX_HEARINGS = [
+    {
+      id: "txh_1",
+      dateWindow: "Jan 12–16, 2027 · Week 1",
+      committeeRoom: "Texas Capitol · House & Senate Floor Opening",
+      linkedBills: ["90R Pre-Filed Package", "SB 498", "HB 151"],
+      billUids: ["TX_90R_90R-SB498", "TX_90R_90R-HB151"],
+      prepNeeded: "Drop RGV sponsor packets, confirm committee seat assignments, and launch Pueblo Agenda Capitol Day.",
+      defaultLead: "Tania Chávez (Executive Strategy)",
+    },
+    {
+      id: "txh_2",
+      dateWindow: "Feb 2027 · 9:00 AM",
+      committeeRoom: "Senate Water, Agriculture & Rural Affairs · Rm E1.012",
+      linkedBills: ["SB 7 / HJR 7 Water Fund", "Luz Para Todos Drainage"],
+      billUids: ["TX_89R_BENCHMARK_89R-SB7", "TX_90R_90R-PUEBLO-COLONIA-STREETLIGHT-FUND"],
+      prepNeeded: "Deliver Hidalgo/Cameron colonia drainage GIS brief & demand 0% local match EDAP rider.",
+      defaultLead: "Dani Marrero Hi (Deputy Dir. / Policy)",
+    },
+    {
+      id: "txh_3",
+      dateWindow: "Feb–Mar 2027 · 8:00 AM",
+      committeeRoom: "House State Affairs · Rm E2.012",
+      linkedBills: ["SB 8 (287(g) Watch)", "SB 4 Repeal Target"],
+      billUids: ["TX_89R_BENCHMARK_89R-SB8", "TX_89R_TARGET_FOR_90R_REPEAL_89R-IMM-SB4-SB602-REPEAL"],
+      prepNeeded: "Coordinate TxILC legal testimony, 14-county Sheriff 287(g) audit, and bilingual witness cards.",
+      defaultLead: "Legal & Coalition Partner",
+    },
+    {
+      id: "txh_4",
+      dateWindow: "Mar 12, 2027 · 5:00 PM Cutoff",
+      committeeRoom: "House Appropriations (Art. II / Art. VI) · Rm E1.030",
+      linkedBills: ["SB 1 GAA OLS Divestment", "RGV Specialty Hospital"],
+      billUids: ["TX_89R_BENCHMARK_89R-SB1", "TX_90R_90R-PUEBLO-RGV-HOSPITAL-HHSC"],
+      prepNeeded: "Lock GAA budget riders redirecting $5.1B+ OLS surplus into colonia lights, water & HHSC care.",
+      defaultLead: "Michael Mireles (Civic Engagement)",
+    },
+  ];
+
+  function loadTxHearingCoverage() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_TX_HEARING_COV_KEY) : null;
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) { return {}; }
+  }
+
+  function saveTxHearingCoverage(mapObj) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_TX_HEARING_COV_KEY, JSON.stringify(mapObj));
+    } catch (_) {}
+  }
+
+  function loadTxCustomHearings() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_TX_CUSTOM_HEARINGS_KEY) : null;
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) { return []; }
+  }
+
+  function saveTxCustomHearings(list) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_TX_CUSTOM_HEARINGS_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function buildTxSessionBriefing(modeOrQuery) {
+    const bills = BUNDLE.bills;
+    const redlines = EXPANSION.state_amendment_targets || [];
+    const champs = EXPANSION.state_champion_matrix || [];
+    const legalObj = EXPANSION.txilc_inspired_legal_tracker || {};
+    const counties = legalObj.tx_287g_counties || [];
+    const supportBills = bills.filter(function (b) { return b.stance === "Support"; });
+    const opposeBills = bills.filter(function (b) { return b.stance === "Oppose" || b.threat_flag; });
+    const amendBills = bills.filter(function (b) { return b.stance === "Amend" || b.stance === "Monitor"; });
+    const pre90Bills = bills.filter(function (b) { return b.session === "90R"; });
+    const assignedBills = bills.filter(function (b) { return Boolean(getBillAssignment(b).lead); });
+    const notedBills = bills.filter(function (b) {
+      return window.localStorage && Boolean((window.localStorage.getItem("lupe_note_" + b.bill_uid) || "").trim());
+    });
+    const watchedBills = bills.filter(function (b) { return watchlistSet.has(b.bill_uid); });
+
+    function billLinkBtn(b) {
+      return '<button type="button" class="briefing-bill-link" data-brief-bill="' + escHtml(b.bill_uid) + '">' + escHtml(b.bill_number) + "</button>";
+    }
+
+    const qRaw = String(modeOrQuery || "").trim();
+    const qLow = qRaw.toLowerCase();
+    const isPreset = ["full", "moved", "gaps", "assigned"].includes(qLow);
+
+    let sections = [];
+    let plainLines = ["LUPE TEXAS 90R INTELLIGENCE BRIEFING", "Generated: " + new Date().toLocaleDateString(), ""];
+
+    if (qLow === "full" || !qRaw) {
+      sections.push({
+        title: "1. Texas 90R Docket Snapshot & Strategic Balance",
+        html: "Tracking <strong>" + bills.length + " Texas State dockets</strong> (" + pre90Bills.length + " pre-filed 90R bills &amp; Pueblo vehicles): <strong>" + supportBills.length + " ▲ Support</strong>, <strong>" + amendBills.length + " ◆ Amend</strong>, and <strong>" + opposeBills.length + " ▼ Oppose / Red-Line Threats</strong>. " +
+          "Core offensive priorities include " + supportBills.slice(0, 4).map(billLinkBtn).join(", ") + ".",
+        plain: "- Docket: " + bills.length + " TX dockets (" + pre90Bills.length + " 90R; " + supportBills.length + " Support, " + amendBills.length + " Amend, " + opposeBills.length + " Oppose).",
+      });
+      sections.push({
+        title: "2. Defensive Red Lines, 287(g) & Prior-Bill Amendments",
+        html: "Key threats requiring immediate rapid response: " + opposeBills.slice(0, 4).map(billLinkBtn).join(", ") +
+          ". Monitoring <strong>" + counties.length + " Texas county 287(g) / SB 8 status profiles</strong> and <strong>" + redlines.length + " prior-bill TLC redline targets</strong>.",
+        plain: "- Defensive Watch: " + opposeBills.slice(0, 4).map(function (b) { return b.bill_number; }).join(", ") + " + " + counties.length + " county 287(g) monitors.",
+      });
+      sections.push({
+        title: "3. Team Assignments, Watchlist & Local Insights",
+        html: "<strong>" + assignedBills.length + " bills</strong> have an assigned LUPE Lead, <strong>" + watchedBills.length + " bills</strong> are starred in your Watchlist, and <strong>" + notedBills.length + " dockets</strong> contain saved team/stakeholder notes.",
+        plain: "- Team Desk: " + assignedBills.length + " assigned, " + watchedBills.length + " watchlisted, " + notedBills.length + " with field notes.",
+      });
+    } else if (qLow === "moved") {
+      const enactedOrActive = bills.filter(function (b) { return computeTxPipelineStage(b) >= 3 || b.session === "90R"; });
+      sections.push({
+        title: "What Just Moved & Procedural Cutoff Priorities (Pre-Mar 12 Window)",
+        html: "<strong>" + pre90Bills.length + " 90R bills &amp; vehicles</strong> are positioned in the Day-60 filing window, alongside <strong>" + enactedOrActive.length + " active/enacted statutory benchmarks</strong> requiring 90R guardrails or repeal: " +
+          enactedOrActive.slice(0, 6).map(billLinkBtn).join(", ") + ".",
+        plain: "- Moved/Active: " + enactedOrActive.slice(0, 6).map(function (b) { return b.bill_number + " (" + b.status + ")"; }).join("; "),
+      });
+      sections.push({
+        title: "Immediate Committee & Agency Action Items",
+        html: "Lock 0% colonia local-match riders on " + bills.filter(function (b) { return (b.bill_number || "").includes("SB 7") || (b.bill_uid || "").includes("STREETLIGHT"); }).map(billLinkBtn).join(", ") + " and prepare House Calendars defense against " + bills.filter(function (b) { return (b.bill_number || "").includes("SB 498") || (b.bill_number || "").includes("SB 16"); }).map(billLinkBtn).join(", ") + ".",
+        plain: "- Action: Lock 0% colonia match riders & House Calendars defense on SB 498 / SB 16.",
+      });
+    } else if (qLow === "gaps") {
+      const gapHits = champs.filter(function (c) { return (c.gap_status || c.gap_diagnosis || "").toLowerCase().includes("gap") || (c.gap_status || "").toLowerCase().includes("critical") || (c.gap_status || "").toLowerCase().includes("upper"); });
+      sections.push({
+        title: "TX Champion Gaps & Senate Companion Vulnerabilities (" + champs.length + " Matrix Rows)",
+        html: "Identified <strong>" + (gapHits.length || champs.length) + " priority champion/gatekeeper gaps</strong> across House Calendars, Senate Water/Ag, and Border Affairs: " +
+          champs.slice(0, 4).map(function (c) { return "<strong>" + escHtml(c.priority_title || c.pillar || "Priority") + "</strong> (" + escHtml(c.gap_diagnosis || c.gap_status || "Needs Senate companion") + ")"; }).join(" · "),
+        plain: "- Champion Gaps: " + champs.slice(0, 4).map(function (c) { return (c.priority_title || c.pillar) + ": " + (c.gap_diagnosis || c.gap_status); }).join(" | "),
+      });
+      sections.push({
+        title: "Red-Line Defensive Threats & Statutory Redlines",
+        html: "Defensive threats: " + opposeBills.slice(0, 5).map(billLinkBtn).join(", ") + ". Ready-to-file TLC amendments available for <strong>" + redlines.length + " prior-session statutes</strong>.",
+        plain: "- Red Lines: " + opposeBills.slice(0, 5).map(function (b) { return b.bill_number; }).join(", "),
+      });
+    } else if (qLow === "assigned") {
+      const combined = bills.filter(function (b) {
+        return watchlistSet.has(b.bill_uid) || Boolean(getBillAssignment(b).lead) || (window.localStorage && Boolean((window.localStorage.getItem("lupe_note_" + b.bill_uid) || "").trim()));
+      });
+      if (!combined.length) {
+        sections.push({
+          title: "My Assigned, Watchlisted & Noted Bills",
+          html: "No bills are currently starred, assigned to a LUPE Lead, or annotated locally yet. Click any bill row to assign an analyst or star ☆ Track!",
+          plain: "- No assigned or watchlisted TX bills yet.",
+        });
+      } else {
+        sections.push({
+          title: "My Assigned, Watchlisted & Noted TX Dockets (" + combined.length + ")",
+          html: "<ul style='margin:4px 0 0 18px;padding:0;'>" + combined.map(function (b) {
+            const asg = getBillAssignment(b);
+            const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
+            return "<li style='margin-bottom:5px;'>" + billLinkBtn(b) + " — <strong>" + escHtml(b.stance) + "</strong>" +
+              (asg.lead ? " · 👤 " + escHtml(asg.lead) : "") +
+              (watchlistSet.has(b.bill_uid) ? " · ★ Watchlisted" : "") +
+              (note ? "<br><span style='font-size:11.8px;color:var(--ink-2);'>Note: " + escHtml(note.slice(0, 140)) + (note.length > 140 ? "…" : "") + "</span>" : "") +
+              "</li>";
+          }).join("") + "</ul>",
+          plain: combined.map(function (b) {
+            const asg = getBillAssignment(b);
+            return "- " + b.bill_number + " (" + b.stance + ")" + (asg.lead ? " [" + asg.lead + "]" : "");
+          }).join("\n"),
+        });
+      }
+    } else {
+      // Free-form dynamic search across bills, redlines, champions, notes, hearings
+      const tokens = qLow.split(/\s+/).filter(function (t) { return t.length >= 2; });
+      const matchedBills = bills.filter(function (b) {
+        const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
+        const asg = getBillAssignment(b);
+        const hay = ((b.bill_number || "") + " " + (b.title || "") + " " + (b.caption || "") + " " + (b.summary || "") + " " + (b.author || "") + " " + (b.committee || "") + " " + (b.primary_pillar || "") + " " + asg.lead + " " + note).toLowerCase();
+        return tokens.length ? tokens.every(function (tk) { return hay.includes(tk); }) : hay.includes(qLow);
+      });
+      const matchedRedlines = redlines.filter(function (r) {
+        return JSON.stringify(r).toLowerCase().includes(qLow);
+      });
+      const matchedChamps = champs.filter(function (c) {
+        return JSON.stringify(c).toLowerCase().includes(qLow);
+      });
+      sections.push({
+        title: "Query Synthesis for \"" + escHtml(qRaw) + "\"",
+        html: matchedBills.length
+          ? "Found <strong>" + matchedBills.length + " matching TX dockets</strong>: " + matchedBills.slice(0, 8).map(billLinkBtn).join(", ") +
+            "<ul style='margin:6px 0 0 18px;padding:0;'>" + matchedBills.slice(0, 5).map(function (b) {
+              return "<li style='margin-bottom:4px;'>" + billLinkBtn(b) + " (<strong>" + escHtml(b.stance) + "</strong> · " + escHtml(b.status) + "): " + escHtml((b.summary || b.caption || "").slice(0, 155)) + "…</li>";
+            }).join("") + "</ul>"
+          : "No exact bill-number matches for \"" + escHtml(qRaw) + "\". Try keywords like <code>colonia</code>, <code>SB 498</code>, <code>water</code>, <code>287(g)</code>, <code>Dream Act</code>, or <code>heat</code>.",
+        plain: matchedBills.slice(0, 6).map(function (b) { return "- " + b.bill_number + ": " + b.caption; }).join("\n") || "No direct bill matches.",
+      });
+      if (matchedRedlines.length || matchedChamps.length) {
+        sections.push({
+          title: "Related Redline Amendments & Policy Champions",
+          html: "Matched <strong>" + matchedRedlines.length + " TLC amendment targets</strong> and <strong>" + matchedChamps.length + " champion gap rows</strong>." +
+            (matchedRedlines[0] ? " Top redline: <strong>" + escHtml(matchedRedlines[0].bill_number || matchedRedlines[0].title) + "</strong> — " + escHtml(matchedRedlines[0].gap_diagnosed || matchedRedlines[0].summary || "") : ""),
+          plain: "- Related: " + matchedRedlines.length + " redlines, " + matchedChamps.length + " champion rows.",
+        });
+      }
+    }
+
+    sections.forEach(function (s) { plainLines.push(s.title, s.plain, ""); });
+    return { html: sections.map(function (s) { return '<div class="briefing-section"><div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-navy);text-transform:uppercase;margin-bottom:4px;">' + escHtml(s.title) + "</div><div style='font-size:12.8px;line-height:1.5;color:var(--ink);'>" + s.html + "</div></div>"; }).join(""), plain: plainLines.join("\n") };
+  }
+
+  function openNewTxHearingModal() {
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    const modal = document.getElementById("canvasHearingModal");
+    if (!backdrop || !modal) return;
+    const leadOpts = LUPE_TEAM_ANALYSTS.map(function (n) {
+      return '<option value="' + escHtml(n) + '">' + escHtml(n) + "</option>";
+    }).join("");
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
+      '<div><div class="brand-kicker">Capitol Room Coverage</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Log New TX Hearing Notice</h2></div>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="hnDate">Date &amp; Time</label><input type="text" id="hnDate" placeholder="e.g., Feb 18, 2027 · 8:00 AM"/></div>' +
+      '<div class="field-grp"><label for="hnRoom">Committee &amp; Room</label><input type="text" id="hnRoom" placeholder="e.g., House State Affairs · Rm E2.012"/></div>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="hnBills">Linked Bill(s)</label><input type="text" id="hnBills" placeholder="e.g., HB 151, SB 498"/></div>' +
+      '<div class="field-grp"><label for="hnLead">Who Is Covering (LUPE Lead)</label><select id="hnLead"><option value="">Unassigned</option>' + leadOpts + "</select></div>" +
+      "</div>" +
+      '<div class="field-grp"><label for="hnPrep">Action / Witness Prep Needed</label><textarea id="hnPrep" placeholder="Witness cards, bilingual member turnout, or LBB memo..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
+      '<button class="btn" id="btnCancelCHModal" type="button">Cancel</button>' +
+      '<button class="btn primary" id="btnSaveNewHearing" type="button">Save Hearing Notice</button>' +
+      "</div>";
+    backdrop.classList.add("open");
+    document.getElementById("btnCloseCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnCancelCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnSaveNewHearing").addEventListener("click", function () {
+      const dateW = document.getElementById("hnDate").value.trim();
+      const room = document.getElementById("hnRoom").value.trim();
+      if (!dateW || !room) { showToast("Enter hearing date and committee room."); return; }
+      const item = {
+        id: "txhc_" + Date.now(),
+        dateWindow: dateW,
+        committeeRoom: room,
+        linkedBills: document.getElementById("hnBills").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+        billUids: [],
+        prepNeeded: document.getElementById("hnPrep").value.trim() || "Monitor testimony & submit LUPE witness card.",
+        defaultLead: document.getElementById("hnLead").value || "",
+        custom: true,
+      };
+      const all = loadTxCustomHearings();
+      all.unshift(item);
+      saveTxCustomHearings(all);
+      closeCanvasHearingModal();
+      renderStateBriefing();
+      showToast("Logged new Capitol hearing notice.");
+    });
+  }
+
+  function renderStateBriefing() {
+    const stage = document.getElementById("stateBriefingStage");
+    if (!stage) return;
+    const prompts = [
+      { id: "full", label: "📋 Generate Full Session Briefing" },
+      { id: "moved", label: "⚡ What Just Moved & Procedural Priorities?" },
+      { id: "gaps", label: "🛡️ Where Are Our Champion Gaps & Red-Line Threats?" },
+      { id: "assigned", label: "★ Summarize My Assigned & Watchlist Bills" },
+    ];
+    const activeMode = state.briefingQuery.trim() ? state.briefingQuery.trim() : state.briefingTopicKey;
+    const brief = buildTxSessionBriefing(activeMode);
+
+    const covMap = loadTxHearingCoverage();
+    const hearings = loadTxCustomHearings().concat(DEFAULT_TX_HEARINGS);
+
+    const promptPillsHtml = prompts.map(function (p) {
+      const isAct = !state.briefingQuery.trim() && state.briefingTopicKey === p.id;
+      return '<button type="button" class="ask-prompt-pill' + (isAct ? " active" : "") + '" data-brief-prompt="' + escHtml(p.id) + '">' + escHtml(p.label) + "</button>";
+    }).join("");
+
+    const hearingsRowsHtml = hearings.map(function (h) {
+      const curLead = covMap[h.id] !== undefined ? covMap[h.id] : (h.defaultLead || "");
+      const leadOpts = '<option value="">Unassigned</option>' + LUPE_TEAM_ANALYSTS.map(function (name) {
+        return '<option value="' + escHtml(name) + '"' + (curLead === name ? " selected" : "") + ">" + escHtml(name) + "</option>";
+      }).join("");
+      const billsTags = (h.linkedBills || []).map(function (lbl, idx) {
+        const uid = (h.billUids || [])[idx];
+        return uid
+          ? '<button type="button" class="briefing-bill-link" data-brief-bill="' + escHtml(uid) + '" style="margin:2px 4px 2px 0;">' + escHtml(lbl) + "</button>"
+          : '<span class="jur-badge" style="margin:2px 4px 2px 0;display:inline-block;">' + escHtml(lbl) + "</span>";
+      }).join("");
+      return (
+        "<tr>" +
+        '<td class="num" style="font-weight:700;font-size:11.5px;">' + escHtml(h.dateWindow) + (h.custom ? '<div class="custom-badge" style="margin:4px 0 0 0;">LOGGED</div>' : "") + "</td>" +
+        "<td><strong>" + escHtml(h.committeeRoom) + "</strong></td>" +
+        "<td>" + billsTags + "</td>" +
+        '<td style="font-size:12px;color:var(--ink-2);">' + escHtml(h.prepNeeded) + "</td>" +
+        "<td>" +
+        '<select class="coverage-select" data-hearing-cov="' + escHtml(h.id) + '" aria-label="Who Is Covering">' + leadOpts + "</select>" +
+        (h.custom ? '<button type="button" class="btn" data-del-hearing="' + escHtml(h.id) + '" style="margin-top:5px;padding:3px 7px;font-size:10.5px;color:var(--oppose-fg);">Remove</button>' : "") +
+        "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    stage.innerHTML =
+      '<div class="ask-session-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
+      '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Live TX 90R Intelligence Engine</div>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">✨ Ask the Session — Live Texas 90R Briefing Desk</h2>' +
+      '<p class="chart-sub">Dynamically synthesizes across LUPE\'s ' + BUNDLE.bills.length + ' TX dockets, prior-bill TLC redlines, champion gaps, 287(g) monitors, watchlists, and saved team notes.</p></div>' +
+      '<button class="btn primary" id="btnCopyBriefing" type="button">Copy Briefing</button>' +
+      "</div>" +
+      '<div class="ask-prompt-pills">' + promptPillsHtml + "</div>" +
+      '<form class="ask-input-row" id="askSessionForm">' +
+      '<input type="text" id="askSessionInput" value="' + escHtml(state.briefingQuery) + '" placeholder="Ask anything across TX 90R (e.g., colonia water, SB 498, Dream Act, 287(g), heat stress)..." />' +
+      '<button class="btn gold" type="submit">✨ Ask Session</button>' +
+      (state.briefingQuery ? '<button class="btn" id="btnClearAskQuery" type="button">Reset</button>' : "") +
+      "</form>" +
+      '<div class="briefing-output-card" id="briefingOutputCard">' + brief.html + "</div>" +
+      "</div>" +
+      '<div class="hearings-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+      '<div><div class="brand-kicker">Capitol Committee Schedules &amp; Whip Assignments</div>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">Upcoming Hearings &amp; Room Coverage Roster</h2></div>' +
+      '<button class="btn gold" id="btnLogNewHearing" type="button">+ Log New Hearing Notice</button>' +
+      "</div>" +
+      '<div class="table-scroll-wrap">' +
+      '<table class="hearings-table" aria-label="Upcoming TX Committee Hearings Roster">' +
+      "<thead><tr><th style='width:16%'>Date &amp; Window</th><th style='width:22%'>Committee &amp; Room</th><th style='width:18%'>Linked Bills</th><th style='width:24%'>Action / Prep Needed</th><th style='width:20%'>Who Is Covering</th></tr></thead>" +
+      "<tbody>" + hearingsRowsHtml + "</tbody>" +
+      "</table></div></div>";
+
+    stage.querySelectorAll("[data-brief-prompt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.briefingQuery = "";
+        state.briefingTopicKey = btn.getAttribute("data-brief-prompt");
+        renderStateBriefing();
+      });
+    });
+    const form = document.getElementById("askSessionForm");
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        state.briefingQuery = document.getElementById("askSessionInput").value.trim();
+        renderStateBriefing();
+      });
+    }
+    const btnClr = document.getElementById("btnClearAskQuery");
+    if (btnClr) {
+      btnClr.addEventListener("click", function () {
+        state.briefingQuery = "";
+        renderStateBriefing();
+      });
+    }
+    const btnCopyB = document.getElementById("btnCopyBriefing");
+    if (btnCopyB) {
+      btnCopyB.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(brief.plain);
+        showToast("Copied cited LUPE TX 90R briefing to clipboard.");
+      });
+    }
+    stage.querySelectorAll("[data-brief-bill]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openBillDrawer(btn.getAttribute("data-brief-bill"));
+      });
+    });
+    stage.querySelectorAll("[data-hearing-cov]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        const map = loadTxHearingCoverage();
+        map[sel.getAttribute("data-hearing-cov")] = sel.value;
+        saveTxHearingCoverage(map);
+        showToast(sel.value ? "Assigned hearing coverage to " + sel.value : "Cleared hearing coverage.");
+      });
+    });
+    stage.querySelectorAll("[data-del-hearing]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const hid = btn.getAttribute("data-del-hearing");
+        saveTxCustomHearings(loadTxCustomHearings().filter(function (x) { return x.id !== hid; }));
+        renderStateBriefing();
+        showToast("Removed custom hearing notice.");
+      });
+    });
+    const btnLogH = document.getElementById("btnLogNewHearing");
+    if (btnLogH) btnLogH.addEventListener("click", openNewTxHearingModal);
+  }
+
   const VIEW_META = {
     radar: {
       heading: "Texas 90th Legislature (90R) State Priority Docket",
@@ -2499,6 +3361,14 @@
       heading: "5-Agent Legislative Swarm & SQLite Live-Feed Engine",
       sub: "Autonomous Flash subagent architecture and morning Capitol/Legal CLI refresh pipeline.",
     },
+    canvas: {
+      heading: "Strategy & Precedent 2D Analysis Canvas (Texas 90R)",
+      sub: "Visual node-and-edge mapping connecting tracked TX bills, LBB fiscal gatekeepers, judicial precedents, and custom team notes.",
+    },
+    briefing: {
+      heading: "Ask the Session & Capitol Hearings Coverage Roster",
+      sub: "Live cited intelligence briefing engine across all tracked TX dockets plus editable Capitol room coverage assignments.",
+    },
   };
 
   function switchView(viewName) {
@@ -2515,6 +3385,13 @@
 
     const rail = document.getElementById("leftRail");
     if (rail) rail.classList.remove("mobile-open");
+
+    if (state.view === "canvas") {
+      requestAnimationFrame(drawStateCanvasEdges);
+    }
+    if (state.view === "briefing") {
+      renderStateBriefing();
+    }
 
     syncUrlState();
   }
@@ -2684,11 +3561,21 @@
         if (ev.target === popupBackdrop) closePopupBillModal();
       });
     }
+    const chBackdrop = document.getElementById("canvasHearingModalBackdrop");
+    if (chBackdrop) {
+      chBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === chBackdrop) closeCanvasHearingModal();
+      });
+    }
+    window.addEventListener("resize", function () {
+      if (state.view === "canvas") drawStateCanvasEdges();
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (state.selectedBillUid) closeBillDrawer();
         if (state.finderOpen) closeFinderDrawer();
         closePopupBillModal();
+        closeCanvasHearingModal();
       }
     });
 
@@ -2754,6 +3641,8 @@
   renderDrafterOutput();
   renderDelegation();
   renderSwarm();
+  renderStateCanvas();
+  renderStateBriefing();
   switchView(state.view);
   if (state.selectedBillUid) {
     openBillDrawer(state.selectedBillUid);

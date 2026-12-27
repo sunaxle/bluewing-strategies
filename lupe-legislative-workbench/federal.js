@@ -221,7 +221,112 @@
     "fed_champions",
     "fed_drafter",
     "fed_legal",
+    "canvas",
+    "briefing",
   ];
+
+  const LUPE_TEAM_ANALYSTS = [
+    "Tania Chávez (Executive Strategy)",
+    "Dani Marrero Hi (Deputy Dir. / Policy)",
+    "Michael Mireles (Civic Engagement)",
+    "LUPE Policy Fellow",
+    "Valle Fuerte Organizing Lead",
+    "Legal & Coalition Partner",
+  ];
+
+  const LUPE_IMPACT_PRIORITIES = [
+    "Standard Watch",
+    "High Priority",
+    "Critical / Red-Line",
+    "Background",
+  ];
+
+  const LS_ASSIGN_PREFIX = "lupe_bill_assign_";
+  const LS_FED_CANVAS_NODES_KEY = "lupe_fed_canvas_nodes_v1";
+  const LS_FED_HEARING_COV_KEY = "lupe_fed_hearing_cov_v1";
+  const LS_FED_CUSTOM_HEARINGS_KEY = "lupe_fed_custom_hearings_v1";
+
+  function getBillAssignment(bill) {
+    const defLead = (bill && bill.assigned_lead) || "";
+    const defPrio = (bill && bill.urgent_flag) ? "Critical / Red-Line" : "Standard Watch";
+    if (!bill || !window.localStorage) return { lead: defLead, priority: defPrio };
+    try {
+      const raw = window.localStorage.getItem(LS_ASSIGN_PREFIX + bill.bill_uid);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          lead: parsed.lead !== undefined ? parsed.lead : defLead,
+          priority: parsed.priority || defPrio,
+        };
+      }
+    } catch (_) {}
+    return { lead: defLead, priority: defPrio };
+  }
+
+  function saveBillAssignment(uid, lead, priority) {
+    if (!window.localStorage) return;
+    try {
+      window.localStorage.setItem(LS_ASSIGN_PREFIX + uid, JSON.stringify({ lead: lead || "", priority: priority || "Standard Watch" }));
+    } catch (_) {}
+  }
+
+  const FED_PIPELINE_STAGES = [
+    "FILED",
+    "IN COMMITTEE",
+    "OUT OF COMMITTEE",
+    "ON CALENDAR",
+    "PASSED CHAMBER",
+    "TO EXEC",
+    "LAW",
+  ];
+
+  function computeFedPipelineStage(bill) {
+    const st = ((bill.status || "") + " " + (bill.session || "") + " " + (bill.last_action || "") + " " + (bill.bill_number || "")).toLowerCase();
+    if (st.includes("p.l.") || st.includes("public law") || st.includes("enacted") || st.includes("final rule") || st.includes("active federal statutory")) return 6;
+    if (st.includes("to president") || st.includes("enrolled") || st.includes("awaiting signature")) return 5;
+    if (st.includes("passed house") || st.includes("passed senate") || st.includes("passed t&i")) return 4;
+    if (st.includes("nofo") || st.includes("nprm") || st.includes("comment") || st.includes("calendar") || st.includes("floor") || st.includes("negotiating") || st.includes("reinstated")) return 3;
+    if (st.includes("reported") || st.includes("markup") || st.includes("out of committee")) return 2;
+    if (st.includes("referred") || st.includes("committee") || st.includes("pending") || st.includes("injunction")) return 1;
+    return 0;
+  }
+
+  function getFedProceduralContext(bill, stageIdx) {
+    const contexts = [
+      "Introduced / Co-Sponsor Whip Stage: Bill is in the House or Senate hopper awaiting committee action. Key window for CHC & TX House allies to sign on as co-sponsors and anchor colonias definitions.",
+      "Committee Markup & Appropriations Window: Chair controls subcommittee hearing & markup schedule. For THUD CDBG, Ag 306C, and FEMA BRIC, submit Community Project Funding (CPF) requests and Dear Colleague letters here.",
+      "Reported Out of Committee: Cleared committee markup (often with CBO score & manager's amendment) and awaiting House Rules Committee or Senate Majority Leader floor scheduling.",
+      "Floor Calendar / Cloture / APA Rulemaking Clock: House Rules sets structured vs. closed amendment rules; Senate requires 60-vote cloture (unless budget reconciliation or must-pass omnibus). For Federal Register NPRMs/NOFOs, public comment & colonia grant windows are active.",
+      "Passed One Chamber: Cleared House or Senate and messaged across the Capitol for companion alignment or conference committee.",
+      "Enrolled & Sent to President: Passed both chambers in identical text; President has 10 days (excluding Sundays) to sign or veto.",
+      "Enacted Public Law / Active Federal Program: Focus shifts to OMB/HUD/USDA/FEMA/DOL agency implementation, 0%-match NOFO waivers, and federal court enforcement.",
+    ];
+    return contexts[stageIdx] || contexts[0];
+  }
+
+  function renderFedPipelineHtml(bill) {
+    const curIdx = computeFedPipelineStage(bill);
+    const stepsHtml = FED_PIPELINE_STAGES.map(function (label, idx) {
+      const cls = idx < curIdx ? "done" : idx === curIdx ? "current" : "";
+      const dotText = idx < curIdx ? "✓" : String(idx + 1);
+      return (
+        '<div class="pipeline-step ' + cls + '">' +
+        '<div class="pipeline-dot">' + dotText + "</div>" +
+        '<div class="pipeline-label">' + escHtml(label) + "</div>" +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="pipeline-card">' +
+      '<div class="drawer-kicker" style="margin:0;">7-Stage Federal Legislative &amp; APA Rulemaking Pipeline</div>' +
+      '<div class="pipeline-stepper">' + stepsHtml + "</div>" +
+      '<div class="procedural-context-box">' +
+      '<div class="procedural-context-kicker">LUPE PROCEDURAL CONTEXT · STAGE ' + (curIdx + 1) + " OF 7 (" + escHtml(FED_PIPELINE_STAGES[curIdx]) + ")</div>" +
+      "<div>" + escHtml(getFedProceduralContext(bill, curIdx)) + "</div>" +
+      "</div>" +
+      "</div>"
+    );
+  }
 
   const state = {
     view: "fed_radar",
@@ -237,6 +342,10 @@
     draftColonia: "hidalgo_all",
     draftAmount: "$25,000,000",
     draftTab: "bill",
+    canvasBoardId: "fed_bracero_visas",
+    canvasSelectedNodeId: null,
+    briefingQuery: "",
+    briefingTopicKey: "full",
   };
 
   const pillarById = {};
@@ -707,6 +816,13 @@
           b.title && b.title !== b.bill_number && b.title !== b.caption
             ? "<strong>" + escHtml(b.title) + ":</strong> " + escHtml(b.caption)
             : "<strong>" + escHtml(b.caption) + "</strong>";
+        const assign = getBillAssignment(b);
+        const prioBadge =
+          assign.priority === "Critical / Red-Line"
+            ? '<div class="priority-pill priority-critical">● CRITICAL / RED-LINE</div>'
+            : assign.priority === "High Priority"
+              ? '<div class="priority-pill priority-high">▲ HIGH PRIORITY</div>'
+              : "";
         return (
           '<tr data-fbill-uid="' + escHtml(b.bill_uid) + '" class="' + (isSel ? "selected-row" : "") + '">' +
           "<td>" +
@@ -722,8 +838,8 @@
           "</td>" +
           "<td>" +
           stanceBadgeHtml(b.stance) +
-          (b.assigned_lead ? '<div class="num" style="font-size:10px;color:var(--lupe-cobalt);margin-top:4px;font-weight:700;">Lead: ' + escHtml(b.assigned_lead) + "</div>" : "") +
-          (b.urgent_flag ? '<div class="num" style="font-size:10px;color:var(--urgent-fg);margin-top:3px;font-weight:700;">● PRIORITY TIER</div>' : "") +
+          (assign.lead ? '<div class="analyst-pill" title="Assigned LUPE Lead">👤 ' + escHtml(assign.lead) + "</div>" : "") +
+          prioBadge +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' + escHtml(shortPillar) + "</td>" +
           "<td>" +
@@ -1392,8 +1508,21 @@
     const raw = bill.raw || {};
     const pillar = pillarById[bill.primary_pillar] || { name: bill.primary_pillar, name_es: "" };
     const noteKey = "lupe_note_" + bill.bill_uid;
+    const noteTsKey = "lupe_note_ts_" + bill.bill_uid;
     const savedNote = window.localStorage ? window.localStorage.getItem(noteKey) || "" : "";
+    const savedNoteTs = window.localStorage ? window.localStorage.getItem(noteTsKey) || "" : "";
+    const assign = getBillAssignment(bill);
     const levers = raw.action_levers || (raw.action_needed ? [raw.action_needed] : bill.last_action ? [bill.last_action] : []);
+
+    const leadOptionsHtml =
+      '<option value="">Unassigned</option>' +
+      LUPE_TEAM_ANALYSTS.map(function (name) {
+        return '<option value="' + escHtml(name) + '"' + (assign.lead === name ? " selected" : "") + ">" + escHtml(name) + "</option>";
+      }).join("");
+
+    const prioOptionsHtml = LUPE_IMPACT_PRIORITIES.map(function (p) {
+      return '<option value="' + escHtml(p) + '"' + (assign.priority === p ? " selected" : "") + ">" + escHtml(p) + "</option>";
+    }).join("");
 
     const drawer = document.getElementById("billDrawer");
     drawer.innerHTML =
@@ -1407,6 +1536,21 @@
       '<h2 style="font-family:var(--serif);font-size:24px;margin:0;line-height:1.12;">' + escHtml(bill.bill_number) + " — " + escHtml(bill.title) + "</h2>" +
       "</div>" +
       '<button class="btn" id="btnCloseDrawer" type="button">✕ Close</button>' +
+      "</div>" +
+      renderFedPipelineHtml(bill) +
+      '<div class="team-assign-box">' +
+      '<div class="drawer-kicker" style="margin:0;color:var(--lupe-navy);">LUPE Team Assignment &amp; Impact Priority (Saved Locally)</div>' +
+      '<div class="team-assign-grid">' +
+      '<div>' +
+      '<label class="num" for="drawerAssignLead" style="display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-bottom:3px;">Assigned LUPE Lead / Analyst</label>' +
+      '<select id="drawerAssignLead">' + leadOptionsHtml + "</select>" +
+      "</div>" +
+      '<div>' +
+      '<label class="num" for="drawerAssignPriority" style="display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-bottom:3px;">Impact Priority Tier</label>' +
+      '<select id="drawerAssignPriority">' + prioOptionsHtml + "</select>" +
+      "</div>" +
+      "</div>" +
+      (bill.hearing_date ? '<div class="num" style="font-size:11px;color:var(--ink-2);margin-top:6px;"><strong>Hearing / Markup Window:</strong> ' + escHtml(bill.hearing_date) + "</div>" : "") +
       "</div>" +
       '<div class="drawer-kicker">LUPE Priority Pillar</div>' +
       '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
@@ -1432,14 +1576,32 @@
         : "") +
       "</div>" +
       '<div class="drawer-rule-box">' +
-      '<label class="drawer-kicker" for="drawerOrganizerNote" style="display:block;margin-top:0;">D.C. &amp; Field Whip Notes (Saved Locally)</label>' +
-      '<textarea id="drawerOrganizerNote" style="width:100%;min-height:68px;border:1px solid var(--rule);padding:8px;font-family:var(--sans);font-size:12.5px;">' + escHtml(savedNote) + "</textarea>" +
+      '<label class="drawer-kicker" for="drawerOrganizerNote" style="display:block;margin-top:0;">Private / Team Analysis Notes &amp; Verified Stakeholder Insights</label>' +
+      '<textarea id="drawerOrganizerNote" style="width:100%;min-height:76px;border:1px solid var(--rule);padding:8px;font-family:var(--sans);font-size:12.5px;" placeholder="Log Hill whip counts, Senate companion outreach, or coalition stakeholder notes...">' + escHtml(savedNote) + "</textarea>" +
+      '<div class="note-save-row">' +
+      '<span class="num" id="drawerNoteStatus" style="font-size:10.5px;color:var(--ink-muted);">' +
+      (savedNoteTs ? "Saved " + escHtml(savedNoteTs) : "Stored locally in browser") +
+      "</span>" +
+      '<button class="btn primary" id="btnSaveDrawerNote" type="button">Save Note</button>' +
+      "</div>" +
       "</div>";
 
     document.getElementById("drawerBackdrop").classList.add("open");
     drawer.classList.add("open");
 
     document.getElementById("btnCloseDrawer").addEventListener("click", closeBillDrawer);
+    document.getElementById("drawerAssignLead").addEventListener("change", function (e) {
+      const curPrio = document.getElementById("drawerAssignPriority").value;
+      saveBillAssignment(bill.bill_uid, e.target.value, curPrio);
+      renderFedRadar();
+      showToast(e.target.value ? "Assigned " + bill.bill_number + " to " + e.target.value : "Cleared analyst assignment.");
+    });
+    document.getElementById("drawerAssignPriority").addEventListener("change", function (e) {
+      const curLead = document.getElementById("drawerAssignLead").value;
+      saveBillAssignment(bill.bill_uid, curLead, e.target.value);
+      renderFedRadar();
+      showToast("Updated priority for " + bill.bill_number + " → " + e.target.value);
+    });
     document.getElementById("btnDrawerWatch").addEventListener("click", function () {
       toggleBillWatchlist(bill.bill_uid, false);
       openBillDrawer(bill.bill_uid);
@@ -1455,8 +1617,22 @@
         showToast("Removed custom Federal bill.");
       });
     }
-    document.getElementById("drawerOrganizerNote").addEventListener("input", function (e) {
-      if (window.localStorage) window.localStorage.setItem(noteKey, e.target.value);
+    function persistFedDrawerNote(showBanner) {
+      const val = document.getElementById("drawerOrganizerNote").value;
+      const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (window.localStorage) {
+        window.localStorage.setItem(noteKey, val);
+        window.localStorage.setItem(noteTsKey, ts);
+      }
+      const stEl = document.getElementById("drawerNoteStatus");
+      if (stEl) stEl.textContent = "Saved locally at " + ts;
+      if (showBanner) showToast("Saved D.C. analysis note for " + bill.bill_number + ".");
+    }
+    document.getElementById("drawerOrganizerNote").addEventListener("input", function () {
+      persistFedDrawerNote(false);
+    });
+    document.getElementById("btnSaveDrawerNote").addEventListener("click", function () {
+      persistFedDrawerNote(true);
     });
     document.getElementById("btnDrawerToFedDrafter").addEventListener("click", function () {
       const targetTmpl = PILLAR_DEFAULT_TEMPLATE[bill.primary_pillar] || "DC-1";
@@ -1830,7 +2006,691 @@
       heading: "Automated Federal Litigation & 5th Circuit Tracker",
       sub: "Tracks federal court dockets (SB 4, DACA, Habeas, 287(g)) and bridges to the National Immigration War Room.",
     },
+    canvas: {
+      heading: "Federal Strategy & Precedent 2D Analysis Canvas (120th Congress)",
+      sub: "Visual node-and-edge mapping linking Congressional bills, CBO/appropriations gatekeepers, Senate gap bridges, and federal court precedents.",
+    },
+    briefing: {
+      heading: "Ask the Session & Congressional Hearings Coverage Roster",
+      sub: "Live cited intelligence briefing desk across all Federal dockets plus editable Hill hearing & markup coverage assignments.",
+    },
   };
+
+  // ============================================================================
+  // FEATURE B: FEDERAL 2D STRATEGY & PRECEDENT CANVAS
+  // ============================================================================
+  const FED_CANVAS_BOARDS = [
+    {
+      id: "fed_bracero_visas",
+      title: "Board 1: Defeat Bracero 2.0 & Win Portable Worker Visas",
+      subtitle: "Defeating H.R. 4367 / H.R. 9535 employer-tied wage cuts while advancing H.R. 3227 & Asunción Valdivia / OSHA Heat protections.",
+      columns: ["Federal Bills & APA Rules", "Hill Committees & CBO Gatekeepers", "Labor & Cross-Sector Precedents"],
+      nodes: [
+        { id: "fb1", col: 0, kind: "bill", kicker: "RED-LINE THREAT", title: "Bracero 2.0 (H.R. 4367 / H.R. 9535)", body: "Captive H-2A expansions depressing AEWR wages & eliminating housing/transport guardrails; documented in War Room forensic audit." },
+        { id: "fb2", col: 0, kind: "bill", kicker: "PROACTIVE · SUPPORT", title: "H.R. 3227 & H.R. 4443 / OSHA 29 CFR § 1910.148", body: "Portable earned legal status for farmworkers (H.R. 3227) paired with federal outdoor heat protections.", billUid: "DC_119th_120th_FED-09" },
+        { id: "fb3", col: 1, kind: "gatekeeper", kicker: "COMMITTEE GATEKEEPER", title: "House Judiciary & Ed/Workforce Markup", body: "Farmworker coalition whip counts + CHC/Labor holds needed to strip H-2A wage-cut riders from Farm Bill or Ag Appropriations." },
+        { id: "fb4", col: 1, kind: "gatekeeper", kicker: "AGENCY CLOCK", title: "DOL AEWR & OSHA Heat Final Rule (RIN 1218-AD39)", body: "Administrative APA rulemaking defense protecting mandatory shade, water, and rest breaks for RGV fieldworkers.", billUid: "DC_120th_FED-07" },
+        { id: "fb5", col: 2, kind: "precedent", kicker: "HISTORICAL PRECEDENT", title: "1942–1964 Bracero Program & H-2A Litigation", body: "Documented wage theft, blacklisting, and employer-tied coercion under captive visa regimes; informs UFW/LUPE worker-portability standard." },
+        { id: "fb6", col: 2, kind: "precedent", kicker: "STATE MODEL", title: "CA / WA State Heat Standards & UFW Coalition", body: "Enacted state heat-illness rules cut heat-stroke mortality while demonstrating zero crop-output loss—rebutting agribusiness cost claims." },
+      ],
+      edges: [
+        { from: "fb1", to: "fb3" },
+        { from: "fb2", to: "fb3" },
+        { from: "fb2", to: "fb4" },
+        { from: "fb3", to: "fb5" },
+        { from: "fb4", to: "fb6" },
+      ],
+    },
+    {
+      id: "fed_colonia_cdbg",
+      title: "Board 2: 15% Colonia CDBG + 0%-Match FEMA BRIC Strategy",
+      subtitle: "Pairing HUD CDBG Sec. 916 (42 U.S.C. 5306 note), H.R. 4498, and Washington v. FEMA BRIC injunction into FY28 appropriations.",
+      columns: ["CDBG / FEMA / USDA Vehicles", "Appropriations & Agency Gatekeepers", "Court & Statutory Precedents"],
+      nodes: [
+        { id: "fc1", col: 0, kind: "bill", kicker: "APPROPS · SUPPORT", title: "HUD CDBG 10% -> 15% Colonia Set-Aside & H.R. 4498", body: "Expands Sec. 916 border colonia infrastructure floor and codifies permanent statutory access.", billUid: "DC_119th_120th_FED-02" },
+        { id: "fc2", col: 0, kind: "bill", kicker: "AMEND / DEFEND", title: "H.R. 4669 (FEMA Act) & FEMA BRIC 0%-Match", body: "Locks 100% federal cost-share waiver for Economically Disadvantaged Rural Communities & colonias.", billUid: "DC_119th_120th_FED-05" },
+        { id: "fc3", col: 1, kind: "gatekeeper", kicker: "THUD APPROPRIATIONS", title: "Rep. Cuellar (Approps) & THUD CPF Earmarks", body: "House Appropriations leverage to insert 15% colonia set-aside and $25M+ Hidalgo/Cameron/Starr drainage CPF riders." },
+        { id: "fc4", col: 1, kind: "gatekeeper", kicker: "USDA / EPA COORDINATION", title: "USDA Sec. 306C & EPA-NADBank BWIP", body: "Aligns 7 U.S.C. § 1926c colonia water/wastewater grants with BWIP backlog funding.", billUid: "DC_119th_120th_FED-03" },
+        { id: "fc5", col: 2, kind: "precedent", kicker: "FEDERAL INJUNCTION", title: "Washington v. FEMA (Dec. 2025 / Mar. 2026)", body: "Federal court barred unlawful BRIC cancellation and ordered $1B FY24-25 NOFO restoration—creates legal floor for colonia resilience." },
+        { id: "fc6", col: 2, kind: "precedent", kicker: "STATUTORY PRECEDENT", title: "42 U.S.C. § 5306 Note (Cranston-Gonzalez)", body: "35-year bipartisan statutory precedent dedicating CDBG border colonia set-aside for potable water, sewer & housing." },
+      ],
+      edges: [
+        { from: "fc1", to: "fc3" },
+        { from: "fc2", to: "fc3" },
+        { from: "fc1", to: "fc4" },
+        { from: "fc3", to: "fc6" },
+        { from: "fc2", to: "fc5" },
+      ],
+    },
+    {
+      id: "fed_registry_dreamers",
+      title: "Board 3: Registry INA § 249 + 14-Point Dreamer Citizenship",
+      subtitle: "Bridging the Texas U.S. Senate champion gap via Sen. Padilla, Sen. Luján & Sen. Durbin alongside House TX allies.",
+      columns: ["Citizenship & Registry Vehicles", "Senate Gap & Committee Bridges", "Precedents & Coalition Leverage"],
+      nodes: [
+        { id: "fr1", col: 0, kind: "bill", kicker: "ANCHOR · SUPPORT", title: "Modernize Registry (INA § 249) + H.R. 1589 / S. 3348", body: "Updates 1972 Registry cutoff to rolling 7-year presence while advancing Dream & Promise Act citizenship.", billUid: "DC_119th_120th_FED-08" },
+        { id: "fr2", col: 0, kind: "bill", kicker: "AMEND CAREFULLY", title: "H.R. 4393 (Dignity Act) Red-Line Guardrails", body: "Requires stripping punitive enforcement/fee triggers while preserving earned Dreamer pathway.", billUid: "DC_119th_120th_FED-10" },
+        { id: "fr3", col: 1, kind: "gatekeeper", kicker: "TX SENATE GAP BRIDGE", title: "Sens. Padilla, Luján & Durbin (Senate Judiciary)", body: "Neither TX U.S. Senator champions Registry/Dream; LUPE pairs TX House allies (Casar, Escobar, Garcia, Gonzalez) with Padilla/Luján." },
+        { id: "fr4", col: 1, kind: "gatekeeper", kicker: "PROTECTED AREAS", title: "H.R. 1061 / S. 455 Sensitive Locations", body: "Codifies school, church & clinic protections against ICE/CBP raids after Jan. 2025 guidance rescission.", billUid: "DC_119th_120th_FED-11" },
+        { id: "fr5", col: 2, kind: "precedent", kicker: "1986 IRCA & 1929 REGISTRY", title: "INA § 249 Rolling Cutoff Precedent (1929–1986)", body: "Congress updated Registry date 4 times between 1929 and 1986; restores proven bipartisan earned-legalization mechanism." },
+        { id: "fr6", col: 2, kind: "precedent", kicker: "5TH CIRCUIT DACA WATCH", title: "Texas v. United States (DACA Litigation)", body: "Ongoing 5th Circuit threat to DACA work permits underscores urgency of statutory Dreamer & Registry relief." },
+      ],
+      edges: [
+        { from: "fr1", to: "fr3" },
+        { from: "fr2", to: "fr3" },
+        { from: "fr1", to: "fr5" },
+        { from: "fr3", to: "fr6" },
+        { from: "fr4", to: "fr6" },
+      ],
+    },
+  ];
+
+  function loadFedCustomCanvasNodes() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_FED_CANVAS_NODES_KEY) : null;
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) { return []; }
+  }
+
+  function saveFedCustomCanvasNodes(list) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_FED_CANVAS_NODES_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function getActiveFedCanvasBoard() {
+    const base = FED_CANVAS_BOARDS.find(function (b) { return b.id === state.canvasBoardId; }) || FED_CANVAS_BOARDS[0];
+    const customNodes = loadFedCustomCanvasNodes().filter(function (n) { return n.boardId === base.id; });
+    const nodes = base.nodes.concat(customNodes);
+    const edges = base.edges.slice();
+    customNodes.forEach(function (cn) {
+      if (cn.linkFrom) edges.push({ from: cn.linkFrom, to: cn.id, custom: true });
+    });
+    return { id: base.id, title: base.title, subtitle: base.subtitle, columns: base.columns, nodes: nodes, edges: edges };
+  }
+
+  function drawFedCanvasEdges() {
+    const svg = document.getElementById("fedCanvasEdgesSvg");
+    const stage = document.getElementById("fedCanvasStageWrap");
+    if (!svg || !stage) return;
+    const board = getActiveFedCanvasBoard();
+    const sRect = stage.getBoundingClientRect();
+    if (!sRect.width || !sRect.height) return;
+    svg.setAttribute("viewBox", "0 0 " + Math.round(sRect.width) + " " + Math.round(sRect.height));
+
+    const defs =
+      '<defs><marker id="fedArrowHead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">' +
+      '<polygon points="0 0, 8 3, 0 6" fill="#033E8C"/></marker>' +
+      '<marker id="fedArrowHeadRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">' +
+      '<polygon points="0 0, 8 3, 0 6" fill="#C82333"/></marker></defs>';
+
+    const paths = board.edges
+      .map(function (edge) {
+        const fromEl = stage.querySelector('[data-node-id="' + edge.from + '"]');
+        const toEl = stage.querySelector('[data-node-id="' + edge.to + '"]');
+        if (!fromEl || !toEl) return "";
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+        const isSameCol = Math.abs(r1.left - r2.left) < 30;
+        let x1, y1, x2, y2, d;
+        if (isSameCol) {
+          x1 = r1.left - sRect.left + r1.width * 0.5;
+          y1 = r1.bottom - sRect.top;
+          x2 = r2.left - sRect.left + r2.width * 0.5;
+          y2 = r2.top - sRect.top;
+          d = "M " + x1 + " " + y1 + " C " + (x1 + 26) + " " + ((y1 + y2) / 2) + ", " + (x2 + 26) + " " + ((y1 + y2) / 2) + ", " + x2 + " " + y2;
+        } else {
+          x1 = r1.right - sRect.left;
+          y1 = r1.top - sRect.top + r1.height * 0.5;
+          x2 = r2.left - sRect.left;
+          y2 = r2.top - sRect.top + r2.height * 0.5;
+          const dx = Math.max(36, Math.abs(x2 - x1) * 0.48);
+          d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+        }
+        const activeEdge = state.canvasSelectedNodeId && (edge.from === state.canvasSelectedNodeId || edge.to === state.canvasSelectedNodeId);
+        const stroke = activeEdge ? "#C82333" : edge.custom ? "#7A4B00" : "#033E8C";
+        const marker = activeEdge ? "url(#fedArrowHeadRed)" : "url(#fedArrowHead)";
+        return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (activeEdge ? "2.6" : "1.8") + '" stroke-dasharray="' + (edge.custom ? "5 3" : "none") + '" marker-end="' + marker + '" opacity="' + (activeEdge ? "1" : "0.75") + '"/>';
+      })
+      .join("");
+    svg.innerHTML = defs + paths;
+  }
+
+  function closeCanvasHearingModal() {
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  function openAddFedCanvasNodeModal() {
+    const board = getActiveFedCanvasBoard();
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    const modal = document.getElementById("canvasHearingModal");
+    if (!backdrop || !modal) return;
+    const nodeOpts = board.nodes.map(function (n) {
+      return '<option value="' + escHtml(n.id) + '">' + escHtml(n.title) + "</option>";
+    }).join("");
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
+      '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Federal Strategy Canvas</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Add Note / Precedent Node</h2></div>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      "</div>" +
+      '<div class="field-grp"><label for="cnTitle">Node Title</label><input type="text" id="cnTitle" placeholder="e.g., Senate Judiciary Hearing or CBO Colonia Cost Score"/></div>' +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="cnCol">Board Column</label><select id="cnCol">' +
+      board.columns.map(function (c, i) { return '<option value="' + i + '">' + escHtml(c) + "</option>"; }).join("") +
+      "</select></div>" +
+      '<div class="field-grp"><label for="cnLinkFrom">Connect Edge From</label><select id="cnLinkFrom"><option value="">No Incoming Connector</option>' + nodeOpts + "</select></div>" +
+      "</div>" +
+      '<div class="field-grp"><label for="cnKicker">Tag / Role</label><input type="text" id="cnKicker" value="LUPE D.C. NOTE"/></div>' +
+      '<div class="field-grp"><label for="cnBody">Analysis / Precedent Citation</label><textarea id="cnBody" placeholder="Summarize Congressional strategy, CBO note, or federal court ruling..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
+      '<button class="btn" id="btnCancelCHModal" type="button">Cancel</button>' +
+      '<button class="btn primary" id="btnSaveCanvasNode" type="button">Add Node to Board</button>' +
+      "</div>";
+    backdrop.classList.add("open");
+    document.getElementById("btnCloseCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnCancelCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnSaveCanvasNode").addEventListener("click", function () {
+      const title = document.getElementById("cnTitle").value.trim();
+      const body = document.getElementById("cnBody").value.trim();
+      if (!title) { showToast("Enter a node title first."); return; }
+      const newNode = {
+        id: "fcn_" + Date.now(),
+        boardId: board.id,
+        col: Number(document.getElementById("cnCol").value) || 0,
+        kind: "note",
+        kicker: document.getElementById("cnKicker").value.trim() || "LUPE D.C. NOTE",
+        title: title,
+        body: body || "Federal strategy note added locally.",
+        linkFrom: document.getElementById("cnLinkFrom").value || "",
+        custom: true,
+      };
+      const all = loadFedCustomCanvasNodes();
+      all.push(newNode);
+      saveFedCustomCanvasNodes(all);
+      state.canvasSelectedNodeId = newNode.id;
+      closeCanvasHearingModal();
+      renderFedCanvas();
+      showToast("Added node to Federal Strategy Canvas.");
+    });
+  }
+
+  function renderFedCanvas() {
+    const stage = document.getElementById("fedCanvasStage");
+    if (!stage) return;
+    const board = getActiveFedCanvasBoard();
+    if (!state.canvasSelectedNodeId || !board.nodes.some(function (n) { return n.id === state.canvasSelectedNodeId; })) {
+      state.canvasSelectedNodeId = board.nodes[0] ? board.nodes[0].id : null;
+    }
+    const selNode = board.nodes.find(function (n) { return n.id === state.canvasSelectedNodeId; }) || null;
+
+    const tabsHtml = FED_CANVAS_BOARDS.map(function (b) {
+      return '<button type="button" class="canvas-board-tab' + (b.id === board.id ? " active" : "") + '" data-fcanvas-board="' + escHtml(b.id) + '">' + escHtml(b.title) + "</button>";
+    }).join("");
+
+    const colsHtml = board.columns.map(function (colTitle, colIdx) {
+      const colNodes = board.nodes.filter(function (n) { return Number(n.col) === colIdx; });
+      const cardsHtml = colNodes.map(function (n) {
+        const isSel = n.id === state.canvasSelectedNodeId;
+        return (
+          '<div class="canvas-node node-' + escHtml(n.kind || "note") + (isSel ? " selected" : "") + '" data-node-id="' + escHtml(n.id) + '">' +
+          '<div class="canvas-node-kicker"><span>' + escHtml(n.kicker) + "</span>" +
+          (n.billUid ? '<span class="num" style="color:var(--lupe-cobalt);">LINKED BILL</span>' : "") +
+          "</div>" +
+          '<div class="canvas-node-title">' + escHtml(n.title) + "</div>" +
+          '<div class="canvas-node-body">' + escHtml(n.body) + "</div>" +
+          "</div>"
+        );
+      }).join("");
+      return '<div class="canvas-col"><div class="canvas-col-hdr">' + escHtml(colTitle) + "</div>" + cardsHtml + "</div>";
+    }).join("");
+
+    const inspectorHtml = selNode
+      ? '<div class="canvas-inspector">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
+        '<div><div class="num" style="font-size:10px;font-weight:700;color:var(--lupe-cobalt);">SELECTED NODE · ' + escHtml(selNode.kicker) + "</div>" +
+        '<h3 style="font-family:var(--serif);font-size:21px;margin:2px 0 4px 0;">' + escHtml(selNode.title) + "</h3>" +
+        '<p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;">' + escHtml(selNode.body) + "</p></div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        (selNode.billUid ? '<button class="btn primary" id="btnFedCanvasOpenBill" type="button">Open Bill Detail Drawer →</button>' : "") +
+        (selNode.custom ? '<button class="btn" id="btnFedCanvasDeleteNode" type="button" style="color:var(--oppose-fg);border-color:var(--oppose-fg);">Delete Custom Node</button>' : "") +
+        "</div></div></div>"
+      : "";
+
+    stage.innerHTML =
+      '<div class="canvas-toolbar">' +
+      '<div class="canvas-board-tabs">' + tabsHtml + "</div>" +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+      '<button class="btn gold" id="btnAddFedCanvasNode" type="button">+ Add Note / Precedent Node</button>' +
+      '<button class="btn" id="btnExportFedCanvasJson" type="button">Export Board JSON</button>' +
+      "</div>" +
+      "</div>" +
+      '<div style="margin-bottom:10px;font-size:12.5px;color:var(--ink-2);">' + escHtml(board.subtitle) + "</div>" +
+      '<div class="canvas-stage-wrap" id="fedCanvasStageWrap">' +
+      '<svg class="canvas-edges-svg" id="fedCanvasEdgesSvg" aria-hidden="true"></svg>' +
+      '<div class="canvas-columns">' + colsHtml + "</div>" +
+      "</div>" +
+      inspectorHtml;
+
+    stage.querySelectorAll("[data-fcanvas-board]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.canvasBoardId = btn.getAttribute("data-fcanvas-board");
+        state.canvasSelectedNodeId = null;
+        renderFedCanvas();
+      });
+    });
+    stage.querySelectorAll("[data-node-id]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        state.canvasSelectedNodeId = card.getAttribute("data-node-id");
+        renderFedCanvas();
+      });
+    });
+    const btnAdd = document.getElementById("btnAddFedCanvasNode");
+    if (btnAdd) btnAdd.addEventListener("click", openAddFedCanvasNodeModal);
+    const btnExp = document.getElementById("btnExportFedCanvasJson");
+    if (btnExp) {
+      btnExp.addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(board, null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "LUPE_Federal_Canvas_" + board.id + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Exported " + board.title + " JSON.");
+      });
+    }
+    const btnOpenBill = document.getElementById("btnFedCanvasOpenBill");
+    if (btnOpenBill && selNode && selNode.billUid) {
+      btnOpenBill.addEventListener("click", function () { openBillDrawer(selNode.billUid); });
+    }
+    const btnDelNode = document.getElementById("btnFedCanvasDeleteNode");
+    if (btnDelNode && selNode && selNode.custom) {
+      btnDelNode.addEventListener("click", function () {
+        saveFedCustomCanvasNodes(loadFedCustomCanvasNodes().filter(function (n) { return n.id !== selNode.id; }));
+        state.canvasSelectedNodeId = null;
+        renderFedCanvas();
+        showToast("Removed custom node from Federal canvas.");
+      });
+    }
+
+    requestAnimationFrame(drawFedCanvasEdges);
+  }
+
+  // ============================================================================
+  // FEATURE C: FEDERAL "ASK THE SESSION" & HEARINGS COVERAGE ROSTER
+  // ============================================================================
+  const DEFAULT_FED_HEARINGS = [
+    {
+      id: "fdh_1",
+      dateWindow: "Jan 3–15, 2027 · 120th Gavel-In",
+      committeeRoom: "U.S. House & Senate Organizing · Capitol Hill",
+      linkedBills: ["H.R. 1589 / S. 3348", "H.R. 3227"],
+      billUids: ["DC_119th_120th_FED-08", "DC_119th_120th_FED-09"],
+      prepNeeded: "Drop 120th Congress HOLC Registry § 249 & Dreamer co-sponsor packets with TX House allies & Sen. Padilla.",
+      defaultLead: "Tania Chávez (Executive Strategy)",
+    },
+    {
+      id: "fdh_2",
+      dateWindow: "Spring 2027 · CPF Deadline",
+      committeeRoom: "House Appropriations THUD & Ag · Rayburn / Dirksen",
+      linkedBills: ["CDBG Sec. 916", "USDA 306C"],
+      billUids: ["DC_119th_120th_FED-02", "DC_119th_120th_FED-03"],
+      prepNeeded: "Submit 15% colonia CDBG set-aside + Hidalgo/Cameron/Starr 0%-match CPF earmark packets to Rep. Cuellar & Gonzalez.",
+      defaultLead: "Dani Marrero Hi (Deputy Dir. / Policy)",
+    },
+    {
+      id: "fdh_3",
+      dateWindow: "Q1–Q2 2027 · Markup Watch",
+      committeeRoom: "House Judiciary & Ed/Workforce · Rayburn 2141",
+      linkedBills: ["H.R. 4443 Heat Act", "OSHA 29 CFR § 1910.148"],
+      billUids: ["DC_119th_120th_FED-06", "DC_120th_FED-07"],
+      prepNeeded: "Deliver RGV farmworker heat-illness testimony & oppose Bracero 2.0 wage-depression riders.",
+      defaultLead: "Valle Fuerte Organizing Lead",
+    },
+    {
+      id: "fdh_4",
+      dateWindow: "Ongoing NOFO & Court Watch",
+      committeeRoom: "House T&I / Senate Homeland Security · Dirksen SD-342",
+      linkedBills: ["FEMA BRIC (H.R. 4669)", "H.R. 1061 Protected Areas"],
+      billUids: ["DC_119th_120th_FED-05", "DC_119th_120th_FED-11"],
+      prepNeeded: "Monitor post-Washington v. FEMA BRIC NOFO waivers and submit sensitive-locations enforcement reports.",
+      defaultLead: "Legal & Coalition Partner",
+    },
+  ];
+
+  function loadFedHearingCoverage() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_FED_HEARING_COV_KEY) : null;
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) { return {}; }
+  }
+
+  function saveFedHearingCoverage(mapObj) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_FED_HEARING_COV_KEY, JSON.stringify(mapObj));
+    } catch (_) {}
+  }
+
+  function loadFedCustomHearings() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LS_FED_CUSTOM_HEARINGS_KEY) : null;
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) { return []; }
+  }
+
+  function saveFedCustomHearings(list) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(LS_FED_CUSTOM_HEARINGS_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function buildFedSessionBriefing(modeOrQuery) {
+    const bills = BUNDLE.bills;
+    const redlines = EXPANSION.federal_amendment_targets || [];
+    const champs = EXPANSION.federal_champion_matrix || [];
+    const supportBills = bills.filter(function (b) { return b.stance === "Support"; });
+    const opposeBills = bills.filter(function (b) { return b.stance === "Oppose" || b.threat_flag; });
+    const amendBills = bills.filter(function (b) { return b.stance === "Amend" || b.stance === "Monitor"; });
+    const ruleBills = bills.filter(isRuleOrNofo);
+    const assignedBills = bills.filter(function (b) { return Boolean(getBillAssignment(b).lead); });
+    const notedBills = bills.filter(function (b) {
+      return window.localStorage && Boolean((window.localStorage.getItem("lupe_note_" + b.bill_uid) || "").trim());
+    });
+    const watchedBills = bills.filter(function (b) { return watchlistSet.has(b.bill_uid); });
+
+    function billLinkBtn(b) {
+      return '<button type="button" class="briefing-bill-link" data-fbrief-bill="' + escHtml(b.bill_uid) + '">' + escHtml(b.bill_number) + "</button>";
+    }
+
+    const qRaw = String(modeOrQuery || "").trim();
+    const qLow = qRaw.toLowerCase();
+
+    let sections = [];
+    let plainLines = ["LUPE FEDERAL 120TH CONGRESS INTELLIGENCE BRIEFING", "Generated: " + new Date().toLocaleDateString(), ""];
+
+    if (qLow === "full" || !qRaw) {
+      sections.push({
+        title: "1. Federal 120th Congress & Rulemaking Snapshot",
+        html: "Tracking <strong>" + bills.length + " Federal dockets</strong> (" + ruleBills.length + " Federal Register APA rules/NOFOs): <strong>" + supportBills.length + " ▲ Support</strong>, <strong>" + amendBills.length + " ◆ Amend</strong>, and <strong>" + opposeBills.length + " ▼ Oppose / Red-Line Threats</strong>. " +
+          "Anchor offensive dockets: " + supportBills.slice(0, 4).map(billLinkBtn).join(", ") + ".",
+        plain: "- Federal Docket: " + bills.length + " total (" + supportBills.length + " Support, " + amendBills.length + " Amend, " + opposeBills.length + " Oppose).",
+      });
+      sections.push({
+        title: "2. HOLC Redlines, TX Senate Gap & Appropriations Priorities",
+        html: "Bridging the Texas U.S. Senate gap across <strong>" + champs.length + " champion matrix priorities</strong> via Padilla/Luján/Durbin partnerships and Rep. Cuellar THUD/Ag Appropriations leverage, backed by <strong>" + redlines.length + " HOLC statutory amendments</strong>.",
+        plain: "- Champions & HOLC: " + champs.length + " champion rows, " + redlines.length + " HOLC amendment packages.",
+      });
+      sections.push({
+        title: "3. D.C. Team Assignments, Watchlist & Saved Insights",
+        html: "<strong>" + assignedBills.length + " dockets</strong> assigned to a LUPE Lead, <strong>" + watchedBills.length + " dockets</strong> in your Watchlist, and <strong>" + notedBills.length + " dockets</strong> carrying saved Hill/stakeholder notes.",
+        plain: "- Team Desk: " + assignedBills.length + " assigned, " + watchedBills.length + " watchlisted, " + notedBills.length + " with field notes.",
+      });
+    } else if (qLow === "moved") {
+      const activeOrRules = bills.filter(function (b) { return computeFedPipelineStage(b) >= 3; });
+      sections.push({
+        title: "What Just Moved: Appropriations, Court-Restored NOFOs & APA Clocks",
+        html: "<strong>" + activeOrRules.length + " Federal dockets</strong> are at floor calendar, APA rulemaking, or enacted implementation stage—including " +
+          activeOrRules.slice(0, 6).map(billLinkBtn).join(", ") + ".",
+        plain: "- Moved/Active: " + activeOrRules.slice(0, 6).map(function (b) { return b.bill_number + " (" + b.status + ")"; }).join("; "),
+      });
+      sections.push({
+        title: "Immediate Hill & Agency Deadlines",
+        html: "Prepare FY28 THUD CDBG 15% colonia set-aside & USDA 306C CPF packets, monitor post-<em>Washington v. FEMA</em> BRIC NOFO waivers, and defend OSHA Heat NPRM (<code>29 CFR § 1910.148</code>).",
+        plain: "- Deadlines: FY28 CPF CDBG/306C packets, FEMA BRIC NOFO waivers, OSHA Heat rule.",
+      });
+    } else if (qLow === "gaps") {
+      sections.push({
+        title: "Texas Senate Champion Gap & Red-Line Threats (" + champs.length + " Matrix Rows)",
+        html: "TX lacks pro-immigrant U.S. Senate sponsors on Registry/Dream/Farmworker bills—bridged via out-of-state champions (Padilla, Luján, Durbin) + TX House sponsors (Casar, Escobar, Garcia, Gonzalez, Cuellar): " +
+          champs.slice(0, 4).map(function (c) { return "<strong>" + escHtml(c.priority_title || c.pillar || "Priority") + "</strong> (" + escHtml(c.gap_diagnosis || c.gap_status || "Senate gap") + ")"; }).join(" · "),
+        plain: "- Senate Gaps: " + champs.slice(0, 4).map(function (c) { return (c.priority_title || c.pillar) + ": " + (c.gap_diagnosis || c.gap_status); }).join(" | "),
+      });
+      sections.push({
+        title: "Bills Requiring HOLC Redlines & Defensive Guardrails",
+        html: "Key amend/oppose dockets: " + amendBills.concat(opposeBills).slice(0, 5).map(billLinkBtn).join(", ") + " (" + redlines.length + " ready-to-file HOLC amendments).",
+        plain: "- Amend/Oppose: " + amendBills.concat(opposeBills).slice(0, 5).map(function (b) { return b.bill_number; }).join(", "),
+      });
+    } else if (qLow === "assigned") {
+      const combined = bills.filter(function (b) {
+        return watchlistSet.has(b.bill_uid) || Boolean(getBillAssignment(b).lead) || (window.localStorage && Boolean((window.localStorage.getItem("lupe_note_" + b.bill_uid) || "").trim()));
+      });
+      if (!combined.length) {
+        sections.push({
+          title: "My Assigned, Watchlisted & Noted Federal Dockets",
+          html: "No Federal dockets are starred, assigned to a LUPE Lead, or annotated locally yet. Click any row to assign an analyst or star ☆ Track!",
+          plain: "- No assigned or watchlisted Federal dockets yet.",
+        });
+      } else {
+        sections.push({
+          title: "My Assigned, Watchlisted & Noted Federal Dockets (" + combined.length + ")",
+          html: "<ul style='margin:4px 0 0 18px;padding:0;'>" + combined.map(function (b) {
+            const asg = getBillAssignment(b);
+            const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
+            return "<li style='margin-bottom:5px;'>" + billLinkBtn(b) + " — <strong>" + escHtml(b.stance) + "</strong>" +
+              (asg.lead ? " · 👤 " + escHtml(asg.lead) : "") +
+              (watchlistSet.has(b.bill_uid) ? " · ★ Watchlisted" : "") +
+              (note ? "<br><span style='font-size:11.8px;color:var(--ink-2);'>Note: " + escHtml(note.slice(0, 140)) + (note.length > 140 ? "…" : "") + "</span>" : "") +
+              "</li>";
+          }).join("") + "</ul>",
+          plain: combined.map(function (b) {
+            const asg = getBillAssignment(b);
+            return "- " + b.bill_number + " (" + b.stance + ")" + (asg.lead ? " [" + asg.lead + "]" : "");
+          }).join("\n"),
+        });
+      }
+    } else {
+      const tokens = qLow.split(/\s+/).filter(function (t) { return t.length >= 2; });
+      const matchedBills = bills.filter(function (b) {
+        const note = (window.localStorage && window.localStorage.getItem("lupe_note_" + b.bill_uid)) || "";
+        const asg = getBillAssignment(b);
+        const hay = ((b.bill_number || "") + " " + (b.title || "") + " " + (b.caption || "") + " " + (b.summary || "") + " " + (b.author || "") + " " + (b.committee || "") + " " + (b.primary_pillar || "") + " " + asg.lead + " " + note).toLowerCase();
+        return tokens.length ? tokens.every(function (tk) { return hay.includes(tk); }) : hay.includes(qLow);
+      });
+      const matchedRedlines = redlines.filter(function (r) { return JSON.stringify(r).toLowerCase().includes(qLow); });
+      const matchedChamps = champs.filter(function (c) { return JSON.stringify(c).toLowerCase().includes(qLow); });
+      sections.push({
+        title: "Federal Query Synthesis for \"" + escHtml(qRaw) + "\"",
+        html: matchedBills.length
+          ? "Found <strong>" + matchedBills.length + " matching Federal dockets</strong>: " + matchedBills.slice(0, 8).map(billLinkBtn).join(", ") +
+            "<ul style='margin:6px 0 0 18px;padding:0;'>" + matchedBills.slice(0, 5).map(function (b) {
+              return "<li style='margin-bottom:4px;'>" + billLinkBtn(b) + " (<strong>" + escHtml(b.stance) + "</strong> · " + escHtml(b.committee) + "): " + escHtml((b.summary || b.caption || "").slice(0, 155)) + "…</li>";
+            }).join("") + "</ul>"
+          : "No exact Federal matches for \"" + escHtml(qRaw) + "\". Try keywords like <code>CDBG</code>, <code>BRIC</code>, <code>OSHA</code>, <code>H.R. 3227</code>, <code>Dream</code>, or <code>USDA</code>.",
+        plain: matchedBills.slice(0, 6).map(function (b) { return "- " + b.bill_number + ": " + b.title; }).join("\n") || "No direct Federal matches.",
+      });
+      if (matchedRedlines.length || matchedChamps.length) {
+        sections.push({
+          title: "Related HOLC Amendments & Congressional Champions",
+          html: "Matched <strong>" + matchedRedlines.length + " HOLC amendment targets</strong> and <strong>" + matchedChamps.length + " champion gap rows</strong>.",
+          plain: "- Related: " + matchedRedlines.length + " HOLC amendments, " + matchedChamps.length + " champion rows.",
+        });
+      }
+    }
+
+    sections.forEach(function (s) { plainLines.push(s.title, s.plain, ""); });
+    return { html: sections.map(function (s) { return '<div class="briefing-section"><div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-navy);text-transform:uppercase;margin-bottom:4px;">' + escHtml(s.title) + "</div><div style='font-size:12.8px;line-height:1.5;color:var(--ink);'>" + s.html + "</div></div>"; }).join(""), plain: plainLines.join("\n") };
+  }
+
+  function openNewFedHearingModal() {
+    const backdrop = document.getElementById("canvasHearingModalBackdrop");
+    const modal = document.getElementById("canvasHearingModal");
+    if (!backdrop || !modal) return;
+    const leadOpts = LUPE_TEAM_ANALYSTS.map(function (n) {
+      return '<option value="' + escHtml(n) + '">' + escHtml(n) + "</option>";
+    }).join("");
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:12px;">' +
+      '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Congressional Coverage Roster</div><h2 id="canvasHearingModalTitle" style="font-family:var(--serif);font-size:22px;margin:2px 0 0 0;">+ Log New Federal Hearing Notice</h2></div>' +
+      '<button class="btn" id="btnCloseCHModal" type="button">✕ Close</button>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="hnDate">Date &amp; Time</label><input type="text" id="hnDate" placeholder="e.g., Mar 4, 2027 · 10:00 AM ET"/></div>' +
+      '<div class="field-grp"><label for="hnRoom">Committee &amp; Room</label><input type="text" id="hnRoom" placeholder="e.g., House Judiciary · Rayburn 2141"/></div>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="hnBills">Linked Bill(s) / Rule</label><input type="text" id="hnBills" placeholder="e.g., H.R. 1589, H.R. 3227"/></div>' +
+      '<div class="field-grp"><label for="hnLead">Who Is Covering (LUPE Lead)</label><select id="hnLead"><option value="">Unassigned</option>' + leadOpts + "</select></div>" +
+      "</div>" +
+      '<div class="field-grp"><label for="hnPrep">Hill Action / Testimony Needed</label><textarea id="hnPrep" placeholder="Submit written testimony, brief CHC members, or deliver CPF earmark letter..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
+      '<button class="btn" id="btnCancelCHModal" type="button">Cancel</button>' +
+      '<button class="btn primary" id="btnSaveNewHearing" type="button">Save Hearing Notice</button>' +
+      "</div>";
+    backdrop.classList.add("open");
+    document.getElementById("btnCloseCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnCancelCHModal").addEventListener("click", closeCanvasHearingModal);
+    document.getElementById("btnSaveNewHearing").addEventListener("click", function () {
+      const dateW = document.getElementById("hnDate").value.trim();
+      const room = document.getElementById("hnRoom").value.trim();
+      if (!dateW || !room) { showToast("Enter hearing date and committee room."); return; }
+      const item = {
+        id: "fdhc_" + Date.now(),
+        dateWindow: dateW,
+        committeeRoom: room,
+        linkedBills: document.getElementById("hnBills").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
+        billUids: [],
+        prepNeeded: document.getElementById("hnPrep").value.trim() || "Monitor Hill markup & submit written testimony.",
+        defaultLead: document.getElementById("hnLead").value || "",
+        custom: true,
+      };
+      const all = loadFedCustomHearings();
+      all.unshift(item);
+      saveFedCustomHearings(all);
+      closeCanvasHearingModal();
+      renderFedBriefing();
+      showToast("Logged new Federal hearing notice.");
+    });
+  }
+
+  function renderFedBriefing() {
+    const stage = document.getElementById("fedBriefingStage");
+    if (!stage) return;
+    const prompts = [
+      { id: "full", label: "📋 Generate Full Session Briefing" },
+      { id: "moved", label: "⚡ What Just Moved & Procedural Priorities?" },
+      { id: "gaps", label: "🛡️ Where Are Our Champion Gaps & Red-Line Threats?" },
+      { id: "assigned", label: "★ Summarize My Assigned & Watchlist Bills" },
+    ];
+    const activeMode = state.briefingQuery.trim() ? state.briefingQuery.trim() : state.briefingTopicKey;
+    const brief = buildFedSessionBriefing(activeMode);
+
+    const covMap = loadFedHearingCoverage();
+    const hearings = loadFedCustomHearings().concat(DEFAULT_FED_HEARINGS);
+
+    const promptPillsHtml = prompts.map(function (p) {
+      const isAct = !state.briefingQuery.trim() && state.briefingTopicKey === p.id;
+      return '<button type="button" class="ask-prompt-pill' + (isAct ? " active" : "") + '" data-fbrief-prompt="' + escHtml(p.id) + '">' + escHtml(p.label) + "</button>";
+    }).join("");
+
+    const hearingsRowsHtml = hearings.map(function (h) {
+      const curLead = covMap[h.id] !== undefined ? covMap[h.id] : (h.defaultLead || "");
+      const leadOpts = '<option value="">Unassigned</option>' + LUPE_TEAM_ANALYSTS.map(function (name) {
+        return '<option value="' + escHtml(name) + '"' + (curLead === name ? " selected" : "") + ">" + escHtml(name) + "</option>";
+      }).join("");
+      const billsTags = (h.linkedBills || []).map(function (lbl, idx) {
+        const uid = (h.billUids || [])[idx];
+        return uid
+          ? '<button type="button" class="briefing-bill-link" data-fbrief-bill="' + escHtml(uid) + '" style="margin:2px 4px 2px 0;">' + escHtml(lbl) + "</button>"
+          : '<span class="jur-badge" style="margin:2px 4px 2px 0;display:inline-block;">' + escHtml(lbl) + "</span>";
+      }).join("");
+      return (
+        "<tr>" +
+        '<td class="num" style="font-weight:700;font-size:11.5px;">' + escHtml(h.dateWindow) + (h.custom ? '<div class="custom-badge" style="margin:4px 0 0 0;">LOGGED</div>' : "") + "</td>" +
+        "<td><strong>" + escHtml(h.committeeRoom) + "</strong></td>" +
+        "<td>" + billsTags + "</td>" +
+        '<td style="font-size:12px;color:var(--ink-2);">' + escHtml(h.prepNeeded) + "</td>" +
+        "<td>" +
+        '<select class="coverage-select" data-fhearing-cov="' + escHtml(h.id) + '" aria-label="Who Is Covering">' + leadOpts + "</select>" +
+        (h.custom ? '<button type="button" class="btn" data-fdel-hearing="' + escHtml(h.id) + '" style="margin-top:5px;padding:3px 7px;font-size:10.5px;color:var(--oppose-fg);">Remove</button>' : "") +
+        "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    stage.innerHTML =
+      '<div class="ask-session-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
+      '<div><div class="brand-kicker" style="color:var(--lupe-cobalt);">Live 120th Congress Intelligence Engine</div>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">✨ Ask the Session — Live Federal Briefing Desk</h2>' +
+      '<p class="chart-sub">Synthesizes across ' + BUNDLE.bills.length + ' Federal bills &amp; APA rules, HOLC amendments, TX Senate gap champions, watchlists, and saved D.C. team notes.</p></div>' +
+      '<button class="btn primary" id="btnCopyFedBriefing" type="button">Copy Briefing</button>' +
+      "</div>" +
+      '<div class="ask-prompt-pills">' + promptPillsHtml + "</div>" +
+      '<form class="ask-input-row" id="askFedSessionForm">' +
+      '<input type="text" id="askFedSessionInput" value="' + escHtml(state.briefingQuery) + '" placeholder="Ask anything across D.C. dockets (e.g., CDBG, FEMA BRIC, H.R. 3227, OSHA, Dream Act, Padilla)..." />' +
+      '<button class="btn gold" type="submit">✨ Ask Session</button>' +
+      (state.briefingQuery ? '<button class="btn" id="btnClearFedAskQuery" type="button">Reset</button>' : "") +
+      "</form>" +
+      '<div class="briefing-output-card" id="fedBriefingOutputCard">' + brief.html + "</div>" +
+      "</div>" +
+      '<div class="hearings-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+      '<div><div class="brand-kicker">Hill Markup &amp; Rulemaking Coverage</div>' +
+      '<h2 class="chart-takeaway" style="margin-top:2px;">Upcoming Congressional Hearings &amp; Room Coverage Roster</h2></div>' +
+      '<button class="btn gold" id="btnLogNewFedHearing" type="button">+ Log New Hearing Notice</button>' +
+      "</div>" +
+      '<div class="table-scroll-wrap">' +
+      '<table class="hearings-table" aria-label="Upcoming Federal Hearings Coverage Roster">' +
+      "<thead><tr><th style='width:16%'>Date &amp; Window</th><th style='width:22%'>Committee &amp; Room</th><th style='width:18%'>Linked Bills / Rules</th><th style='width:24%'>Hill Action / Prep Needed</th><th style='width:20%'>Who Is Covering</th></tr></thead>" +
+      "<tbody>" + hearingsRowsHtml + "</tbody>" +
+      "</table></div></div>";
+
+    stage.querySelectorAll("[data-fbrief-prompt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.briefingQuery = "";
+        state.briefingTopicKey = btn.getAttribute("data-fbrief-prompt");
+        renderFedBriefing();
+      });
+    });
+    const form = document.getElementById("askFedSessionForm");
+    if (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        state.briefingQuery = document.getElementById("askFedSessionInput").value.trim();
+        renderFedBriefing();
+      });
+    }
+    const btnClr = document.getElementById("btnClearFedAskQuery");
+    if (btnClr) {
+      btnClr.addEventListener("click", function () {
+        state.briefingQuery = "";
+        renderFedBriefing();
+      });
+    }
+    const btnCopyB = document.getElementById("btnCopyFedBriefing");
+    if (btnCopyB) {
+      btnCopyB.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(brief.plain);
+        showToast("Copied cited LUPE Federal briefing to clipboard.");
+      });
+    }
+    stage.querySelectorAll("[data-fbrief-bill]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openBillDrawer(btn.getAttribute("data-fbrief-bill"));
+      });
+    });
+    stage.querySelectorAll("[data-fhearing-cov]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        const map = loadFedHearingCoverage();
+        map[sel.getAttribute("data-fhearing-cov")] = sel.value;
+        saveFedHearingCoverage(map);
+        showToast(sel.value ? "Assigned Federal hearing coverage to " + sel.value : "Cleared hearing coverage.");
+      });
+    });
+    stage.querySelectorAll("[data-fdel-hearing]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const hid = btn.getAttribute("data-fdel-hearing");
+        saveFedCustomHearings(loadFedCustomHearings().filter(function (x) { return x.id !== hid; }));
+        renderFedBriefing();
+        showToast("Removed custom Federal hearing notice.");
+      });
+    });
+    const btnLogH = document.getElementById("btnLogNewFedHearing");
+    if (btnLogH) btnLogH.addEventListener("click", openNewFedHearingModal);
+  }
 
   function switchView(viewName) {
     state.view = VALID_VIEWS.includes(viewName) ? viewName : "fed_radar";
@@ -1845,6 +2705,12 @@
     document.getElementById("fedViewSubtitle").textContent = meta.sub;
     const rail = document.getElementById("leftRail");
     if (rail) rail.classList.remove("mobile-open");
+    if (state.view === "canvas") {
+      requestAnimationFrame(drawFedCanvasEdges);
+    }
+    if (state.view === "briefing") {
+      renderFedBriefing();
+    }
     syncUrlState();
   }
 
@@ -1989,12 +2855,22 @@
     document.getElementById("gdocModalBackdrop").addEventListener("click", function (ev) {
       if (ev.target === document.getElementById("gdocModalBackdrop")) closeGdocSyncModal();
     });
+    const chBackdrop = document.getElementById("canvasHearingModalBackdrop");
+    if (chBackdrop) {
+      chBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === chBackdrop) closeCanvasHearingModal();
+      });
+    }
+    window.addEventListener("resize", function () {
+      if (state.view === "canvas") drawFedCanvasEdges();
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (state.selectedBillUid) closeBillDrawer();
         if (state.finderOpen) closeFinderDrawer();
         closePopupBillModal();
         closeGdocSyncModal();
+        closeCanvasHearingModal();
       }
     });
 
@@ -2054,6 +2930,8 @@
   renderFedChampions();
   renderFedDrafterOutput();
   renderFedLegal();
+  renderFedCanvas();
+  renderFedBriefing();
   switchView(state.view);
   if (state.selectedBillUid) {
     openBillDrawer(state.selectedBillUid);

@@ -1144,21 +1144,21 @@ html, body {
 .portal-switcher {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .portal-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 5.5px 9.5px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(20, 39, 94, 0.55);
   color: #F4F7FC;
   text-decoration: none;
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1450,5 +1450,544 @@ html, body {
   }
   .legal-sheet-wrap {
     border: none !important;
+  }
+}
+
+/* ============================================================================
+   TXILC-INSPIRED LUPE MODULES:
+   1. 7-Stage Pipeline Stepper + Procedural Context
+   2. Team Assignment & Impact Priority Box + Analyst Row Pills
+   3. 2D Node-and-Edge Strategy & Precedent Canvas
+   4. Ask the Session Briefing Engine & Hearings Coverage Roster
+   ============================================================================ */
+
+/* 7-Stage Visual Stepper inside Bill Drawer */
+.pipeline-card {
+  margin-top: 12px;
+  background: var(--bg-rail);
+  border: 1px solid var(--rule);
+  border-top: 2.5px solid var(--lupe-navy);
+  padding: 11px 12px;
+}
+
+.pipeline-stepper {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  min-width: 0;
+}
+
+.pipeline-step::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+  z-index: 1;
+}
+
+.pipeline-step:first-child::before {
+  display: none;
+}
+
+.pipeline-step.done::before {
+  background: var(--support-fg);
+}
+
+.pipeline-step.current::before {
+  background: var(--lupe-cobalt);
+}
+
+.pipeline-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.pipeline-step.done .pipeline-dot {
+  border-color: var(--support-fg);
+  background: var(--support-fg);
+  color: #FFFFFF;
+}
+
+.pipeline-step.current .pipeline-dot {
+  border-color: var(--lupe-navy);
+  background: var(--lupe-gold);
+  color: var(--lupe-navy);
+  box-shadow: 0 0 0 2.5px rgba(20, 39, 94, 0.22);
+}
+
+.pipeline-label {
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 8.6px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.pipeline-step.done .pipeline-label {
+  color: var(--support-fg);
+}
+
+.pipeline-step.current .pipeline-label {
+  color: var(--lupe-navy);
+}
+
+.procedural-context-box {
+  margin-top: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--lupe-gold);
+  padding: 9px 11px;
+  font-size: 12.2px;
+  line-height: 1.46;
+  color: var(--ink-2);
+}
+
+.procedural-context-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lupe-navy);
+  margin-bottom: 3px;
+}
+
+/* Assigned Analyst Pill on Table Rows & Team Assignment Box in Drawer */
+.analyst-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 2px 6px;
+  background: #EDF3FC;
+  border: 1px solid var(--lupe-cobalt);
+  color: var(--lupe-navy);
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.priority-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  padding: 1.5px 5.5px;
+  font-family: var(--mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+
+.priority-critical {
+  background: var(--urgent-bg);
+  color: var(--urgent-fg);
+}
+
+.priority-high {
+  background: var(--popup-bg);
+  color: var(--popup-fg);
+}
+
+.team-assign-box {
+  background: #F6F8FC;
+  border: 1px solid var(--lupe-cobalt);
+  border-left: 4px solid var(--lupe-navy);
+  padding: 11px 12px;
+  margin-top: 12px;
+}
+
+.team-assign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.team-assign-grid select {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+.note-save-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+@media (max-width: 560px) {
+  .pipeline-stepper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+  .pipeline-step::before {
+    display: none;
+  }
+  .team-assign-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================================
+   2D STRATEGY & PRECEDENT CANVAS BOARD
+   ============================================================================ */
+.canvas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 14px;
+}
+
+.canvas-board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.canvas-board-tab {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.canvas-board-tab:hover {
+  border-color: var(--lupe-navy);
+  color: var(--lupe-navy);
+}
+
+.canvas-board-tab.active {
+  background: var(--lupe-navy);
+  border-color: var(--lupe-navy);
+  color: #FFFFFF;
+}
+
+.canvas-stage-wrap {
+  position: relative;
+  border: 1.5px solid var(--ink);
+  background-color: #FCFBF7;
+  background-image: radial-gradient(#CFC8B6 1px, transparent 1px);
+  background-size: 18px 18px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.canvas-edges-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.canvas-columns {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.canvas-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.canvas-col-hdr {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lupe-navy);
+  background: rgba(241, 239, 233, 0.92);
+  border: 1px solid var(--rule);
+  border-bottom: 2px solid var(--lupe-navy);
+  padding: 6px 10px;
+}
+
+.canvas-node {
+  background: var(--bg-elev);
+  border: 1.5px solid var(--rule);
+  border-left: 4px solid var(--lupe-navy);
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(20, 39, 94, 0.05);
+}
+
+.canvas-node:hover {
+  border-color: var(--lupe-navy);
+  box-shadow: 0 4px 12px rgba(20, 39, 94, 0.12);
+}
+
+.canvas-node.selected {
+  border-color: var(--lupe-navy);
+  box-shadow: 0 0 0 2px var(--lupe-gold), 0 6px 16px rgba(20, 39, 94, 0.16);
+}
+
+.canvas-node.node-bill {
+  border-left-color: var(--lupe-red);
+}
+
+.canvas-node.node-gatekeeper {
+  border-left-color: var(--lupe-cobalt);
+}
+
+.canvas-node.node-precedent {
+  border-left-color: var(--support-fg);
+}
+
+.canvas-node.node-note {
+  border-left-color: var(--lupe-gold);
+  background: #FFFDF4;
+}
+
+.canvas-node-kicker {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.canvas-node-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  margin: 4px 0;
+  line-height: 1.3;
+}
+
+.canvas-node-body {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+
+.canvas-inspector {
+  margin-top: 14px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--ink);
+  border-left: 5px solid var(--lupe-cobalt);
+  padding: 14px 16px;
+}
+
+@media (max-width: 980px) {
+  .canvas-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .canvas-edges-svg {
+    display: none;
+  }
+  .canvas-stage-wrap {
+    padding: 12px;
+  }
+}
+
+/* ============================================================================
+   ASK THE SESSION BRIEFING ENGINE & HEARINGS COVERAGE ROSTER
+   ============================================================================ */
+.ask-session-box {
+  background: var(--bg-elev);
+  border: 1.5px solid var(--ink);
+  border-top: 4px solid var(--lupe-navy);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.ask-prompt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px 0;
+}
+
+.ask-prompt-pill {
+  appearance: none;
+  border: 1px solid var(--lupe-cobalt);
+  background: #EDF3FC;
+  color: var(--lupe-navy);
+  font-family: var(--sans);
+  font-size: 11.8px;
+  font-weight: 600;
+  padding: 6px 11px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ask-prompt-pill:hover,
+.ask-prompt-pill.active {
+  background: var(--lupe-navy);
+  color: #FFFFFF;
+}
+
+.ask-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ask-input-row input {
+  flex: 1;
+  min-width: 220px;
+  border: 1.5px solid var(--ink);
+  background: #FAF8F4;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 8px 11px;
+}
+
+.briefing-output-card {
+  margin-top: 14px;
+  background: #FCFBF8;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--support-fg);
+  padding: 14px 16px;
+}
+
+.briefing-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--rule);
+}
+
+.briefing-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.briefing-bill-link {
+  appearance: none;
+  border: none;
+  background: #EDF3FC;
+  border-bottom: 1px solid var(--lupe-cobalt);
+  color: var(--lupe-navy);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+
+.briefing-bill-link:hover {
+  background: var(--lupe-gold);
+  color: var(--lupe-navy);
+}
+
+.hearings-card {
+  background: var(--bg-elev);
+  border: 1.5px solid var(--ink);
+  border-top: 4px solid var(--lupe-gold);
+  padding: 16px 18px;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hearings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 10px;
+}
+
+.hearings-table th {
+  background: var(--bg-rail);
+  border-bottom: 1.5px solid var(--ink);
+  text-align: left;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.hearings-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.coverage-select {
+  width: 100%;
+  min-width: 170px;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 7px;
+}
+
+@media (max-width: 640px) {
+  .ask-input-row input {
+    min-width: 0;
+    width: 100%;
   }
 }
