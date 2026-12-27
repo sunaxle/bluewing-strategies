@@ -3,60 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUPE Legislative Workbench &amp; Statutory Bill Generator — 90th TX Session &amp; 120th U.S. Congress</title>
+  <title>LUPE Texas 90th Session (90R) State Priority Dashboard &amp; TLC Bill Generator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314275E' stroke='%23F2B705' stroke-width='3'/%3E%3Cpath d='M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z' fill='%23F2B705'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Global LUPE Brand Masthead & 3-Portal Switcher -->
+  <header class="lupe-global-masthead" role="banner">
+    <a class="lupe-brand-lockup" href="index.html">
+      <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
+        <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
+        <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="lupe-wordmark-title">LUPE · LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
+      </div>
+    </a>
+    <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab active" href="index.html" aria-current="page">🏛️ TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></a>
+      <a class="portal-tab" href="federal.html">🇺🇸 FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></a>
+      <a class="portal-tab" href="immigration.html">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
+    </nav>
+  </header>
+
   <div class="workbench-shell">
     <!-- Slim Left Navigation Rail -->
-    <aside class="left-rail">
+    <aside class="left-rail" id="leftRail" aria-label="Texas State Workbench Navigation">
       <div>
+        <button class="btn rail-mobile-close" id="btnCloseMobileRail" type="button">✕ Close Menu</button>
         <div class="brand-block">
-          <div class="brand-kicker">La Unión del Pueblo Entero</div>
-          <div class="brand-title">The Pueblo Agenda &amp; D.C. Workbench</div>
-          <div class="brand-sub">90th Texas Session ("Divest from Harm, Invest in El Pueblo") &amp; 120th U.S. Congress</div>
+          <div class="brand-kicker">Texas State Portal · 90R</div>
+          <div class="brand-title">The Pueblo Agenda Workbench</div>
+          <div class="brand-sub">90th Texas Legislature ("Divest from Harm, Invest in El Pueblo")</div>
         </div>
 
         <nav class="rail-nav" aria-label="Primary Views">
-          <button class="nav-btn active" data-view="radar" type="button">
-            <span>01 · Austin &amp; D.C. Bill Radar</span>
-            <span class="nav-count" id="navCountBills">0</span>
-          </button>
           <button class="nav-btn" data-view="pueblo" type="button">
-            <span>02 · ★ The Pueblo Agenda (90R)</span>
+            <span>01 · ★ State Agenda: The Pueblo Agenda (90R)</span>
             <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">7 Ch</span>
           </button>
-          <button class="nav-btn" data-view="cumbres" type="button">
-            <span>03 · Cumbre Resolutions (26–22)</span>
-            <span class="nav-count">26</span>
+          <button class="nav-btn active" data-view="radar" type="button">
+            <span>02 · Texas 90R State Bill Tracker</span>
+            <span class="nav-count" id="navCountBills">0</span>
+          </button>
+          <button class="nav-btn" data-view="amendments" type="button">
+            <span>03 · ✏️ Prior TX Bills to Amend &amp; Language</span>
+            <span class="nav-count" id="navCountAmend">0</span>
+          </button>
+          <button class="nav-btn" data-view="champions" type="button">
+            <span>04 · 🏆 TX Policy Champions &amp; Gap Analysis</span>
+            <span class="nav-count" id="navCountChamps">0</span>
+          </button>
+          <button class="nav-btn" data-view="legal" type="button">
+            <span>05 · ⚖️ TxILC Legal &amp; 287(g) Tracker</span>
+            <span class="nav-count" id="navCountLegal">14 Co</span>
           </button>
           <button class="nav-btn" data-view="drafter" type="button">
-            <span>04 · Statutory Bill &amp; Rider Drafter</span>
-            <span class="nav-count" id="navCountTemplates">18</span>
+            <span>06 · TLC 90R Statutory Bill &amp; Rider Drafter</span>
+            <span class="nav-count" id="navCountTemplates">14</span>
+          </button>
+          <button class="nav-btn" data-view="cumbres" type="button">
+            <span>07 · Cumbre Resolutions (26–22)</span>
+            <span class="nav-count">26</span>
           </button>
           <button class="nav-btn" data-view="delegation" type="button">
-            <span>05 · RGV Delegation Whip Board</span>
+            <span>08 · RGV State Delegation Whip</span>
             <span class="nav-count" id="navCountDelegation">0</span>
           </button>
           <button class="nav-btn" data-view="swarm" type="button">
-            <span>06 · 5-Agent Swarm &amp; Live Sync</span>
+            <span>09 · 5-Agent Swarm &amp; Live Sync</span>
             <span class="nav-count">SQLite</span>
           </button>
-          <a class="nav-btn" href="immigration.html" style="text-decoration:none;margin-top:6px;border-top:1px solid var(--rule);border-left:2.5px solid var(--lupe-red);background:#F7EFEA;color:var(--ink);font-weight:700;">
-            <span>07 · National Immigration War Room ↗</span>
-            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">NEW</span>
+
+          <div style="border-top:1px solid var(--rule);margin:6px 4px;"></div>
+
+          <a class="nav-btn" href="federal.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-cobalt);background:#EDF3FC;color:var(--lupe-navy);font-weight:700;">
+            <span>🇺🇸 Federal 120th Congress Portal ↗</span>
+            <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">D.C.</span>
+          </a>
+          <a class="nav-btn" href="immigration.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-red);background:#FDF2F3;color:var(--ink);font-weight:700;">
+            <span>🌎 Immigration War Room ↗</span>
+            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">MAP</span>
           </a>
         </nav>
 
         <div class="rail-clock-box">
-          <div class="brand-kicker" style="margin-bottom:5px;">Constitutional Session Clock</div>
-          <div class="clock-row">
-            <span>120th U.S. Congress</span>
-            <strong class="num" id="clockDc">Jan 3, 2027</strong>
-          </div>
+          <div class="brand-kicker" style="margin-bottom:5px;">Texas 90R Session Clock</div>
           <div class="clock-row">
             <span>TX 90R Opening Day</span>
             <strong class="num" id="clockTxOpen">Jan 12, 2027</strong>
@@ -74,47 +111,59 @@
 
       <div class="rail-footer">
         <div><span class="freshness-dot"></span><strong id="freshnessBadge">Verified Dec 27, 2026</strong></div>
-        <div style="margin-top:4px;">Honest Status Tagging: Explicitly separates <code>90R Pre-Filed</code>, <code>89R Carryover</code>, and <code>119th/120th Federal</code> dockets.</div>
+        <div style="margin-top:4px;">State Scope Only: Tracks <code>90R Pre-Filed</code>, <code>89R Carryover/Enacted</code>, and <code>Pop-Up Bills</code>. Federal bills live in <code>federal.html</code>.</div>
       </div>
     </aside>
 
     <!-- Main Workbench Area -->
     <main class="main-stage">
       <header class="topbar">
-        <div class="topbar-title-grp">
-          <h1 id="viewHeading">90th Texas Session &amp; 120th U.S. Congress Priority Docket</h1>
-          <p id="viewSubtitle">Live legislative radar, statutory impact alignment, and bilingual committee action queue across LUPE's 7 organizing pillars.</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn mobile-rail-trigger" id="btnOpenMobileRail" type="button">☰ Views</button>
+          <div class="topbar-title-grp">
+            <h1 id="viewHeading">Texas 90th Legislature (90R) State Priority Docket</h1>
+            <p id="viewSubtitle">Strictly Texas State legislation, The Pueblo Agenda, prior-bill redlines, Policy Champion gap matrix, and 287(g) / TxILC-style legal tracker.</p>
+          </div>
         </div>
         <div class="topbar-actions">
-          <button class="btn primary" id="btnOpenFinderTop" type="button">🔍 Find &amp; + Track Any Bill</button>
-          <a class="btn teal" href="immigration.html">🌎 National Immigration War Room ↗</a>
-          <button class="btn" id="btnCopyShareUrl" type="button">Copy Filtered Link</button>
-          <button class="btn" id="btnExportCsv" type="button">Export Docket (CSV)</button>
-          <button class="btn" id="btnJumpDrafter" type="button">+ Draft Bill / Rider →</button>
+          <button class="btn gold" id="btnOpenPopupTop" type="button">⚡ + Add Pop-Up Bill</button>
+          <button class="btn primary" id="btnOpenFinderTop" type="button">🔍 Find &amp; + Track TX Bill</button>
+          <a class="btn crimson" href="federal.html">🇺🇸 Federal 120th Dashboard →</a>
+          <button class="btn" id="btnCopyShareUrl" type="button">Share Team Link</button>
+          <button class="btn" id="btnExportCsv" type="button">Export TX CSV</button>
+          <button class="btn" id="btnJumpDrafter" type="button">+ Draft 90R Bill →</button>
         </div>
       </header>
 
       <div class="stage-pad">
-        <!-- VIEW 1: BILL RADAR & ANALYTICAL LEDGER -->
+        <!-- VIEW 2 (DEFAULT): TEXAS 90R STATE BILL TRACKER -->
         <section class="view-panel active" id="view-radar">
-          <!-- Official lupenet.org Cumbre de Miembros 2026 Yellow-Ballot Mandate Banner -->
+          <div class="cross-portal-callout">
+            <div>
+              <span class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-cobalt);text-transform:uppercase;">Strict State × Federal Separation Active</span>
+              <div style="font-size:12.4px;color:var(--ink-2);margin-top:2px;">This portal tracks <strong>100% Texas State Legislation (90R / 89R)</strong>. Need U.S. Congress bills, INA § 249, Bracero 2.0, CDBG, or Federal Register rules?</div>
+            </div>
+            <a class="btn primary" href="federal.html">🇺🇸 Open Federal Legislative Dashboard (federal.html) →</a>
+          </div>
+
+          <!-- Official lupenet.org Cumbre de Miembros 2026 + Pueblo Agenda Ribbon -->
           <div class="cumbre-hero-ribbon" id="cumbreHeroRibbon"></div>
 
           <div class="metric-hairline-strip">
             <div class="metric-cell">
-              <div class="m-label">Tracked TX &amp; D.C. Dockets</div>
+              <div class="m-label">Tracked TX State Dockets</div>
               <div class="m-val" id="mTotalBills">0</div>
-              <div class="m-context" id="mJurisdictionSplit">Texas 90R/89R + Federal 119th/120th</div>
+              <div class="m-context" id="mJurisdictionSplit">Texas 90R Pre-Filed + 89R Benchmarks</div>
             </div>
             <div class="metric-cell">
-              <div class="m-label">▲ Offensive Priority Bills</div>
+              <div class="m-label">▲ Offensive State Priorities</div>
               <div class="m-val" id="mSupportCount" style="color:var(--support-fg);">0</div>
-              <div class="m-context">Luz Para Todos, Drainage, Heat &amp; CDBG</div>
+              <div class="m-context">Luz Para Todos, EDAP/Drainage, Heat &amp; $18 Wage</div>
             </div>
             <div class="metric-cell">
-              <div class="m-label">▼ Defensive Alerts (Oppose)</div>
+              <div class="m-label">▼ Defensive State Alerts</div>
               <div class="m-val" id="mOpposeCount" style="color:var(--oppose-fg);">0</div>
-              <div class="m-context">Preemption, OLS militarization &amp; ballot barriers</div>
+              <div class="m-context">Preemption, OLS, SB 4, 287(g) &amp; SB 1</div>
             </div>
             <div class="metric-cell">
               <div class="m-label">TX 90R Filing Window Left</div>
@@ -126,38 +175,40 @@
           <div class="analytics-split">
             <div>
               <div class="chart-head">
-                <h2 class="chart-takeaway">Colonia Infrastructure, Worker Heat &amp; Border Oversight Anchor the 2027 Docket</h2>
-                <p class="chart-sub">Click any LUPE priority pillar below to filter the table · Okabe-Ito stance distribution (▲ Support · ◆ Amend · ▼ Oppose)</p>
+                <h2 class="chart-takeaway">Colonia Infrastructure, Worker Heat &amp; Border Justice Anchor the TX 90R Docket</h2>
+                <p class="chart-sub">Click any LUPE priority pillar below to filter Texas bills · Okabe-Ito stance distribution (▲ Support · ◆ Amend · ▼ Oppose)</p>
               </div>
               <div id="pillarChartStage"></div>
             </div>
 
             <div>
               <div class="chart-head">
-                <h2 class="chart-takeaway">Session Readiness &amp; Drafting Coverage by Stage</h2>
-                <p class="chart-sub">Separates pre-filed/active dockets from 89R/119th carryover benchmarks awaiting 90R/120th bill numbers</p>
+                <h2 class="chart-takeaway">Texas 90R Readiness &amp; Carryover Coverage by Stage</h2>
+                <p class="chart-sub">Separates 90R pre-filed dockets from 89R enacted implementation &amp; pop-up emergent bills</p>
               </div>
               <div id="stageFunnelContainer"></div>
             </div>
           </div>
 
-          <!-- Guided "How to Find & Track Any Bill" Quick-Launcher Bar -->
+          <!-- Guided Quick-Launcher Bar -->
           <div class="finder-quickbar">
             <div class="finder-quickbar-left">
-              <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-red);">How to Track a Bill:</span>
-              <span style="font-size:12.3px;color:var(--ink-2);"><strong>1)</strong> Tap <code>☆ Track</code> on any row below to save to your Watchlist, <em>or</em> <strong>2)</strong> Look up &amp; add <strong>any new Texas 90R or D.C. bill</strong> from Capitol.Texas.gov / Congress.gov / Federal Register:</span>
+              <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-navy);">Rapid Team Intake:</span>
+              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected hearing/floor bill with <code>⚡ + Add Pop-Up Bill</code>, search Capitol.Texas.gov, or star rows for your Watchlist:</span>
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-              <button class="btn primary" id="btnOpenFinderInline" type="button">🔍 Find &amp; + Track New TX / D.C. Bill</button>
+              <button class="btn gold" id="btnOpenPopupInline" type="button">⚡ + Add Pop-Up Bill</button>
+              <button class="btn primary" id="btnOpenFinderInline" type="button">🔍 Find &amp; + Track TX 90R Bill</button>
               <button class="btn" id="btnToggleWatchlistOnly" type="button">★ My Watchlist (<span id="watchlistCountLabel">0</span>)</button>
             </div>
           </div>
 
           <div class="filter-bar">
-            <div class="chip-group" id="jurFilterGroup" role="group" aria-label="Jurisdiction Filter">
-              <button class="f-chip active" data-jur="ALL" type="button">All Chambers</button>
-              <button class="f-chip" data-jur="TX" type="button">Texas (Austin 90R/89R)</button>
-              <button class="f-chip" data-jur="DC" type="button">Federal (D.C. Congress &amp; Rules)</button>
+            <div class="chip-group" id="agendaFilterGroup" role="group" aria-label="Agenda Priority Filter">
+              <button class="f-chip active" data-agenda="ALL" type="button">All TX Bills</button>
+              <button class="f-chip" data-agenda="CORE" type="button">★ Core Pueblo Agenda</button>
+              <button class="f-chip" data-agenda="POPUP" type="button">⚡ Pop-Up / Custom Bills (<span id="popupCountBadge">0</span>)</button>
+              <button class="f-chip" data-agenda="90R" type="button">90R Pre-Filed Only</button>
             </div>
 
             <div class="chip-group" id="stanceFilterGroup" role="group" aria-label="LUPE Stance Filter">
@@ -168,19 +219,19 @@
             </div>
 
             <select class="f-select" id="pillarSelect" aria-label="Filter by LUPE Priority Pillar">
-              <option value="ALL">All 7 LUPE Priority Pillars</option>
+              <option value="ALL">All LUPE Priority Pillars</option>
             </select>
 
-            <input class="f-search" id="searchBills" type="search" placeholder="Search bill #, statute (Water Code, 42 USC 5306), author, or colonia keyword..." />
+            <input class="f-search" id="searchBills" type="search" placeholder="Search TX bill # (HB 151, SB 120), statute (Water Code, Loc. Gov. 280), author, or colonia..." />
           </div>
 
-          <table class="bill-table" aria-label="LUPE Tracked Legislation">
+          <table class="bill-table" aria-label="LUPE Tracked Texas Legislation">
             <thead>
               <tr>
-                <th style="width:12%">Bill / Docket</th>
+                <th style="width:13%">TX Bill / Agenda Tier</th>
                 <th style="width:12%">LUPE Stance</th>
                 <th style="width:17%">Priority Pillar</th>
-                <th style="width:33%">Caption &amp; RGV Colonia / Worker Impact</th>
+                <th style="width:32%">Caption &amp; RGV Colonia / Worker Impact</th>
                 <th style="width:14%">Author &amp; Committee</th>
                 <th style="width:12%">Stage &amp; Next Move</th>
               </tr>
@@ -189,37 +240,53 @@
           </table>
         </section>
 
-        <!-- VIEW 1A: OFFICIAL 90R "THE PUEBLO AGENDA" COMMAND BOARD -->
+        <!-- VIEW 1: OFFICIAL 90R "THE PUEBLO AGENDA" COMMAND BOARD -->
         <section class="view-panel" id="view-pueblo">
           <div id="puebloAgendaStage"></div>
         </section>
 
-        <!-- VIEW 1B: OFFICIAL LUPENET.ORG CUMBRE RESOLUTIONS ARCHIVE (2026, 2024, 2022) -->
-        <section class="view-panel" id="view-cumbres">
-          <div id="cumbresArchiveStage"></div>
+        <!-- VIEW 3: PRIOR TX BILLS TO AMEND & TLC STATUTORY LANGUAGE -->
+        <section class="view-panel" id="view-amendments">
+          <div id="stateAmendmentsStage"></div>
         </section>
 
-        <!-- VIEW 2: STATUTORY BILL, RIDER & DC APPROPRIATIONS GENERATOR -->
+        <!-- VIEW 4: TX POLICY CHAMPIONS & GAP ANALYSIS MATRIX -->
+        <section class="view-panel" id="view-champions">
+          <div id="stateChampionsStage"></div>
+        </section>
+
+        <!-- VIEW 5: TXILC-STYLE AUTOMATED LEGAL & 287(g) TRACKER -->
+        <section class="view-panel" id="view-legal">
+          <div id="stateLegalStage"></div>
+        </section>
+
+        <!-- VIEW 6: TLC 90R STATUTORY BILL & GAA RIDER GENERATOR -->
         <section class="view-panel" id="view-drafter">
+          <div class="cross-portal-callout">
+            <div>
+              <span class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-cobalt);">TEXAS LEGISLATIVE COUNCIL (TLC 90R) DRAFTING MODE</span>
+              <span style="font-size:12.2px;color:var(--ink-2);margin-left:8px;">Need Federal HOLC Bills, CDBG 42 U.S.C. § 5306, or FY28 Congressional Appropriations?</span>
+            </div>
+            <a class="btn" href="federal.html?view=fed_drafter">Switch to Federal HOLC Drafter ↗</a>
+          </div>
           <div class="drafter-grid">
             <div class="lever-dock">
-              <div class="brand-kicker" style="margin-bottom:8px;">Legislative Drafting Engine (TLC &amp; HOLC)</div>
+              <div class="brand-kicker" style="margin-bottom:8px;">Texas 90R Drafting Engine (TLC Standard)</div>
 
               <div class="field-grp">
                 <label for="draftJurisdiction">1. Chamber &amp; Drafting Standard</label>
                 <select id="draftJurisdiction">
                   <option value="TX">Texas 90th Legislature (TLC Statutory / GAA Rider)</option>
-                  <option value="DC">120th U.S. Congress (HOLC Bill / CPF / APA Rule)</option>
                 </select>
               </div>
 
               <div class="field-grp">
-                <label for="draftTemplate">2. Statutory / Appropriations Blueprint</label>
+                <label for="draftTemplate">2. Texas Statutory / GAA Rider Blueprint</label>
                 <select id="draftTemplate"></select>
               </div>
 
               <div class="field-grp">
-                <label for="draftSponsor">3. Primary RGV Sponsor / Target Member</label>
+                <label for="draftSponsor">3. Primary RGV State Sponsor</label>
                 <select id="draftSponsor"></select>
               </div>
 
@@ -236,7 +303,7 @@
               </div>
 
               <div class="field-grp">
-                <label for="draftAmount">5. Appropriation / Grant Authorization ($ USD)</label>
+                <label for="draftAmount">5. Biennial Appropriation / Grant Authorization ($ USD)</label>
                 <input type="text" id="draftAmount" value="$25,000,000" class="num" />
               </div>
 
@@ -254,8 +321,8 @@
             <div class="legal-sheet-wrap">
               <div class="legal-toolbar">
                 <div class="doc-tabs" role="tablist">
-                  <button class="doc-tab active" data-doctab="bill" type="button">Official Bill / Rider Text</button>
-                  <button class="doc-tab" data-doctab="fiscal" type="button">Fiscal &amp; GIS Evidence Note</button>
+                  <button class="doc-tab active" data-doctab="bill" type="button">Official TLC 90R Text</button>
+                  <button class="doc-tab" data-doctab="fiscal" type="button">LBB Fiscal &amp; GIS Note</button>
                   <button class="doc-tab" data-doctab="testimony" type="button">Bilingual Witness Card (EN | ES)</button>
                 </div>
                 <span class="num" style="font-size:11px;color:var(--ink-muted);" id="draftFormatLabel">TLC 90R Engrossed Style</span>
@@ -265,11 +332,16 @@
           </div>
         </section>
 
-        <!-- VIEW 3: RGV DELEGATION & COMMITTEE WHIP BOARD -->
+        <!-- VIEW 7: OFFICIAL LUPENET.ORG CUMBRE RESOLUTIONS ARCHIVE (2026, 2024, 2022) -->
+        <section class="view-panel" id="view-cumbres">
+          <div id="cumbresArchiveStage"></div>
+        </section>
+
+        <!-- VIEW 8: RGV STATE DELEGATION WHIP BOARD -->
         <section class="view-panel" id="view-delegation">
           <div class="chart-head" style="margin-bottom:14px;">
-            <h2 class="chart-takeaway">Rio Grande Valley State &amp; Federal Delegation (90th TX Legislature &amp; 120th U.S. Congress)</h2>
-            <p class="chart-sub">Click "Draft Sponsor Packet" on any member to pre-load their chamber, district, and committee jurisdiction into the Statutory Bill &amp; CPF Generator.</p>
+            <h2 class="chart-takeaway">Rio Grande Valley 2027 Texas State Delegation (90th Texas Legislature)</h2>
+            <p class="chart-sub">Strictly State Senate &amp; Texas House delegation. Click "Draft 90R Sponsor Packet" to pre-load their chamber, district, and committee into the TLC Drafter.</p>
           </div>
           <table class="delegation-table">
             <thead>
@@ -286,7 +358,7 @@
           </table>
         </section>
 
-        <!-- VIEW 4: 5-AGENT LEGISLATIVE SWARM & LIVE SYNC -->
+        <!-- VIEW 9: 5-AGENT LEGISLATIVE SWARM & LIVE SYNC -->
         <section class="view-panel" id="view-swarm">
           <div class="chart-head" style="margin-bottom:14px;">
             <h2 class="chart-takeaway">5-Agent Autonomous Legislative Swarm &amp; SQLite Live-Feed Architecture</h2>
@@ -302,13 +374,19 @@
   <div class="context-drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="context-drawer" id="billDrawer" aria-label="Bill Detail &amp; Action Drawer"></aside>
 
-  <!-- Slide-Over "Find & + Track Any TX or D.C. Bill" Live Lookup Modal/Drawer -->
-  <aside class="context-drawer" id="finderDrawer" aria-label="Find and Track Any Legislative Bill"></aside>
+  <!-- Slide-Over "Find & + Track Any TX 90R Bill" Live Lookup Modal/Drawer -->
+  <aside class="context-drawer" id="finderDrawer" aria-label="Find and Track Any Texas Bill"></aside>
+
+  <!-- Custom Pop-Up / Non-Agenda Bill Modal -->
+  <div class="modal-backdrop" id="popupModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="popupModalTitle">
+    <div class="popup-modal" id="popupModal"></div>
+  </div>
 
   <script src="data/lupe_legislative_bundle.js"></script>
   <script src="data/lupe_cumbres.js"></script>
   <script src="data/pueblo_agenda_90r.js"></script>
   <script src="data/bill_finder_catalog.js"></script>
+  <script src="data/lupe_amendments_champions_and_legal.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

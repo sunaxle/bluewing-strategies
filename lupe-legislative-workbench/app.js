@@ -1,17 +1,37 @@
 /*
- * LUPE Legislative Workbench & Statutory Bill Generator (90th TX Session & 120th U.S. Congress)
- * Anti-Slop Policy Workbench Controller — Zero External Dependencies
+ * LUPE Texas 90th Session (90R) State Priority Workbench & TLC Statutory Bill Generator
+ * Strictly scoped to Texas State Legislation (jurisdiction === "TX").
+ * Federal 120th Congress legislation lives in federal.html + federal.js.
  */
 (function () {
   "use strict";
 
-  const BUNDLE = window.LUPE_LEGISLATIVE_BUNDLE || {
-    meta: { counts: {}, last_synced_utc: "2026-12-27T15:30:00Z" },
+  const RAW_BUNDLE = window.LUPE_LEGISLATIVE_BUNDLE || {
+    meta: { counts: {}, last_synced_utc: "2026-12-27T16:40:00Z" },
     pillars: [],
     delegation: [],
     bills: [],
     templates: [],
     alerts: [],
+  };
+
+  // Strict State Separation: Filter bundle to Texas State (TX) only
+  const BUNDLE = {
+    meta: RAW_BUNDLE.meta || {},
+    pillars: RAW_BUNDLE.pillars || [],
+    delegation: (RAW_BUNDLE.delegation || []).filter(function (m) {
+      return m.jurisdiction === "TX";
+    }),
+    bills: (RAW_BUNDLE.bills || []).filter(function (b) {
+      return b.jurisdiction === "TX";
+    }),
+    templates: (RAW_BUNDLE.templates || []).filter(function (t) {
+      return t.jurisdiction === "TX";
+    }),
+    alerts: (RAW_BUNDLE.alerts || []).filter(function (a) {
+      const txt = ((a.title || "") + " " + (a.detail || "") + " " + (a.jurisdiction || "")).toLowerCase();
+      return !a.jurisdiction || a.jurisdiction === "TX" || txt.includes("tx") || txt.includes("90r") || txt.includes("89r") || txt.includes("sb ") || txt.includes("hb ");
+    }),
   };
 
   const CUMBRES = window.LUPE_CUMBRES_DATA || {
@@ -29,9 +49,36 @@
     contacts: [],
   };
 
-  const DISCOVERY_CATALOG = window.LUPE_DISCOVERY_CATALOG || [];
+  const EXPANSION = window.LUPE_STRATEGIC_EXPANSION || {};
+  const DISCOVERY_CATALOG = (window.LUPE_DISCOVERY_CATALOG || []).filter(function (item) {
+    return item.jurisdiction === "TX";
+  });
+
   const LS_WATCHLIST_KEY = "lupe_tracked_watchlist_v1";
-  const LS_CUSTOM_BILLS_KEY = "lupe_custom_tracked_bills_v1";
+  const LS_LEGACY_CUSTOM_KEY = "lupe_custom_tracked_bills_v1";
+  const LS_POPUP_BILLS_KEY = "lupe_custom_popup_bills_v2";
+
+  function utf8ToBase64(str) {
+    try {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function base64ToUtf8(b64) {
+    try {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    } catch (_) {
+      return "";
+    }
+  }
 
   function loadWatchlistSet() {
     try {
@@ -51,31 +98,51 @@
     } catch (_) {}
   }
 
-  function loadCustomBills() {
-    try {
-      const raw = window.localStorage ? window.localStorage.getItem(LS_CUSTOM_BILLS_KEY) : null;
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveCustomBills(list) {
+  function loadAllCustomBills() {
+    const out = [];
     try {
       if (window.localStorage) {
-        window.localStorage.setItem(LS_CUSTOM_BILLS_KEY, JSON.stringify(list));
+        const rawV2 = window.localStorage.getItem(LS_POPUP_BILLS_KEY);
+        const arrV2 = rawV2 ? JSON.parse(rawV2) : [];
+        if (Array.isArray(arrV2)) {
+          arrV2.forEach(function (x) { if (x && x.bill_uid) out.push(x); });
+        }
+        const rawV1 = window.localStorage.getItem(LS_LEGACY_CUSTOM_KEY);
+        const arrV1 = rawV1 ? JSON.parse(rawV1) : [];
+        if (Array.isArray(arrV1)) {
+          arrV1.forEach(function (x) {
+            if (x && x.bill_uid && !out.some(function (o) { return o.bill_uid === x.bill_uid; })) {
+              out.push(x);
+            }
+          });
+        }
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  function saveAllCustomBills(list) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(LS_POPUP_BILLS_KEY, JSON.stringify(list));
       }
     } catch (_) {}
   }
 
-  // Merge any persisted user-added bills into BUNDLE.bills at startup
-  const persistedCustomBills = loadCustomBills();
-  persistedCustomBills.forEach(function (cb) {
-    if (cb && cb.bill_uid && !BUNDLE.bills.some(function (b) { return b.bill_uid === cb.bill_uid; })) {
+  function mergePopupBillIntoBundle(cb) {
+    if (!cb || !cb.bill_uid) return;
+    if (cb.jurisdiction && cb.jurisdiction !== "TX") return;
+    cb.jurisdiction = "TX";
+    if (!BUNDLE.bills.some(function (b) { return b.bill_uid === cb.bill_uid; })) {
       BUNDLE.bills.unshift(cb);
     }
-  });
+  }
+
+  // Merge persisted TX custom & pop-up bills on startup
+  loadAllCustomBills()
+    .filter(function (cb) { return !cb.jurisdiction || cb.jurisdiction === "TX"; })
+    .forEach(mergePopupBillIntoBundle);
+
   const watchlistSet = loadWatchlistSet();
 
   // Verified RGV Colonia GIS, Census & Infrastructure Evidence Presets (100% Air-Gapped Civic Data)
@@ -148,7 +215,6 @@
     },
   };
 
-  // Short readable labels for the 8 Pueblo Agenda / Cumbre Priority Pillars
   const PILLAR_SHORT = {
     immigrant_rights_border_accountability: "01 · Immigration & Border Justice",
     worker_rights_heat_protections: "02 · Economy, $18/hr Wage & Heat Safety",
@@ -160,47 +226,47 @@
     lgbtq_equality_dignity: "07 · LGBTQ+ Equality & 2025 Repeals",
   };
 
-  // Map pillar IDs to best default drafting template per chamber
   const PILLAR_DEFAULT_TEMPLATE = {
-    TX: {
-      luz_para_todos_streetlights_subdivision: "tlc-pueblo-colonia-hydrants-subdivision",
-      colonia_drainage_flood_mitigation: "tlc-colonia-edap-fif-waiver",
-      broadband_digital_inclusion: "tlc-pueblo-dream-plyler-cdl-licensure",
-      immigrant_rights_border_accountability: "tlc-pueblo-imm-omnibus-repeal",
-      worker_rights_heat_protections: "tlc-pueblo-18-minimum-wage-utility",
-      healthcare_medicaid_community_health: "tlc-pueblo-rgv-hospital-hhsc-rider",
-      housing_contract_for_deed_voting_language_access: "tlc-pueblo-voting-sb1-2030-census",
-      lgbtq_equality_dignity: "tlc-pueblo-lgbtq-equality-repeal",
-    },
-    DC: {
-      luz_para_todos_streetlights_subdivision: "DC-1",
-      colonia_drainage_flood_mitigation: "DC-2",
-      broadband_digital_inclusion: "DC-1",
-      immigrant_rights_border_accountability: "DC-3",
-      worker_rights_heat_protections: "DC-4",
-      healthcare_medicaid_community_health: "DC-3",
-      housing_contract_for_deed_voting_language_access: "DC-1",
-    },
+    luz_para_todos_streetlights_subdivision: "tlc-pueblo-colonia-hydrants-subdivision",
+    colonia_drainage_flood_mitigation: "tlc-colonia-edap-fif-waiver",
+    broadband_digital_inclusion: "tlc-pueblo-dream-plyler-cdl-licensure",
+    immigrant_rights_border_accountability: "tlc-pueblo-imm-omnibus-repeal",
+    worker_rights_heat_protections: "tlc-pueblo-18-minimum-wage-utility",
+    healthcare_medicaid_community_health: "tlc-pueblo-rgv-hospital-hhsc-rider",
+    housing_contract_for_deed_voting_language_access: "tlc-pueblo-voting-sb1-2030-census",
+    lgbtq_equality_dignity: "tlc-pueblo-lgbtq-equality-repeal",
   };
 
-  // Application State
+  const VALID_VIEWS = [
+    "radar",
+    "pueblo",
+    "amendments",
+    "champions",
+    "legal",
+    "drafter",
+    "cumbres",
+    "delegation",
+    "swarm",
+  ];
+
   const state = {
     view: "radar",
     puebloChapter: "ALL",
     cumbreYear: "2026",
-    jur: "ALL",
+    agendaFilter: "ALL",
     stance: "ALL",
     pillar: "ALL",
     q: "",
     watchlistOnly: false,
     finderOpen: false,
     selectedBillUid: null,
-    draftJur: "TX",
     draftTemplateId: "tlc-luz-para-todos-streetlights",
     draftSponsorId: "",
     draftColonia: "hidalgo_all",
     draftAmount: "$25,000,000",
     draftTab: "bill",
+    legalCountySearch: "",
+    legalModelFilter: "ALL",
   };
 
   const pillarById = {};
@@ -225,13 +291,30 @@
     document.body.appendChild(el);
     setTimeout(function () {
       if (el.parentNode) el.remove();
-    }, 2600);
+    }, 2800);
+  }
+
+  function isPopUpBill(b) {
+    return Boolean(
+      b &&
+        (b.agenda_status === "popup" ||
+          b.is_popup ||
+          (b.is_custom && b.agenda_status !== "core_added") ||
+          b.source === "team_custom")
+    );
+  }
+
+  function isCoreAgendaBill(b) {
+    if (!b) return false;
+    if (b.agenda_status === "core_added") return true;
+    if (isPopUpBill(b)) return false;
+    return true;
   }
 
   // URL Search Params Sync
   function readUrlState() {
     const sp = new URLSearchParams(window.location.search);
-    if (sp.get("view") && ["radar", "pueblo", "cumbres", "drafter", "delegation", "swarm"].includes(sp.get("view"))) {
+    if (sp.get("view") && VALID_VIEWS.includes(sp.get("view"))) {
       state.view = sp.get("view");
     }
     if (sp.get("pch")) {
@@ -240,10 +323,10 @@
     if (sp.get("cumbre") && ["2026", "2024", "2022"].includes(sp.get("cumbre"))) {
       state.cumbreYear = sp.get("cumbre");
     }
-    if (sp.get("jur") && ["ALL", "TX", "DC"].includes(sp.get("jur"))) {
-      state.jur = sp.get("jur");
+    if (sp.get("agenda") && ["ALL", "CORE", "POPUP", "90R"].includes(sp.get("agenda"))) {
+      state.agendaFilter = sp.get("agenda");
     }
-    if (sp.get("stance") && ["ALL", "Support", "Amend", "Oppose"].includes(sp.get("stance"))) {
+    if (sp.get("stance") && ["ALL", "Support", "Amend", "Oppose", "Monitor"].includes(sp.get("stance"))) {
       state.stance = sp.get("stance");
     }
     if (sp.get("pillar") && (sp.get("pillar") === "ALL" || pillarById[sp.get("pillar")])) {
@@ -261,15 +344,43 @@
       });
       saveWatchlistSet(watchlistSet);
     }
+    if (sp.get("popup")) {
+      try {
+        const decoded = base64ToUtf8(sp.get("popup"));
+        const arr = decoded ? JSON.parse(decoded) : [];
+        if (Array.isArray(arr) && arr.length) {
+          const existingCustom = loadAllCustomBills();
+          let importedCount = 0;
+          arr.forEach(function (item) {
+            if (item && item.bill_uid && (!item.jurisdiction || item.jurisdiction === "TX")) {
+              item.jurisdiction = "TX";
+              mergePopupBillIntoBundle(item);
+              if (!existingCustom.some(function (c) { return c.bill_uid === item.bill_uid; })) {
+                existingCustom.unshift(item);
+                importedCount += 1;
+              }
+            }
+          });
+          saveAllCustomBills(existingCustom);
+          if (importedCount > 0) {
+            setTimeout(function () {
+              showToast("⚡ Imported " + importedCount + " shared TX Pop-Up bill(s) from team link!");
+            }, 350);
+          }
+        }
+      } catch (_) {}
+    }
     if (sp.get("finder") === "1") {
       state.finderOpen = true;
+    }
+    if (sp.get("bill")) {
+      state.selectedBillUid = sp.get("bill");
     }
     if (sp.get("tmpl")) {
       const found = BUNDLE.templates.find(function (t) {
         return t.template_id === sp.get("tmpl");
       });
       if (found) {
-        state.draftJur = found.jurisdiction;
         state.draftTemplateId = found.template_id;
       }
     }
@@ -279,33 +390,35 @@
     const sp = new URLSearchParams();
     if (state.view !== "radar") sp.set("view", state.view);
     if (state.view === "cumbres" && state.cumbreYear !== "2026") sp.set("cumbre", state.cumbreYear);
-    if (state.jur !== "ALL") sp.set("jur", state.jur);
+    if (state.agendaFilter !== "ALL") sp.set("agenda", state.agendaFilter);
     if (state.stance !== "ALL") sp.set("stance", state.stance);
     if (state.pillar !== "ALL") sp.set("pillar", state.pillar);
     if (state.q.trim()) sp.set("q", state.q.trim());
     if (state.watchlistOnly) sp.set("watchlist", "1");
     if (watchlistSet.size > 0) sp.set("watch", Array.from(watchlistSet).slice(0, 25).join(","));
+    if (state.selectedBillUid) sp.set("bill", state.selectedBillUid);
     if (state.view === "drafter" && state.draftTemplateId) sp.set("tmpl", state.draftTemplateId);
+
+    const txCustom = loadAllCustomBills().filter(function (c) { return !c.jurisdiction || c.jurisdiction === "TX"; });
+    if (txCustom.length > 0) {
+      const b64 = utf8ToBase64(JSON.stringify(txCustom.slice(0, 10)));
+      if (b64 && b64.length < 3600) sp.set("popup", b64);
+    }
+
     const qs = sp.toString();
     const nextUrl = window.location.pathname + (qs ? "?" + qs : "");
     try {
       window.history.replaceState(null, "", nextUrl);
-    } catch (_) {
-      // file:// environments ignore replaceState restrictions gracefully
-    }
+    } catch (_) {}
   }
 
-  // Session Countdown Calculation
   function initClocks() {
     const now = new Date();
-    // Anchor reference date cleanly so Dec 2026 -> 2027 countdowns are exact
     const filingCutoff = new Date("2027-03-12T17:00:00-06:00");
     const txOpen = new Date("2027-01-12T12:00:00-06:00");
-    const dcOpen = new Date("2027-01-03T12:00:00-05:00");
 
     const daysToCutoff = Math.max(0, Math.ceil((filingCutoff - now) / 86400000));
     const daysToTxOpen = Math.ceil((txOpen - now) / 86400000);
-    const daysToDcOpen = Math.ceil((dcOpen - now) / 86400000);
 
     const elDeadline = document.getElementById("mDaysToDeadline");
     if (elDeadline) elDeadline.textContent = daysToCutoff + "d";
@@ -314,21 +427,30 @@
     if (elTx) {
       elTx.textContent = daysToTxOpen > 0 ? "Jan 12 (" + daysToTxOpen + "d)" : "In Session";
     }
-    const elDc = document.getElementById("clockDc");
-    if (elDc) {
-      elDc.textContent = daysToDcOpen > 0 ? "Jan 3 (" + daysToDcOpen + "d)" : "In Session";
-    }
 
     document.getElementById("navCountBills").textContent = String(BUNDLE.bills.length);
     document.getElementById("navCountTemplates").textContent = String(BUNDLE.templates.length);
     document.getElementById("navCountDelegation").textContent = String(BUNDLE.delegation.length);
+
+    const amendArr = EXPANSION.state_amendment_targets || [];
+    const champArr = EXPANSION.state_champion_matrix || [];
+    const legalObj = EXPANSION.txilc_inspired_legal_tracker || {};
+    const countyArr = legalObj.county_287g_tracker || legalObj.county_287g_enforcement || [];
+    const elAmend = document.getElementById("navCountAmend");
+    const elChamps = document.getElementById("navCountChamps");
+    const elLegal = document.getElementById("navCountLegal");
+    if (elAmend) elAmend.textContent = String(amendArr.length || 0);
+    if (elChamps) elChamps.textContent = String(champArr.length || 0);
+    if (elLegal && countyArr.length) elLegal.textContent = countyArr.length + " Co";
   }
 
   function getFilteredBills() {
     const qLow = state.q.trim().toLowerCase();
     return BUNDLE.bills.filter(function (b) {
       if (state.watchlistOnly && !watchlistSet.has(b.bill_uid)) return false;
-      if (state.jur !== "ALL" && b.jurisdiction !== state.jur) return false;
+      if (state.agendaFilter === "CORE" && !isCoreAgendaBill(b)) return false;
+      if (state.agendaFilter === "POPUP" && !isPopUpBill(b)) return false;
+      if (state.agendaFilter === "90R" && b.session !== "90R") return false;
       if (state.stance !== "ALL" && b.stance !== state.stance) return false;
       if (state.pillar !== "ALL" && b.primary_pillar !== state.pillar) return false;
       if (qLow) {
@@ -341,6 +463,8 @@
           b.committee,
           b.status,
           b.last_action,
+          b.assigned_lead || "",
+          b.whip_notes || "",
           (b.matched_statutes || []).join(" "),
         ]
           .join(" ")
@@ -358,22 +482,32 @@
     if (stance === "Oppose") {
       return '<span class="stance-tag stance-Oppose">▼ Oppose</span>';
     }
-    return '<span class="stance-tag stance-Amend">◆ Amend / Watch</span>';
+    if (stance === "Monitor") {
+      return '<span class="stance-tag stance-Amend">◉ Monitor</span>';
+    }
+    return '<span class="stance-tag stance-Amend">◆ Amend / Fix</span>';
+  }
+
+  function agendaTierBadgeHtml(b) {
+    if (isPopUpBill(b)) {
+      return '<span class="agenda-badge agenda-popup">⚡ POP-UP / OFF-AGENDA</span>';
+    }
+    if (b.agenda_status === "core_added") {
+      return '<span class="agenda-badge agenda-core">★ CORE AGENDA (ADDED)</span>';
+    }
+    return '<span class="agenda-badge agenda-core">★ PUEBLO AGENDA</span>';
   }
 
   function classifyStageBucket(b) {
+    if (isPopUpBill(b)) {
+      return "⚡ Pop-Up / Emergent TX Bills (Team Intake)";
+    }
     const st = ((b.session || "") + " " + (b.status || "")).toLowerCase();
-    if (b.jurisdiction === "TX" && b.session === "90R") {
+    if (b.session === "90R") {
       return "TX 90R Pre-Filed Bills (Nov–Dec 2026)";
     }
-    if (b.jurisdiction === "DC" && (st.includes("rule") || st.includes("cfr") || st.includes("nprm") || st.includes("court"))) {
-      return "Federal Rulemakings & Reinstated Grant NOFOs";
-    }
-    if (b.jurisdiction === "DC") {
-      return "Federal 119th/120th Bills & FY27–28 Appropriations";
-    }
     if (st.includes("enacted")) {
-      return "TX 89R Enacted Implementation & Budget Watch";
+      return "TX 89R Enacted Implementation & Repeal Watch";
     }
     return "TX 89R Carryover Benchmarks & Threat Watch";
   }
@@ -392,14 +526,10 @@
           (isAct ? " active-ballot" : "") +
           '" data-ballot-pillar="' +
           escHtml(r.linked_pillar) +
-          '" title="Click to filter bills tied to Cumbre 2026 Priority #' +
+          '" title="Click to filter TX bills tied to Cumbre 2026 Priority #' +
           r.rank +
           '">' +
-          "<span>#" +
-          r.rank +
-          " " +
-          escHtml(shortTitle) +
-          "</span>" +
+          "<span>#" + r.rank + " " + escHtml(shortTitle) + "</span>" +
           "</button>"
         );
       })
@@ -407,16 +537,15 @@
 
     el.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
-      '<div style="max-width:760px;">' +
-      '<div class="brand-kicker" style="font-size:10.3px;">★ Official 90th Texas Session Platform · THE PUEBLO AGENDA ("Divest from Harm, Invest in El Pueblo") + 2026 Cumbre Yellow-Ballot Vote</div>' +
-      '<div style="font-family:var(--serif);font-size:21px;line-height:1.16;margin:3px 0;">7 Pueblo Agenda Chapters · 27 Legislative Demands · 11 OLS-Divestment Budget Priorities · 6 Defensive Red Lines</div>' +
-      '<div style="font-size:12px;color:var(--ink-2);font-style:italic;">' +
-      escHtml(s2026.quote_en) +
-      "</div>" +
+      '<div style="max-width:740px;">' +
+      '<div class="brand-kicker" style="font-size:10.3px;">★ Official Texas 90th Session Platform · THE PUEBLO AGENDA ("Divest from Harm, Invest in El Pueblo") + 2026 Cumbre Ballot</div>' +
+      '<div style="font-family:var(--serif);font-size:21px;line-height:1.16;margin:3px 0;">7 State Agenda Chapters · 27 TX Legislative Demands · 11 OLS-Divestment Riders · 6 Red Lines</div>' +
+      '<div style="font-size:12px;color:var(--ink-2);font-style:italic;">' + escHtml(s2026.quote_en) + "</div>" +
       "</div>" +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
       '<button class="btn primary" id="btnOpenPuebloTab" type="button">★ Open Full Pueblo Agenda (90R) →</button>' +
-      '<button class="btn" id="btnOpenCumbresTab" type="button">26 Cumbre Resolutions (lupenet.org) →</button>' +
+      '<button class="btn" id="btnOpenAmendTab" type="button">✏️ Prior TX Bills to Amend →</button>' +
+      '<button class="btn" id="btnOpenCumbresTab" type="button">26 Cumbre Resolutions →</button>' +
       "</div>" +
       "</div>" +
       '<div class="yellow-ballot-strip">' +
@@ -425,16 +554,15 @@
 
     const openPuebloBtn = document.getElementById("btnOpenPuebloTab");
     if (openPuebloBtn) {
-      openPuebloBtn.addEventListener("click", function () {
-        switchView("pueblo");
-      });
+      openPuebloBtn.addEventListener("click", function () { switchView("pueblo"); });
     }
-
+    const openAmendBtn = document.getElementById("btnOpenAmendTab");
+    if (openAmendBtn) {
+      openAmendBtn.addEventListener("click", function () { switchView("amendments"); });
+    }
     const openBtn = document.getElementById("btnOpenCumbresTab");
     if (openBtn) {
-      openBtn.addEventListener("click", function () {
-        switchView("cumbres");
-      });
+      openBtn.addEventListener("click", function () { switchView("cumbres"); });
     }
     el.querySelectorAll("[data-ballot-pillar]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -534,7 +662,7 @@
           '<div style="font-size:13px;font-weight:600;color:var(--ink-2);">' + escHtml(ch.subtitle) + "</div>" +
           "</div>" +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn" data-pueblo-bills="' + escHtml(ch.mapped_pillar) + '">View ' + billCount + " Tracked Bills →</button>" +
+          '<button type="button" class="btn" data-pueblo-bills="' + escHtml(ch.mapped_pillar) + '">View ' + billCount + " TX Bills →</button>" +
           '<button type="button" class="btn primary" data-pueblo-draft="' + escHtml(ch.default_template_id) + '">+ Draft Lead 90R Bill →</button>' +
           "</div>" +
           "</div>" +
@@ -544,9 +672,7 @@
           '<div class="brand-kicker" style="color:var(--ink);margin-bottom:4px;">Legislative Policy Recommendations (' + (ch.policy_recommendations || []).length + ")</div>" +
           recsHtml +
           "</div>" +
-          "<div>" +
-          budgetHtml +
-          "</div>" +
+          "<div>" + budgetHtml + "</div>" +
           "</div>" +
           "</article>"
         );
@@ -582,12 +708,12 @@
       .join("");
 
     stage.innerHTML =
-      '<div class="pueblo-manifesto-box">' +
-      '<div class="num" style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F07160;">' +
-      escHtml(PUEBLO.title + " · 90TH TEXAS LEGISLATIVE SESSION") +
+      '<div class="pueblo-manifesto-box" style="background:var(--lupe-navy);border-left-color:var(--lupe-gold);">' +
+      '<div class="num" style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--lupe-gold);">' +
+      escHtml(PUEBLO.title + " · 90TH TEXAS LEGISLATIVE SESSION (STATE AGENDA)") +
       "</div>" +
       '<h2 style="font-family:var(--serif);font-size:30px;margin:4px 0 6px 0;color:#FFFFFF;font-weight:400;">Divest from Harm, Invest in El Pueblo</h2>' +
-      '<div style="font-size:12.8px;line-height:1.55;color:#E6E2D8;max-width:980px;">' +
+      '<div style="font-size:12.8px;line-height:1.55;color:#E6ECF8;max-width:980px;">' +
       (PUEBLO.preamble || []).slice(0, 2).map(function (p) { return '<p style="margin:0 0 8px 0;">' + escHtml(p) + "</p>"; }).join("") +
       '<p style="margin:0;color:#FFF5CC;font-weight:500;">' + escHtml((PUEBLO.preamble && PUEBLO.preamble[4]) || "") + "</p>" +
       "</div>" +
@@ -600,18 +726,17 @@
       '<div class="brand-kicker" style="color:var(--oppose-fg);">Senate &amp; Budget Negotiations Firewall</div>' +
       '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 4px 0;">6 Non-Negotiable Defensive Red Lines</h2>' +
       '<div style="font-size:12.3px;color:var(--ink-2);">LUPE will oppose and mobilize against any 90th Session legislation or budget rider crossing these six red lines:</div>' +
-      '<div class="redline-grid">' +
-      redLinesHtml +
-      "</div>" +
+      '<div class="redline-grid">' + redLinesHtml + "</div>" +
       "</div>" +
       '<div style="margin-top:22px;padding:14px 18px;border:1px solid var(--ink);background:var(--bg-elev);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">' +
       "<div>" +
       '<div class="brand-kicker">Contact LUPE Legislative &amp; Civic Team</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;">' +
-      contactsHtml +
+      '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;">' + contactsHtml + "</div>" +
       "</div>" +
-      "</div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<a class="btn" href="federal.html">Open Federal Agenda →</a>' +
       '<a class="btn primary" href="https://lupenet.org" target="_blank" rel="noopener noreferrer">lupenet.org ↗</a>' +
+      "</div>" +
       "</div>";
 
     stage.querySelectorAll("[data-pch]").forEach(function (btn) {
@@ -632,9 +757,378 @@
 
     stage.querySelectorAll("[data-pueblo-draft]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        loadTemplateIntoDrafter("TX", btn.getAttribute("data-pueblo-draft"), null, "bill");
+        loadTemplateIntoDrafter(btn.getAttribute("data-pueblo-draft"), null, "bill");
       });
     });
+  }
+
+  // VIEW 3: PRIOR TX BILLS TO AMEND & STATUTORY LANGUAGE
+  function renderStateAmendments() {
+    const stage = document.getElementById("stateAmendmentsStage");
+    if (!stage) return;
+    const items = EXPANSION.state_amendment_targets || [];
+
+    if (!items.length) {
+      stage.innerHTML =
+        '<div class="amend-card">' +
+        '<div class="brand-kicker">Texas Prior-Bill Redline Engine</div>' +
+        '<h2 style="font-family:var(--serif);font-size:24px;margin:4px 0;">Awaiting <code>data/lupe_amendments_champions_and_legal.js</code> Bundle</h2>' +
+        '<p style="color:var(--ink-2);">Once <code>window.LUPE_STRATEGIC_EXPANSION.state_amendment_targets</code> loads, every 88R/89R/90R bill targeted for statutory amendment renders here with TLC redline brackets, underlined additions, and 1-click legislator proposal copy.</p>' +
+        "</div>";
+      return;
+    }
+
+    const cardsHtml = items
+      .map(function (it, idx) {
+        const billNum = it.target_bill_number || it.prior_bill || it.bill_number || "TX Bill";
+        const sess = it.prior_session || it.session || "89R -> 90R";
+        const title = it.chapter_title || it.title || it.short_title || it.current_status || "";
+        const whatItDid = it.what_prior_bill_did || it.what_it_did || it.summary || "";
+        const gap = it.lupe_gap_analysis || it.lupe_gap || it.gap_diagnosis || "";
+        const statute = it.current_status || it.statute || "";
+        const redlineRaw =
+          it.proposed_statutory_language ||
+          it.redline_statutory_language ||
+          it.redline_language ||
+          it.statutory_language ||
+          "";
+        const askTarget = it.prior_author || it.recommended_author || "RGV House / Senate Sponsor";
+        const stratType = it.amendment_strategy_type || "90R Statutory Amendment";
+
+        return (
+          '<article class="amend-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px;">' +
+          "<div>" +
+          '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">' +
+          '<span class="jur-badge jur-TX">' + escHtml(sess) + "</span>" +
+          '<span class="bill-code" style="font-weight:800;font-size:14px;color:var(--lupe-navy);">' + escHtml(billNum) + "</span>" +
+          '<span class="agenda-badge agenda-core" style="margin-top:0;">' + escHtml(stratType) + "</span>" +
+          "</div>" +
+          '<h3 style="font-family:var(--serif);font-size:22px;margin:0;line-height:1.15;">' + escHtml(title) + "</h3>" +
+          (statute ? '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:3px;"><strong>Current Posture:</strong> ' + escHtml(statute) + "</div>" : "") +
+          "</div>" +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn primary" data-copy-tx-amend="' + idx + '">📋 Copy Legislator Amendment Proposal</button>' +
+          '<button type="button" class="btn" data-draft-tx-amend="' + idx + '">Open in TLC Drafter →</button>' +
+          "</div>" +
+          "</div>" +
+          '<div class="pueblo-two-col" style="margin-top:10px;">' +
+          '<div style="background:var(--bg-rail);padding:10px 12px;border-left:3px solid var(--lupe-navy);">' +
+          '<div class="brand-kicker" style="margin-bottom:3px;">What Prior Bill Did (' + escHtml(askTarget) + ")</div>" +
+          '<div style="font-size:12.4px;color:var(--ink-2);line-height:1.48;">' + escHtml(whatItDid) + "</div>" +
+          "</div>" +
+          '<div style="background:var(--oppose-bg);padding:10px 12px;border-left:3px solid var(--oppose-fg);">' +
+          '<div class="brand-kicker" style="color:var(--oppose-fg);margin-bottom:3px;">LUPE Gap Diagnosis</div>' +
+          '<div style="font-size:12.4px;color:var(--ink-2);line-height:1.48;">' + escHtml(gap) + "</div>" +
+          "</div>" +
+          "</div>" +
+          (it.legislator_pitch_memo
+            ? '<div style="background:#FFFDF2;border:1px solid var(--rule);border-left:3.5px solid var(--lupe-gold);padding:9px 12px;margin-top:10px;font-size:12.3px;color:var(--ink);"><strong>Legislator Pitch Memo:</strong> ' +
+              escHtml(it.legislator_pitch_memo) +
+              "</div>"
+            : "") +
+          '<div class="drawer-kicker" style="margin-top:12px;">TLC 90R Redline Statutory Amendment (<span style="color:#9E1B28;">[stricken]</span> · <u style="color:#02543D;">_added_</u>)</div>' +
+          '<div class="redline-box">' + formatLegalHtml(redlineRaw, "TX") + "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    stage.innerHTML =
+      '<div class="legal-pipeline-banner">' +
+      '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-gold);letter-spacing:0.08em;">90TH TEXAS LEGISLATURE · PRIOR BILLS TO AMEND &amp; FIX</div>' +
+      '<h2 style="font-family:var(--serif);font-size:27px;margin:4px 0;color:#FFFFFF;font-weight:400;">TLC Statutory Redlines for Prior 88R / 89R / Pre-Filed TX Bills</h2>' +
+      '<div style="font-size:12.4px;color:#E2EBFA;">Built directly for legislative directors and committee staff: shows what the enacted or prior bill did, where colonias or workers were excluded, and ready-to-file TLC redline language.</div>' +
+      "</div>" +
+      cardsHtml;
+
+    stage.querySelectorAll("[data-copy-tx-amend]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const it = items[parseInt(btn.getAttribute("data-copy-tx-amend"), 10)];
+        if (!it) return;
+        const txt = [
+          "LUPE 90R LEGISLATOR AMENDMENT PROPOSAL",
+          "Target Prior / Companion Bill: " + (it.target_bill_number || it.prior_bill || ""),
+          "Chapter / Measure: " + (it.chapter_title || it.title || ""),
+          "Prior Author: " + (it.prior_author || ""),
+          "",
+          "WHAT PRIOR BILL DID:",
+          it.what_prior_bill_did || it.what_it_did || "",
+          "",
+          "LUPE GAP DIAGNOSIS:",
+          it.lupe_gap_analysis || it.lupe_gap || "",
+          "",
+          "LEGISLATOR PITCH:",
+          it.legislator_pitch_memo || "",
+          "",
+          "PROPOSED TLC 90R STATUTORY AMENDMENT LANGUAGE:",
+          it.proposed_statutory_language || it.redline_statutory_language || "",
+        ].join("\n");
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        showToast("Copied TLC amendment proposal for " + (it.target_bill_number || "TX bill") + "!");
+      });
+    });
+
+    stage.querySelectorAll("[data-draft-tx-amend]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const it = items[parseInt(btn.getAttribute("data-draft-tx-amend"), 10)];
+        const clauseEl = document.getElementById("draftCustomClause");
+        if (it && clauseEl) {
+          clauseEl.value = it.proposed_statutory_language || it.redline_statutory_language || it.lupe_gap_analysis || "";
+        }
+        const tmplId = (it && it.template_id) || "tlc-defensive-floor-amendment";
+        loadTemplateIntoDrafter(
+          BUNDLE.templates.some(function (t) { return t.template_id === tmplId; }) ? tmplId : BUNDLE.templates[0].template_id,
+          null,
+          "bill"
+        );
+      });
+    });
+  }
+
+  // VIEW 4: TX POLICY CHAMPIONS & GAP ANALYSIS
+  function renderStateChampions() {
+    const stage = document.getElementById("stateChampionsStage");
+    if (!stage) return;
+    const rows = EXPANSION.state_champion_matrix || [];
+
+    if (!rows.length) {
+      stage.innerHTML =
+        '<div class="amend-card">' +
+        '<div class="brand-kicker">Texas Policy Champions &amp; Gap Matrix</div>' +
+        '<h2 style="font-family:var(--serif);font-size:24px;margin:4px 0;">Awaiting <code>window.LUPE_STRATEGIC_EXPANSION.state_champion_matrix</code></h2>' +
+        '<p style="color:var(--ink-2);">Displays #1 Primary Author Ask, #2 Senate/House Companion Ask, #3 Committee/Crossover Gatekeeper, and Gap Diagnosis per Texas policy priority.</p>' +
+        "</div>";
+      return;
+    }
+
+    function gapBadgeHtml(status) {
+      const low = String(status || "").toLowerCase();
+      if (low.includes("strong")) {
+        return '<span class="gap-badge gap-strong">● ' + escHtml(status) + "</span>";
+      }
+      if (low.includes("critical")) {
+        return '<span class="gap-badge gap-critical">▲ ' + escHtml(status) + "</span>";
+      }
+      return '<span class="gap-badge gap-upper">◆ ' + escHtml(status || "Upper-Chamber / Committee Gap") + "</span>";
+    }
+
+    function formatChampAsk(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return escHtml(obj);
+      return (
+        '<div style="font-weight:700;color:var(--ink);">' + escHtml(obj.name || "") +
+        (obj.district ? ' <span class="num" style="font-size:10.5px;color:var(--lupe-cobalt);">(' + escHtml(obj.district) + ")</span>" : "") +
+        "</div>" +
+        (obj.specific_ask ? '<div style="font-size:11.8px;color:var(--ink-2);margin-top:3px;">' + escHtml(obj.specific_ask) + "</div>" : "") +
+        (obj.why_needed ? '<div style="font-size:11.8px;color:var(--ink-2);margin-top:3px;"><strong>Gatekeeper Role:</strong> ' + escHtml(obj.why_needed) + "</div>" : "")
+      );
+    }
+
+    const tableRows = rows
+      .map(function (r, idx) {
+        const area = r.priority_title || r.priority_area || r.pillar || "";
+        const gapStatus = r.gap_status || r.champion_gap || "Upper-Chamber / Committee Gap";
+        const ask1 = r.primary_champion_ask || r.primary_author_ask || "";
+        const ask2 = r.companion_or_coauthor_ask || r.companion_ask || "";
+        const ask3 = r.crossover_or_committee_gatekeeper || r.gatekeeper || "";
+        const diag = r.gap_diagnosis || r.diagnosis || "";
+        const plan = r.action_plan_to_close_gap || "";
+
+        return (
+          "<tr>" +
+          "<td>" +
+          '<div style="font-weight:700;font-size:13px;color:var(--lupe-navy);">' + escHtml(area) + "</div>" +
+          (r.chapter_ref ? '<div class="num" style="font-size:10.3px;color:var(--ink-muted);margin-top:2px;">' + escHtml(r.chapter_ref) + "</div>" : "") +
+          '<div style="margin-top:5px;">' + gapBadgeHtml(gapStatus) + "</div>" +
+          "</td>" +
+          '<td style="font-size:12.2px;">' + formatChampAsk(ask1) + "</td>" +
+          '<td style="font-size:12.2px;">' + formatChampAsk(ask2) + "</td>" +
+          '<td style="font-size:12.2px;">' + formatChampAsk(ask3) + "</td>" +
+          '<td style="font-size:12px;color:var(--ink-2);">' +
+          "<div>" + escHtml(diag) + "</div>" +
+          (plan ? '<div style="margin-top:4px;color:var(--lupe-cobalt);"><strong>Plan:</strong> ' + escHtml(plan) + "</div>" : "") +
+          "</td>" +
+          "<td>" +
+          '<button type="button" class="btn primary" data-copy-tx-champ="' + idx + '">📋 Copy Recruitment Memo</button>' +
+          "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    stage.innerHTML =
+      '<div class="legal-pipeline-banner">' +
+      '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-gold);letter-spacing:0.08em;">TEXAS 90R LEGISLATIVE BENCH &amp; CROSSOVER AUDIT</div>' +
+      '<h2 style="font-family:var(--serif);font-size:27px;margin:4px 0;color:#FFFFFF;font-weight:400;">TX Policy Champions &amp; Gap Analysis Matrix</h2>' +
+      '<div style="font-size:12.4px;color:#E2EBFA;">Pinpoints where RGV House/Senate champions already anchor LUPE bills vs. where we face Upper-Chamber, Calendars, or Critical Crossover Gaps requiring bipartisan co-authors or budget riders.</div>' +
+      "</div>" +
+      '<table class="bill-table">' +
+      "<thead><tr>" +
+      '<th style="width:17%">Priority &amp; Gap Status</th>' +
+      '<th style="width:18%">#1 Primary Author Ask</th>' +
+      '<th style="width:18%">#2 Senate / House Companion</th>' +
+      '<th style="width:17%">#3 Committee / Crossover Gatekeeper</th>' +
+      '<th style="width:19%">Gap Diagnosis &amp; Action Plan</th>' +
+      '<th style="width:11%">Recruitment</th>' +
+      "</tr></thead>" +
+      "<tbody>" + tableRows + "</tbody>" +
+      "</table>";
+
+    stage.querySelectorAll("[data-copy-tx-champ]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const r = rows[parseInt(btn.getAttribute("data-copy-tx-champ"), 10)];
+        if (!r) return;
+        const p1 = r.primary_champion_ask || {};
+        const p2 = r.companion_or_coauthor_ask || {};
+        const p3 = r.crossover_or_committee_gatekeeper || {};
+        const memo = r.recruitment_memo_template
+          ? r.recruitment_memo_template + "\n\nPRIORITY: " + (r.priority_title || "") + "\nGAP STATUS: " + (r.gap_status || "") + "\nPRIMARY ASK: " + (p1.name || "") + " — " + (p1.specific_ask || "")
+          : [
+              "LUPE 90TH TEXAS LEGISLATURE — CHAMPION RECRUITMENT MEMO",
+              "Priority Area: " + (r.priority_title || r.priority_area || ""),
+              "Bench Status : " + (r.gap_status || ""),
+              "",
+              "#1 Primary Author Ask           : " + (p1.name || "") + " — " + (p1.specific_ask || ""),
+              "#2 Senate / House Companion Ask : " + (p2.name || "") + " — " + (p2.specific_ask || ""),
+              "#3 Committee / Gatekeeper Path  : " + (p3.name || "") + " — " + (p3.why_needed || ""),
+              "",
+              "GAP DIAGNOSIS: " + (r.gap_diagnosis || ""),
+              "ACTION PLAN  : " + (r.action_plan_to_close_gap || ""),
+            ].join("\n");
+        if (navigator.clipboard) navigator.clipboard.writeText(memo);
+        showToast("Copied TX Champion Recruitment Memo!");
+      });
+    });
+  }
+
+  // VIEW 5: TXILC-STYLE AUTOMATED LEGAL & 287(g) TRACKER
+  function renderStateLegal() {
+    const stage = document.getElementById("stateLegalStage");
+    if (!stage) return;
+    const legal = EXPANSION.txilc_inspired_legal_tracker || {};
+    const dockets = legal.litigation_dockets || legal.dockets || [];
+    const counties = legal.county_287g_tracker || legal.county_287g_enforcement || [];
+    const pipeline = legal.automation_architecture || legal.pipeline_status || {};
+
+    if (!dockets.length && !counties.length) {
+      stage.innerHTML =
+        '<div class="amend-card">' +
+        '<div class="brand-kicker">TxILC-Style Legal &amp; 287(g) Monitor</div>' +
+        '<h2 style="font-family:var(--serif);font-size:24px;margin:4px 0;">Awaiting <code>window.LUPE_STRATEGIC_EXPANSION.txilc_inspired_legal_tracker</code></h2>' +
+        '<p style="color:var(--ink-2);">Tracks 5th Circuit &amp; Texas constitutional dockets (SB 4, FIEL v. Paxton, GA-46, TX Dream Act, SB 1) plus 14-county RGV/Texas Sheriff 287(g) enforcement agreements.</p>' +
+        "</div>";
+      return;
+    }
+
+    const docketsHtml = dockets
+      .map(function (d) {
+        const name = d.case_name || d.title || "";
+        const court = d.court_and_docket || d.court || "5th Circuit / W.D. Tex.";
+        const targetLaw = d.target_law_or_policy || "";
+        const status = d.current_status || d.status || "";
+        const impact = d.rgv_colonia_impact || d.impact || "";
+        const nextAct = d.lupe_legal_and_rapid_response_action || d.next_action || "";
+        return (
+          "<tr>" +
+          '<td><div style="font-weight:700;color:var(--lupe-navy);">' + escHtml(name) + '</div><div class="num" style="font-size:10.8px;color:var(--ink-muted);margin-top:2px;">' + escHtml(court) + "</div>" +
+          (targetLaw ? '<div style="font-size:11.3px;color:var(--ink-2);margin-top:3px;"><strong>Law:</strong> ' + escHtml(targetLaw) + "</div>" : "") + "</td>" +
+          '<td style="font-size:12px;"><span class="stance-tag stance-Oppose" style="white-space:normal;line-height:1.3;">' + escHtml(status) + "</span></td>" +
+          '<td style="font-size:12.2px;color:var(--ink-2);">' + escHtml(impact) + "</td>" +
+          '<td style="font-size:11.8px;color:var(--ink);">' + escHtml(nextAct) + "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    const sourcesStr = Array.isArray(pipeline.sources) ? pipeline.sources.join(" · ") : "Capitol.Texas.gov · CourtListener · ICE 287(g) Roster";
+
+    stage.innerHTML =
+      '<div class="legal-pipeline-banner">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">' +
+      "<div>" +
+      '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-gold);letter-spacing:0.08em;">TXILC-INSPIRED AUTOMATED LEGAL &amp; 287(G) TRACKER · ' + escHtml(pipeline.cadence || "EVERY 6 HOURS") + "</div>" +
+      '<h2 style="font-family:var(--serif);font-size:27px;margin:4px 0;color:#FFFFFF;font-weight:400;">Texas Litigation Dockets &amp; County 287(g) Enforcement Matrix</h2>' +
+      '<div style="font-size:12.3px;color:#E2EBFA;">Automated Feeds: ' + escHtml(sourcesStr) + "</div>" +
+      "</div>" +
+      '<a class="btn gold" href="immigration.html">Open National Immigration War Room ↗</a>' +
+      "</div>" +
+      "</div>" +
+      '<div class="chart-head" style="margin-bottom:8px;"><h3 class="chart-takeaway">Active Federal &amp; Texas Constitutional Litigation Dockets (' + dockets.length + ")</h3></div>" +
+      '<table class="bill-table" style="margin-bottom:22px;">' +
+      '<thead><tr><th style="width:24%">Case, Court &amp; Statute</th><th style="width:20%">Current Posture</th><th style="width:28%">RGV &amp; Colonia Impact</th><th style="width:28%">LUPE Legal &amp; Rapid-Response Action</th></tr></thead>' +
+      "<tbody>" + docketsHtml + "</tbody>" +
+      "</table>" +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+      '<div><h3 class="chart-takeaway">Texas &amp; RGV County Sheriff 287(g) Enforcement Monitor (<span id="legalCountyCountLbl">' + counties.length + "</span> Counties)</h3>" +
+      '<p class="chart-sub">Filter by county, region, Task Force / Warrant Service Officer / Jail Enforcement Model, and rapid-response protocol.</p></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+      '<select class="f-select" id="legalModelSelect">' +
+      '<option value="ALL">All 287(g) Models</option>' +
+      '<option value="Task Force">Task Force Model</option>' +
+      '<option value="Warrant">Warrant Service Officer (WSO)</option>' +
+      '<option value="Jail">Jail Enforcement Model (JEM)</option>' +
+      '<option value="None">No 287(g) / Watchlist</option>' +
+      "</select>" +
+      '<input class="f-search" id="legalCountySearch" type="search" placeholder="Filter county or region (Hidalgo, Cameron, Starr, Willacy)..." value="' + escHtml(state.legalCountySearch) + '" style="min-width:220px;" />' +
+      "</div>" +
+      "</div>" +
+      '<table class="bill-table">' +
+      '<thead><tr><th style="width:15%">County &amp; Region</th><th style="width:18%">Sheriff / 287(g) Status</th><th style="width:16%">Agreement Model</th><th style="width:13%">Risk Level</th><th style="width:38%">LUPE Rapid-Response &amp; KYR Protocol</th></tr></thead>' +
+      '<tbody id="legalCountyTbody"></tbody>' +
+      "</table>";
+
+    function renderCountyRows() {
+      const qLow = state.legalCountySearch.trim().toLowerCase();
+      const filteredCounties = counties.filter(function (c) {
+        const hay = JSON.stringify(c).toLowerCase();
+        if (qLow && !hay.includes(qLow)) return false;
+        if (state.legalModelFilter !== "ALL") {
+          const modelStr = String((c.agreement_model || "") + " " + (c.sheriff_287g_status || "")).toLowerCase();
+          if (!modelStr.includes(state.legalModelFilter.toLowerCase())) return false;
+        }
+        return true;
+      });
+      const lbl = document.getElementById("legalCountyCountLbl");
+      if (lbl) lbl.textContent = String(filteredCounties.length);
+      const tbody = document.getElementById("legalCountyTbody");
+      if (!tbody) return;
+      tbody.innerHTML = filteredCounties.length
+        ? filteredCounties
+            .map(function (c) {
+              const risk = String(c.risk_level || "Watch");
+              const isHigh = risk.toLowerCase().includes("critical") || risk.toLowerCase().includes("high") || risk.toLowerCase().includes("active");
+              const badgeCls = isHigh ? "stance-Oppose" : risk.toLowerCase().includes("low") ? "stance-Support" : "stance-Amend";
+              return (
+                "<tr>" +
+                '<td><div style="font-weight:700;color:var(--lupe-navy);">' + escHtml(c.county || "") + '</div><div style="font-size:11px;color:var(--ink-muted);">' + escHtml(c.region || "") + "</div></td>" +
+                '<td style="font-size:12px;">' + escHtml(c.sheriff_287g_status || "") + "</td>" +
+                '<td class="num" style="font-size:11.5px;">' + escHtml(c.agreement_model || "") + "</td>" +
+                '<td><span class="stance-tag ' + badgeCls + '">' + escHtml(risk) + "</span></td>" +
+                '<td style="font-size:12px;color:var(--ink-2);">' + escHtml(c.lupe_rapid_response_protocol || "") + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("")
+        : '<tr><td colspan="5" style="padding:18px;text-align:center;color:var(--ink-muted);">No counties match filter.</td></tr>';
+    }
+
+    renderCountyRows();
+    const sel = document.getElementById("legalModelSelect");
+    if (sel) {
+      sel.value = state.legalModelFilter;
+      sel.addEventListener("change", function () {
+        state.legalModelFilter = sel.value;
+        renderCountyRows();
+      });
+    }
+    const inp = document.getElementById("legalCountySearch");
+    if (inp) {
+      inp.addEventListener("input", function () {
+        state.legalCountySearch = inp.value;
+        renderCountyRows();
+      });
+    }
   }
 
   function renderCumbresArchive() {
@@ -682,7 +1176,7 @@
           "<div>" +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
           '<span class="cumbre-tag-inline" style="margin-top:0;">★ ' + escHtml(r.code) + "</span>" +
-          '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + billCount + " Tracked TX/DC Bills</span>" +
+          '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + billCount + " Tracked TX Bills</span>" +
           "</div>" +
           '<h3 style="font-family:var(--serif);font-size:21px;margin:4px 0 2px 0;line-height:1.15;">' + escHtml(r.title_en) + "</h3>" +
           '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;margin-bottom:9px;">' + escHtml(r.title_es) + "</div>" +
@@ -696,8 +1190,8 @@
           "</div>" +
           "</div>" +
           '<div style="border-top:1px dotted var(--rule);padding-top:9px;display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button class="btn primary" data-cumbre-filter="' + escHtml(r.linked_pillar) + '" type="button">Filter ' + billCount + " Bills →</button>" +
-          '<button class="btn teal" data-cumbre-draft="' + escHtml(r.linked_pillar) + '" type="button">Draft Bill / Testimony →</button>' +
+          '<button class="btn primary" data-cumbre-filter="' + escHtml(r.linked_pillar) + '" type="button">Filter ' + billCount + " TX Bills →</button>" +
+          '<button class="btn teal" data-cumbre-draft="' + escHtml(r.linked_pillar) + '" type="button">Draft 90R Bill / Testimony →</button>' +
           '<a class="btn" href="' + escHtml(r.url_en) + '" target="_blank" rel="noopener noreferrer">Official EN (lupenet.org) ↗</a>' +
           '<a class="btn" href="' + escHtml(r.url_es) + '" target="_blank" rel="noopener noreferrer">Oficial ES (lupenet.org) ↗</a>' +
           "</div>" +
@@ -712,23 +1206,17 @@
           "<tr>" +
           '<td style="font-weight:700;">' + escHtml(c.name) + "</td>" +
           "<td>" + escHtml(c.note) + "</td>" +
-          "<td>" +
-          '<a class="btn" href="' + escHtml(c.url_en) + '" target="_blank" rel="noopener noreferrer">lupenet.org Page ↗</a>' +
-          "</td>" +
+          '<td><a class="btn" href="' + escHtml(c.url_en) + '" target="_blank" rel="noopener noreferrer">lupenet.org Page ↗</a></td>' +
           "</tr>"
         );
       })
       .join("");
 
     stage.innerHTML =
-      '<div class="cumbre-process-strip">' +
-      procHtml +
-      "</div>" +
+      '<div class="cumbre-process-strip">' + procHtml + "</div>" +
       '<div style="background:#FFFDF6;border:1.5px solid var(--ink);padding:14px 18px;margin-bottom:14px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
-      '<div class="chip-group">' +
-      yearTabsHtml +
-      "</div>" +
+      '<div class="chip-group">' + yearTabsHtml + "</div>" +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
       '<a class="btn" href="' + escHtml(activeSummit.hub_url_en) + '" target="_blank" rel="noopener noreferrer">Official ' + escHtml(activeSummit.year) + " Cumbre Post (EN) ↗</a>" +
       '<a class="btn" href="' + escHtml(activeSummit.hub_url_es) + '" target="_blank" rel="noopener noreferrer">Publicación Oficial ' + escHtml(activeSummit.year) + " (ES) ↗</a>" +
@@ -736,18 +1224,12 @@
       "</div>" +
       '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0;">' + escHtml(activeSummit.name_en) + "</h2>" +
       '<div class="num" style="font-size:11.5px;color:var(--ink-2);margin-bottom:6px;">Held ' +
-      escHtml(activeSummit.date_held) +
-      " · " +
-      escHtml(activeSummit.location) +
-      " · " +
-      escHtml(activeSummit.attendance) +
+      escHtml(activeSummit.date_held) + " · " + escHtml(activeSummit.location) + " · " + escHtml(activeSummit.attendance) +
       "</div>" +
       '<div style="font-size:12.6px;font-style:italic;color:var(--ink);">' + escHtml(activeSummit.quote_en) + "</div>" +
       '<div style="font-size:12px;font-style:italic;color:var(--ink-muted);margin-top:2px;">' + escHtml(activeSummit.quote_es) + "</div>" +
       "</div>" +
-      '<div class="cumbre-res-grid">' +
-      cardsHtml +
-      "</div>" +
+      '<div class="cumbre-res-grid">' + cardsHtml + "</div>" +
       '<div style="margin-top:22px;">' +
       '<div class="chart-head"><h3 class="chart-takeaway">Active Cumbre-Driven Community Campaigns on lupenet.org</h3></div>' +
       '<table class="delegation-table"><thead><tr><th style="width:28%">Campaign / Comité</th><th>How It Connects Cumbre Votes to Action</th><th style="width:16%">Official Link</th></tr></thead><tbody>' +
@@ -775,8 +1257,8 @@
     stage.querySelectorAll("[data-cumbre-draft]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const pid = btn.getAttribute("data-cumbre-draft");
-        const tmpl = (PILLAR_DEFAULT_TEMPLATE.TX && PILLAR_DEFAULT_TEMPLATE.TX[pid]) || "tlc-luz-para-todos-streetlights";
-        loadTemplateIntoDrafter("TX", tmpl, null, "bill");
+        const tmpl = PILLAR_DEFAULT_TEMPLATE[pid] || "tlc-luz-para-todos-streetlights";
+        loadTemplateIntoDrafter(tmpl, null, "bill");
       });
     });
   }
@@ -788,6 +1270,9 @@
     if (btn) {
       btn.classList.toggle("watchlist-active", state.watchlistOnly);
     }
+    const popupCount = BUNDLE.bills.filter(isPopUpBill).length;
+    const pBadge = document.getElementById("popupCountBadge");
+    if (pBadge) pBadge.textContent = String(popupCount);
     document.getElementById("navCountBills").textContent = String(BUNDLE.bills.length);
   }
 
@@ -808,13 +1293,13 @@
 
   function autoDetectPillarFromText(txt) {
     const low = String(txt || "").toLowerCase();
-    if (low.includes("light") || low.includes("alumbrado") || low.includes("280.003") || low.includes("subdivision")) {
+    if (low.includes("light") || low.includes("alumbrado") || low.includes("280.003") || low.includes("subdivision") || low.includes("hydrant")) {
       return "luz_para_todos_streetlights_subdivision";
     }
     if (low.includes("drain") || low.includes("flood") || low.includes("water") || low.includes("edap") || low.includes("sewer")) {
       return "colonia_drainage_flood_mitigation";
     }
-    if (low.includes("broadband") || low.includes("internet") || low.includes("bead") || low.includes("fiber")) {
+    if (low.includes("dream") || low.includes("plyler") || low.includes("cdl") || low.includes("tuition") || low.includes("broadband")) {
       return "broadband_digital_inclusion";
     }
     if (low.includes("heat") || low.includes("osha") || low.includes("wage") || low.includes("worker") || low.includes("2127") || low.includes("labor")) {
@@ -823,19 +1308,21 @@
     if (low.includes("medicaid") || low.includes("health") || low.includes("clinic") || low.includes("fqhc") || low.includes("snap") || low.includes("hospital")) {
       return "healthcare_medicaid_community_health";
     }
-    if (low.includes("vot") || low.includes("ballot") || low.includes("election") || low.includes("contract") || low.includes("deed") || low.includes("bilingual") || low.includes("school")) {
+    if (low.includes("vot") || low.includes("ballot") || low.includes("election") || low.includes("sb 1") || low.includes("census") || low.includes("bilingual")) {
       return "housing_contract_for_deed_voting_language_access";
     }
-    if (low.includes("immigra") || low.includes("border") || low.includes("287") || low.includes("ice") || low.includes("cbp") || low.includes("asylum") || low.includes("dream") || low.includes("driver") || low.includes("bracero") || low.includes("h-2a")) {
+    if (low.includes("lgbt") || low.includes("trans") || low.includes("non-discrim") || low.includes("equality")) {
+      return "lgbtq_equality_dignity";
+    }
+    if (low.includes("immigra") || low.includes("border") || low.includes("287") || low.includes("sb 4") || low.includes("lone star")) {
       return "immigrant_rights_border_accountability";
     }
     return "luz_para_todos_streetlights_subdivision";
   }
 
-  function resolveBillNumberUrls(inputStr) {
+  function resolveTxBillNumberUrls(inputStr) {
     const s = String(inputStr || "").trim();
     if (!s) return null;
-    // Detect TX bill pattern: HB 151, H.B. 151, SB 61, HJR 21, SJR 5
     const txMatch = s.match(/^(H\.?B\.?|S\.?B\.?|H\.?J\.?R\.?|S\.?J\.?R\.?|H\.?C\.?R\.?|S\.?C\.?R\.?)\s*(\d+)$/i);
     if (txMatch) {
       const prefix = txMatch[1].replace(/\./g, "").toUpperCase();
@@ -851,122 +1338,229 @@
         textUrl: "https://capitol.texas.gov/tlodocs/90R/billtext/html/" + padded + "I.htm",
       };
     }
-    // Detect Federal bill pattern: H.R. 4367, HR 4498, S. 3348, S 2260
-    const dcMatch = s.match(/^(H\.?\s*R\.?|S\.?|H\.?\s*J\.?\s*RES\.?|S\.?\s*J\.?\s*RES\.?)\s*(\d+)$/i);
-    if (dcMatch) {
-      const rawPref = dcMatch[1].replace(/[\.\s]/g, "").toUpperCase();
-      const num = dcMatch[2];
-      const isSenate = rawPref.startsWith("S");
-      const formatted = (isSenate ? "S. " : "H.R. ") + num;
-      const slugType = isSenate ? "senate-bill" : "house-bill";
-      return {
-        jurisdiction: "DC",
-        session: "119th/120th",
-        formatted: formatted,
-        historyUrl: "https://www.congress.gov/bill/119th-congress/" + slugType + "/" + num,
-        search120Url: "https://www.congress.gov/search?q=" + encodeURIComponent(JSON.stringify({ source: "legislation", search: formatted })),
-      };
-    }
     return null;
   }
 
   function addNewBillToDocket(record) {
-    const jur = record.jurisdiction === "DC" ? "DC" : "TX";
-    const sess = record.session || (jur === "TX" ? "90R" : "120th");
-    const bnum = (record.bill_number || "CUSTOM-1").trim();
-    const uid = "custom_" + jur.toLowerCase() + "_" + bnum.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase();
+    const sess = record.session || "90R";
+    const bnum = (record.bill_number || "CUSTOM-TX").trim();
+    const uid =
+      record.bill_uid ||
+      "custom_tx_" + bnum.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase() + "_" + Date.now().toString(36).slice(-4);
 
     const existing = BUNDLE.bills.find(function (b) {
-      return b.bill_uid === uid || (b.jurisdiction === jur && b.bill_number.toUpperCase() === bnum.toUpperCase());
+      return b.bill_number.toUpperCase() === bnum.toUpperCase();
     });
     if (existing) {
       watchlistSet.add(existing.bill_uid);
       saveWatchlistSet(watchlistSet);
       updateWatchlistUiBadge();
       closeFinderDrawer();
-      showToast("★ " + existing.bill_number + " is now starred in My Watchlist!");
+      closePopupBillModal();
+      showToast("★ " + existing.bill_number + " is already on the TX docket — starred in Watchlist!");
       renderRadar();
       return;
     }
 
-    const resolved = resolveBillNumberUrls(bnum);
-    const defaultUrl = resolved
-      ? resolved.historyUrl
-      : jur === "TX"
-      ? "https://capitol.texas.gov/Search/TextSearch.aspx"
-      : "https://www.congress.gov/";
+    const resolved = resolveTxBillNumberUrls(bnum);
+    const defaultUrl = resolved ? resolved.historyUrl : "https://capitol.texas.gov/Search/TextSearch.aspx";
+
+    const agendaStatus = record.agenda_status || "popup";
+    const isPopup = agendaStatus === "popup";
 
     const newBill = {
       bill_uid: uid,
-      jurisdiction: jur,
+      jurisdiction: "TX",
       session: sess,
       bill_number: bnum,
       title: record.title || bnum,
       caption: record.caption || record.title || bnum,
-      summary: record.summary || record.caption || "Added by LUPE legislative team for active tracking.",
-      author: record.author || "Tracked Docket",
-      status: record.status || (jur === "TX" ? "90R Tracked Filing" : "Federal Tracked Docket"),
-      last_action: "Added to LUPE Tracked Watchlist",
+      summary: record.whip_notes || record.summary || record.caption || "Added by LUPE legislative team for active 90R tracking.",
+      author: record.author || "Sponsor Pending",
+      status: record.hearing_date
+        ? "Hearing / Action: " + record.hearing_date
+        : record.status || (isPopup ? "⚡ Pop-Up Emergent Filing" : "★ Added to Core Pueblo Agenda"),
+      last_action: record.whip_notes || "Added via Rapid Team Intake",
       last_action_date: new Date().toISOString().slice(0, 10),
       committee: record.committee || "Pending Committee Referral",
-      hearing_date: "",
+      hearing_date: record.hearing_date || "",
+      assigned_lead: record.assigned_lead || "Tania / Legislative Team",
+      whip_notes: record.whip_notes || "",
+      agenda_status: agendaStatus,
+      is_popup: isPopup,
       primary_pillar: record.primary_pillar || autoDetectPillarFromText((record.title || "") + " " + (record.summary || "")),
-      relevance_score: 90,
+      relevance_score: 95,
       stance: record.stance || "Amend",
       urgent_flag: true,
       threat_flag: record.stance === "Oppose",
-      flag_reasons: [],
+      flag_reasons: isPopup ? ["POP_UP_OFF_AGENDA"] : ["CORE_AGENDA_ADDED"],
       matched_keywords: [],
       matched_statutes: [],
       source: "team_custom",
       source_url: record.source_url || defaultUrl,
       is_custom: true,
-      raw: { action_needed: "Review bill text on official docket, assign committee lead, and set LUPE whip position." },
+      raw: {
+        action_needed:
+          record.whip_notes ||
+          "Assign LUPE witness & committee lead, review bill text on Capitol.Texas.gov, and coordinate RGV whip.",
+      },
     };
 
     BUNDLE.bills.unshift(newBill);
-    const savedCustom = loadCustomBills();
+    const savedCustom = loadAllCustomBills();
     savedCustom.unshift(newBill);
-    saveCustomBills(savedCustom);
+    saveAllCustomBills(savedCustom);
 
     watchlistSet.add(newBill.bill_uid);
     saveWatchlistSet(watchlistSet);
     updateWatchlistUiBadge();
 
-    state.jur = "ALL";
+    state.agendaFilter = isPopup ? "POPUP" : "ALL";
     state.stance = "ALL";
     state.pillar = "ALL";
     state.q = "";
     document.getElementById("searchBills").value = "";
     document.getElementById("pillarSelect").value = "ALL";
+    document.querySelectorAll("#agendaFilterGroup .f-chip").forEach(function (c) {
+      c.classList.toggle("active", c.getAttribute("data-agenda") === state.agendaFilter);
+    });
 
     closeFinderDrawer();
+    closePopupBillModal();
+    syncUrlState();
     switchView("radar");
     renderRadar();
-    showToast("✓ Added & starred " + newBill.bill_number + " on the LUPE Tracker!");
+    showToast("✓ Added " + (isPopup ? "⚡ Pop-Up " : "★ Core ") + newBill.bill_number + " to Texas 90R Tracker!");
   }
 
-  // Render View 1: Radar Metrics, Charts & Table
+  // POP-UP / OFF-AGENDA BILL MODAL
+  function openPopupBillModal() {
+    const backdrop = document.getElementById("popupModalBackdrop");
+    const modal = document.getElementById("popupModal");
+    if (!backdrop || !modal) return;
+
+    const pillarOpts = BUNDLE.pillars
+      .map(function (p) {
+        return '<option value="' + escHtml(p.id) + '">' + escHtml(PILLAR_SHORT[p.id] || p.name) + "</option>";
+      })
+      .join("");
+
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid var(--lupe-navy);padding-bottom:10px;margin-bottom:12px;">' +
+      "<div>" +
+      '<div class="brand-kicker" style="color:var(--popup-fg);">⚡ Rapid Texas 90R Intake · Off-Agenda / Emergent Bill</div>' +
+      '<h2 id="popupModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">+ Add Pop-Up / Off-Agenda Texas Bill</h2>' +
+      "</div>" +
+      '<button class="btn" id="btnClosePopupModal" type="button">✕ Close</button>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="puBillNum">Bill / Docket # *</label>' +
+      '<input id="puBillNum" type="text" placeholder="e.g. HB 1840, SB 712, Floor Rider 14" /></div>' +
+      '<div class="field-grp"><label for="puSession">Session / Vehicle</label>' +
+      '<select id="puSession"><option value="90R">TX 90th Session (90R)</option><option value="90R-GAA">TX 90R Budget / GAA Rider</option><option value="89R">TX 89R Carryover / Rule</option></select></div>' +
+      "</div>" +
+      '<div class="field-grp"><label for="puTitle">Short Title &amp; What Popped Up *</label>' +
+      '<input id="puTitle" type="text" placeholder="e.g. Surprise committee substitute restricting county colonia drainage fee waivers" /></div>' +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="puAgendaRel">Relationship to LUPE Agenda</label>' +
+      '<select id="puAgendaRel">' +
+      '<option value="popup" selected>⚡ Pop-Up / Emergent (Not on Original Agenda)</option>' +
+      '<option value="core_added">★ Add to LUPE Core Agenda</option>' +
+      "</select></div>" +
+      '<div class="field-grp"><label for="puStance">LUPE Stance</label>' +
+      '<select id="puStance">' +
+      '<option value="Oppose">▼ Oppose (Defensive Alert)</option>' +
+      '<option value="Support">▲ Support</option>' +
+      '<option value="Amend">◆ Amend / Fix</option>' +
+      '<option value="Monitor">◉ Monitor</option>' +
+      "</select></div>" +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="puPillar">Pillar / Issue Area</label>' +
+      '<select id="puPillar">' + pillarOpts + "</select></div>" +
+      '<div class="field-grp"><label for="puAuthor">Author / Sponsor</label>' +
+      '<input id="puAuthor" type="text" placeholder="e.g. Rep. Canales / Sen. Hinojosa / Chair" /></div>' +
+      "</div>" +
+      '<div class="form-grid-2">' +
+      '<div class="field-grp"><label for="puHearing">Hearing / Action Date</label>' +
+      '<input id="puHearing" type="text" placeholder="e.g. Feb 18, 2027 · 8:00 AM House State Affairs" /></div>' +
+      '<div class="field-grp"><label for="puLead">Assigned LUPE Lead</label>' +
+      '<input id="puLead" type="text" placeholder="e.g. Tania, Dani, Michael, Comms/Legal" /></div>' +
+      "</div>" +
+      '<div class="field-grp"><label for="puNotes">Whip / Coalition Notes</label>' +
+      '<textarea id="puNotes" placeholder="Immediate committee counter-strategy, witness card assignment, coalition partners..."></textarea></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">' +
+      '<button class="btn" id="btnCancelPopupModal" type="button">Cancel</button>' +
+      '<button class="btn gold" id="btnSubmitPopupModal" type="button">⚡ Save Pop-Up Bill to TX Tracker</button>' +
+      "</div>";
+
+    backdrop.classList.add("open");
+
+    const titleInp = document.getElementById("puTitle");
+    const pillarSel = document.getElementById("puPillar");
+    titleInp.addEventListener("input", function () {
+      pillarSel.value = autoDetectPillarFromText(titleInp.value);
+    });
+
+    document.getElementById("btnClosePopupModal").addEventListener("click", closePopupBillModal);
+    document.getElementById("btnCancelPopupModal").addEventListener("click", closePopupBillModal);
+    document.getElementById("btnSubmitPopupModal").addEventListener("click", function () {
+      const bnum = document.getElementById("puBillNum").value.trim();
+      const title = titleInp.value.trim();
+      if (!bnum || !title) {
+        showToast("Please enter both a Bill / Docket # and Short Title.");
+        return;
+      }
+      addNewBillToDocket({
+        jurisdiction: "TX",
+        session: document.getElementById("puSession").value,
+        bill_number: bnum,
+        title: title,
+        caption: title,
+        agenda_status: document.getElementById("puAgendaRel").value,
+        stance: document.getElementById("puStance").value,
+        primary_pillar: pillarSel.value,
+        author: document.getElementById("puAuthor").value.trim() || "Author Pending",
+        hearing_date: document.getElementById("puHearing").value.trim(),
+        assigned_lead: document.getElementById("puLead").value.trim() || "LUPE Rapid Team",
+        whip_notes: document.getElementById("puNotes").value.trim(),
+      });
+    });
+
+    setTimeout(function () {
+      const b = document.getElementById("puBillNum");
+      if (b) b.focus();
+    }, 50);
+  }
+
+  function closePopupBillModal() {
+    const backdrop = document.getElementById("popupModalBackdrop");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  // Render View 2 (Radar): Metrics, Charts & Table
   function renderRadar() {
     updateWatchlistUiBadge();
     renderCumbreHeroRibbon();
     const filtered = getFilteredBills();
     const totalAll = BUNDLE.bills.length;
-    const txCount = filtered.filter(function (b) { return b.jurisdiction === "TX"; }).length;
-    const dcCount = filtered.filter(function (b) { return b.jurisdiction === "DC"; }).length;
+    const pre90Count = filtered.filter(function (b) { return b.session === "90R"; }).length;
+    const popupCount = filtered.filter(isPopUpBill).length;
     const supCount = filtered.filter(function (b) { return b.stance === "Support"; }).length;
     const oppThreatCount = filtered.filter(function (b) { return b.stance === "Oppose" || b.threat_flag; }).length;
 
     document.getElementById("mTotalBills").textContent =
       filtered.length === totalAll ? String(totalAll) : filtered.length + " / " + totalAll;
     document.getElementById("mJurisdictionSplit").textContent =
-      txCount + " Texas (90R/89R) · " + dcCount + " Federal (119th/120th)";
+      pre90Count + " TX 90R Pre-Filed · " + popupCount + " ⚡ Pop-Up Bills";
     document.getElementById("mSupportCount").textContent = String(supCount);
     document.getElementById("mOpposeCount").textContent = String(oppThreatCount);
 
-    // 1. 7-Pillar Stacked Horizontal Bar Chart
+    // 1. Priority Pillar Stacked Bar Chart
     const scopeForPillars = BUNDLE.bills.filter(function (b) {
-      if (state.jur !== "ALL" && b.jurisdiction !== state.jur) return false;
+      if (state.agendaFilter === "CORE" && !isCoreAgendaBill(b)) return false;
+      if (state.agendaFilter === "POPUP" && !isPopUpBill(b)) return false;
+      if (state.agendaFilter === "90R" && b.session !== "90R") return false;
       if (state.stance !== "ALL" && b.stance !== state.stance) return false;
       return true;
     });
@@ -978,12 +1572,12 @@
         pillar: p,
         total: pBills.length,
         sup: pBills.filter(function (b) { return b.stance === "Support"; }).length,
-        amd: pBills.filter(function (b) { return b.stance === "Amend"; }).length,
+        amd: pBills.filter(function (b) { return b.stance === "Amend" || b.stance === "Monitor"; }).length,
         opp: pBills.filter(function (b) { return b.stance === "Oppose"; }).length,
       };
     });
 
-    const chartHtml = pillarRows
+    document.getElementById("pillarChartStage").innerHTML = pillarRows
       .map(function (row) {
         const isAct = state.pillar === row.pillar.id;
         const wSup = ((row.sup / maxPillarCount) * 100).toFixed(1);
@@ -993,31 +1587,20 @@
         return (
           '<div class="pillar-bar-row' +
           (isAct ? " active-pillar" : "") +
-          '" data-pillar-click="' +
-          escHtml(row.pillar.id) +
-          '" title="Click to filter by ' +
-          escHtml(row.pillar.name) +
-          '">' +
-          '<div class="p-name">' +
-          escHtml(shortName) +
-          "</div>" +
+          '" data-pillar-click="' + escHtml(row.pillar.id) +
+          '" title="Click to filter by ' + escHtml(row.pillar.name) + '">' +
+          '<div class="p-name">' + escHtml(shortName) + "</div>" +
           '<div class="stacked-track">' +
           '<div class="seg-support" style="width:' + wSup + '%"></div>' +
           '<div class="seg-amend" style="width:' + wAmd + '%"></div>' +
           '<div class="seg-oppose" style="width:' + wOpp + '%"></div>' +
           "</div>" +
-          '<div class="p-counts">' +
-          row.total +
-          " (" +
-          row.sup +
-          "▲)</div>" +
+          '<div class="p-counts">' + row.total + " (" + row.sup + "▲)</div>" +
           "</div>"
         );
       })
       .join("");
-    document.getElementById("pillarChartStage").innerHTML = chartHtml;
 
-    // Bind pillar row clicks
     document.querySelectorAll("[data-pillar-click]").forEach(function (el) {
       el.addEventListener("click", function () {
         const pid = el.getAttribute("data-pillar-click");
@@ -1031,10 +1614,9 @@
     // 2. Stage Readiness Breakdown
     const stageOrder = [
       "TX 90R Pre-Filed Bills (Nov–Dec 2026)",
-      "Federal 119th/120th Bills & FY27–28 Appropriations",
-      "TX 89R Enacted Implementation & Budget Watch",
-      "Federal Rulemakings & Reinstated Grant NOFOs",
+      "TX 89R Enacted Implementation & Repeal Watch",
       "TX 89R Carryover Benchmarks & Threat Watch",
+      "⚡ Pop-Up / Emergent TX Bills (Team Intake)",
     ];
     const stageCounts = {};
     stageOrder.forEach(function (k) { stageCounts[k] = 0; });
@@ -1049,27 +1631,21 @@
         const pct = ((c / maxStage) * 100).toFixed(1);
         return (
           '<div class="stage-row">' +
-          '<div style="font-size:11.8px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' +
-          escHtml(label) +
-          '">' +
+          '<div style="font-size:11.8px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + escHtml(label) + '">' +
           escHtml(label) +
           "</div>" +
-          '<div class="stacked-track"><div style="width:' +
-          pct +
-          '%;background:var(--ink);height:100%;"></div></div>' +
-          '<div class="p-counts">' +
-          c +
-          "</div>" +
+          '<div class="stacked-track"><div style="width:' + pct + '%;background:var(--lupe-navy);height:100%;"></div></div>' +
+          '<div class="p-counts">' + c + "</div>" +
           "</div>"
         );
       })
       .join("");
 
-    // 3. Dominant Legislative Table
+    // 3. Dominant Texas Legislative Table
     const tbody = document.getElementById("billTableBody");
     if (!filtered.length) {
       tbody.innerHTML =
-        '<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--ink-muted);">No tracked bills match the current filter combination. Click "All Chambers" or clear the search box to restore all 35 dockets.</td></tr>';
+        '<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--ink-muted);">No Texas bills match the current filter combination. Click "All TX Bills" or clear search to restore all dockets.</td></tr>';
       return;
     }
 
@@ -1083,67 +1659,42 @@
             ? "<strong>" + escHtml(b.title) + ":</strong> " + escHtml(b.caption)
             : "<strong>" + escHtml(b.caption) + "</strong>";
         return (
-          '<tr data-bill-uid="' +
-          escHtml(b.bill_uid) +
-          '" class="' +
-          (isSel ? "selected-row" : "") +
-          '">' +
+          '<tr data-bill-uid="' + escHtml(b.bill_uid) + '" class="' + (isSel ? "selected-row" : "") + '">' +
           "<td>" +
           '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px;">' +
-          '<span class="jur-badge jur-' +
-          escHtml(b.jurisdiction) +
-          '">' +
-          escHtml(b.jurisdiction) +
-          "</span>" +
-          '<span class="num" style="font-size:10.5px;color:var(--ink-muted);">' +
-          escHtml(b.session) +
-          "</span>" +
+          '<span class="jur-badge jur-TX">TX · ' + escHtml(b.session) + "</span>" +
           "</div>" +
-          '<div class="bill-code" style="font-weight:700;font-size:12.5px;color:var(--ink);">' +
+          '<div class="bill-code" style="font-weight:700;font-size:12.5px;color:var(--lupe-navy);">' +
           escHtml(b.bill_number) +
-          (b.is_custom || b.source === "team_custom" ? '<span class="custom-badge">TEAM</span>' : "") +
           "</div>" +
-          '<button type="button" class="watch-star-btn' +
-          (watchlistSet.has(b.bill_uid) ? " watching" : "") +
-          '" data-watch-toggle="' +
-          escHtml(b.bill_uid) +
-          '" title="Save to My Tracked Watchlist">' +
+          "<div>" + agendaTierBadgeHtml(b) + "</div>" +
+          '<button type="button" class="watch-star-btn' + (watchlistSet.has(b.bill_uid) ? " watching" : "") +
+          '" data-watch-toggle="' + escHtml(b.bill_uid) + '" title="Save to My Tracked Watchlist">' +
           (watchlistSet.has(b.bill_uid) ? "★ Tracking" : "☆ Track") +
           "</button>" +
           "</td>" +
           "<td>" +
           stanceBadgeHtml(b.stance) +
-          (b.urgent_flag
-            ? '<div class="num" style="font-size:10px;color:var(--urgent-fg);margin-top:4px;font-weight:700;">● PRIORITY TIER</div>'
-            : "") +
+          (b.assigned_lead ? '<div class="num" style="font-size:10px;color:var(--lupe-cobalt);margin-top:4px;font-weight:700;">Lead: ' + escHtml(b.assigned_lead) + "</div>" : "") +
+          (b.urgent_flag ? '<div class="num" style="font-size:10px;color:var(--urgent-fg);margin-top:3px;font-weight:700;">● PRIORITY TIER</div>' : "") +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' +
           "<div>" + escHtml(shortPillar) + "</div>" +
-          (cBadge
-            ? '<div class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) + "</div>"
-            : "") +
+          (cBadge ? '<div class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) + "</div>" : "") +
           "</td>" +
           "<td>" +
-          '<div style="font-size:12.6px;line-height:1.4;margin-bottom:4px;">' +
-          displayTitle +
-          "</div>" +
+          '<div style="font-size:12.6px;line-height:1.4;margin-bottom:4px;">' + displayTitle + "</div>" +
           '<div style="font-size:11.8px;color:var(--ink-muted);line-height:1.38;">' +
-          escHtml(b.summary.slice(0, 210)) +
-          (b.summary.length > 210 ? "…" : "") +
+          escHtml((b.summary || "").slice(0, 210)) + ((b.summary || "").length > 210 ? "…" : "") +
           "</div>" +
           "</td>" +
           "<td>" +
-          '<div style="font-weight:600;font-size:12px;">' +
-          escHtml(b.author || "Committee / Agency Docket") +
-          "</div>" +
-          '<div style="font-size:11.3px;color:var(--ink-muted);margin-top:2px;">' +
-          escHtml(b.committee || "Pending Referral") +
-          "</div>" +
+          '<div style="font-weight:600;font-size:12px;">' + escHtml(b.author || "Committee Docket") + "</div>" +
+          '<div style="font-size:11.3px;color:var(--ink-muted);margin-top:2px;">' + escHtml(b.committee || "Pending Referral") + "</div>" +
           "</td>" +
           "<td>" +
           '<div class="num" style="font-size:11.2px;font-weight:600;color:var(--ink);">' +
-          escHtml(b.status.slice(0, 56)) +
-          (b.status.length > 56 ? "…" : "") +
+          escHtml((b.status || "").slice(0, 56)) + ((b.status || "").length > 56 ? "…" : "") +
           "</div>" +
           '<div style="font-size:11.2px;color:var(--lupe-red);margin-top:3px;font-weight:500;">Inspect &amp; Draft →</div>' +
           "</td>" +
@@ -1166,11 +1717,11 @@
     });
   }
 
-  // Slide-Over Right Context Drawer
   function openBillDrawer(uid) {
     const bill = BUNDLE.bills.find(function (b) { return b.bill_uid === uid; });
     if (!bill) return;
     state.selectedBillUid = uid;
+    syncUrlState();
     renderRadar();
 
     const raw = bill.raw || {};
@@ -1191,9 +1742,10 @@
     drawer.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px;">' +
       "<div>" +
-      '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">' +
-      '<span class="jur-badge jur-' + escHtml(bill.jurisdiction) + '">' + escHtml(bill.jurisdiction) + " · " + escHtml(bill.session) + "</span>" +
+      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">' +
+      '<span class="jur-badge jur-TX">TX · ' + escHtml(bill.session) + "</span>" +
       stanceBadgeHtml(bill.stance) +
+      agendaTierBadgeHtml(bill) +
       "</div>" +
       '<h2 style="font-family:var(--serif);font-size:24px;margin:0;line-height:1.12;">' +
       escHtml(bill.bill_number) +
@@ -1206,11 +1758,14 @@
       '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
       (pillar.name_es ? '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;">' + escHtml(pillar.name_es) + "</div>" : "") +
       (cBadge
-        ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">★ ' +
-          escHtml(cBadge.tag) +
-          '</span> <a href="' +
-          escHtml(cBadge.res2024_url || cBadge.url) +
+        ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) +
+          '</span> <a href="' + escHtml(cBadge.res2024_url || cBadge.url) +
           '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:11px;color:var(--lupe-red);margin-left:6px;">Read Cumbre Resolution on lupenet.org ↗</a></div>'
+        : "") +
+      (bill.assigned_lead || bill.hearing_date
+        ? '<div class="drawer-kicker">Team Assignment &amp; Hearing Window</div>' +
+          '<div style="font-size:12.5px;"><strong>LUPE Lead:</strong> ' + escHtml(bill.assigned_lead || "Unassigned") +
+          (bill.hearing_date ? " · <strong>Hearing/Action:</strong> " + escHtml(bill.hearing_date) : "") + "</div>"
         : "") +
       '<div class="drawer-kicker">Official Caption / Scope</div>' +
       '<div style="font-size:13px;line-height:1.5;">' + escHtml(bill.caption) + "</div>" +
@@ -1220,11 +1775,9 @@
       "</div>" +
       '<div class="drawer-kicker">Primary Author, Committee &amp; Co-Sponsors</div>' +
       '<div style="font-size:12.5px;"><strong>Author/Sponsor:</strong> ' + escHtml(bill.author || "Committee Docket") + "</div>" +
-      '<div style="font-size:12.5px;margin-top:2px;"><strong>Committee / Agency:</strong> ' + escHtml(bill.committee || "Pending Referral") + "</div>" +
+      '<div style="font-size:12.5px;margin-top:2px;"><strong>Committee:</strong> ' + escHtml(bill.committee || "Pending Referral") + "</div>" +
       (coauthors.length
-        ? '<div style="font-size:12px;color:var(--ink-2);margin-top:4px;"><strong>Co-Sponsors / Delegation:</strong> ' +
-          escHtml(coauthors.join("; ")) +
-          "</div>"
+        ? '<div style="font-size:12px;color:var(--ink-2);margin-top:4px;"><strong>Co-Sponsors / Delegation:</strong> ' + escHtml(coauthors.join("; ")) + "</div>"
         : "") +
       (statutes.length
         ? '<div class="drawer-kicker">Statutory &amp; Code Citations</div>' +
@@ -1240,10 +1793,10 @@
       '<button class="btn' + (watchlistSet.has(bill.bill_uid) ? " watchlist-active" : "") + '" id="btnDrawerWatch" type="button">' +
       (watchlistSet.has(bill.bill_uid) ? "★ Tracking in Watchlist" : "☆ + Track in My Watchlist") +
       "</button>" +
-      '<button class="btn primary" id="btnDrawerToDrafter" type="button">Load Matching Bill / Rider Blueprint →</button>' +
+      '<button class="btn primary" id="btnDrawerToDrafter" type="button">Load Matching 90R Bill / Rider →</button>' +
       '<button class="btn teal" id="btnDrawerToTestimony" type="button">Bilingual Witness Card (EN | ES) →</button>' +
       (bill.source_url
-        ? '<a class="btn" href="' + escHtml(bill.source_url) + '" target="_blank" rel="noopener noreferrer">Official Docket ↗</a>'
+        ? '<a class="btn" href="' + escHtml(bill.source_url) + '" target="_blank" rel="noopener noreferrer">Capitol.Texas.gov ↗</a>'
         : "") +
       (bill.is_custom || bill.source === "team_custom"
         ? '<button class="btn" id="btnRemoveCustomBill" type="button" style="color:var(--oppose-fg);border-color:var(--oppose-fg);">Remove Custom Bill</button>'
@@ -1271,12 +1824,12 @@
     if (btnRem) {
       btnRem.addEventListener("click", function () {
         BUNDLE.bills = BUNDLE.bills.filter(function (x) { return x.bill_uid !== bill.bill_uid; });
-        const remCustom = loadCustomBills().filter(function (x) { return x.bill_uid !== bill.bill_uid; });
-        saveCustomBills(remCustom);
+        const remCustom = loadAllCustomBills().filter(function (x) { return x.bill_uid !== bill.bill_uid; });
+        saveAllCustomBills(remCustom);
         watchlistSet.delete(bill.bill_uid);
         saveWatchlistSet(watchlistSet);
         closeBillDrawer();
-        showToast("Removed custom bill from tracker.");
+        showToast("Removed custom TX bill from tracker.");
       });
     }
     document.getElementById("drawerOrganizerNote").addEventListener("input", function (e) {
@@ -1285,18 +1838,14 @@
       }
     });
     document.getElementById("btnDrawerToDrafter").addEventListener("click", function () {
-      const jur = bill.jurisdiction;
-      const map = PILLAR_DEFAULT_TEMPLATE[jur] || {};
-      const targetTmpl = map[bill.primary_pillar] || (jur === "TX" ? "tlc-luz-para-todos-streetlights" : "DC-1");
+      const targetTmpl = PILLAR_DEFAULT_TEMPLATE[bill.primary_pillar] || "tlc-luz-para-todos-streetlights";
       closeBillDrawer();
-      loadTemplateIntoDrafter(jur, targetTmpl, null, "bill");
+      loadTemplateIntoDrafter(targetTmpl, null, "bill");
     });
     document.getElementById("btnDrawerToTestimony").addEventListener("click", function () {
-      const jur = bill.jurisdiction;
-      const map = PILLAR_DEFAULT_TEMPLATE[jur] || {};
-      const targetTmpl = map[bill.primary_pillar] || (jur === "TX" ? "tlc-luz-para-todos-streetlights" : "DC-1");
+      const targetTmpl = PILLAR_DEFAULT_TEMPLATE[bill.primary_pillar] || "tlc-luz-para-todos-streetlights";
       closeBillDrawer();
-      loadTemplateIntoDrafter(jur, targetTmpl, null, "testimony");
+      loadTemplateIntoDrafter(targetTmpl, null, "testimony");
     });
   }
 
@@ -1304,6 +1853,7 @@
     state.selectedBillUid = null;
     document.getElementById("drawerBackdrop").classList.remove("open");
     document.getElementById("billDrawer").classList.remove("open");
+    syncUrlState();
     renderRadar();
   }
 
@@ -1328,56 +1878,57 @@
     fDrawer.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px;">' +
       "<div>" +
-      '<div class="brand-kicker">Live Bill Lookup &amp; Watchlist Builder</div>' +
-      '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;line-height:1.12;">Find &amp; + Track Any TX 90R or D.C. Bill</h2>' +
-      '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">Search by bill number (<code>HB 151</code>, <code>SB 120</code>, <code>H.R. 4367</code>, <code>S. 3348</code>) or keyword (<code>streetlights</code>, <code>drainage</code>, <code>H-2A</code>, <code>asylum</code>, <code>Medicaid</code>).</div>' +
+      '<div class="brand-kicker">Texas 90R Bill Lookup &amp; Watchlist Builder</div>' +
+      '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;line-height:1.12;">Find &amp; + Track Any Texas 90R Bill</h2>' +
+      '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">Search by TX bill number (<code>HB 151</code>, <code>SB 120</code>, <code>HJR 21</code>) or keyword (<code>streetlights</code>, <code>drainage</code>, <code>heat</code>, <code>287(g)</code>). Need Congress/D.C.? <a href="federal.html?finder=1" style="color:var(--lupe-cobalt);font-weight:700;">Open Federal Finder →</a></div>' +
       "</div>" +
       '<button class="btn" id="btnCloseFinder" type="button">✕ Close</button>' +
       "</div>" +
       '<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type bill # (HB 415, SB 120, H.R. 4367) or topic keyword..." value="' +
+      '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type TX bill # (HB 415, SB 120) or topic keyword..." value="' +
       escHtml(prefillQuery || "") +
       '" />' +
-      '<button class="btn primary" id="btnRunFedRegLive" type="button">Search Live Dockets</button>' +
+      '<button class="btn gold" id="btnFinderOpenPopup" type="button">⚡ Full Pop-Up Form</button>' +
       "</div>" +
       '<div id="finderSmartResolver" style="margin-top:10px;"></div>' +
-      '<div class="drawer-kicker">Matching Pre-Indexed &amp; Discovery Catalog Bills (1-Tap + Track)</div>' +
+      '<div class="drawer-kicker">Matching Texas Companion &amp; Discovery Catalog Bills (1-Tap + Track)</div>' +
       '<div id="finderCatalogResults"></div>' +
-      '<div class="drawer-kicker">Live Federal Register Dockets (DHS · USCIS · DOL H-2A · HUD · EPA · OSHA)</div>' +
-      '<div id="finderLiveApiResults" style="font-size:12px;color:var(--ink-muted);">Type a keyword above and tap <strong>Search Live Dockets</strong> to query real-time federal rules &amp; notices.</div>' +
       '<div class="drawer-rule-box" style="background:var(--bg-rail);padding:12px 14px;border:1px solid var(--rule);margin-top:16px;">' +
-      '<div class="brand-kicker" style="margin-bottom:6px;">+ Quick-Add Any Brand-New TX 90R or D.C. Bill to Dashboard</div>' +
+      '<div class="brand-kicker" style="margin-bottom:6px;">+ Quick-Add Any Brand-New TX 90R Bill to Dashboard</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
-      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">CHAMBER</label>' +
-      '<select id="qaJur" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="TX">Texas 90R (Austin)</option><option value="DC">Federal 120th (D.C.)</option></select></div>' +
-      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">BILL / DOCKET #</label>' +
-      '<input id="qaBillNum" type="text" placeholder="e.g. HB 415 or H.R. 5120" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
+      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TX BILL / DOCKET #</label>' +
+      '<input id="qaBillNum" type="text" placeholder="e.g. HB 415 or SB 61" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
+      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AGENDA STATUS</label>' +
+      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">⚡ Pop-Up / Off-Agenda</option><option value="core_added">★ Add to Core Agenda</option></select></div>' +
       "</div>" +
-      '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TITLE OR CAPTION (PASTE FROM CAPITOL.TEXAS.GOV / CONGRESS.GOV)</label>' +
-      '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="Relating to... (auto-detects LUPE Priority Pillar &amp; Cumbre Resolution as you type)"></textarea></div>' +
+      '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TITLE OR CAPTION (PASTE FROM CAPITOL.TEXAS.GOV)</label>' +
+      '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="Relating to..."></textarea></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AUTHOR / SPONSOR</label>' +
       '<input id="qaAuthor" type="text" placeholder="e.g. Rep. Martinez / Sen. Hinojosa" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">LUPE STANCE</label>' +
-      '<select id="qaStance" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="Support">▲ Support</option><option value="Amend" selected>◆ Amend / Watch</option><option value="Oppose">▼ Oppose</option></select></div>' +
+      '<select id="qaStance" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="Support">▲ Support</option><option value="Amend" selected>◆ Amend / Fix</option><option value="Oppose">▼ Oppose</option><option value="Monitor">◉ Monitor</option></select></div>' +
       "</div>" +
       '<div style="margin-bottom:10px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">LUPE CUMBRE PILLAR (AUTO-MATCHED)</label>' +
       '<select id="qaPillar" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;">' +
       pillarOpts +
       "</select></div>" +
-      '<button class="btn primary" id="btnSaveCustomBill" type="button" style="width:100%;justify-content:center;">+ Save &amp; Track Bill on Dashboard</button>' +
+      '<button class="btn primary" id="btnSaveCustomBill" type="button" style="width:100%;justify-content:center;">+ Save &amp; Track TX Bill on Dashboard</button>' +
       "</div>";
 
     document.getElementById("drawerBackdrop").classList.add("open");
     fDrawer.classList.add("open");
 
     document.getElementById("btnCloseFinder").addEventListener("click", closeFinderDrawer);
+    document.getElementById("btnFinderOpenPopup").addEventListener("click", function () {
+      closeFinderDrawer();
+      openPopupBillModal();
+    });
 
     const qInp = document.getElementById("finderQueryInput");
     const qaCaption = document.getElementById("qaCaption");
     const qaPillar = document.getElementById("qaPillar");
     const qaBillNum = document.getElementById("qaBillNum");
-    const qaJur = document.getElementById("qaJur");
 
     qaCaption.addEventListener("input", function () {
       qaPillar.value = autoDetectPillarFromText(qaCaption.value);
@@ -1386,94 +1937,77 @@
     function renderFinderInstantMatches() {
       const q = qInp.value.trim();
       const qLow = q.toLowerCase();
-      const resolved = resolveBillNumberUrls(q);
+      const resolved = resolveTxBillNumberUrls(q);
       const smartBox = document.getElementById("finderSmartResolver");
 
       if (resolved) {
-        qaJur.value = resolved.jurisdiction;
         qaBillNum.value = resolved.formatted;
         smartBox.innerHTML =
-          '<div style="background:#FFFDF6;border:1.5px solid var(--ink);border-left:4px solid var(--lupe-red);padding:10px 12px;">' +
-          '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-red);">INSTANT OFFICIAL BILL NUMBER DETECTED: ' +
-          escHtml(resolved.jurisdiction + " " + resolved.session + " · " + resolved.formatted) +
-          "</div>" +
-          '<div style="font-size:12px;margin:4px 0 8px 0;">Open official legislative text/history in a new tab, or tap <strong>Quick-Track</strong> to add ' +
+          '<div style="background:#FFFDF6;border:1.5px solid var(--ink);border-left:4px solid var(--lupe-navy);padding:10px 12px;">' +
+          '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-navy);">INSTANT TEXAS 90R BILL DETECTED: ' +
           escHtml(resolved.formatted) +
-          " straight onto your dashboard:</div>" +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<a class="btn" href="' + escHtml(resolved.historyUrl) + '" target="_blank" rel="noopener noreferrer">Official Bill History ↗</a>' +
-          (resolved.textUrl
-            ? '<a class="btn" href="' + escHtml(resolved.textUrl) + '" target="_blank" rel="noopener noreferrer">90R Bill Text (HTML) ↗</a>'
-            : "") +
-          (resolved.search120Url
-            ? '<a class="btn" href="' + escHtml(resolved.search120Url) + '" target="_blank" rel="noopener noreferrer">Search Congress.gov ↗</a>'
-            : "") +
+          "</div>" +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+          '<a class="btn" href="' + escHtml(resolved.historyUrl) + '" target="_blank" rel="noopener noreferrer">TLO 90R History ↗</a>' +
+          '<a class="btn" href="' + escHtml(resolved.textUrl) + '" target="_blank" rel="noopener noreferrer">90R Bill Text (HTML) ↗</a>' +
           '<button class="btn primary" id="btnInstantTrackResolved" type="button">+ Quick-Track ' + escHtml(resolved.formatted) + "</button>" +
           "</div></div>";
 
         const btnInst = document.getElementById("btnInstantTrackResolved");
         if (btnInst) {
           btnInst.addEventListener("click", function () {
-            qaBillNum.focus();
             if (!qaCaption.value.trim()) {
-              qaCaption.value = resolved.formatted + " — Tracked via Official " + (resolved.jurisdiction === "TX" ? "Texas Legislature Online (90R)" : "Congress.gov") + " lookup.";
+              qaCaption.value = resolved.formatted + " — Tracked via Texas Legislature Online (90R) lookup.";
             }
             addNewBillToDocket({
-              jurisdiction: resolved.jurisdiction,
-              session: resolved.session,
+              jurisdiction: "TX",
+              session: "90R",
               bill_number: resolved.formatted,
               title: qaCaption.value.trim(),
               caption: qaCaption.value.trim(),
               author: document.getElementById("qaAuthor").value.trim(),
               stance: document.getElementById("qaStance").value,
+              agenda_status: document.getElementById("qaAgenda").value,
               primary_pillar: qaPillar.value,
               source_url: resolved.historyUrl,
             });
           });
         }
-      } else if (q.length >= 2) {
-        const congUrl = "https://www.congress.gov/search?q=" + encodeURIComponent(JSON.stringify({ source: "legislation", search: q }));
+      } else {
         smartBox.innerHTML =
           '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--bg-rail);padding:8px 10px;border:1px solid var(--rule);">' +
-          '<span class="num" style="font-size:10.5px;font-weight:700;">OFFICIAL PORTAL SEARCH:</span>' +
-          '<a class="btn" href="https://capitol.texas.gov/Search/TextSearch.aspx" target="_blank" rel="noopener noreferrer">Texas Capitol 90R Text Search ↗</a>' +
-          '<a class="btn" href="' + escHtml(congUrl) + '" target="_blank" rel="noopener noreferrer">Congress.gov "' + escHtml(q) + '" ↗</a>' +
+          '<span class="num" style="font-size:10.5px;font-weight:700;">TEXAS CAPITOL SEARCH:</span>' +
+          '<a class="btn" href="https://capitol.texas.gov/Search/TextSearch.aspx" target="_blank" rel="noopener noreferrer">Capitol.Texas.gov 90R Text Search ↗</a>' +
+          '<a class="btn" href="https://mytlo.capitol.texas.gov/Home" target="_blank" rel="noopener noreferrer">MyTLO Hearing Alerts ↗</a>' +
           "</div>";
-      } else {
-        smartBox.innerHTML = "";
       }
 
-      // Filter Discovery Catalog + Existing Bills
       const catMatches = DISCOVERY_CATALOG.filter(function (item) {
         if (!qLow) return true;
-        return (
-          (item.bill_number + " " + item.title + " " + item.summary + " " + item.author)
-            .toLowerCase()
-            .includes(qLow)
-        );
+        return (item.bill_number + " " + item.title + " " + item.summary + " " + item.author).toLowerCase().includes(qLow);
       }).slice(0, 6);
 
       const catBox = document.getElementById("finderCatalogResults");
       if (!catMatches.length) {
-        catBox.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No pre-indexed companion bills match "' + escHtml(q) + '" — use <strong>Search Live Dockets</strong> or the <strong>Quick-Add</strong> box below!</div>';
+        catBox.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No pre-indexed TX companion bills match "' + escHtml(q) + '" — use Quick-Add below or ⚡ Full Pop-Up Form.</div>';
       } else {
         catBox.innerHTML = catMatches
           .map(function (item, idx) {
             const alreadyIn = BUNDLE.bills.some(function (b) {
-              return b.jurisdiction === item.jurisdiction && b.bill_number.toUpperCase() === item.bill_number.toUpperCase();
+              return b.bill_number.toUpperCase() === item.bill_number.toUpperCase();
             });
             return (
               '<div class="finder-result-card">' +
               '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
               "<div>" +
-              '<span class="jur-badge jur-' + escHtml(item.jurisdiction) + '">' + escHtml(item.jurisdiction + " · " + item.session) + "</span> " +
+              '<span class="jur-badge jur-TX">TX · ' + escHtml(item.session) + "</span> " +
               '<strong class="num" style="font-size:12.5px;">' + escHtml(item.bill_number) + "</strong> · " +
               stanceBadgeHtml(item.stance) +
               '<div style="font-weight:700;font-size:12.5px;margin-top:4px;">' + escHtml(item.title) + "</div>" +
               '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml(item.summary) + "</div>" +
               "</div>" +
               '<button type="button" class="btn ' + (alreadyIn ? "watchlist-active" : "primary") + '" data-add-cat="' + idx + '" style="flex-shrink:0;">' +
-              (alreadyIn ? "★ Tracked" : "+ Track Bill") +
+              (alreadyIn ? "★ Tracked" : "+ Track TX Bill") +
               "</button>" +
               "</div></div>"
             );
@@ -1489,89 +2023,26 @@
       }
     }
 
-    async function runLiveFederalRegisterSearch() {
-      const q = qInp.value.trim() || "colonia OR H-2A OR immigration";
-      const box = document.getElementById("finderLiveApiResults");
-      box.innerHTML = '<div class="num" style="font-size:11.5px;">Querying live Federal Register API for "' + escHtml(q) + '"…</div>';
-      try {
-        const url =
-          "https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&conditions%5Bterm%5D=" +
-          encodeURIComponent(q);
-        const resp = await fetch(url);
-        const data = await resp.json();
-        const results = (data && data.results) || [];
-        if (!results.length) {
-          box.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No Federal Register notices found for "' + escHtml(q) + '".</div>';
-          return;
-        }
-        box.innerHTML = results
-          .map(function (doc, i) {
-            return (
-              '<div class="finder-result-card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-              "<div>" +
-              '<span class="jur-badge jur-DC">FED REG · ' + escHtml(doc.type || "Notice") + "</span> " +
-              '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + escHtml(doc.publication_date || "") + " · " + escHtml(doc.document_number || "") + "</span>" +
-              '<div style="font-weight:700;font-size:12.3px;margin-top:3px;">' + escHtml(doc.title || "") + "</div>" +
-              '<div style="font-size:11.4px;color:var(--ink-muted);margin-top:2px;">' + escHtml((doc.abstract || "").slice(0, 165)) + "…</div>" +
-              "</div>" +
-              '<button type="button" class="btn teal" data-add-fedreg="' + i + '" style="flex-shrink:0;">+ Track Rule</button>' +
-              "</div></div>"
-            );
-          })
-          .join("");
-
-        box.querySelectorAll("[data-add-fedreg]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const doc = results[parseInt(btn.getAttribute("data-add-fedreg"), 10)];
-            if (!doc) return;
-            addNewBillToDocket({
-              jurisdiction: "DC",
-              session: "120th",
-              bill_number: "FR " + (doc.document_number || "Rule"),
-              title: doc.title || "Federal Register Rulemaking",
-              caption: doc.title || "Federal Register Rulemaking",
-              summary: doc.abstract || "Tracked from live Federal Register search.",
-              author: (doc.agencies && doc.agencies[0] && doc.agencies[0].name) || "Federal Agency",
-              committee: "Federal Register / APA Rulemaking",
-              status: (doc.type || "Notice") + " (" + (doc.publication_date || "") + ")",
-              stance: "Amend",
-              primary_pillar: autoDetectPillarFromText((doc.title || "") + " " + (doc.abstract || "")),
-              source_url: doc.html_url || "https://www.federalregister.gov/",
-            });
-          });
-        });
-      } catch (_) {
-        box.innerHTML = '<div style="font-size:12px;color:var(--oppose-fg);">Offline or network blocked — use the Quick-Add form below to track any bill offline.</div>';
-      }
-    }
-
     qInp.addEventListener("input", renderFinderInstantMatches);
-    document.getElementById("btnRunFedRegLive").addEventListener("click", runLiveFederalRegisterSearch);
-    qInp.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        runLiveFederalRegisterSearch();
-      }
-    });
 
     document.getElementById("btnSaveCustomBill").addEventListener("click", function () {
       const bnum = qaBillNum.value.trim();
       const cap = qaCaption.value.trim();
       if (!bnum && !cap) {
-        showToast("Enter a Bill # (e.g. HB 415) or title to add it to the tracker.");
+        showToast("Enter a TX Bill # (e.g. HB 415) or title to add it to the tracker.");
         qaBillNum.focus();
         return;
       }
       addNewBillToDocket({
-        jurisdiction: qaJur.value,
-        session: qaJur.value === "TX" ? "90R" : "120th",
-        bill_number: bnum || "DRAFT-BILL",
+        jurisdiction: "TX",
+        session: "90R",
+        bill_number: bnum || "DRAFT-TX",
         title: cap || bnum,
         caption: cap || bnum,
-        summary: cap || "Custom bill added by LUPE legislative team.",
+        summary: cap || "Custom Texas 90R bill added by LUPE legislative team.",
         author: document.getElementById("qaAuthor").value.trim() || "Sponsor Pending",
         stance: document.getElementById("qaStance").value,
+        agenda_status: document.getElementById("qaAgenda").value,
         primary_pillar: qaPillar.value,
       });
     });
@@ -1580,27 +2051,16 @@
     setTimeout(function () { qInp.focus(); }, 60);
   }
 
-  // View 2: Statutory Bill, GAA Rider & DC CPF/HOLC Generator
+  // View 6: TLC 90R Statutory Bill & GAA Rider Generator (Strictly TX)
   function populateDrafterSelects() {
-    const jurSelect = document.getElementById("draftJurisdiction");
-    jurSelect.value = state.draftJur;
-
     const tmplSelect = document.getElementById("draftTemplate");
-    const templatesForJur = BUNDLE.templates.filter(function (t) {
-      return t.jurisdiction === state.draftJur;
-    });
+    const templatesForJur = BUNDLE.templates;
     if (!templatesForJur.some(function (t) { return t.template_id === state.draftTemplateId; })) {
       state.draftTemplateId = templatesForJur.length ? templatesForJur[0].template_id : "";
     }
     tmplSelect.innerHTML = templatesForJur
       .map(function (t) {
-        return (
-          '<option value="' +
-          escHtml(t.template_id) +
-          '">' +
-          escHtml(t.title) +
-          "</option>"
-        );
+        return '<option value="' + escHtml(t.template_id) + '">' + escHtml(t.title) + "</option>";
       })
       .join("");
     tmplSelect.value = state.draftTemplateId;
@@ -1617,30 +2077,19 @@
       "HD-37",
       "SD-27",
       "HD-31",
-      "TX-34",
-      "TX-15",
-      "TX-28",
-      "TX (Class 2)",
-      "TX (Class 1)",
     ];
-    const membersForJur = BUNDLE.delegation
-      .filter(function (m) {
-        return m.jurisdiction === state.draftJur;
-      })
-      .sort(function (a, b) {
-        const ia = preferredOrder.indexOf(a.district);
-        const ib = preferredOrder.indexOf(b.district);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      });
+    const membersForJur = BUNDLE.delegation.slice().sort(function (a, b) {
+      const ia = preferredOrder.indexOf(a.district);
+      const ib = preferredOrder.indexOf(b.district);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
     if (!membersForJur.some(function (m) { return m.id === state.draftSponsorId; })) {
       state.draftSponsorId = membersForJur.length ? membersForJur[0].id : "";
     }
     sponsorSelect.innerHTML = membersForJur
       .map(function (m) {
         return (
-          '<option value="' +
-          escHtml(m.id) +
-          '">' +
+          '<option value="' + escHtml(m.id) + '">' +
           escHtml(m.district + " — " + m.name + " (" + m.party + ", " + m.chamber + ")") +
           "</option>"
         );
@@ -1663,40 +2112,25 @@
     const amountNum = parseNumericDollars(amountRaw);
     const amountCleanNoSign = Math.round(amountNum).toLocaleString("en-US");
     const amountFormatted = "$" + amountCleanNoSign;
-    const match20 = formatUsd(amountNum * 0.25); // 20% of total project when federal is 80%
-
     const isSenate = sponsor && sponsor.chamber.toLowerCase().includes("senate");
-    const lastName = sponsor ? sponsor.name.replace(/^.*"\s*/, "").split(" ").slice(-1)[0] : "Hinojosa";
     const fullSponsor = sponsor
       ? (isSenate ? "Sen. " : "Rep. ") + sponsor.name + " (" + sponsor.district + ")"
       : "Rep. Armando Martinez";
 
-    // Start from template's own declared defaults
     const map = {};
     const rawVars = (tmpl.raw && (tmpl.raw.parameters || tmpl.raw.variables)) || [];
     rawVars.forEach(function (v) {
       if (v && v.key) map[v.key] = v.default != null ? String(v.default) : "";
     });
 
-    // Override with live workbench controls
     map.BILL_PREFIX = isSenate ? "S.B." : "H.B.";
     map.AUTHOR_NAME = sponsor ? sponsor.name : "Hinojosa";
     map.MEMBER_NAME = fullSponsor;
-    map.SPONSOR_NAME = isSenate ? "Mr. " + lastName : "Mr. " + lastName + " of Texas";
     map.MEMBER_OFFICE = fullSponsor;
-    map.COSPONSOR_LIST =
-      state.draftJur === "DC"
-        ? "Mr. Cuellar, Mr. Vicente Gonzalez of Texas, and Mr. Pulido"
-        : "Sen. Hinojosa, Rep. Martinez, Rep. Canales, Rep. Muñoz, Rep. Longoria";
-
+    map.COSPONSOR_LIST = "Sen. Hinojosa, Rep. Martinez, Rep. Canales, Rep. Muñoz, Rep. Longoria";
     map.ALLOCATION_USD = amountCleanNoSign;
     map.FEDERAL_REQUEST_AMOUNT = amountFormatted;
-    map.LOCAL_MATCH_AMOUNT = match20 + " (20% Non-Federal Match / County Drainage & EDAP Credit)";
-    map.USDA_306C_AMOUNT = amountFormatted;
-    map.USDA_CF_AMOUNT = formatUsd(amountNum * 1.5);
-    map.EPA_BWIP_AMOUNT = formatUsd(amountNum * 2.0);
     map.PRE_ENGINEERING_ADVANCE_USD = "750,000";
-
     map.COLONIA_NAMES = colonia.colonia_names;
     map.COUNTY_NAME = colonia.county_name;
     map.RECIPIENT_ENTITY = colonia.recipient_entity;
@@ -1704,51 +2138,36 @@
     map.CHAMBER = isSenate ? "Senate" : "House";
     map.FISCAL_YEAR = "2028";
     map.DATE = "January 2027";
-    map.COMMENT_DATE = "January 2027";
     if (customClause && customClause.trim()) {
       map.SPECIFIC_ASK = customClause.trim();
     }
     return map;
   }
 
-  function interpolateTemplateText(rawText, paramMap, customClause, jur) {
+  function interpolateTemplateText(rawText, paramMap, customClause) {
     let out = String(rawText || "").replace(/\{\{([A-Z0-9_]+)\}\}/g, function (_, key) {
       return paramMap[key] != null && paramMap[key] !== "" ? paramMap[key] : "[Set " + key + "]";
     });
 
     const trimmedCustom = String(customClause || "").trim();
     if (trimmedCustom && !rawText.includes("{{SPECIFIC_ASK}}")) {
-      if (jur === "TX") {
-        out +=
-          "\n\nSECTION [JUNTA COMUNITARIA PROVISION].  _" +
-          trimmedCustom +
-          "_";
-      } else {
-        out +=
-          "\n\nADDITIONAL COMMUNITY & JUNTA COMUNITARIA DIRECTIVE:\n" +
-          "\"Provided further, That in implementing this section, the administering agency shall: " +
-          trimmedCustom +
-          "\"";
-      }
+      out += "\n\nSECTION [JUNTA COMUNITARIA PROVISION].  _" + trimmedCustom + "_";
     }
     return out;
   }
 
+  // Preserves TLC statutory blank underscores (e.g., S.B. No. ____) before single-underscore _added_ spans
   function formatLegalHtml(plainText, jur) {
     let safe = escHtml(plainText);
     if (jur === "TX") {
-      // Protect multi-underscore blank lines (e.g., No. ____) from underline regex
       safe = safe.replace(/_{2,}/g, function (m) {
         return "\u0000BLANK" + m.length + "\u0000";
       });
-      // TLC bracketed deletions: [deleted statutory text]
-      safe = safe.replace(/\[([^\[\]\n]{1,180})\]/g, function (full, inner) {
+      safe = safe.replace(/\[([^\[\]\n]{1,220})\]/g, function (full, inner) {
         if (inner.startsWith("JUNTA") || inner.startsWith("Set ")) return full;
         return '<span class="strike">[' + inner + "]</span>";
       });
-      // TLC underlined insertions: _added statutory text_
       safe = safe.replace(/_([^_]+)_/g, "<u>$1</u>");
-      // Restore multi-underscore blanks
       safe = safe.replace(/\u0000BLANK(\d+)\u0000/g, function (_, len) {
         return "_".repeat(parseInt(len, 10));
       });
@@ -1759,17 +2178,13 @@
   function buildFiscalAndGisMemo(tmpl, sponsor, colonia, amountRaw, customClause) {
     const amountNum = parseNumericDollars(amountRaw);
     const perHousehold = Math.round(amountNum / Math.max(1, parseInt(colonia.households.replace(/,/g, ""), 10) || 3500));
-    const authority = tmpl.statute_target || "Applicable State / Federal Colonia Statute";
-    const bodyLabel =
-      tmpl.jurisdiction === "TX"
-        ? "LEGISLATIVE BUDGET BOARD (LBB) FISCAL & COLONIA GIS EVIDENCE MEMORANDUM — 90TH TEXAS LEGISLATURE"
-        : "CONGRESSIONAL APPROPRIATIONS / CBO NEXUS & COLONIA GIS EVIDENCE PACKET — 120TH U.S. CONGRESS";
+    const authority = tmpl.statute_target || "Texas Statutory / GAA Rider Authority";
 
     return [
-      bodyLabel,
+      "LEGISLATIVE BUDGET BOARD (LBB) FISCAL & COLONIA GIS EVIDENCE MEMORANDUM — 90TH TEXAS LEGISLATURE",
       "================================================================================",
       "BLUEPRINT        : " + tmpl.title,
-      "PRIMARY SPONSOR  : " + (sponsor ? sponsor.name + " (" + sponsor.chamber + ", " + sponsor.district + ")" : "RGV Delegation"),
+      "PRIMARY SPONSOR  : " + (sponsor ? sponsor.name + " (" + sponsor.chamber + ", " + sponsor.district + ")" : "RGV State Delegation"),
       "STATUTORY BASIS  : " + authority,
       "TARGET FOOTPRINT : " + colonia.colonia_names + " (" + colonia.county_name + ")",
       "IMPLEMENTING BODY: " + colonia.recipient_entity,
@@ -1780,22 +2195,14 @@
       "1. VERIFIED SATELLITE, LIDAR & CENSUS EVIDENCE BASE",
       "   " + colonia.gis_evidence,
       "",
-      "2. FISCAL IMPACT & COST-OFFSET RATIONALE",
-      tmpl.jurisdiction === "TX"
-        ? "   • Direct Biennial Appropriation / Fund Allocation: " +
-          formatUsd(amountNum) +
-          " for the FY 2028–2029 biennium (General Revenue / TWDB EDAP & Flood Infrastructure Fund)."
-        : "   • Federal Authorization / CPF Allocation: " +
-          formatUsd(amountNum) +
-          " for FY 2028, leveraging non-federal county drainage/EDAP in-kind and cash match where non-waivable.",
-      "   • Avoided Emergency Disaster Losses: Every $1 invested in colonia outfall drainage,",
-      "     all-weather street lighting, and heat/health prevention saves an estimated $4–$6 in",
-      "     FEMA Individual Assistance, TxDOT road washout repairs, and uncompensated ER care.",
+      "2. BIENNIAL FISCAL IMPACT & OLS REINVESTMENT RATIONALE",
+      "   • Direct Biennial Appropriation / Fund Allocation: " + formatUsd(amountNum) + " for the FY 2028–2029 biennium (General Revenue / TWDB EDAP & Flood Infrastructure Fund).",
+      "   • Avoided Emergency Disaster Losses: Every $1 invested in colonia outfall drainage, all-weather street lighting, and heat/health prevention saves $4–$6 in emergency flood response and uncompensated care.",
       "",
       "3. JUNTA COMUNITARIA & EQUITY GUARDRAIL",
       "   • " + (customClause.trim() || "100% distressed-area match relief and 30-day bilingual English/Spanish notice."),
       "",
-      "4. DRAFTING COMPLIANCE VERIFICATION",
+      "4. TLC 90R DRAFTING COMPLIANCE VERIFICATION",
       ...(((tmpl.raw && (tmpl.raw.tlc_rules_applied || tmpl.raw.drafting_rules)) || [tmpl.summary]).map(function (r) {
         return "   ✓ " + r;
       })),
@@ -1803,19 +2210,19 @@
   }
 
   function buildBilingualWitnessCard(tmpl, sponsor, colonia, amountRaw, customClause) {
-    const sponsorName = sponsor ? sponsor.name + " (" + sponsor.district + ")" : "our Rio Grande Valley delegation";
+    const sponsorName = sponsor ? sponsor.name + " (" + sponsor.district + ")" : "our Rio Grande Valley State delegation";
     const pillar = pillarById[tmpl.target_pillar] || { name: "Colonia Dignity & Infrastructure", name_es: "Dignidad e Infraestructura en las Colonias" };
     return [
-      "LUPE BILINGUAL COMMITTEE WITNESS TESTIMONY CARD (2-MINUTE TIMED SCRIPT)",
+      "LUPE BILINGUAL TEXAS CAPITOL WITNESS TESTIMONY CARD (2-MINUTE TIMED SCRIPT)",
       "================================================================================",
       "MEASURE / BLUEPRINT : " + tmpl.title,
       "PILLAR              : " + pillar.name + " / " + (pillar.name_es || ""),
       "SPONSOR / TARGET    : " + sponsorName,
       "POSITION            : ▲ FOR / A FAVOR (La Unión del Pueblo Entero — LUPE)",
-      "PORTAL              : " + (tmpl.jurisdiction === "TX" ? "https://mytlo.capitol.texas.gov/Home (Texas Capitol Witness Registration)" : "U.S. House / Senate Committee Clerk & Regulations.gov"),
+      "PORTAL              : https://mytlo.capitol.texas.gov/Home (Texas Capitol Witness Registration)",
       "--------------------------------------------------------------------------------",
       "",
-      "[ENGLISH — 90-SECOND COMMITTEE TESTIMONY]",
+      "[ENGLISH — 90-SECOND TEXAS COMMITTEE TESTIMONY]",
       "\"Good morning Chair and members of the Committee. My name is [WITNESS NAME], and I am a",
       "community member representing La Unión del Pueblo Entero (LUPE) and working families across",
       colonia.colonia_names + " in " + colonia.county_name + ".",
@@ -1824,9 +2231,9 @@
       "Right now, roughly " + colonia.households + " households in our area—where family incomes average",
       colonia.mhi_pct + " of the state median—still live with unlit dark streets at night, recurring",
       "floodwaters around our homes after heavy rain, and barriers that price low-income precincts",
-      "out of competitive infrastructure grants.",
+      "out of state infrastructure grants.",
       "",
-      "This measure commits " + amountRaw + " under " + (tmpl.statute_target || "statutory authority") + " and",
+      "This 90th Session measure commits " + amountRaw + " under " + (tmpl.statute_target || "Texas statutory authority") + " and",
       "includes our community's core safeguard: " + (customClause.trim() || "fair local-match waivers and bilingual notice."),
       "We respectfully urge you to vote YES and advance this measure out of committee. Thank you.\"",
       "",
@@ -1843,7 +2250,7 @@
       "que entran a nuestros solares cada vez que llueve fuerte, y requisitos de fondos locales que dejan",
       "fuera a las colonias de bajos recursos.",
       "",
-      "Con una inversión de " + amountRaw + " y garantías claras de aviso bilingüe en inglés y español,",
+      "Con una inversión estatal de " + amountRaw + " y garantías claras de aviso bilingüe en inglés y español,",
       "esta medida responde directamente a lo que acordamos en nuestras juntas comunitarias.",
       "Les pedimos con todo respeto su voto A FAVOR para sacar adelante a nuestras colonias. Muchas gracias.\"",
     ].join("\n");
@@ -1853,7 +2260,7 @@
     const tmpl =
       BUNDLE.templates.find(function (t) { return t.template_id === state.draftTemplateId; }) ||
       BUNDLE.templates[0];
-    if (!tmpl) return { plain: "No template loaded.", html: "No template loaded.", tmpl: null };
+    if (!tmpl) return { plain: "No TX template loaded.", html: "No TX template loaded.", tmpl: null };
 
     const sponsor = BUNDLE.delegation.find(function (m) { return m.id === state.draftSponsorId; }) || null;
     const colonia = COLONIA_PRESETS[state.draftColonia] || COLONIA_PRESETS.hidalgo_all;
@@ -1862,10 +2269,7 @@
 
     const formatBadge = document.getElementById("draftFormatLabel");
     if (formatBadge) {
-      formatBadge.textContent =
-        tmpl.jurisdiction === "TX"
-          ? "TLC 90R Style (" + tmpl.document_type + ")"
-          : "Federal HOLC / CPF Style";
+      formatBadge.textContent = "TLC 90R Style (" + tmpl.document_type + ")";
     }
 
     if (state.draftTab === "fiscal") {
@@ -1878,10 +2282,10 @@
     }
 
     const params = buildParameterValues(tmpl, sponsor, colonia, amountRaw, customClause);
-    const interpolated = interpolateTemplateText(tmpl.body_text, params, customClause, tmpl.jurisdiction);
+    const interpolated = interpolateTemplateText(tmpl.body_text, params, customClause);
     return {
       plain: interpolated,
-      html: formatLegalHtml(interpolated, tmpl.jurisdiction),
+      html: formatLegalHtml(interpolated, "TX"),
       tmpl: tmpl,
     };
   }
@@ -1891,8 +2295,7 @@
     document.getElementById("legalPaperOutput").innerHTML = res.html;
   }
 
-  function loadTemplateIntoDrafter(jur, templateId, sponsorId, tab) {
-    state.draftJur = jur;
+  function loadTemplateIntoDrafter(templateId, sponsorId, tab) {
     state.draftTemplateId = templateId;
     if (sponsorId) state.draftSponsorId = sponsorId;
     if (tab) state.draftTab = tab;
@@ -1906,10 +2309,10 @@
     renderDrafterOutput();
   }
 
-  // View 3: RGV Delegation Whip Board
+  // View 8: RGV State Delegation Whip Board (Strictly TX Senate & TX House)
   function renderDelegation() {
     const tbody = document.getElementById("delegationTableBody");
-    const orderRank = { "Texas Senate": 1, "Texas House": 2, "U.S. House": 3, "U.S. Senate": 4 };
+    const orderRank = { "Texas Senate": 1, "Texas House": 2 };
     const sorted = BUNDLE.delegation.slice().sort(function (a, b) {
       const ra = orderRank[a.chamber] || 9;
       const rb = orderRank[b.chamber] || 9;
@@ -1921,11 +2324,11 @@
       .map(function (m) {
         const roleNote = (m.contact && m.contact.role_note) || (m.raw && m.raw.role_note) || "";
         const partyColor = m.party === "D" ? "var(--amend-fg)" : "var(--oppose-fg)";
-        const defaultTmpl = m.jurisdiction === "TX" ? "tlc-luz-para-todos-streetlights" : "DC-2";
+        const defaultTmpl = "tlc-luz-para-todos-streetlights";
         return (
           "<tr>" +
           "<td>" +
-          '<span class="jur-badge jur-' + escHtml(m.jurisdiction) + '">' + escHtml(m.chamber) + "</span>" +
+          '<span class="jur-badge jur-TX">' + escHtml(m.chamber) + "</span>" +
           '<div class="num" style="font-weight:700;font-size:13px;margin-top:4px;">' + escHtml(m.district) + "</div>" +
           "</td>" +
           "<td>" +
@@ -1936,17 +2339,11 @@
           '<td style="font-size:12px;">' +
           (m.committees && m.committees.length
             ? m.committees.map(function (c) { return "<div>• " + escHtml(c) + "</div>"; }).join("")
-            : '<span style="color:var(--ink-muted);">90R / 120th Committee Assignments Pending Jan 2027</span>') +
+            : '<span style="color:var(--ink-muted);">90R Committee Assignments Pending Jan 2027</span>') +
           "</td>" +
           '<td style="font-size:12px;color:var(--ink-2);max-width:290px;">' + escHtml(roleNote) + "</td>" +
           "<td>" +
-          '<button class="btn primary" data-sponsor-jump="' +
-          escHtml(m.id) +
-          '" data-sponsor-jur="' +
-          escHtml(m.jurisdiction) +
-          '" data-sponsor-tmpl="' +
-          escHtml(defaultTmpl) +
-          '" type="button">Draft Sponsor Packet →</button>' +
+          '<button class="btn primary" data-sponsor-jump="' + escHtml(m.id) + '" data-sponsor-tmpl="' + escHtml(defaultTmpl) + '" type="button">Draft 90R Packet →</button>' +
           "</td>" +
           "</tr>"
         );
@@ -1955,40 +2352,34 @@
 
     tbody.querySelectorAll("[data-sponsor-jump]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        loadTemplateIntoDrafter(
-          btn.getAttribute("data-sponsor-jur"),
-          btn.getAttribute("data-sponsor-tmpl"),
-          btn.getAttribute("data-sponsor-jump"),
-          "bill"
-        );
+        loadTemplateIntoDrafter(btn.getAttribute("data-sponsor-tmpl"), btn.getAttribute("data-sponsor-jump"), "bill");
       });
     });
   }
 
-  // View 4: 5-Agent Swarm & SQLite Live Sync Architecture
   function renderSwarm() {
     const roles = [
       {
         code: "AGENT 01 · FLASH",
         name: "TX Capitol 90R & TLO Radar Scout",
         feeds: "capitol.texas.gov RSS · BillLookup · MyTLO Witness Postings",
-        duty: "Monitors 90R pre-filings, Senate/House referrals, 72-hour committee hearing notices, and GAA Article III/VI/IX budget riders across LUPE's 7 pillars.",
+        duty: "Monitors 90R pre-filings, Senate/House referrals, 72-hour committee hearing notices, and GAA budget riders across LUPE's pillars.",
       },
       {
         code: "AGENT 02 · FLASH",
-        name: "D.C. Congress & Federal Register Scout",
-        feeds: "Congress.gov API v3 · GovTrack · Regulations.gov (OSHA/HUD/EPA)",
-        duty: "Tracks 120th Congress colonias reintroductions (H.R. 4498, Valdivia Heat Act, Dream & Promise), THUD/USDA/EPA appropriations, and APA comment deadlines.",
+        name: "TxILC-Style Legal & 287(g) Monitor",
+        feeds: "CourtListener 5th Cir. · W.D. Tex. · ICE 287(g) MOA Table",
+        duty: "Tracks SB 4, FIEL v. Paxton, TX Dream Act, SB 1, and county sheriff 287(g) contracts across the Valley and Texas.",
       },
       {
         code: "AGENT 03 · FLASH",
-        name: "TLC & HOLC Statutory Bill Counsel",
-        feeds: "TLC Drafting Manual (90R) · HOLC Manual on Drafting Style",
-        duty: "Generates constitutionally compliant Texas bills ([bracketed] strikes & underlined additions), GAA contingency riders, Floor Amendments, and FY28 CPF packets.",
+        name: "TLC 90R Statutory Bill Counsel",
+        feeds: "Texas Legislative Council Drafting Manual (90R)",
+        duty: "Generates constitutionally compliant Texas bills ([bracketed] strikes & underlined additions), GAA contingency riders, and floor carve-outs.",
       },
       {
         code: "AGENT 04 · FLASH",
-        name: "Colonia GIS & Fiscal Evidence Auditor",
+        name: "Colonia GIS & LBB Fiscal Evidence Auditor",
         feeds: "NASA Black Marble VIIRS · USGS 1m LiDAR · Sentinel-1 SAR · ACS MHI",
         duty: "Attaches parcel-verified dark-zone streetlighting deficits, flood-bowl household counts, and 0%-match EDAP/FIF economic distress justifications.",
       },
@@ -1996,13 +2387,13 @@
         code: "AGENT 05 · FLASH",
         name: "Bilingual Cumbre & Witness Packager",
         feeds: "EN + South Texas Spanish · MyTLO Witness Cards · Delegation Whip",
-        duty: "Produces 2-minute timed English and Spanish committee testimony cards and 1-page Capitol drop packets for LUPE community leaders.",
+        duty: "Produces 2-minute timed English and Spanish committee testimony cards and 1-page Austin Capitol drop packets.",
       },
     ];
 
     const counts = (BUNDLE.meta && BUNDLE.meta.counts) || {};
     const cmdSeed = "python3 scripts/sync_lupe_legislative_db.py";
-    const cmdLive = "python3 scripts/sync_lupe_legislative_db.py --fetch-live --sessions 90R,89R --congress 120,119";
+    const cmdLive = "python3 scripts/auto_sync_legislative_and_legal.py --fetch-live";
 
     const alertsHtml = (BUNDLE.alerts || [])
       .slice(0, 8)
@@ -2035,35 +2426,29 @@
       "</div>" +
       '<div class="analytics-split">' +
       "<div>" +
-      '<div class="chart-head">' +
-      '<h3 class="chart-takeaway">Morning Capitol Sync Commands (Zero Paid API Required)</h3>' +
-      '<p class="chart-sub">Rebuilds <code>data/lupe_legislative.sqlite</code> and refreshes <code>window.LUPE_LEGISLATIVE_BUNDLE</code> in under 3 seconds.</p>' +
-      "</div>" +
+      '<div class="chart-head"><h3 class="chart-takeaway">Morning Capitol &amp; Legal Sync Commands</h3>' +
+      '<p class="chart-sub">Rebuilds <code>data/lupe_legislative.sqlite</code> and refreshes TX/Federal/Legal bundles.</p></div>' +
       '<div style="background:var(--bg-elev);border:1px solid var(--ink);padding:12px 14px;font-family:var(--mono);font-size:12px;">' +
       '<div style="color:var(--ink-muted);margin-bottom:4px;"># 1. Offline / Verified Seed Compile:</div>' +
       "<div>" + escHtml(cmdSeed) + "</div>" +
-      '<div style="color:var(--ink-muted);margin:10px 0 4px 0;"># 2. Live TLO RSS + Congress.gov + GovTrack Morning Refresh:</div>' +
+      '<div style="color:var(--ink-muted);margin:10px 0 4px 0;"># 2. Live Capitol + Federal Register + 287(g) / Legal Refresh:</div>' +
       "<div>" + escHtml(cmdLive) + "</div>" +
       '<div style="margin-top:10px;"><button class="btn" id="btnCopySyncCmd" type="button">Copy Live Sync Command</button></div>' +
       "</div>" +
       "</div>" +
       "<div>" +
-      '<div class="chart-head">' +
-      '<h3 class="chart-takeaway">SQLite Database Inventory (<code>lupe_legislative.sqlite</code>)</h3>' +
-      '<p class="chart-sub">Last compiled: <span class="num">' + escHtml(BUNDLE.meta.last_synced_utc || "") + "</span></p>" +
-      "</div>" +
-      '<table class="delegation-table">' +
-      "<thead><tr><th>SQLite Table</th><th>Verified Rows</th><th>Role in Workbench</th></tr></thead>" +
-      "<tbody>" +
-      '<tr><td class="num">pillars</td><td class="num">' + (counts.pillars || 7) + "</td><td>7 Cumbre de Miembros organizing pillars &amp; statutory keywords</td></tr>" +
-      '<tr><td class="num">bills</td><td class="num">' + (counts.bills || 35) + "</td><td>20 TX (90R/89R) + 15 Federal (119th/120th) bills, budgets &amp; rules</td></tr>" +
-      '<tr><td class="num">templates</td><td class="num">' + (counts.templates || 10) + "</td><td>6 TLC statutory/GAA blueprints + 4 HOLC/CPF/APA blueprints</td></tr>" +
-      '<tr><td class="num">delegation</td><td class="num">' + (counts.delegation || 15) + "</td><td>Jan 2027 RGV TX Senate, TX House &amp; U.S. Congress members</td></tr>" +
-      '<tr><td class="num">alerts</td><td class="num">' + (counts.alerts || 0) + "</td><td>Automated urgent docket &amp; defensive preemption/border alerts</td></tr>" +
+      '<div class="chart-head"><h3 class="chart-takeaway">State Workbench Inventory</h3>' +
+      '<p class="chart-sub">Last compiled: <span class="num">' + escHtml(BUNDLE.meta.last_synced_utc || "") + "</span></p></div>" +
+      '<table class="delegation-table"><thead><tr><th>Dataset</th><th>TX Rows</th><th>Role in State Portal</th></tr></thead><tbody>' +
+      '<tr><td class="num">tx_bills</td><td class="num">' + BUNDLE.bills.length + "</td><td>Texas 90R pre-filed, 89R benchmarks &amp; team pop-up bills</td></tr>" +
+      '<tr><td class="num">tlc_templates</td><td class="num">' + BUNDLE.templates.length + "</td><td>Texas Legislative Council 90R statutory &amp; GAA rider blueprints</td></tr>" +
+      '<tr><td class="num">tx_delegation</td><td class="num">' + BUNDLE.delegation.length + "</td><td>RGV Texas Senate &amp; House members</td></tr>" +
+      '<tr><td class="num">amend_targets</td><td class="num">' + ((EXPANSION.state_amendment_targets || []).length) + "</td><td>Prior TX bills diagnosed with redline statutory amendments</td></tr>" +
+      '<tr><td class="num">alerts</td><td class="num">' + (counts.alerts || BUNDLE.alerts.length) + "</td><td>Automated urgent docket &amp; defensive preemption alerts</td></tr>" +
       "</tbody></table>" +
       "</div>" +
       "</div>" +
-      '<div class="chart-head"><h3 class="chart-takeaway">Active Automated Urgent &amp; Defensive Alerts Queue</h3></div>' +
+      '<div class="chart-head"><h3 class="chart-takeaway">Active Automated Urgent &amp; Defensive State Alerts</h3></div>' +
       '<table class="delegation-table"><thead><tr><th style="width:16%">Alert Type</th><th style="width:28%">Docket</th><th>Automated Detection Rationale</th></tr></thead><tbody>' +
       alertsHtml +
       "</tbody></table>";
@@ -2077,45 +2462,60 @@
     }
   }
 
-  // View Switching
   const VIEW_META = {
     radar: {
-      heading: "90th Texas Session & 120th U.S. Congress Priority Docket",
-      sub: "Grounded directly in LUPE's August 29, 2026 Cumbre de Miembros yellow-ballot resolutions and 2024/2022 lupenet.org mandates.",
+      heading: "Texas 90th Legislature (90R) State Priority Docket",
+      sub: "Strictly Texas State legislation, The Pueblo Agenda, Pop-Up emergent bills, and 89R carryover/enacted benchmarks.",
     },
     pueblo: {
       heading: "THE PUEBLO AGENDA — 90th Texas Legislative Session (La Unión del Pueblo Entero)",
       sub: "Divest from Harm, Invest in El Pueblo: All 7 chapters, 27 legislative recommendations, 11 OLS reinvestment priorities, and 6 defensive red lines.",
     },
-    cumbres: {
-      heading: "Official LUPE Cumbre de Miembros & Cumbre de Colonias Resolutions (2026 · 2024 · 2022)",
-      sub: "All 26 member-voted Cumbre resolutions posted on lupenet.org—from neighborhood Juntas Caseras to yellow ballots, Comités, and Austin/D.C. bills.",
+    amendments: {
+      heading: "Prior Texas Bills to Amend & TLC 90R Statutory Redlines",
+      sub: "Diagnoses gaps in prior 88R/89R/90R bills with ready-to-file Texas Legislative Council redline language and 1-click legislator pitches.",
+    },
+    champions: {
+      heading: "TX Policy Champions & Gap Analysis Matrix (90th Legislature)",
+      sub: "#1 Primary Author, #2 Senate/House Companion, #3 Committee/Crossover Gatekeeper, and Gap Diagnosis across every State priority.",
+    },
+    legal: {
+      heading: "TxILC-Style Automated Legal & 287(g) Enforcement Tracker",
+      sub: "5th Circuit & Texas constitutional litigation dockets (SB 4, FIEL v. Paxton, Dream Act, SB 1) plus 14-county Sheriff 287(g) rapid-response monitor.",
     },
     drafter: {
-      heading: "Statutory Bill, GAA Budget Rider & D.C. Appropriations Generator",
-      sub: "Draft Texas Legislative Council (TLC 90R) bills, GAA budget riders, Federal HOLC amendments, FY28 CPF earmarks, and bilingual witness cards.",
+      heading: "Texas 90R TLC Statutory Bill & GAA Budget Rider Generator",
+      sub: "Draft Texas Legislative Council (TLC 90R) bills, GAA budget riders, LBB fiscal memos, and bilingual Capitol witness cards.",
+    },
+    cumbres: {
+      heading: "Official LUPE Cumbre de Miembros & Cumbre de Colonias Resolutions (2026 · 2024 · 2022)",
+      sub: "All 26 member-voted Cumbre resolutions posted on lupenet.org—from neighborhood Juntas Caseras to Austin 90R action.",
     },
     delegation: {
-      heading: "Rio Grande Valley 2027 State & Federal Delegation Whip Board",
-      sub: "Verified Jan 2027 RGV Texas Senators, State Representatives, and U.S. Congressional delegation with 1-click sponsor packet generation.",
+      heading: "Rio Grande Valley 2027 Texas State Delegation Whip Board",
+      sub: "RGV Texas Senators & Texas House Representatives with 1-click TLC 90R sponsor packet generation.",
     },
     swarm: {
       heading: "5-Agent Legislative Swarm & SQLite Live-Feed Engine",
-      sub: "Autonomous Flash subagent architecture and morning CLI refresh pipeline documented in SWARM_OPERATIONS_PLAYBOOK.md.",
+      sub: "Autonomous Flash subagent architecture and morning Capitol/Legal CLI refresh pipeline.",
     },
   };
 
   function switchView(viewName) {
-    state.view = viewName;
-    document.querySelectorAll(".nav-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+    state.view = VALID_VIEWS.includes(viewName) ? viewName : "radar";
+    document.querySelectorAll(".nav-btn[data-view]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-view") === state.view);
     });
     document.querySelectorAll(".view-panel").forEach(function (panel) {
-      panel.classList.toggle("active", panel.id === "view-" + viewName);
+      panel.classList.toggle("active", panel.id === "view-" + state.view);
     });
-    const meta = VIEW_META[viewName] || VIEW_META.radar;
+    const meta = VIEW_META[state.view] || VIEW_META.radar;
     document.getElementById("viewHeading").textContent = meta.heading;
     document.getElementById("viewSubtitle").textContent = meta.sub;
+
+    const rail = document.getElementById("leftRail");
+    if (rail) rail.classList.remove("mobile-open");
+
     syncUrlState();
   }
 
@@ -2125,30 +2525,38 @@
       "Jurisdiction",
       "Session",
       "Bill_Number",
+      "Agenda_Status",
       "LUPE_Stance",
       "Priority_Pillar",
       "Title",
       "Caption",
       "Author",
       "Committee",
+      "Hearing_Date",
+      "Assigned_Lead",
       "Status",
       "RGV_Colonia_Impact",
+      "Whip_Notes",
       "Source_URL",
     ];
     const csvLines = [headers.join(",")];
     rows.forEach(function (b) {
       const vals = [
-        b.jurisdiction,
+        "TX",
         b.session,
         b.bill_number,
+        isPopUpBill(b) ? "Pop-Up / Off-Agenda" : "Core Pueblo Agenda",
         b.stance,
         PILLAR_SHORT[b.primary_pillar] || b.primary_pillar,
         b.title,
         b.caption,
         b.author,
         b.committee,
+        b.hearing_date || "",
+        b.assigned_lead || "",
         b.status,
         b.summary,
+        b.whip_notes || "",
         b.source_url,
       ].map(function (v) {
         return '"' + String(v || "").replace(/"/g, '""') + '"';
@@ -2159,16 +2567,15 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "LUPE_TX90R_DC120_Legislative_Docket.csv";
+    a.download = "LUPE_TX_90R_State_Legislative_Docket.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("Exported " + rows.length + " dockets to CSV.");
+    showToast("Exported " + rows.length + " Texas dockets to CSV.");
   }
 
   function initEvents() {
-    // Populate Pillar Select
     const pillarSel = document.getElementById("pillarSelect");
     BUNDLE.pillars.forEach(function (p) {
       const opt = document.createElement("option");
@@ -2178,26 +2585,37 @@
     });
     pillarSel.value = state.pillar;
 
-    // Nav rail buttons
     document.querySelectorAll(".nav-btn[data-view]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         switchView(btn.getAttribute("data-view"));
       });
     });
 
+    const btnOpenMobile = document.getElementById("btnOpenMobileRail");
+    const btnCloseMobile = document.getElementById("btnCloseMobileRail");
+    const rail = document.getElementById("leftRail");
+    if (btnOpenMobile && rail) {
+      btnOpenMobile.addEventListener("click", function () { rail.classList.add("mobile-open"); });
+    }
+    if (btnCloseMobile && rail) {
+      btnCloseMobile.addEventListener("click", function () { rail.classList.remove("mobile-open"); });
+    }
+
+    const btnPopupTop = document.getElementById("btnOpenPopupTop");
+    if (btnPopupTop) btnPopupTop.addEventListener("click", openPopupBillModal);
+    const btnPopupInline = document.getElementById("btnOpenPopupInline");
+    if (btnPopupInline) btnPopupInline.addEventListener("click", openPopupBillModal);
+
     const btnFinderTop = document.getElementById("btnOpenFinderTop");
-    if (btnFinderTop) {
-      btnFinderTop.addEventListener("click", function () { openFinderDrawer(state.q); });
-    }
+    if (btnFinderTop) btnFinderTop.addEventListener("click", function () { openFinderDrawer(state.q); });
     const btnFinderInline = document.getElementById("btnOpenFinderInline");
-    if (btnFinderInline) {
-      btnFinderInline.addEventListener("click", function () { openFinderDrawer(state.q); });
-    }
+    if (btnFinderInline) btnFinderInline.addEventListener("click", function () { openFinderDrawer(state.q); });
+
     const btnWatchToggle = document.getElementById("btnToggleWatchlistOnly");
     if (btnWatchToggle) {
       btnWatchToggle.addEventListener("click", function () {
         if (!state.watchlistOnly && watchlistSet.size === 0) {
-          showToast("Tap ☆ Track on any bill row (or + Track in Find Any Bill) to build your Watchlist!");
+          showToast("Tap ☆ Track on any bill row (or + Track in Find TX Bill) to build your Watchlist!");
           return;
         }
         state.watchlistOnly = !state.watchlistOnly;
@@ -2211,12 +2629,11 @@
       switchView("drafter");
     });
 
-    // Jurisdiction Filter Chips
-    document.querySelectorAll("#jurFilterGroup .f-chip").forEach(function (chip) {
-      chip.classList.toggle("active", chip.getAttribute("data-jur") === state.jur);
+    document.querySelectorAll("#agendaFilterGroup .f-chip").forEach(function (chip) {
+      chip.classList.toggle("active", chip.getAttribute("data-agenda") === state.agendaFilter);
       chip.addEventListener("click", function () {
-        state.jur = chip.getAttribute("data-jur");
-        document.querySelectorAll("#jurFilterGroup .f-chip").forEach(function (c) {
+        state.agendaFilter = chip.getAttribute("data-agenda");
+        document.querySelectorAll("#agendaFilterGroup .f-chip").forEach(function (c) {
           c.classList.toggle("active", c === chip);
         });
         syncUrlState();
@@ -2224,7 +2641,6 @@
       });
     });
 
-    // Stance Filter Chips
     document.querySelectorAll("#stanceFilterGroup .f-chip").forEach(function (chip) {
       chip.classList.toggle("active", chip.getAttribute("data-stance") === state.stance);
       chip.addEventListener("click", function () {
@@ -2251,33 +2667,31 @@
       renderRadar();
     });
 
-    // Topbar Copy Link & CSV
     document.getElementById("btnCopyShareUrl").addEventListener("click", function () {
       syncUrlState();
       if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
-      showToast("Copied filtered workbench URL to clipboard.");
+      showToast("Copied team link (includes filters & Pop-Up bills) to clipboard.");
     });
     document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
 
-    // Drawer Backdrop & Escape key
     document.getElementById("drawerBackdrop").addEventListener("click", function () {
       closeBillDrawer();
       closeFinderDrawer();
     });
+    const popupBackdrop = document.getElementById("popupModalBackdrop");
+    if (popupBackdrop) {
+      popupBackdrop.addEventListener("click", function (ev) {
+        if (ev.target === popupBackdrop) closePopupBillModal();
+      });
+    }
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (state.selectedBillUid) closeBillDrawer();
         if (state.finderOpen) closeFinderDrawer();
+        closePopupBillModal();
       }
     });
 
-    // Drafter Controls
-    document.getElementById("draftJurisdiction").addEventListener("change", function (e) {
-      state.draftJur = e.target.value;
-      populateDrafterSelects();
-      syncUrlState();
-      renderDrafterOutput();
-    });
     document.getElementById("draftTemplate").addEventListener("change", function (e) {
       state.draftTemplateId = e.target.value;
       syncUrlState();
@@ -2312,7 +2726,7 @@
 
     document.getElementById("btnDownloadDraft").addEventListener("click", function () {
       const res = getActiveGeneratedText();
-      const slug = (res.tmpl ? res.tmpl.template_id : "lupe_draft") + "_" + state.draftTab + ".md";
+      const slug = (res.tmpl ? res.tmpl.template_id : "lupe_tx90r") + "_" + state.draftTab + ".md";
       const blob = new Blob([res.plain], { type: "text/markdown;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2326,18 +2740,24 @@
     });
   }
 
-  // Boot Workbench
+  // Boot State Workbench
   readUrlState();
   initClocks();
   populateDrafterSelects();
   initEvents();
   renderRadar();
   renderPuebloAgenda();
+  renderStateAmendments();
+  renderStateChampions();
+  renderStateLegal();
   renderCumbresArchive();
   renderDrafterOutput();
   renderDelegation();
   renderSwarm();
   switchView(state.view);
+  if (state.selectedBillUid) {
+    openBillDrawer(state.selectedBillUid);
+  }
   if (state.finderOpen) {
     openFinderDrawer(state.q);
   }

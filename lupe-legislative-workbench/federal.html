@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUPE Federal Legislative Agenda &amp; 120th U.S. Congress Dashboard — D.C. HOLC Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314275E' stroke='%23F2B705' stroke-width='3'/%3E%3Cpath d='M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z' fill='%23F2B705'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global LUPE Brand Masthead & 3-Portal Switcher -->
+  <header class="lupe-global-masthead" role="banner">
+    <a class="lupe-brand-lockup" href="index.html">
+      <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
+        <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
+        <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="lupe-wordmark-title">LUPE · LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
+      </div>
+    </a>
+    <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab" href="index.html">🏛️ TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></a>
+      <a class="portal-tab active" href="federal.html" aria-current="page">🇺🇸 FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></a>
+      <a class="portal-tab" href="immigration.html">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
+    </nav>
+  </header>
+
+  <div class="workbench-shell">
+    <!-- Slim Left Navigation Rail -->
+    <aside class="left-rail" id="leftRail" aria-label="Federal 120th Congress Navigation">
+      <div>
+        <button class="btn rail-mobile-close" id="btnCloseMobileRail" type="button">✕ Close Menu</button>
+        <div class="brand-block">
+          <div class="brand-kicker" style="color:var(--lupe-cobalt);">Federal Portal · 120th Congress</div>
+          <div class="brand-title">D.C. Legislative &amp; HOLC Workbench</div>
+          <div class="brand-sub">120th U.S. Congress, Federal Register Rules, Colonia CDBG &amp; Senate Gap Strategy</div>
+        </div>
+
+        <nav class="rail-nav" aria-label="Federal Views">
+          <button class="nav-btn" data-fview="fed_agenda" type="button">
+            <span>01 · ★ LUPE Federal Agenda (120th)</span>
+            <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">6 Ch</span>
+          </button>
+          <button class="nav-btn active" data-fview="fed_radar" type="button">
+            <span>02 · Federal 120th &amp; Rules Tracker</span>
+            <span class="nav-count" id="navFedCountBills">0</span>
+          </button>
+          <button class="nav-btn" data-fview="fed_amendments" type="button">
+            <span>03 · ✏️ Prior Federal Bills &amp; HOLC</span>
+            <span class="nav-count" id="navFedCountAmend">0</span>
+          </button>
+          <button class="nav-btn" data-fview="fed_champions" type="button">
+            <span>04 · 🏆 Congressional Champions &amp; Gaps</span>
+            <span class="nav-count" id="navFedCountChamps">0</span>
+          </button>
+          <button class="nav-btn" data-fview="fed_drafter" type="button">
+            <span>05 · Federal HOLC &amp; Appropriations Drafter</span>
+            <span class="nav-count" id="navFedCountTemplates">4</span>
+          </button>
+          <button class="nav-btn" data-fview="fed_legal" type="button">
+            <span>06 · ⚖️ Federal Litigation &amp; 5th Cir.</span>
+            <span class="nav-count">Live</span>
+          </button>
+
+          <div style="border-top:1px solid var(--rule);margin:6px 4px;"></div>
+
+          <a class="nav-btn" href="index.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-gold);background:#FFFDF2;color:var(--lupe-navy);font-weight:700;">
+            <span>🏛️ Texas 90R State Portal ↗</span>
+            <span class="nav-count" style="color:var(--lupe-navy);font-weight:700;">AUSTIN</span>
+          </a>
+          <a class="nav-btn" href="immigration.html" style="text-decoration:none;border-left:2.5px solid var(--lupe-red);background:#FDF2F3;color:var(--ink);font-weight:700;">
+            <span>🌎 Immigration War Room ↗</span>
+            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">MAP</span>
+          </a>
+        </nav>
+
+        <div class="rail-clock-box">
+          <div class="brand-kicker" style="margin-bottom:5px;color:var(--lupe-cobalt);">120th Congress Clock</div>
+          <div class="clock-row">
+            <span>120th Gavels In</span>
+            <strong class="num" id="clockDcOpen">Jan 3, 2027</strong>
+          </div>
+          <div class="clock-row">
+            <span>FY28 CPF / Earmarks</span>
+            <strong class="num">Spring 2027</strong>
+          </div>
+          <div class="clock-row">
+            <span>FY28 Budget Window</span>
+            <strong class="num">Oct 1, 2027</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <div><span class="freshness-dot"></span><strong id="freshnessBadge">Verified Dec 27, 2026</strong></div>
+        <div style="margin-top:4px;">Federal Scope Only: Tracks <code>120th / 119th Congress</code>, <code>Federal Register APA Rules</code>, and <code>Federal Pop-Up Bills</code>. TX bills live in <code>index.html</code>.</div>
+      </div>
+    </aside>
+
+    <!-- Main Federal Workbench Area -->
+    <main class="main-stage">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn mobile-rail-trigger" id="btnOpenMobileRail" type="button">☰ Views</button>
+          <div class="topbar-title-grp">
+            <h1 id="fedViewHeading">120th U.S. Congress &amp; Federal Rules Priority Docket</h1>
+            <p id="fedViewSubtitle">Strictly Federal legislation &amp; agency rulemakings: Permanent Registry (INA § 249), Stop Bracero 2.0, Colonia CDBG/FEMA waivers, OSHA Heat &amp; Congressional Champions.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn gold" id="btnOpenPopupTop" type="button">⚡ + Add Pop-Up Bill</button>
+          <button class="btn primary" id="btnOpenFinderTop" type="button">🔍 Find Federal Bill / API</button>
+          <button class="btn teal" id="btnOpenGdocTop" type="button">📄 Sync Federal Google Doc</button>
+          <a class="btn" href="index.html">🏛️ TX 90R Portal →</a>
+          <button class="btn" id="btnCopyShareUrl" type="button">Share Team Link</button>
+          <button class="btn" id="btnExportCsv" type="button">Export Federal CSV</button>
+        </div>
+      </header>
+
+      <div class="stage-pad">
+        <!-- VIEW 2 (DEFAULT): FEDERAL 120TH CONGRESS & RULES TRACKER -->
+        <section class="view-panel active" id="fview-fed_radar">
+          <div class="cross-portal-callout">
+            <div>
+              <span class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-navy);text-transform:uppercase;">100% Federal D.C. Portal · 6 Federal Agenda Chapters + Live Federal Register API</span>
+              <div style="font-size:12.4px;color:var(--ink-2);margin-top:2px;">Strictly separated from Austin 90R. View LUPE's 6 Federal Agenda chapters, import updates from your Federal Agenda Google Doc (<code>19aee5sOf...</code>), or launch the National Immigration War Room.</div>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button class="btn primary" id="btnJumpFedAgendaHero" type="button">★ Open 6-Chapter Federal Agenda →</button>
+              <a class="btn crimson" href="immigration.html">🌎 Immigration War Room ↗</a>
+            </div>
+          </div>
+
+          <div class="metric-hairline-strip">
+            <div class="metric-cell">
+              <div class="m-label">Tracked Federal Dockets</div>
+              <div class="m-val" id="mFedTotal">0</div>
+              <div class="m-context" id="mFedSplit">120th/119th Congress + APA Rules</div>
+            </div>
+            <div class="metric-cell">
+              <div class="m-label">▲ Offensive Federal Priorities</div>
+              <div class="m-val" id="mFedSupport" style="color:var(--support-fg);">0</div>
+              <div class="m-context">Registry, CDBG/EDAP, OSHA Heat, HEAL &amp; VRA</div>
+            </div>
+            <div class="metric-cell">
+              <div class="m-label">▼ Defensive Alerts (Oppose)</div>
+              <div class="m-val" id="mFedOppose" style="color:var(--oppose-fg);">0</div>
+              <div class="m-context">Bracero 2.0 captive H-2A, DHS detention &amp; cuts</div>
+            </div>
+            <div class="metric-cell">
+              <div class="m-label">120th Congress Countdown</div>
+              <div class="m-val" id="mDaysToDc">7d</div>
+              <div class="m-context">Swearing-in Jan 3, 2027 · Spring FY28 CPF cycle</div>
+            </div>
+          </div>
+
+          <div class="analytics-split">
+            <div>
+              <div class="chart-head">
+                <h2 class="chart-takeaway">Immigration Justice, Colonia CDBG &amp; Labor Heat Anchor Federal Dockets</h2>
+                <p class="chart-sub">Click any LUPE priority pillar below to filter Federal dockets · Okabe-Ito stance distribution (▲ Support · ◆ Amend · ▼ Oppose)</p>
+              </div>
+              <div id="fedPillarChartStage"></div>
+            </div>
+
+            <div>
+              <div class="chart-head">
+                <h2 class="chart-takeaway">Federal Vehicle Readiness (Congress vs. Federal Register)</h2>
+                <p class="chart-sub">Separates 120th/119th statutory bills, APA rulemakings/NOFOs, and emergent pop-up dockets</p>
+              </div>
+              <div id="fedStageFunnel"></div>
+            </div>
+          </div>
+
+          <!-- Guided Quick-Launcher Bar -->
+          <div class="finder-quickbar">
+            <div class="finder-quickbar-left">
+              <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-cobalt);">Federal Rapid Intake:</span>
+              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected House/Senate floor amendment with <code>⚡ + Add Pop-Up Bill</code> or query the live Federal Register API:</span>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+              <button class="btn gold" id="btnOpenPopupInline" type="button">⚡ + Add Pop-Up Bill</button>
+              <button class="btn primary" id="btnOpenFinderInline" type="button">🔍 Search Federal Register &amp; Congress.gov</button>
+              <button class="btn" id="btnToggleWatchlistOnly" type="button">★ My Watchlist (<span id="watchlistCountLabel">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="chip-group" id="fedAgendaFilterGroup" role="group" aria-label="Federal Agenda Filter">
+              <button class="f-chip active" data-fagenda="ALL" type="button">All Federal</button>
+              <button class="f-chip" data-fagenda="CORE" type="button">★ Core Federal Agenda</button>
+              <button class="f-chip" data-fagenda="POPUP" type="button">⚡ Pop-Up / Custom (<span id="fedPopupCountBadge">0</span>)</button>
+              <button class="f-chip" data-fagenda="RULES" type="button">APA Rules &amp; NOFOs</button>
+            </div>
+
+            <div class="chip-group" id="fedStanceFilterGroup" role="group" aria-label="Federal Stance Filter">
+              <button class="f-chip active" data-fstance="ALL" type="button">All Stances</button>
+              <button class="f-chip" data-fstance="Support" type="button">▲ Support</button>
+              <button class="f-chip" data-fstance="Amend" type="button">◆ Amend / Fix</button>
+              <button class="f-chip" data-fstance="Oppose" type="button">▼ Oppose</button>
+            </div>
+
+            <select class="f-select" id="fedPillarSelect" aria-label="Filter by LUPE Priority Pillar">
+              <option value="ALL">All LUPE Priority Pillars</option>
+            </select>
+
+            <input class="f-search" id="searchFedBills" type="search" placeholder="Search Federal bill (H.R. 4498, INA 249, 42 USC 5306, Bracero, OSHA)..." />
+          </div>
+
+          <table class="bill-table" aria-label="LUPE Tracked Federal Legislation">
+            <thead>
+              <tr>
+                <th style="width:14%">Federal Docket / Agenda</th>
+                <th style="width:12%">LUPE Stance</th>
+                <th style="width:17%">Priority Pillar</th>
+                <th style="width:31%">Title &amp; Border / Colonia Impact</th>
+                <th style="width:14%">Sponsor &amp; Committee</th>
+                <th style="width:12%">Stage &amp; Next Move</th>
+              </tr>
+            </thead>
+            <tbody id="fedBillTableBody"></tbody>
+          </table>
+        </section>
+
+        <!-- VIEW 1: LUPE FEDERAL LEGISLATIVE AGENDA (6 CHAPTERS + GOOGLE DOC SYNC) -->
+        <section class="view-panel" id="fview-fed_agenda">
+          <div id="fedAgendaStage"></div>
+        </section>
+
+        <!-- VIEW 3: PRIOR FEDERAL BILLS TO AMEND & HOLC STATUTORY LANGUAGE -->
+        <section class="view-panel" id="fview-fed_amendments">
+          <div id="fedAmendmentsStage"></div>
+        </section>
+
+        <!-- VIEW 4: CONGRESSIONAL CHAMPIONS & SENATE/HOUSE GAP ANALYSIS -->
+        <section class="view-panel" id="fview-fed_champions">
+          <div id="fedChampionsStage"></div>
+        </section>
+
+        <!-- VIEW 5: FEDERAL HOLC BILL & APPROPRIATIONS RIDER DRAFTER -->
+        <section class="view-panel" id="fview-fed_drafter">
+          <div class="cross-portal-callout">
+            <div>
+              <span class="num" style="font-size:10.5px;font-weight:700;color:var(--lupe-cobalt);">FEDERAL HOLC &amp; APPROPRIATIONS DRAFTING MODE (120TH CONGRESS)</span>
+              <span style="font-size:12.2px;color:var(--ink-2);margin-left:8px;">Need Texas 90R TLC Bills or GAA Budget Riders?</span>
+            </div>
+            <a class="btn" href="index.html?view=drafter">Switch to Texas 90R TLC Drafter ↗</a>
+          </div>
+          <div class="drafter-grid">
+            <div class="lever-dock">
+              <div class="brand-kicker" style="margin-bottom:8px;color:var(--lupe-cobalt);">120th Congress HOLC &amp; CPF Engine</div>
+
+              <div class="field-grp">
+                <label for="fedDraftTemplate">1. Federal HOLC / Appropriations Blueprint</label>
+                <select id="fedDraftTemplate"></select>
+              </div>
+
+              <div class="field-grp">
+                <label for="fedDraftSponsor">2. Lead Congressional Sponsor / Target</label>
+                <select id="fedDraftSponsor"></select>
+              </div>
+
+              <div class="field-grp">
+                <label for="fedDraftColonia">3. RGV Colonia Evidence &amp; GIS Preset</label>
+                <select id="fedDraftColonia">
+                  <option value="hidalgo_all">Hidalgo County Unincorporated Colonias (860+ Plats · 326k Roofs)</option>
+                  <option value="alton">Alton / North Mission Precincts (NASA Black Marble Dark-Zone Plats)</option>
+                  <option value="las_milpas">Las Milpas / South Pharr (1m LiDAR Flood-Bowl &amp; Drainage Deficit)</option>
+                  <option value="indian_hills">Indian Hills / East Mercedes (Sentinel-1 SAR 2018-2025 Flood Basin)</option>
+                  <option value="cameron_park">Cameron Park / Brownsville (Dense Colonia Streetlight &amp; Drainage)</option>
+                  <option value="las_lomas">Las Lomas / Starr County (EDAP Water &amp; Broadband Last-Mile Gap)</option>
+                </select>
+              </div>
+
+              <div class="field-grp">
+                <label for="fedDraftAmount">4. Federal Authorization / CPF Request ($ USD)</label>
+                <input type="text" id="fedDraftAmount" value="$25,000,000" class="num" />
+              </div>
+
+              <div class="field-grp">
+                <label for="fedDraftCustom">5. Community Guardrail / Rider Proviso</label>
+                <textarea id="fedDraftCustom">Waive 100% of non-federal local cost-share requirements for designated colonias below 60% of State Median Household Income, and mandate bilingual English/Spanish community consultation prior to obligation of funds.</textarea>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn primary" id="btnCopyFedDraft" type="button" style="flex:1;justify-content:center;">Copy Federal Text</button>
+                <button class="btn teal" id="btnDownloadFedDraft" type="button" style="flex:1;justify-content:center;">Download .md</button>
+              </div>
+            </div>
+
+            <div class="legal-sheet-wrap">
+              <div class="legal-toolbar">
+                <div class="doc-tabs" role="tablist">
+                  <button class="doc-tab active" data-feddoctab="bill" type="button">Official HOLC / Appropriations Text</button>
+                  <button class="doc-tab" data-feddoctab="fiscal" type="button">CBO / Colonia GIS Packet</button>
+                  <button class="doc-tab" data-feddoctab="testimony" type="button">Congressional Hearing Card (EN | ES)</button>
+                </div>
+                <span class="num" style="font-size:11px;color:var(--ink-muted);" id="fedDraftFormatLabel">120th Congress HOLC Style</span>
+              </div>
+              <div class="legal-paper" id="fedLegalPaperOutput"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: AUTOMATED FEDERAL LITIGATION & 5TH CIRCUIT TRACKER -->
+        <section class="view-panel" id="fview-fed_legal">
+          <div id="fedLegalStage"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Right Slide-Over ContextView Drawer -->
+  <div class="context-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="context-drawer" id="billDrawer" aria-label="Federal Bill Detail Drawer"></aside>
+
+  <!-- Slide-Over Federal Bill Finder & Live Federal Register API -->
+  <aside class="context-drawer" id="finderDrawer" aria-label="Find Federal Bills and Live Federal Register Rules"></aside>
+
+  <!-- Custom Pop-Up / Non-Agenda Bill Modal -->
+  <div class="modal-backdrop" id="popupModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="popupModalTitle">
+    <div class="popup-modal" id="popupModal"></div>
+  </div>
+
+  <!-- Federal Agenda Google Doc Sync / Import Modal -->
+  <div class="modal-backdrop" id="gdocModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="gdocModalTitle">
+    <div class="popup-modal" id="gdocModal"></div>
+  </div>
+
+  <script src="data/lupe_legislative_bundle.js"></script>
+  <script src="data/bill_finder_catalog.js"></script>
+  <script src="data/lupe_amendments_champions_and_legal.js"></script>
+  <script src="federal.js"></script>
+</body>
+</html>

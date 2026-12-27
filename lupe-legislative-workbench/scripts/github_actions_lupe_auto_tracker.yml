@@ -1,0 +1,58 @@
+name: LUPE Automated Legislative & Legal Tracker Sync
+
+on:
+  schedule:
+    # Runs every 6 hours UTC
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      fetch_live:
+        description: "Fetch live Federal Register, TLO 90R RSS, and Congress.gov updates"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  auto-sync-lupe-tracker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.9+
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js for JS syntax verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate LUPE Strategic Expansion JS
+        run: node --check data/lupe_amendments_champions_and_legal.js
+
+      - name: Run LUPE Auto-Sync Legislative & Legal Pipeline
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.fetch_live }}" = "false" ]; then
+            python3 scripts/auto_sync_legislative_and_legal.py
+          else
+            python3 scripts/auto_sync_legislative_and_legal.py --fetch-live
+          fi
+
+      - name: Commit updated bundles and briefings if changed
+        run: |
+          git config user.name "lupe-legislative-bot"
+          git config user.email "bot@lupenet.org"
+          git add data/ briefings/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(auto-sync): refresh LUPE legislative, immigration & legal bundles"
+            git push
+          else
+            echo "No changes to commit."
+          fi

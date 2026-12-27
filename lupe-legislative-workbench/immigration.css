@@ -4,25 +4,31 @@
  * Governed by Anti-Slop Swiss / Editorial Data-Viz Craft (1px Hairlines, WCAG AA Palette)
  */
 :root {
-  --bg: #FAF9F5;
-  --bg-dark-band: #141817;
-  --bg-rail: #171B1A;
-  --bg-rail-hover: #232927;
+  /* Official lupenet.org Brand Palette + Warm Paper Surfaces */
+  --lupe-navy: #14275E;
+  --lupe-cobalt: #033E8C;
+  --lupe-gold: #F2B705;
+  --lupe-emerald: #038C65;
+  --lupe-red: #C82333;
+
+  --bg: #FAF8F4;
+  --bg-dark-band: #101E48;
+  --bg-rail: #14275E;
+  --bg-rail-hover: #1D357A;
   --bg-elev: #FFFFFF;
-  --bg-subtle: #F2EFE8;
-  --ink: #161817;
-  --ink-2: #3A3E3B;
-  --ink-muted: #656864;
-  --rule: #D9D3C6;
-  --rule-dark: #2D3331;
+  --bg-subtle: #F1EFE9;
+  --ink: #141923;
+  --ink-2: #363D49;
+  --ink-muted: #5B6270;
+  --rule: #D6D1C4;
+  --rule-dark: #283E7D;
 
   /* Persuasion Spectrum & Okabe-Ito Safe Accents */
-  --lupe-red: #A62B1F;
-  --ally-champion: #006B4F;     /* 85-100: Core Champion */
-  --ally-frontline: #1E7A8C;    /* 65-84: Border / Frontline Ally */
+  --ally-champion: #038C65;     /* 85-100: Core Champion */
+  --ally-frontline: #033E8C;    /* 65-84: Border / Frontline Ally */
   --heatsink-amber: #C85A00;    /* 36-64: PRIMARY HEAT-SINK TARGET (High Persuasion Leverage) */
   --wedge-ochre: #8C4A08;       /* 18-35: Bracero 2.0 / Ag Guestworker Wedge */
-  --hardline-slate: #5A222B;    /* 0-17: Immovable Restrictionist Architect */
+  --hardline-slate: #7A1C28;    /* 0-17: Immovable Restrictionist Architect */
 
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -840,7 +846,7 @@ html, body {
 }
 
 @media print {
-  .exp-rail, .top-btns, .filter-strip, .control-dock, .output-bar {
+  .lupe-global-masthead, .exp-rail, .top-btns, .filter-strip, .control-dock, .output-bar {
     display: none !important;
   }
   .warroom-shell, .studio-split {
@@ -850,5 +856,121 @@ html, body {
     max-height: none !important;
     overflow: visible !important;
     padding: 0 !important;
+  }
+}
+
+/* Global LUPE Brand Masthead & 3-Portal Switcher (shared with State & Federal portals) */
+.lupe-global-masthead {
+  background: linear-gradient(90deg, var(--lupe-navy) 0%, var(--lupe-cobalt) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--lupe-gold);
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lupe-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #FFFFFF;
+  min-width: 0;
+}
+
+.lupe-eagle-svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.lupe-wordmark-title {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.lupe-wordmark-sub {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  color: #E2EBFA;
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+
+.portal-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 39, 94, 0.55);
+  color: #F4F7FC;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.portal-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--lupe-gold);
+}
+
+.portal-tab.active {
+  background: var(--lupe-gold);
+  border-color: var(--lupe-gold);
+  color: var(--lupe-navy);
+  font-weight: 800;
+}
+
+.portal-tab .pt-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@media (max-width: 980px) {
+  .lupe-global-masthead {
+    padding: 9px 12px;
+    gap: 9px;
+  }
+  .lupe-wordmark-title {
+    font-size: 12px;
+  }
+  .lupe-wordmark-sub {
+    font-size: 9.5px;
+  }
+  .portal-switcher {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portal-tab {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .portal-tab .pt-sub {
+    display: none;
   }
 }

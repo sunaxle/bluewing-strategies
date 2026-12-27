@@ -4,12 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUPE National Immigration War Room — Persuasion Heatmap, Bracero 2.0 Audit &amp; Rapid-Response Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314275E' stroke='%23F2B705' stroke-width='3'/%3E%3Cpath d='M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z' fill='%23F2B705'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="immigration.css" />
 </head>
 <body>
+  <header class="lupe-global-masthead" role="banner">
+    <a class="lupe-brand-lockup" href="index.html">
+      <svg class="lupe-eagle-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#14275E" stroke="#F2B705" stroke-width="2.5"/>
+        <path d="M24 7 L29 14 L42 15 L33 21 L38 29 L29 26 L24 41 L19 26 L10 29 L15 21 L6 15 L19 14 Z" fill="#F2B705"/>
+        <circle cx="24" cy="21" r="4.2" fill="#C82333" stroke="#14275E" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="lupe-wordmark-title">LUPE · LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
+      </div>
+    </a>
+    <nav class="portal-switcher" aria-label="LUPE Portals">
+      <a class="portal-tab" href="index.html">🏛️ TEXAS STATE DASHBOARD <span class="pt-sub">(90th Session · Austin)</span></a>
+      <a class="portal-tab" href="federal.html">🇺🇸 FEDERAL DASHBOARD <span class="pt-sub">(120th Congress · D.C.)</span></a>
+      <a class="portal-tab active" href="immigration.html" aria-current="page">🌎 IMMIGRATION WAR ROOM <span class="pt-sub">&amp; Legal Tracker</span></a>
+    </nav>
+  </header>
   <div class="warroom-shell" id="warroomShell">
     <!-- Expanding / Collapsible Dark Editorial Icon-to-Label Sidebar (@ale.uiux #5 & #1 Mobile Overlay) -->
     <aside class="exp-rail" id="expRail" aria-label="Immigration War Room Navigation">
@@ -57,9 +76,13 @@
 
           <div style="border-top:1px solid var(--rule-dark);margin:8px 4px;"></div>
 
-          <a class="r-item" href="index.html" title="Return to TX 90R &amp; D.C. 7-Pillar Workbench">
-            <span class="r-icon">←</span>
-            <span class="r-label rail-text-hide">TX 90R &amp; D.C. All-Pillar Docket</span>
+          <a class="r-item" href="index.html" title="Open Texas 90R State Dashboard">
+            <span class="r-icon">TX</span>
+            <span class="r-label rail-text-hide">Texas State Dashboard (90R)</span>
+          </a>
+          <a class="r-item" href="federal.html" title="Open Federal 120th Congress Dashboard">
+            <span class="r-icon">DC</span>
+            <span class="r-label rail-text-hide">Federal Dashboard (120th)</span>
           </a>
         </nav>
 
@@ -89,8 +112,9 @@
           </div>
         </div>
         <div class="top-btns">
-          <a class="btn teal" href="index.html?finder=1">🔍 Find &amp; + Track Any Bill</a>
-          <a class="btn" href="index.html">← All-Pillar TX/DC Docket</a>
+          <a class="btn teal" href="federal.html?finder=1">🔍 Find Federal D.C. Bill</a>
+          <a class="btn" href="index.html">🏛️ TX 90R Dashboard</a>
+          <a class="btn" href="federal.html">🇺🇸 Federal 120th</a>
           <button class="btn" id="btnShareWarroom" type="button">Copy View Link</button>
           <button class="btn amber" id="btnJumpRapid" type="button">⚡ Rapid-Response Press Kit →</button>
           <button class="btn primary" id="btnJumpDailyBrief" type="button">Read Today's Researcher Brief →</button>

@@ -3,26 +3,34 @@
  * Archetype #4: Reconciliation & Policy Workbench (Zero SaaS Card-itis, 1px Swiss Hairlines, WCAG AA Okabe-Ito)
  */
 :root {
-  --bg: #FAF9F5;
-  --bg-rail: #F2EFE8;
-  --bg-elev: #FFFFFF;
-  --bg-hover: #F5F2EB;
-  --ink: #171918;
-  --ink-2: #3D403D;
-  --ink-muted: #666863;
-  --rule: #DAD4C7;
-  --rule-strong: #171918;
+  /* Official lupenet.org Brand Palette + Warm Editorial Paper Surfaces (WCAG AA) */
+  --lupe-navy: #14275E;
+  --lupe-cobalt: #033E8C;
+  --lupe-gold: #F2B705;
+  --lupe-emerald: #038C65;
+  --lupe-red: #C82333;
 
-  /* Okabe-Ito Colorblind-Safe Civic Accents (WCAG AA >= 4.5:1 on light washes) */
-  --lupe-red: #A62B1F;
-  --support-fg: #006B4F;
-  --support-bg: #E6F4EF;
-  --oppose-fg: #B83D00;
-  --oppose-bg: #FCECE4;
-  --amend-fg: #005587;
-  --amend-bg: #E6F0F8;
+  --bg: #FAF8F4;
+  --bg-rail: #F1EFE9;
+  --bg-elev: #FFFFFF;
+  --bg-hover: #F3F0E7;
+  --ink: #141923;
+  --ink-2: #363D49;
+  --ink-muted: #5B6270;
+  --rule: #D6D1C4;
+  --rule-strong: #14275E;
+
+  /* Okabe-Ito & LUPE Colorblind-Safe Civic Accents (WCAG AA >= 4.5:1 on light washes) */
+  --support-fg: #037555;
+  --support-bg: #E4F5EF;
+  --oppose-fg: #B3202E;
+  --oppose-bg: #FCEBEE;
+  --amend-fg: #033E8C;
+  --amend-bg: #E6EFFA;
   --urgent-fg: #8C1D40;
   --urgent-bg: #F9E9EF;
+  --popup-fg: #7A4B00;
+  --popup-bg: #FFF3CC;
 
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -62,10 +70,11 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px 0 14px 0;
+  padding: 16px 0 14px 0;
   position: sticky;
   top: 0;
-  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
 }
 
 .brand-block {
@@ -237,13 +246,35 @@ html, body {
 }
 
 .btn.primary {
+  background: var(--lupe-navy);
+  border-color: var(--lupe-navy);
+  color: #FFFFFF;
+}
+
+.btn.primary:hover {
+  background: var(--lupe-cobalt);
+  border-color: var(--lupe-cobalt);
+}
+
+.btn.gold {
+  background: var(--lupe-gold);
+  border-color: #B88600;
+  color: var(--lupe-navy);
+  font-weight: 700;
+}
+
+.btn.gold:hover {
+  background: #FFD038;
+}
+
+.btn.crimson {
   background: var(--lupe-red);
   border-color: var(--lupe-red);
   color: #FFFFFF;
 }
 
-.btn.primary:hover {
-  background: #8B2218;
+.btn.crimson:hover {
+  background: #A51B29;
 }
 
 .btn.teal {
@@ -1061,8 +1092,316 @@ html, body {
   }
 }
 
+/* ============================================================================
+   GLOBAL LUPE LUPENET.ORG BRAND MASTHEAD & 3-PORTAL SWITCHER
+   ============================================================================ */
+.lupe-global-masthead {
+  background: linear-gradient(90deg, var(--lupe-navy) 0%, var(--lupe-cobalt) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--lupe-gold);
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lupe-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #FFFFFF;
+  min-width: 0;
+}
+
+.lupe-eagle-svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.lupe-wordmark-title {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.lupe-wordmark-sub {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  color: #E2EBFA;
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+
+.portal-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.portal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 39, 94, 0.55);
+  color: #F4F7FC;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.portal-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--lupe-gold);
+}
+
+.portal-tab.active {
+  background: var(--lupe-gold);
+  border-color: var(--lupe-gold);
+  color: var(--lupe-navy);
+  font-weight: 800;
+}
+
+.portal-tab .pt-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Mobile Rail Trigger & Responsive Masthead */
+.mobile-rail-trigger {
+  display: none;
+}
+
+.rail-mobile-close {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .lupe-global-masthead {
+    padding: 9px 12px;
+    gap: 9px;
+  }
+  .lupe-wordmark-title {
+    font-size: 12px;
+  }
+  .lupe-wordmark-sub {
+    font-size: 9.5px;
+  }
+  .portal-switcher {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .portal-tab {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+  .portal-tab .pt-sub {
+    display: none;
+  }
+  .mobile-rail-trigger {
+    display: inline-flex;
+  }
+  .left-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(295px, 86vw);
+    height: 100vh;
+    max-height: 100vh;
+    z-index: 80;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    border-right: 2px solid var(--lupe-navy);
+    border-bottom: none;
+  }
+  .left-rail.mobile-open {
+    transform: translateX(0);
+  }
+  .rail-nav {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+  .rail-nav .nav-btn {
+    white-space: normal;
+  }
+  .rail-mobile-close {
+    display: inline-flex;
+    margin: 0 14px 8px 14px;
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   POP-UP / AGENDA PRIORITY BADGES, MODALS & STRATEGIC EXPANSION VIEWS
+   ============================================================================ */
+.agenda-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border: 1px solid currentColor;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.agenda-core {
+  background: #EDF2FB;
+  color: var(--lupe-navy);
+  border-color: var(--lupe-cobalt);
+}
+
+.agenda-popup {
+  background: var(--popup-bg);
+  color: var(--popup-fg);
+  border-color: #C78D00;
+}
+
+/* Pop-Up Bill Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 39, 94, 0.44);
+  z-index: 70;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.popup-modal {
+  background: var(--bg);
+  border: 2px solid var(--lupe-navy);
+  border-top: 5px solid var(--lupe-gold);
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Amendment Redline Cards, Champion Gap Matrix & Legal / 287(g) Tracker */
+.amend-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--lupe-navy);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.redline-box {
+  background: #FCFCFA;
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--lupe-cobalt);
+  padding: 12px 14px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12.6px;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  color: #111111;
+  margin-top: 8px;
+}
+
+.redline-box u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: #E4F5EF;
+  color: #02543D;
+}
+
+.redline-box .strike {
+  text-decoration: line-through;
+  color: #9E1B28;
+  background: #FCEBEE;
+}
+
+.gap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.gap-strong {
+  background: var(--support-bg);
+  color: var(--support-fg);
+}
+
+.gap-upper {
+  background: var(--popup-bg);
+  color: var(--popup-fg);
+}
+
+.gap-critical {
+  background: var(--oppose-bg);
+  color: var(--oppose-fg);
+}
+
+.legal-pipeline-banner {
+  background: var(--lupe-navy);
+  color: #FFFFFF;
+  border-left: 5px solid var(--lupe-gold);
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+
+.cross-portal-callout {
+  background: #EDF3FC;
+  border: 1.5px solid var(--lupe-cobalt);
+  border-left: 5px solid var(--lupe-gold);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media print {
-  .left-rail, .topbar-actions, .filter-bar, .lever-dock, .legal-toolbar {
+  .lupe-global-masthead, .left-rail, .topbar-actions, .filter-bar, .lever-dock, .legal-toolbar {
     display: none !important;
   }
   .workbench-shell, .drafter-grid {
