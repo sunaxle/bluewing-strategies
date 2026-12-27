@@ -16,8 +16,8 @@
       <div>
         <div class="brand-block">
           <div class="brand-kicker">La Unión del Pueblo Entero</div>
-          <div class="brand-title">Austin &amp; D.C. Legislative Workbench</div>
-          <div class="brand-sub">90th Texas Legislature (90R) &amp; 120th U.S. Congress Tracker + Bill Drafter</div>
+          <div class="brand-title">The Pueblo Agenda &amp; D.C. Workbench</div>
+          <div class="brand-sub">90th Texas Session ("Divest from Harm, Invest in El Pueblo") &amp; 120th U.S. Congress</div>
         </div>
 
         <nav class="rail-nav" aria-label="Primary Views">
@@ -25,24 +25,28 @@
             <span>01 · Austin &amp; D.C. Bill Radar</span>
             <span class="nav-count" id="navCountBills">0</span>
           </button>
+          <button class="nav-btn" data-view="pueblo" type="button">
+            <span>02 · ★ The Pueblo Agenda (90R)</span>
+            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">7 Ch</span>
+          </button>
           <button class="nav-btn" data-view="cumbres" type="button">
-            <span>02 · Cumbre Resolutions (26–22)</span>
-            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">26</span>
+            <span>03 · Cumbre Resolutions (26–22)</span>
+            <span class="nav-count">26</span>
           </button>
           <button class="nav-btn" data-view="drafter" type="button">
-            <span>03 · Statutory Bill &amp; Rider Drafter</span>
-            <span class="nav-count" id="navCountTemplates">10</span>
+            <span>04 · Statutory Bill &amp; Rider Drafter</span>
+            <span class="nav-count" id="navCountTemplates">18</span>
           </button>
           <button class="nav-btn" data-view="delegation" type="button">
-            <span>04 · RGV Delegation Whip Board</span>
+            <span>05 · RGV Delegation Whip Board</span>
             <span class="nav-count" id="navCountDelegation">0</span>
           </button>
           <button class="nav-btn" data-view="swarm" type="button">
-            <span>05 · 5-Agent Swarm &amp; Live Sync</span>
+            <span>06 · 5-Agent Swarm &amp; Live Sync</span>
             <span class="nav-count">SQLite</span>
           </button>
           <a class="nav-btn" href="immigration.html" style="text-decoration:none;margin-top:6px;border-top:1px solid var(--rule);border-left:2.5px solid var(--lupe-red);background:#F7EFEA;color:var(--ink);font-weight:700;">
-            <span>06 · National Immigration War Room ↗</span>
+            <span>07 · National Immigration War Room ↗</span>
             <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">NEW</span>
           </a>
         </nav>
@@ -185,6 +189,11 @@
           </table>
         </section>
 
+        <!-- VIEW 1A: OFFICIAL 90R "THE PUEBLO AGENDA" COMMAND BOARD -->
+        <section class="view-panel" id="view-pueblo">
+          <div id="puebloAgendaStage"></div>
+        </section>
+
         <!-- VIEW 1B: OFFICIAL LUPENET.ORG CUMBRE RESOLUTIONS ARCHIVE (2026, 2024, 2022) -->
         <section class="view-panel" id="view-cumbres">
           <div id="cumbresArchiveStage"></div>
@@ -298,6 +307,7 @@
 
   <script src="data/lupe_legislative_bundle.js"></script>
   <script src="data/lupe_cumbres.js"></script>
+  <script src="data/pueblo_agenda_90r.js"></script>
   <script src="data/bill_finder_catalog.js"></script>
   <script src="app.js"></script>
 </body>

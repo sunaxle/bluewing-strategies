@@ -80,9 +80,14 @@ window.LUPE_CUMBRES_DATA = {
       res2024_url: "https://lupenet.org/cumbre-de-miembros-2024/resolution-10-in-support-of-advocating-for-climate-crisis/"
     },
     broadband_digital_inclusion: {
-      tag: "2026 Comité #5 & #7 (Infraestructura & Educación) · 2024 Res. 4 & 8",
-      url: "https://lupenet.org/cumbre-de-miembros-2024/resolution-4-education/",
+      tag: "Pueblo Ch. 6 (Youth, TX Dream Act, Plyler & CDLs) · 2026 Comité #7",
+      url: "https://lupenet.org/2026/09/10/cumbre-de-miembros-2026/",
       res2024_url: "https://lupenet.org/cumbre-de-miembros-2024/resolution-4-education/"
+    },
+    lgbtq_equality_dignity: {
+      tag: "Pueblo Ch. 7 (LGBTQ+ Equality & 2025 Repeals) · 2026 Comité #6",
+      url: "https://lupenet.org/2026/09/10/cumbre-de-miembros-2026/",
+      res2024_url: "https://lupenet.org/2nd-lupe-pride-celebration/"
     }
   },
 
@@ -159,7 +164,7 @@ window.LUPE_CUMBRES_DATA = {
           code: "2026 Priority #6",
           title_en: "LGBTQ Dignity, Safety & Inclusion",
           title_es: "Dignidad, Seguridad e Inclusión LGBTQ",
-          linked_pillar: "housing_contract_for_deed_voting_language_access",
+          linked_pillar: "lgbtq_equality_dignity",
           whereas_summary: "LGBTQ border residents—especially trans, youth, and immigrant LGBTQ community members—face discriminatory state legislation, healthcare barriers, and safety threats.",
           resolved_mandate: "Sustain an official LGBTQ Comité within LUPE, defend equal civil rights, healthcare access, and safe schools in Austin and D.C., and anchor inclusive community spaces such as LUPE Pride.",
           url_en: "https://lupenet.org/2026/09/10/cumbre-de-miembros-2026/",

@@ -341,6 +341,50 @@
           "Financial Services"
         ]
       }
+    },
+    {
+      "id": "lgbtq_equality_dignity",
+      "name_en": "LGBTQ+ Equality, Nondiscrimination & Affirming Health Care",
+      "name_es": "Igualdad LGBTQ+, No Discriminación y Atención Médica Afirmativa",
+      "campaign_brand": "The Pueblo Agenda Ch. 7 / Comité LGBTQ+ de LUPE",
+      "core_demands": [
+        "Repeal discriminatory 2025 laws: Texas Women's Privacy Act (SB 8, 89th 2nd C.S., 2025), SB 13 (2025 school library book bans and censorship), and HB 229 (2025 restrictive statutory sex definitions and identity/records barriers)",
+        "Enact comprehensive statewide civil-rights nondiscrimination protections covering sexual orientation and gender identity in employment, housing, public accommodations, and state government services",
+        "Remove state barriers to medically necessary, culturally sensitive, trauma-informed, and affirming physical and mental health care for LGBTQ+ Texans"
+      ],
+      "key_statutes_tx": [
+        "SB 8 (89th 2nd C.S., 2025 — Texas Women's Privacy Act targeted for repeal)",
+        "SB 13 (89th R.S., 2025 — Education Code school library censorship targeted for repeal)",
+        "HB 229 (89th R.S., 2025 — Government Code / Health & Safety Code statutory sex definitions & vital-records barriers targeted for repeal)",
+        "Texas Labor Code Ch. 21 & Texas Property Code Ch. 301 (Employment & Fair Housing nondiscrimination expansion)"
+      ],
+      "key_statutes_dc": [
+        "Equality Act (Civil Rights Act of 1964 nondiscrimination amendments)",
+        "Bostock v. Clayton County (Title VII employment nondiscrimination)",
+        "Section 1557 of the Affordable Care Act (42 U.S.C. § 18116 healthcare nondiscrimination)"
+      ],
+      "target_committees_tx": {
+        "senate": [
+          "State Affairs",
+          "Health & Human Services",
+          "Education K-16"
+        ],
+        "house": [
+          "State Affairs",
+          "Public Health",
+          "Public Education"
+        ]
+      },
+      "target_committees_dc": {
+        "senate": [
+          "Judiciary",
+          "Health, Education, Labor, and Pensions (HELP)"
+        ],
+        "house": [
+          "Judiciary",
+          "Education and Workforce"
+        ]
+      }
     }
   ],
   "delegation": {

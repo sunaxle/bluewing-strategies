@@ -516,7 +516,17 @@ PILLAR_ALIAS_MAP: Dict[str, str] = {
     "worker_heat_preemption": "worker_rights_heat_protections",
     "healthcare_medicaid": "healthcare_medicaid_community_health",
     "voting_language_access": "housing_contract_for_deed_voting_language_access",
-    "bilingual_education": "housing_contract_for_deed_voting_language_access",
+    "bilingual_education": "broadband_digital_inclusion",
+    "youth_higher_education": "broadband_digital_inclusion",
+    "pueblo_6_youth_higher_ed": "broadband_digital_inclusion",
+    "lgbtq_equality": "lgbtq_equality_dignity",
+    "lgbtq_equality_dignity": "lgbtq_equality_dignity",
+    "pueblo_7_lgbtq_dignity": "lgbtq_equality_dignity",
+    "pueblo_1_immigration_border": "immigrant_rights_border_accountability",
+    "pueblo_2_economy_wages": "worker_rights_heat_protections",
+    "pueblo_3_health_care": "healthcare_medicaid_community_health",
+    "pueblo_4_colonia_infrastructure": "luz_para_todos_streetlights_subdivision",
+    "pueblo_5_civic_voting": "housing_contract_for_deed_voting_language_access",
 }
 
 

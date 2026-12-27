@@ -425,6 +425,262 @@
       "colonia_impact_summary": "Would have required documentary proof of citizenship (passport/birth certificate) at voter registration and relegated non-matching Texans to 'limited federal ballots,' disproportionately disenfranchising naturalized and low-income colonia citizens.",
       "action_needed": "Prepare rapid-response opposition and defensive floor amendments ahead of expected 90R refiling; safeguard Election Code Ch. 272 bilingual assistance.",
       "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB16"
+    },
+    {
+      "id": "90R-HB246",
+      "session": "90R",
+      "bill_number": "HB 246",
+      "chamber": "House",
+      "author": "Rep. Trey Martinez Fischer",
+      "rvg_coauthors": [],
+      "caption": "Relating to the minimum wage.",
+      "pillar_id": "worker_heat_preemption",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Pre-filed 90R vehicle raising the Texas statutory minimum wage from $7.25/hr to at least $17.00/hr (complemented by 90R HB 110 by Rep. Rodríguez Ramos and HB 132 by Rep. Walle). Directly advances Pueblo Agenda Chapter 2 to lift RGV working families out of poverty wages while LUPE pushes a committee substitute/floor amendment raising the floor to $18.00/hr indexed to inflation.",
+      "action_needed": "Support in House committee and work with author on an $18/hr CPI-indexed committee substitute paired with TWC wage-theft enforcement funding and utility/insurance ratepayer protections.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB246"
+    },
+    {
+      "id": "90R-SB230",
+      "session": "90R",
+      "bill_number": "SB 230",
+      "chamber": "Senate",
+      "author": "Sen. Carol Alvarado",
+      "rvg_coauthors": [
+        "Sen. Molly Cook",
+        "Sen. Roland Gutierrez",
+        "Sen. José Menéndez"
+      ],
+      "caption": "Relating to electronic voter registration.",
+      "pillar_id": "voting_language_access",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Establishes secure statewide online voter registration using Texas DPS records, modernizing Texas's paper-only registration system for rural and colonia residents who lack printer/postage access or live far from county election offices.",
+      "action_needed": "Support in Senate State Affairs, urge House companion alignment (e.g., 90R HB 180 voter-access package), and require full Spanish-language portal accessibility.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB230"
+    },
+    {
+      "id": "90R-PUEBLO-SB1-2021-CENSUS",
+      "session": "89R Target for 90R Repeal",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — SB 1 (87th 2nd C.S., 2021) Repeal & 2030 Census Fund",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to repealing restrictive voting provisions enacted by Senate Bill 1 (87th Legislature, 2nd Called Session, 2021), protecting bilingual and disability voter assistance, curbing election disinformation, and establishing a 2030 Census complete count grant program.",
+      "pillar_id": "voting_language_access",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Priority Benchmark (Ready for 90R Sponsor Filing)",
+      "committee": "House Elections / Senate State Affairs / Appropriations",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Directly advances Pueblo Agenda Chapter 5 by repealing SB 1 (2021) restrictions on early voting hours, drive-through and 24-hour voting, mail-in ballot access, and Election Code Ch. 64/272 bilingual & disability voter assistance, while dedicating reinvested Operation Lone Star funds for early bilingual 2030 Census outreach in hard-to-count colonias.",
+      "action_needed": "Secure RGV House/Senate co-authors ahead of March 12, 2027 filing deadline and file complementary GAA Article IX 2030 Census & county bilingual election administration grant riders.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=872&Bill=SB1"
+    },
+    {
+      "id": "90R-HB257",
+      "session": "90R",
+      "bill_number": "HB 257",
+      "chamber": "House",
+      "author": "Rep. Trey Martinez Fischer",
+      "rvg_coauthors": [],
+      "caption": "Relating to efficiency audits of Operation Lone Star and other border security programs.",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Mandates independent efficiency and spending audits of Operation Lone Star contracts, grants, fiscal management, and outcomes—delivering the exact taxpayer transparency benchmark demanded in Pueblo Agenda Chapter 1 so billions diverted from colonias and HHSC can be audited and reclaimed.",
+      "action_needed": "Testify in support during House Appropriations/State Affairs hearings and attach LBB/State Auditor public reporting of all no-bid border wall, buoy, and deployment contracts.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB257"
+    },
+    {
+      "id": "89R-IMM-SB4-SB602-REPEAL",
+      "session": "89R Target for 90R Repeal",
+      "bill_number": "SB 4 (88th 4th C.S.) / SB 4 (85R) / SB 602 (88R) / SB 3 (88th 4th C.S.) Repeal Target",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to repealing state immigration-enforcement crimes, anti-sanctuary mandates, federal Border Patrol state felony arrest powers, border militarization appropriations, and sensitive-location enforcement intrusions.",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Oppose",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Repeal & Divestment Mandate (90R Omnibus Package)",
+      "committee": "House State Affairs / Senate Border Security",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Encodes Pueblo Agenda Chapter 1 repeal targets: SB 4 (2017 anti-sanctuary), SB 4 (2023 state immigration crimes), SB 602 (2023 Border Patrol state felony arrest powers), SB 3 (2023 $1.5B border militarization), and SB 1133 (2023). Pairs repeal with sensitive-locations protection (schools, hospitals, clinics, places of worship), dismantling DPS/local 287(g), and detention transition grants.",
+      "action_needed": "File omnibus Chapter 1 repeal & divestment bill (tlc-pueblo-imm-omnibus-repeal) and block any GAA rider extending buoys, concertina wire, or National Guard deployments.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=884&Bill=SB4"
+    },
+    {
+      "id": "89R-SB17-REPEAL",
+      "session": "89R Target for 90R Repeal",
+      "bill_number": "SB 17 (89R, 2025) Repeal Target",
+      "chamber": "Senate",
+      "author": "89R Enacted Statute — 90R Pueblo Agenda Repeal Target",
+      "rvg_coauthors": [],
+      "caption": "Relating to the purchase of or acquisition of title to real property by certain aliens or foreign entities (2025 national-origin property ownership restrictions).",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Oppose",
+      "urgency": "High",
+      "status_stage": "Enacted 89R — Targeted for 90R Repeal",
+      "committee": "Senate State Affairs / House Judiciary & Civil Jurisprudence",
+      "last_action_date": "2025-06-20",
+      "colonia_impact_summary": "SB 17 (89R, 2025) imposes sweeping national-origin restrictions on land and residential property ownership, chilling homeownership, small-business leases, and fair housing across immigrant and mixed-status communities. Explicitly slated for full repeal in Pueblo Agenda Chapter 1.",
+      "action_needed": "Include full repeal of SB 17 (89R) Property Code provisions in the 90R Immigration & Border Justice repeal bill and monitor any 90R attempts to expand property-ban designations.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB17"
+    },
+    {
+      "id": "90R-PUEBLO-DRIVERS-LICENSES",
+      "session": "89R Target for 90R Repeal",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — SB 1 (82R, 2011) Repeal",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to driver's licenses, motor vehicle registration, and access to state economic, educational, and housing programs regardless of immigration status; repealing portions of SB 1 (82nd Legislature, 1st Called Session, 2011).",
+      "pillar_id": "immigration_enforcement",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pueblo Agenda Priority Benchmark (Ready for 90R Sponsor Filing)",
+      "committee": "House Homeland Security & Public Safety / Transportation",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Repeals SB 1 (2011) lawful-presence restrictions under Transportation Code § 521.142 so all qualified Texas residents can obtain driver's licenses and register vehicles without status barriers—ending routine traffic stops from escalating into family separation in RGV colonias.",
+      "action_needed": "File 90R driver's license & vehicle registration access bill alongside economic/housing/education agency non-citizenship-barrier guardrails.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=821&Bill=SB1"
+    },
+    {
+      "id": "90R-PUEBLO-DREAM-ACT",
+      "session": "90R",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — Modernized Texas Dream Act & CDL Licensure",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to equitable in-state higher education tuition and state financial aid eligibility, codifying free public PreK-12 education under Plyler v. Doe, and removing immigration-status barriers to commercial driver's licenses and occupational certifications.",
+      "pillar_id": "bilingual_education",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Priority Benchmark (Ready for 90R Sponsor Filing)",
+      "committee": "House Higher Education / Public Education / Licensing & Administrative Procedures",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Restores legally durable in-state tuition and TEXAS Grant eligibility under Education Code § 54.052 & Ch. 56 for Texas high school graduates regardless of status, enshrines Plyler v. Doe in TEC § 25.001 and Tex. Const. Art. VII § 1, and removes status barriers to CDLs and trade certifications (Pueblo Agenda Chapter 6).",
+      "action_needed": "Coordinate with RGV Higher Education and Licensing champions to file the durable Texas Dream Act + Plyler constitutional/statutory shield + Occupations Code Ch. 53/55 CDL & trade licensure reform.",
+      "source_url": "https://capitol.texas.gov/tlodocs/89R/html/billtext.htm"
+    },
+    {
+      "id": "90R-SB498",
+      "session": "90R",
+      "bill_number": "SB 498",
+      "chamber": "Senate",
+      "author": "Sen. Bob Hall",
+      "rvg_coauthors": [],
+      "caption": "Relating to the provision of certain benefits and services to persons not lawfully present in the United States.",
+      "pillar_id": "bilingual_education",
+      "lupe_stance": "Oppose",
+      "urgency": "Critical",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-12",
+      "colonia_impact_summary": "Direct Defensive Red-Line #6 trigger: requires school districts to document student immigration status, report it to TEA, and charge tuition to students not lawfully present—directly attacking Plyler v. Doe K-12 protections and targeting in-state tuition under Education Code § 54.052.",
+      "action_needed": "Mobilize immediate Pueblo Agenda Defensive Red-Line opposition in Senate Education/State Affairs and block any Plyler or higher-education tuition restriction from advancing.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB498"
+    },
+    {
+      "id": "90R-HB174",
+      "session": "90R",
+      "bill_number": "HB 174",
+      "chamber": "House",
+      "author": "Rep. Jessica González",
+      "rvg_coauthors": [],
+      "caption": "Relating to the prohibition of certain discrimination; authorizing civil penalties.",
+      "pillar_id": "lgbtq_equality_dignity",
+      "lupe_stance": "Support",
+      "urgency": "High",
+      "status_stage": "Pre-filed",
+      "committee": "Pending Referral (90R)",
+      "last_action_date": "2026-11-09",
+      "colonia_impact_summary": "Enacts Chapter 101A, Business & Commerce Code, prohibiting discrimination in places of public accommodation based on sexual orientation, gender identity, race, color, religion, sex, disability, age, or veteran status with TWC enforcement—advancing Pueblo Agenda Chapter 7 alongside employment, housing, and affirming health-care protections.",
+      "action_needed": "Support HB 174 (and companion bias-crime/housing bills such as 90R SB 154 and HB 434) and amend/expand to cover employment, housing, state services, and trauma-informed affirming care.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB174"
+    },
+    {
+      "id": "89R-LGBTQ-REPEAL-TRIO",
+      "session": "89R Target for 90R Repeal",
+      "bill_number": "SB 8 (89th 2nd C.S., 2025) / SB 13 (89R, 2025) / HB 229 (89R, 2025) Repeal Target",
+      "chamber": "House / Senate",
+      "author": "89R Enacted Statutes — 90R Pueblo Agenda Repeal Target",
+      "rvg_coauthors": [],
+      "caption": "Relating to repealing the Texas Women's Privacy Act (SB 8, 89th 2nd C.S., 2025), school library book censorship mandates (SB 13, 89R, 2025), and restrictive statutory sex definitions and identity/records barriers (HB 229, 89R, 2025).",
+      "pillar_id": "lgbtq_equality_dignity",
+      "lupe_stance": "Oppose",
+      "urgency": "High",
+      "status_stage": "Enacted 89R / 89-2 — Targeted for 90R Repeal",
+      "committee": "House State Affairs / Public Education / Senate State Affairs",
+      "last_action_date": "2025-09-01",
+      "colonia_impact_summary": "Implements Pueblo Agenda Chapter 7 mandate to repeal discriminatory 2025 laws targeting LGBTQ+ Texans, students, and public school libraries—restoring safe, affirming schools, public spaces, accurate identity records, and equitable access to trauma-informed health care.",
+      "action_needed": "Advance Chapter 7 repeal package (tlc-pueblo-lgbtq-equality-repeal) and enforce Defensive Red-Line #6 against any new bathroom, records, health-care, or book-ban bills.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=892&Bill=SB8"
+    },
+    {
+      "id": "90R-PUEBLO-COLONIA-SUBDIV-HYDRANTS",
+      "session": "90R",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — Colonia Model Subdivision, County Authority & Fire Hydrants",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to expanding and modernizing Model Subdivision Rules, county regulatory authority over commercial truck weight limits, illegal dumping, and absentee-landowner infrastructure cooperation in unincorporated colonias, school-bus stop speed bumps, and working colonia fire-hydrant standards.",
+      "pillar_id": "colonia_streetlights",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Priority Benchmark (Ready for 90R Sponsor Filing)",
+      "committee": "House Land & Resource Management / Intergovernmental Affairs / Senate Local Government",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Directly encodes all 3 legislative policy recommendations of Pueblo Agenda Chapter 4: upfront paved roads/drainage/lights/fire protection under Model Subdivision Rules (Water Code § 16.343 & LGC Ch. 232), border/rural county authority on residential colonia truck weight, hazardous properties, absentee landowners & illegal dumping, plus mandatory school-bus speed bumps and working colonia fire hydrants.",
+      "action_needed": "Coordinate with RGV House & Senate sponsors to file tlc-pueblo-colonia-hydrants-subdivision before March 12, 2027 and pair with TWDB/county enforcement authorities.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB61"
+    },
+    {
+      "id": "90R-PUEBLO-COLONIA-STREETLIGHT-FUND",
+      "session": "90R",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — Permanent Colonia Streetlighting, Drainage & Housing Fund",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to establishing a permanent state funding stream for colonia public streetlighting installation and ongoing bulb and fixture maintenance, colonia flood mitigation and storm drainage, county road resurfacing, working hydrants, solid waste drop-off substations, and home-repair grants.",
+      "pillar_id": "colonia_streetlights",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Budget Priority Benchmark (GAA & Statutory Fund)",
+      "committee": "House Appropriations / Senate Finance / TWDB & TDHCA",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Directly encodes all 3 budget & reinvestment priorities of Pueblo Agenda Chapter 4: permanent dedicated colonia streetlighting & bulb/fixture maintenance funding so every colonia is lit—not just a few per year—plus prioritized colonia flood/drainage appropriations, road resurfacing, hydrants, affordable trash collection/substations, and home-repair waitlists.",
+      "action_needed": "Submit GAA Article VI & Article VII budget riders with RGV Appropriations conferees redirecting Operation Lone Star funds into permanent colonia streetlighting, drainage, and housing repair.",
+      "source_url": "https://capitol.texas.gov/tlodocs/90R/html/billtext.htm"
+    },
+    {
+      "id": "90R-PUEBLO-RGV-HOSPITAL-HHSC",
+      "session": "90R",
+      "bill_number": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing) — RGV Community Specialty Hospital & Diverted HHSC Restoration",
+      "chamber": "House / Senate",
+      "author": "90R Pueblo Agenda Priority Vehicle (Ready for Sponsor Filing)",
+      "rvg_coauthors": [],
+      "caption": "Relating to restoring Health and Human Services Commission public health and safety-net funds diverted to Operation Lone Star, funding a Rio Grande Valley community hospital staffed with specialists, restoring community and Planned Parenthood clinic grants, and curbing prescription drug costs.",
+      "pillar_id": "healthcare_medicaid",
+      "lupe_stance": "Support",
+      "urgency": "Critical",
+      "status_stage": "Pueblo Agenda Budget & Policy Benchmark (GAA Article II & Statutory)",
+      "committee": "House Appropriations / Public Health / Senate Finance / Health & Human Services",
+      "last_action_date": "2026-12-27",
+      "colonia_impact_summary": "Directly encodes Pueblo Agenda Chapter 3 priorities beyond ACA Medicaid expansion (90R HB 101 / SB 31): full restoration of HHSC funds diverted to Operation Lone Star since 2022, dedicated state capital and operating funds for an RGV community hospital with specialists, restoration of Planned Parenthood & low-cost community clinic grants, universal coverage with baseline dental care, and Rx/medical equipment price controls.",
+      "action_needed": "File GAA Article II HHSC restoration & RGV specialty hospital riders (tlc-pueblo-rgv-hospital-hhsc-rider) and pair with statutory Rx cost-control and universal/dental coverage bills.",
+      "source_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB101"
     }
   ],
   "tlc_templates": [
@@ -773,6 +1029,429 @@
         }
       ],
       "template_text": "FLOOR AMENDMENT NO. ___\nBY: {{MEMBER_NAME}}\n\nAmend {{TARGET_BILL}} ({{PRINTING_STAGE}}) on page {{PAGE_NO}}, line {{LINE_NO}}, by adding the following appropriately numbered SECTION to the bill and renumbering subsequent SECTIONS of the bill accordingly:\n\nSECTION ____.  SAVINGS PROVISION; PROTECTION OF COLONIA, WORKER, AND LANGUAGE ACCESS RIGHTS.  Nothing in this Act may be construed to:\n\n(1)  restrict, penalize, or preempt {{CARVEOUT_DOMAIN}};\n\n(2)  prohibit a county elections administrator or presiding election judge from providing bilingual Spanish-language ballot materials, interpreter assistance, or voter registration cure notices required under Chapter 272, Election Code, or federal law; or\n\n(3)  limit a county's authority to waive fees, administer streetlight assessments under Section 280.003, Transportation Code, or accept state or federal grant funds for an economically distressed area as defined by Section 17.921, Water Code."
+    },
+    {
+      "id": "tlc-pueblo-imm-omnibus-repeal",
+      "template_name": "Texas Border Demilitarization, Operation Lone Star Audit & Anti-Immigrant Law Repeal Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "immigrant_rights_border_accountability",
+      "target_statutes": [
+        "Government Code Ch. 752, Subch. C (SB 4, 2017)",
+        "Penal Code Ch. 51 & Code of Criminal Procedure Ch. 5B (SB 4, 88th 4th C.S.)",
+        "Government Code Ch. 752, Subch. D (SB 8, 89R)",
+        "Code of Criminal Procedure Art. 2.122 (SB 602, 2023)",
+        "Property Code Ch. 5, Subch. H (SB 17, 89R)",
+        "Government Code Ch. 421 & Ch. 321 (State Auditor OLS Audit; SB 1133 Repeal)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals with [bracketed deletions] and _underlined additions_",
+        "Explicit statutory repealer list citing exact Chapters, Subchapters, and Session Law enactments",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date and transition savings clause"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "Remediation & Transition Allocation ($)",
+          "default": "250,000,000",
+          "description": "Reallocated state funding for Rio Grande buoy/wire removal, environmental remediation, and detention transition grants."
+        },
+        {
+          "key": "AUDIT_DEADLINE_DATE",
+          "label": "State Auditor Report Deadline",
+          "default": "December 1, 2028",
+          "description": "Statutory deadline for the State Auditor's comprehensive Operation Lone Star audit report."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to the repeal of certain state border-enforcement and anti-immigrant statutes, the termination of state and local immigration enforcement agreements, the protection of sensitive locations, the licensing and transition away from private immigration detention facilities, an independent audit of Operation Lone Star, and environmental remediation along the Rio Grande.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  REPEAL OF PUNITIVE BORDER AND ANTI-IMMIGRANT STATUTES.  The following provisions are repealed:\n\n(1)  Subchapter C, Chapter 752, Government Code (enacted as S.B. 4, 85th Legislature, Regular Session, 2017);\n\n(2)  Chapter 51, Penal Code, and Chapter 5B, Code of Criminal Procedure (enacted as S.B. 4, 88th Legislature, 4th Called Session, 2023);\n\n(3)  mandatory county sheriff Section 287(g) agreement requirements in Chapter 752, Government Code (enacted as S.B. 8, 89th Legislature, Regular Session, 2025);\n\n(4)  Section 2.122(a-1) or corresponding provisions granting United States Border Patrol agents authority to arrest for state felony offenses under Article 2.122, Code of Criminal Procedure (enacted as S.B. 602, 88th Legislature, Regular Session, 2023);\n\n(5)  national-origin real property ownership prohibitions in Chapter 5, Property Code (enacted as S.B. 17, 89th Legislature, Regular Session, 2025); and\n\n(6)  the state landowner border-damage compensation program (enacted as S.B. 1133, 88th Legislature, Regular Session, 2023).\n\nSECTION 2.  TERMINATION OF STATE AND LOCAL 287(g) AGREEMENTS.  Chapter 752, Government Code, is amended by adding Section 752.058 to read as follows:\n\n_Sec. 752.058.  PROHIBITION ON STATE AND LOCAL 287(g) AGREEMENTS AND IMMIGRATION ENFORCEMENT EXPENDITURES.  (a)  Not later than the 30th day after the effective date of this Act, the Department of Public Safety shall terminate any memorandum of agreement entered into with United States Immigration and Customs Enforcement under 8 U.S.C. Section 1357(g)._\n\n_(b)  A state agency, county sheriff, municipal police department, or other political subdivision may not enter into, renew, or enforce an agreement under 8 U.S.C. Section 1357(g), nor expend state or local public funds, personnel, or detention beds to perform federal civil immigration enforcement._\n\n_(c)  A local law enforcement agency may not honor a civil immigration detainer request or transfer custody of an individual to federal immigration authorities absent a valid judicial warrant signed by a neutral magistrate finding probable cause of a criminal offense._\n\nSECTION 3.  PROTECTION OF SENSITIVE LOCATIONS.  Subchapter Z, Chapter 2001, Government Code, is amended by adding Section 2001.903 to read as follows:\n\n_Sec. 2001.903.  SENSITIVE LOCATIONS SAFEGUARDS.  (a)  In this section, \"sensitive location\" means a public or private prekindergarten through grade 12 school, institution of higher education, hospital, community health clinic, behavioral health center, or place of worship._\n\n_(b)  A state agency, local law enforcement agency, or person acting under color of state law may not conduct civil immigration enforcement, inquire into immigration status, or permit warrantless access to non-public areas of a sensitive location for immigration enforcement purposes._\n\nSECTION 4.  DETENTION FACILITY CAPS AND WORKFORCE TRANSITION GRANTS.  Subtitle B, Title 4, Government Code, is amended by adding Chapter 427 to read as follows:\n\n_CHAPTER 427.  IMMIGRATION DETENTION OVERSIGHT AND CLOSURE TRANSITION_\n\n_Sec. 427.001.  LICENSING CAP AND CONVERSION BAN.  (a)  The Texas Commission on Jail Standards and any state agency may not issue a new license, permit, or bed-capacity expansion for a private immigration detention facility, and a state correctional facility or state prison may not be converted into an immigration detention center._\n\n_(b)  Out of funds reallocated from border militarization appropriations in the amount of ${{ALLOCATION_USD}}, the Texas Workforce Commission, in coordination with the comptroller, shall award economic transition and alternative workforce development grants to border and rural municipalities that terminate contracts with private immigration detention facilities._\n\nSECTION 5.  INDEPENDENT OPERATION LONE STAR AUDIT AND RIO GRANDE REMEDIATION.  Chapter 321, Government Code, is amended by adding Section 321.024 to read as follows:\n\n_Sec. 321.024.  COMPREHENSIVE AUDIT OF OPERATION LONE STAR.  (a)  The state auditor shall conduct an independent forensic financial, procurement, and effectiveness audit of all state appropriations, no-bid contracts, interlocal grants, and agency expenditures associated with Operation Lone Star from March 2021 through the effective date of this Act._\n\n_(b)  Not later than {{AUDIT_DEADLINE_DATE}}, the state auditor shall deliver a public audit report to the legislature and the Legislative Budget Board detailing contractor performance, diverted agency balances, and fiscal irregularities._\n\n_(c)  Out of unexpended Operation Lone Star balances and ${{ALLOCATION_USD}} appropriated for remediation, the Texas Parks and Wildlife Department and the Texas Commission on Environmental Quality shall remove all state-installed floating buoys, marine barriers, and concertina wire along the Rio Grande and remediate riparian habitat and floodplain damage._\n\nSECTION 6.  TRANSITION AND SAVINGS.  On the effective date of this Act, any pending prosecution, arrest, or civil penalty initiated solely under a provision repealed by Section 1 of this Act is dismissed with prejudice.\n\nSECTION 7.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-pueblo-drivers-licenses-vehicles",
+      "template_name": "Texas Driver's Licenses, Vehicle Registration & Public Service Access for All Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "immigrant_rights_border_accountability",
+      "target_statutes": [
+        "Transportation Code §§ 521.044, 521.142, 521.1425 (SB 1, 2011 Repeal)",
+        "Transportation Code Ch. 502 (§ 502.040 & § 502.042)",
+        "Government Code Ch. 2001 (Public Service Access Guardrails)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Statutory privacy and non-disclosure guardrail prohibiting data sharing for civil immigration enforcement",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "RESIDENCY_YEARS_MIN",
+          "label": "Minimum Texas Residency (Months)",
+          "default": "12",
+          "description": "Minimum continuous Texas residency months demonstrated via utility bills, leases, or tax records."
+        },
+        {
+          "key": "LICENSE_TERM_YEARS",
+          "label": "Standard License Term (Years)",
+          "default": "8",
+          "description": "Validity term matching standard Texas Class C driver's licenses."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to the issuance of driver's licenses to qualified Texas residents regardless of immigration status, motor vehicle registration requirements, data privacy protections, and access to state economic, educational, and housing programs.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 521.044, Transportation Code, is amended by amending Subsection (a) and adding Subsection (g) to read as follows:\n\n(a)  Information provided on a driver's license application that relates to the applicant's social security number _or lack of a social security number, taxpayer identification number, or foreign identity document_ may be used only by the department or disclosed only to:\n\n(1)  the child support enforcement division of the attorney general's office;\n\n(2)  another state entity responsible for enforcing the payment of child support;\n\n(3)  the United States Selective Service System as provided by Section 521.147; or\n\n(4)  the unclaimed property division of the comptroller's office.\n\n_(g)  Information collected under this chapter for an applicant who establishes identity and Texas residency without proof of lawful presence in the United States is confidential, is excepted from disclosure under Chapter 552, Government Code, and may not be disclosed to federal immigration authorities or used as evidence of immigration status absent a valid federal judicial warrant._\n\nSECTION 2.  Section 521.142, Transportation Code, is amended by amending Subsections (a), (e), and (g) and adding Subsection (a-1) to read as follows:\n\n(a)  An application for an original license must state the applicant's full name and place and date of birth.  This information must be verified by presentation of proof of identity satisfactory to the department.  [An applicant who is not a citizen of the United States must present to the department documentation issued by the appropriate United States agency that authorizes the applicant to be in the United States before the applicant may be issued a driver's license.] _The department shall issue a standard driver's license valid for {{LICENSE_TERM_YEARS}} years to any qualified applicant who passes all required vision, knowledge, and driving examinations and demonstrates identity and continuous Texas residency of at least {{RESIDENCY_YEARS_MIN}} months, regardless of immigration status._\n\n_(a-1)  A driver's license issued under Subsection (a) to an applicant who does not present proof of United States citizenship or federal lawful presence must be visually identical in design, color, and format to a standard driver's license, except to the extent minimum federally mandated compliance markings are required for federal REAL ID purposes, and may not contain language indicating immigration status or lack of lawful presence._\n\n(e)  The application must include any other information the department requires to determine the applicant's identity, residency, competency, and eligibility as required by the department, state law, or federal law.  _For an applicant applying without a social security number, the department shall accept an individual taxpayer identification number (ITIN) or a sworn affidavit stating that the applicant has not been issued a social security number._\n\n(g)  The department _may not_ [shall] require an applicant to provide [the applicant's social security number or] proof of lawful presence as a condition of issuing or renewing a standard driver's license or learner license under this chapter.\n\nSECTION 3.  Section 521.1425(d), Transportation Code (relating to lawful presence verification enacted by S.B. 1, 82nd Legislature, 1st Called Session, 2011), is repealed.\n\nSECTION 4.  Section 502.040, Transportation Code, is amended by adding Subsection (e) to read as follows:\n\n_(e)  The department or a county assessor-collector may not require an applicant for initial registration or renewal of registration of a motor vehicle to present proof of United States citizenship, lawful presence in the United States, a Texas driver's license, or a social security number. An applicant may establish identity using a valid foreign passport, consular identification card, municipal identification card, or individual taxpayer identification document alongside proof of financial responsibility under Chapter 601._\n\nSECTION 5.  Subchapter Z, Chapter 2001, Government Code, is amended by adding Section 2001.904 to read as follows:\n\n_Sec. 2001.904.  PROHIBITION ON CITIZENSHIP BARRIERS IN STATE ECONOMIC, EDUCATIONAL, AND HOUSING PROGRAMS.  Except where expressly required by federal statute as a condition of federal funding, a state agency, public institution of higher education, or political subdivision administering a state-funded economic assistance, workforce training, disaster relief, educational, or housing program may not require an applicant or household member to provide proof of United States citizenship or immigration status to establish eligibility._\n\nSECTION 6.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-pueblo-18-minimum-wage-utility",
+      "template_name": "Texas $18/Hour Living Wage, Local Worker Authority (HB 2127 Repeal) & Utility/Insurance Ratepayer Protection Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "worker_rights_heat_protections",
+      "target_statutes": [
+        "Labor Code § 62.051 & Ch. 61 (TWC Wage Theft Enforcement)",
+        "Labor Code § 1.005, Local Government Code § 1.005, Finance Code § 1.004 (HB 2127 Repeal)",
+        "Utilities Code Ch. 36 & Water Code Ch. 13 (Ratepayer Affordability Caps)",
+        "Insurance Code Ch. 2251 (Property & Auto Rate Transparency and Caps)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Explicit HB 2127 (88R, 2023) statutory field-preemption repeal across Labor, Local Government, and Finance Codes",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "MINIMUM_WAGE_HOURLY",
+          "label": "Statewide Minimum Wage ($/hr)",
+          "default": "18.00",
+          "description": "New statewide statutory minimum hourly wage effective September 1, 2027."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "TWC Wage-Theft & Relief Allocation ($)",
+          "default": "45,000,000",
+          "description": "Dedicated biennial funding for TWC labor investigators and South Texas working-family relief."
+        },
+        {
+          "key": "RATE_CAP_PCT",
+          "label": "Annual Utility & Insurance Rate Cap (%)",
+          "default": "4.0",
+          "description": "Maximum annual residential utility or personal property/auto rate increase permitted without a contested evidentiary hearing."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to increasing the state minimum wage to $18.00 an hour with inflation indexing, repealing state preemption of local labor and municipal ordinances enacted by House Bill 2127 (88th Legislature), strengthening wage-theft enforcement, and protecting residential utility and insurance ratepayers.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 62.051, Labor Code, is amended to read as follows:\n\nSec. 62.051.  MINIMUM WAGE.  _(a)_  Except as provided by Section 62.057, an employer shall pay to each employee not less than _the greater of:_ \n\n_(1)  [$7.25] _${{MINIMUM_WAGE_HOURLY}}_ an hour, as adjusted annually under Subsection (b); or_\n\n_(2)_  the federal minimum wage under Section 6, Fair Labor Standards Act of 1938 (29 U.S.C. Section 206).\n\n_(b)  Beginning January 1, 2029, and on each January 1 thereafter, the Texas Workforce Commission shall adjust the state minimum wage under Subsection (a)(1) by the percentage increase, if any, in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W) published by the United States Bureau of Labor Statistics for the preceding 12-month period ending September 30._\n\nSECTION 2.  REPEAL OF H.B. 2127 PREEMPTION AND RESTORATION OF LOCAL WORKER AUTHORITY.  (a)  Sections 1.005, Labor Code, 1.005, Local Government Code, 1.004, Finance Code, and all remaining provisions enacted by Chapter 899 (H.B. 2127), Acts of the 88th Legislature, Regular Session, 2023, are repealed.\n\n(b)  Section 62.0515, Labor Code, is amended to read as follows:\n\nSec. 62.0515.  _LOCAL_ [APPLICATION OF] MINIMUM WAGE _AND WORKPLACE PROTECTIONS_ [TO CERTAIN GOVERNMENTAL ENTITIES; AGREEMENTS WITH GOVERNMENTAL ENTITIES].  (a)  Except as otherwise provided by this section, the minimum wage provided by this chapter _serves as a statewide floor and does not preempt_ [supersedes a wage established in] an ordinance, order, or charter provision _adopted by a municipality or county establishing a higher local minimum wage, paid rest breaks, heat-safety standards, or workplace protections_ [governing wages in private employment, other than wages under a public contract].\n\nSECTION 3.  STRENGTHENED WAGE-THEFT ENFORCEMENT.  Subchapter D, Chapter 61, Labor Code, is amended by adding Section 61.0515 to read as follows:\n\n_Sec. 61.0515.  EXPANDED WAGE-THEFT INVESTIGATION AND MISCLASSIFICATION UNIT.  (a)  Out of funds appropriated in the amount of ${{ALLOCATION_USD}} for the 2028–2029 state fiscal biennium, the commission shall establish regional wage-theft and worker-misclassification investigation teams, including bilingual investigators stationed in the Rio Grande Valley and South Texas._\n\n_(b)  An employer found to have committed a willful violation of this chapter or Chapter 62 is liable to the employee for unpaid wages plus liquidated damages equal to twice the unpaid wages, and the commission shall assess an administrative penalty deposited to the wage-theft enforcement account._\n\nSECTION 4.  UTILITY AND INSURANCE RATEPAYER PROTECTIONS.  (a)  Subchapter A, Chapter 36, Utilities Code, is amended by adding Section 36.009 to read as follows:\n\n_Sec. 36.009.  RESIDENTIAL RATEPAYER AFFORDABILITY CAP AND TRANSPARENCY.  Notwithstanding any other provision of this title, an electric utility, retail electric provider, or transmission and distribution utility may not increase residential base rates or fixed customer charges by more than {{RATE_CAP_PCT}} percent in any 12-month period without a public evidentiary hearing before the commission demonstrating prudently incurred infrastructure costs, executive-compensation exclusions, and low-income bill-relief offsets._\n\n(b)  Subchapter F, Chapter 13, Water Code, is amended by adding Section 13.193 to read as follows:\n\n_Sec. 13.193.  WATER AND SEWER RATE INCREASE CAP AND NOTICE.  A retail public utility, water supply corporation, or investor-owned water utility may not impose an annual residential rate increase exceeding {{RATE_CAP_PCT}} percent without bilingual English and Spanish mailed notice to all customers, open-records disclosure of executive and management contracts, and approval by the Public Utility Commission after a local public hearing in the affected service area._\n\n(c)  Subchapter C, Chapter 2251, Insurance Code, is amended by adding Section 2251.108 to read as follows:\n\n_Sec. 2251.108.  PERSONAL AUTO AND RESIDENTIAL PROPERTY RATE INCREASE CAP.  An insurer writing personal automobile or residential property insurance in this state may not implement a statewide or regional rate filing that increases average policyholder premiums by more than {{RATE_CAP_PCT}} percent in a 12-month period without prior approval of the commissioner following public disclosure of loss-ratio data, reinsurance costs, and a public comment period._\n\nSECTION 5.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-pueblo-rgv-hospital-hhsc-rider",
+      "template_name": "GAA Article II & Article IX Divest-to-Invest Rider: Restore HHSC Funds, Build RGV Specialty Community Hospital & Fund Community / Planned Parenthood Clinics",
+      "template_type": "GAA Budget Rider",
+      "pillar_id": "healthcare_medicaid_community_health",
+      "target_statutes": [
+        "General Appropriations Act (GAA) Article II (Health and Human Services Commission)",
+        "GAA Article V & Article I (Divestment from Operation Lone Star: DPS, TMD, Office of the Governor)",
+        "GAA Article IX (General Provisions: Transfer Authority & Contingency Rider)",
+        "Human Resources Code Ch. 32 & Health and Safety Code Ch. 31 & Ch. 61"
+      ],
+      "tlc_rules_applied": [
+        "LBB / GAA Rider phrasing: 'Out of funds appropriated above in Strategy...'",
+        "LBB / GAA Divest-to-Invest Transfer Clause redirecting Operation Lone Star appropriations to Article II HHSC",
+        "Unexpended Balance (UB) carry-forward authority across fiscal years 2028–2029",
+        "LBB / GAA Contingency Rider phrasing and mandatory LBB/Governor reporting clause"
+      ],
+      "parameters": [
+        {
+          "key": "ARTICLE_NUMBER",
+          "label": "Primary GAA Article",
+          "default": "Article II",
+          "description": "Primary GAA Article (Article II — Health and Human Services Commission, paired with Article IX transfer authority)."
+        },
+        {
+          "key": "AGENCY_NAME",
+          "label": "Recipient State Agency",
+          "default": "Health and Human Services Commission",
+          "description": "Target Article II recipient agency."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "Total Reallocated OLS Biennial Funding ($)",
+          "default": "1,500,000,000",
+          "description": "Total Operation Lone Star funds divested from Article I/V and reallocated to HHSC for FY 2028–2029."
+        },
+        {
+          "key": "RGV_HOSPITAL_ALLOCATION_USD",
+          "label": "RGV Specialty Community Hospital Allocation ($)",
+          "default": "450,000,000",
+          "description": "Portion of reallocated funds dedicated to capital construction and specialist staffing for the RGV Community Specialty Hospital."
+        },
+        {
+          "key": "CLINICS_RESTORATION_USD",
+          "label": "Community & Planned Parenthood Clinics ($)",
+          "default": "175,000,000",
+          "description": "Portion dedicated to restoring family-planning/preventive clinic eligibility and South Texas community health center grants."
+        },
+        {
+          "key": "COMPANION_BILL_NO",
+          "label": "Companion Bill (Optional)",
+          "default": "H.B. No. ____",
+          "description": "Substantive ACA Medicaid Expansion / Universal Coverage bill referenced in Contingency Rider variant."
+        }
+      ],
+      "template_text": "{{ARTICLE_NUMBER}} — {{AGENCY_NAME}} (Paired with Article IX Interagency Transfer Authority)\n\n____.  Divest-to-Invest Reallocation: Operation Lone Star Transfer to Public Health, Rio Grande Valley Community Specialty Hospital, and Community Clinics.\n\n(a) Divestment and Interagency Transfer. Out of General Revenue Funds previously appropriated in Article I (Office of the Governor, Trusteed Programs — Border Security) and Article V (Department of Public Safety and Texas Military Department — Operation Lone Star border deployments, barriers, and task forces), the Comptroller of Public Accounts shall transfer ${{ALLOCATION_USD}} for the 2028–2029 state fiscal biennium to the {{AGENCY_NAME}} (HHSC) in Strategies A.1.1, D.1.1, D.2.1, and G.2.1.\n\n(b) Restoration of Diverted HHSC Safety-Net Funds. Out of funds transferred under Subsection (a), HHSC shall restore public health, maternal and child health, chronic-disease prevention, and safety-net hospital appropriations that were cut or diverted from Article II to border-enforcement operations beginning in fiscal year 2022.\n\n(c) Rio Grande Valley Community Specialty Hospital. Out of funds transferred under Subsection (a), HHSC shall allocate ${{RGV_HOSPITAL_ALLOCATION_USD}} in capital construction grants, equipment acquisition, and multi-year specialist physician and nursing recruitment stipends to establish and operate a public-serving Community Specialty Hospital in the Rio Grande Valley providing oncology, cardiology, endocrinology, maternal-fetal medicine, and pediatric specialty care regardless of patient income or immigration status.\n\n(d) Restoration of Planned Parenthood and South Texas Community Health Centers. Out of funds transferred under Subsection (a), HHSC shall allocate ${{CLINICS_RESTORATION_USD}} to expand state operating grants for federally qualified health centers (FQHCs) and low-cost community clinics across South Texas, and notwithstanding any conflicting rider or administrative rule in effect prior to September 1, 2027, HHSC shall restore provider eligibility and state contract funding for Planned Parenthood health centers and affiliated preventive and family-planning clinics under Healthy Texas Women, the Family Planning Program, and Breast and Cervical Cancer Services.\n\n(e) Universal Baseline Dental, Mental Health, and Prescription Affordability Program. Out of the remaining funds transferred under Subsection (a), HHSC shall establish a statewide safety-net coverage bridge and prescription-drug affordability program providing preventive care, comprehensive baseline dental care, behavioral and mental health services, and capped out-of-pocket insulin and essential medical equipment costs for uninsured Texas residents regardless of age, pre-existing condition, or immigration status.\n\n(f) Unexpended Balances. Any unexpended balances of these transferred appropriations remaining as of August 31, 2028, are appropriated to HHSC for the same purposes for the fiscal year beginning September 1, 2028.\n\n(g) Reporting Requirement. Not later than December 1, 2028, HHSC shall submit a public report to the Legislative Budget Board and the Office of the Governor detailing funds restored by program, RGV Specialty Community Hospital construction and staffing milestones, community and family-planning clinics funded, and patient wait-time reductions.\n\n[OPTIONAL CONTINGENCY RIDER VARIANT — ARTICLE IX]\n____.  Contingency for {{COMPANION_BILL_NO}} (ACA Medicaid Expansion & Universal Coverage Bridge). Contingent on the enactment and becoming law of {{COMPANION_BILL_NO}}, or similar legislation of the Ninetieth Legislature, Regular Session, 2027, expanding Medicaid eligibility under the federal Affordable Care Act and advancing universal baseline health and dental coverage, HHSC is authorized to draw down all available federal medical assistance percentage (FMAP) matching funds and apply any General Revenue savings generated by enhanced federal matching rates directly to rural and border hospital stabilization and South Texas community health clinics."
+    },
+    {
+      "id": "tlc-pueblo-colonia-hydrants-subdivision",
+      "template_name": "Colonia Model Subdivision Modernization, Working Fire Hydrants, School-Bus Road Safety & Permanent Streetlight Maintenance Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "luz_para_todos_streetlights_subdivision",
+      "target_statutes": [
+        "Local Government Code Ch. 232, Subch. B (Model Subdivision Rules)",
+        "Transportation Code § 280.003 (Permanent Colonia Streetlight & Maintenance Fund)",
+        "Transportation Code Ch. 251 & Ch. 621 (Residential Colonia Truck Weight & School-Bus Speed Bumps)",
+        "Health & Safety Code Ch. 343 & Ch. 365 (Hazardous Properties & Illegal Dumping)",
+        "Water Code Ch. 13 & Local Government Code Ch. 552 (Working Fire Hydrant Mandate)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Dedicated permanent state special fund and county colonia infrastructure enforcement parity",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "Colonia Infrastructure & Streetlight Fund ($)",
+          "default": "300,000,000",
+          "description": "Biennial appropriation across streetlights, drainage/flood mitigation, roads, hydrants, waste substations, and home-repair waitlist grants."
+        },
+        {
+          "key": "TRUCK_WEIGHT_LIMIT_LBS",
+          "label": "Residential Colonia Truck Weight Cap (lbs)",
+          "default": "26,000",
+          "description": "Maximum gross vehicle weight allowed on county residential colonia streets without a county road-bond permit."
+        },
+        {
+          "key": "SCHOOL_ZONE_MPH",
+          "label": "Colonia School-Bus Stop Speed Limit (mph)",
+          "default": "20",
+          "description": "Mandatory reduced speed limit at designated colonia school-bus stops."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to modernizing model subdivision rules, expanding county regulatory authority over commercial truck traffic, hazardous properties, absentee landowners, and illegal dumping in colonias, mandating working fire hydrants and school-bus stop safety measures, and creating a permanent colonia street light, drainage, solid waste, and home-repair fund.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 232.023, Local Government Code, is amended by adding Subsections (b-1) and (b-2) to read as follows:\n\n_(b-1)  Under the model subdivision rules adopted under Section 16.343, Water Code, a subdivider or developer of a residential subdivision in an unincorporated area shall install and certify prior to final plat approval and lot sale:_ \n\n_(1)  all-weather paved streets with curbs and gutters;_ \n\n_(2)  engineered storm drainage and flood mitigation infrastructure capable of passing emergency vehicles during a 25-year storm event;_ \n\n_(3)  energized public street lighting along all interior and perimeter roads;_ \n\n_(4)  potable water, sanitary sewer or approved wastewater systems, and electric utility service; and_\n\n_(5)  pressurized fire hydrants meeting state fire-flow standards._\n\n_(b-2)  A county or the attorney general may seek injunctive relief, plat revocation, and civil penalties of not less than $5,000 per lot per day against a developer who sells lots or executes contracts for deed without completed and certified infrastructure under Subsection (b-1)._\n\nSECTION 2.  EXPANSION OF COUNTY REGULATORY AUTHORITY IN COLONIAS.  (a)  Subchapter Z, Chapter 621, Transportation Code, is amended by adding Section 621.512 to read as follows:\n\n_Sec. 621.512.  COMMERCIAL TRUCK WEIGHT LIMITS ON RESIDENTIAL COLONIA STREETS.  A commissioners court by order may prohibit commercial motor vehicles with a gross vehicle weight exceeding {{TRUCK_WEIGHT_LIMIT_LBS}} pounds from operating on residential streets inside an unincorporated colonia unless the vehicle is making a verified local delivery or holds a county road-repair bond permit._\n\n(b)  Subchapter B, Chapter 343, Health and Safety Code, is amended by adding Section 343.014 to read as follows:\n\n_Sec. 343.014.  ABANDONED PROPERTIES, ABSENTEE LANDOWNERS, AND ILLEGAL DUMPING IN COLONIAS.  (a)  A commissioners court may abate abandoned or structurally hazardous properties, overgrown vacant lots, and illegal solid-waste accumulations in unincorporated colonias and place an enforceable assessment lien on the property of an absentee landowner._\n\n_(b)  An absentee owner of a platted colonia lot or utility easement may not unreasonably withhold easement consent or required cooperation for county-approved street lighting, fire hydrant installation, water/sewer hookups, or drainage improvements; if the owner fails to respond within 30 days after certified notice, the county may record a statutory public-safety utility easement._\n\nSECTION 3.  SCHOOL-BUS STOP SAFETY AND WORKING FIRE HYDRANTS.  (a)  Chapter 251, Transportation Code, is amended by adding Section 251.162 to read as follows:\n\n_Sec. 251.162.  COLONIA SCHOOL-BUS STOP SPEED BUMPS AND SIGNAGE.  On petition of five residents or a school district transportation director, a county shall install bilingual school-bus stop warning signage, a {{SCHOOL_ZONE_MPH}} miles-per-hour speed limit zone, and traffic-calming speed bumps at designated school-bus stops in unincorporated colonias._\n\n(b)  Subchapter Z, Chapter 552, Local Government Code, is amended by adding Section 552.915 to read as follows:\n\n_Sec. 552.915.  DUTY TO INSTALL AND MAINTAIN WORKING FIRE HYDRANTS IN COLONIAS.  Each municipality, special utility district, water supply corporation, or emergency services district providing retail water service to an unincorporated colonia shall install, annually inspect, flow-test, and maintain in working order fire hydrants at intervals prescribed by the state fire marshal and report non-functioning hydrants publicly on a quarterly basis._\n\nSECTION 4.  PERMANENT COLONIA STREETLIGHT AND INFRASTRUCTURE FUND.  Section 280.003, Transportation Code, is amended by adding Subsection (h) to read as follows:\n\n_(h)  The colonia street light installation and maintenance fund is established as a dedicated account in the general revenue fund administered by the Texas Department of Housing and Community Affairs in coordination with the Texas Water Development Board. Out of ${{ALLOCATION_USD}} appropriated for the 2028–2029 state fiscal biennium, the fund shall provide permanent, recurring non-repayable grants to border and rural counties for:_ \n\n_(1)  initial street light pole and LED fixture installation and ongoing electricity and bulb/fixture maintenance in colonias without taxing low-income residents;_ \n\n_(2)  colonia storm drainage, flood-mitigation channels, and county colonia road resurfacing;_ \n\n_(3)  working fire hydrants, affordable residential trash collection, and neighborhood solid-waste drop-off substations to curb illegal dumping; and_\n\n_(4)  colonia owner-occupied home-repair grants prioritized to eliminate existing municipal and county repair waitlists._\n\nSECTION 5.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-pueblo-voting-sb1-2030-census",
+      "template_name": "Texas Voter Freedom (SB 1 2021 Repeal), Online Voter Registration, Bilingual/Disability Access & 2030 Census Colonia Count Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "housing_contract_for_deed_voting_language_access",
+      "target_statutes": [
+        "Election Code Ch. 13 (Online Voter Registration)",
+        "Election Code Ch. 64, 85, 86, 87, 276 (SB 1, 87th 2nd C.S., 2021 Repeal)",
+        "Election Code Ch. 272 (Bilingual Materials & Interpreters) & Ch. 61 (Disability Access)",
+        "Government Code Ch. 403 / Ch. 405 (2030 Census Complete Count & Colonia Outreach Fund)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Explicit repeal of restrictive S.B. 1 (87th 2nd C.S., 2021) Election Code provisions",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "ALLOCATION_USD",
+          "label": "2030 Census & County Election Grant Allocation ($)",
+          "default": "120,000,000",
+          "description": "Reinvested Operation Lone Star funds dedicated to 2030 Census colonia complete-count outreach and South Texas/rural county election administration."
+        },
+        {
+          "key": "EARLY_VOTING_MIN_HOURS",
+          "label": "Minimum Daily Early Voting Hours",
+          "default": "12",
+          "description": "Minimum daily operating hours for main early voting polling places (plus county authority for 24-hour and drive-through voting)."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to repealing restrictive voting provisions enacted by Senate Bill 1 (87th Legislature, 2nd Called Session, 2021), establishing statewide online voter registration, strengthening bilingual and disability voting access, preventing deceptive election disinformation, and funding county election administration and 2030 federal decennial census outreach in colonias.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  REPEAL OF S.B. 1 (2021) RESTRICTIVE VOTING BARRIERS.  All amendments, additions, and criminal penalties enacted by Chapter 1 (S.B. 1), Acts of the 87th Legislature, 2nd Called Session, 2021, restricting early voting hours, prohibiting drive-through or 24-hour voting, prohibiting election officials from distributing mail-in ballot applications, imposing redundant identification numbers on mail ballot carriers without cure notice, expanding poll-watcher obstruction authority, or restricting voter-assistance oaths and transportation support are repealed, and the affected provisions of the Election Code are restored to their text as it existed on August 31, 2021, except as broadened by this Act.\n\nSECTION 2.  RESTORATION OF EXPANDED EARLY VOTING AND MAIL BALLOT ACCESS.  Section 85.005, Election Code, is amended by adding Subsection (e) to read as follows:\n\n_(e)  A county commissioners court or early voting clerk may establish 24-hour early voting, drive-through early voting structures, and mobile or temporary branch polling places in colonias and rural precincts, and shall maintain main early voting polling places open for not less than {{EARLY_VOTING_MIN_HOURS}} hours per day during the final week of early voting._\n\nSECTION 3.  STATEWIDE ONLINE VOTER REGISTRATION.  Subchapter A, Chapter 13, Election Code, is amended by adding Section 13.009 to read as follows:\n\n_Sec. 13.009.  ELECTRONIC VOTER REGISTRATION SYSTEM.  (a)  Not later than March 1, 2028, the secretary of state, in cooperation with the Department of Public Safety and county voter registrars, shall implement and maintain a secure, bilingual English and Spanish online portal allowing an eligible resident to submit a new voter registration application or update an existing registration electronically._\n\n_(b)  An applicant who holds a Texas driver's license or personal identification card may authenticate electronically; an eligible applicant without a department-issued credential may complete the electronic form and submit an electronic signature or printable prepaid registration confirmation._\n\nSECTION 4.  STRENGTHENED BILINGUAL, DISABILITY, AND ANTI-DISINFORMATION PROTECTIONS.  (a)  Section 272.005, Election Code, is amended by adding Subsection (c) to read as follows:\n\n_(c)  In every county in which Spanish or another minority language is required under federal or state law, all ballots, sample ballots, mail-in ballot cure notices, provisional ballot instructions, and online portal pages must be reviewed for plain-language accuracy by a bilingual advisory panel, and each polling place shall staff at least one certified bilingual election clerk and provide accessible voting systems meeting federal Help America Vote Act disability standards._\n\n(b)  Subchapter A, Chapter 276, Election Code, is amended by adding Section 276.019 to read as follows:\n\n_Sec. 276.019.  DECEPTIVE ELECTION PRACTICES AND VOTER INTIMIDATION.  A person commits an offense if, within 60 days of an election, the person knowingly disseminates materially false information regarding the time, place, manner, eligibility requirements, or immigration-enforcement consequences of voting with the intent to prevent an eligible voter from casting a ballot._\n\nSECTION 5.  2030 CENSUS COLONIA COMPLETE COUNT AND COUNTY ELECTION ADMINISTRATION FUND.  Subchapter B, Chapter 405, Government Code, is amended by adding Section 405.025 to read as follows:\n\n_Sec. 405.025.  2030 TEXAS CENSUS COMPLETE COUNT AND COUNTY ELECTION GRANT FUND.  (a)  Out of reinvested border-enforcement appropriations in the amount of ${{ALLOCATION_USD}} for the 2028–2029 state fiscal biennium, the secretary of state shall administer:_ \n\n_(1)  direct grants to South Texas and rural county election administrators to open additional neighborhood polling sites, reduce wait times, hire and train bilingual poll workers, upgrade disability-accessible voting equipment, and conduct nonpartisan bilingual voter education; and_\n\n_(2)  the 2030 Census Complete Count and Colonia Outreach Program, awarding multi-year subgrants to trusted community-based organizations and local complete-count committees to conduct door-to-door bilingual outreach in unincorporated colonias and hard-to-count neighborhoods prior to the 2030 federal decennial census._\n\nSECTION 6.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
+    },
+    {
+      "id": "tlc-pueblo-dream-plyler-cdl-licensure",
+      "template_name": "Modernized Texas Dream Act, Statutory Plyler v. Doe PreK-12 Guarantee & Occupational / CDL Licensing Parity Act (with Companion H.J.R./S.J.R.)",
+      "template_type": "Statutory Bill",
+      "pillar_id": "broadband_digital_inclusion",
+      "target_statutes": [
+        "Education Code §§ 54.052 & 54.053 (Modernized Texas Dream Act & TASFA Eligibility)",
+        "Education Code § 25.001 (Statutory Plyler v. Doe PreK-12 Guarantee)",
+        "Texas Constitution Art. VII, § 1 (Companion Constitutional Joint Resolution Recital)",
+        "Occupations Code Title 2, Ch. 51 & Transportation Code Ch. 522 (Occupational & State-Domiciled CDL Parity)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Tex. Const. Art. XVII, § 1 companion Joint Resolution resolving clause and ballot proposition format",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "HJR_SJR_PREFIX",
+          "label": "Companion Joint Resolution Prefix",
+          "default": "H.J.R.",
+          "description": "Chamber joint resolution prefix (H.J.R. or S.J.R.) for constitutional Plyler v. Doe guarantee."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "RESIDENCY_MONTHS_BEFORE_GRAD",
+          "label": "Pre-Graduation Residency (Months)",
+          "default": "36",
+          "description": "Months of Texas residence prior to high school graduation or GED completion required for resident tuition under Education Code § 54.052."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to equitable in-state tuition and state financial aid eligibility for Texas high school graduates and long-term residents regardless of immigration status, codifying the unconditional right to free public prekindergarten through grade 12 education under Plyler v. Doe, and removing immigration-status barriers to occupational licenses, skilled-trade certifications, and commercial driver's licenses.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  MODERNIZED TEXAS DREAM ACT.  Section 54.052(a), Education Code, is amended to read as follows:\n\n(a)  Subject to the other provisions of this subchapter, a person is entitled to pay tuition and fees at an institution of higher education at the rate provided for Texas residents _and is eligible for state-funded financial aid administered under this title, including the Texas Application for State Financial Aid (TASFA), TEXAS Grants, and Texas Educational Opportunity Grants,_ without regard to the length of time the person has resided in this state _or the person's federal immigration status,_ if the person:\n\n(1)  graduated from a public or private high school in this state or received the equivalent of a high school diploma in this state; and\n\n(2)  maintained a residence continuously in this state for:\n\n(A)  the {{RESIDENCY_MONTHS_BEFORE_GRAD}} months immediately preceding the date of graduation or receipt of the diploma equivalent, as applicable; and\n\n(B)  the 12 months preceding the census date of the academic semester in which the person enrolls in an institution.\n\nSECTION 2.  Section 54.053, Education Code, is amended by adding Subsection (b) to read as follows:\n\n_(b)  A person qualifying for resident tuition under Section 54.052(a) is not required to submit an affidavit regarding federal immigration petitions as a condition of tuition equity or state financial aid, and residency established under state law under this subchapter operates independently of federal immigration classification under 8 U.S.C. Section 1623._\n\nSECTION 3.  STATUTORY CODIFICATION OF PLYLER V. DOE.  Section 25.001, Education Code, is amended by amending Subsection (a) and adding Subsection (a-1) to read as follows:\n\n(a)  A person who, on the first day of September of any school year, is at least five years of age and under 21 years of age, or is at least 21 years of age and under 26 years of age and is admitted by a school district to complete the requirements for a high school diploma, is entitled to the benefits of the available school fund for that year _without regard to the person's or the person's parent's or guardian's citizenship or immigration status_.\n\n_(a-1)  A school district or open-enrollment charter school may not deny admission, charge tuition, require a social security number, inquire into immigration status, or deter enrollment of any child residing in the district, in full codification of the constitutional equality guarantee recognized in Plyler v. Doe, 457 U.S. 202 (1982)._\n\nSECTION 4.  OCCUPATIONAL LICENSURE AND CDL PARITY.  (a)  Subchapter H, Chapter 51, Occupations Code, is amended by adding Section 51.4015 to read as follows:\n\n_Sec. 51.4015.  PROHIBITION ON IMMIGRATION-STATUS BARRIERS TO OCCUPATIONAL LICENSURE.  Notwithstanding any other provision of this code or a rule of a state licensing authority, an occupational licensing agency, skilled-trade board, or health-profession board governed by this title may not deny an occupational license, certificate, or registration solely because the applicant lacks United States citizenship or federal lawful presence, and shall accept an individual taxpayer identification number (ITIN) in lieu of a social security number where required for licensing administration._\n\n(b)  Subchapter C, Chapter 522, Transportation Code, is amended by adding Section 522.0215 to read as follows:\n\n_Sec. 522.0215.  INTRASTATE COMMERCIAL DRIVER'S LICENSE ACCESS.  To the maximum extent permitted by federal law, the department shall issue an intrastate commercial driver's license (CDL) valid for commercial vehicle operation within the State of Texas to any qualified Texas resident who passes all required commercial knowledge, medical, and skills examinations and demonstrates Texas domicile, regardless of immigration status._\n\nSECTION 5.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}.\n\n--------------------------------------------------------------------------------\n[COMPANION CONSTITUTIONAL JOINT RESOLUTION — FILED SEPARATELY]\nBy: {{AUTHOR_NAME}}                                        {{HJR_SJR_PREFIX}} No. ____\n\nA JOINT RESOLUTION\nproposing a constitutional amendment guaranteeing every child residing in this state an unconditional right to free public prekindergarten through grade 12 education regardless of citizenship or immigration status.\n\nBE IT RESOLVED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  Section 1, Article VII, Texas Constitution, is amended by adding Subsection (b) to read as follows:\n\n_(b)  Every child residing in this state has an unconditional constitutional right to free public prekindergarten through grade 12 education in the public free schools of this state without discrimination based on the child's or the child's parent's or guardian's citizenship or immigration status._\n\nSECTION 2.  This proposed constitutional amendment shall be submitted to the voters at an election to be held November 2, 2027.  The ballot shall be printed to permit voting for or against the proposition: \"The constitutional amendment guaranteeing every child residing in Texas the unconditional right to free public prekindergarten through grade 12 education regardless of citizenship or immigration status.\""
+    },
+    {
+      "id": "tlc-pueblo-lgbtq-equality-repeal",
+      "template_name": "Texas LGBTQ+ Equality, Nondiscrimination, Affirming Health Care & Repeal of 2025 Discriminatory Laws (SB 8, SB 13, HB 229) Act",
+      "template_type": "Statutory Bill",
+      "pillar_id": "lgbtq_equality_dignity",
+      "target_statutes": [
+        "Government Code / Health & Safety Code (SB 8, 89th 2nd C.S., 2025 Repeal)",
+        "Education Code Ch. 33 / Ch. 35 (SB 13, 89R, 2025 Book Ban Repeal)",
+        "Government Code Ch. 311 / Health & Safety Code Ch. 191 (HB 229, 89R, 2025 Repeal)",
+        "Labor Code Ch. 21, Property Code Ch. 301 & Civil Practice & Remedies Code Ch. 106",
+        "Health & Safety Code / Occupations Code (Affirming Health Care Protection)"
+      ],
+      "tlc_rules_applied": [
+        "Tex. Const. Art. III, § 29 mandatory ALL-CAPS enacting clause ending with colon",
+        "Tex. Const. Art. III, § 36 full amendable-unit recitals quoting complete subsections with [bracketed deletions] and _underlined additions_",
+        "Explicit repeal of 89th Legislature (2025) discriminatory enactments (SB 8 2nd C.S., SB 13, HB 229)",
+        "Tex. Const. Art. III, § 39 standard September 1, 2027 effective date"
+      ],
+      "parameters": [
+        {
+          "key": "BILL_PREFIX",
+          "label": "Bill Prefix",
+          "default": "H.B.",
+          "description": "Chamber bill prefix (H.B. or S.B.)."
+        },
+        {
+          "key": "AUTHOR_NAME",
+          "label": "Primary Author",
+          "default": "________________",
+          "description": "Filing Representative or Senator."
+        },
+        {
+          "key": "STATUTORY_DAMAGES_MIN_USD",
+          "label": "Minimum Civil Damages ($)",
+          "default": "5,000",
+          "description": "Minimum statutory civil penalty for unlawful public-accommodation or state-service discrimination."
+        },
+        {
+          "key": "EFFECTIVE_DATE",
+          "label": "Effective Date",
+          "default": "September 1, 2027",
+          "description": "Standard 90R effective date under Tex. Const. Art. III, § 39."
+        }
+      ],
+      "template_text": "By: {{AUTHOR_NAME}}                                        {{BILL_PREFIX}} No. ____\n\nA BILL TO BE ENTITLED\nAN ACT\nrelating to the repeal of certain discriminatory laws enacted by the 89th Legislature, comprehensive statewide nondiscrimination protections based on sexual orientation and gender identity or expression in employment, housing, public accommodations, and state services, and the protection of affirming physical and mental health care.\n\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF TEXAS:\n\nSECTION 1.  REPEAL OF DISCRIMINATORY 2025 ENACTMENTS.  The following enactments of the 89th Legislature, 2025, are repealed in their entirety:\n\n(1)  S.B. 8, 89th Legislature, 2nd Called Session, 2025 (Texas Women's Privacy Act restricting public restroom and facility access);\n\n(2)  S.B. 13, 89th Legislature, Regular Session, 2025 (school library book-challenge, censorship, and parental advisory council restrictions); and\n\n(3)  H.B. 229, 89th Legislature, Regular Session, 2025 (statutory sex-definition restrictions and vital-records gender-marker barriers).\n\nSECTION 2.  EMPLOYMENT NONDISCRIMINATION.  Section 21.051, Labor Code, is amended to read as follows:\n\nSec. 21.051.  DISCRIMINATION BY EMPLOYER.  An employer commits an unlawful employment practice if because of race, color, disability, religion, sex, _sexual orientation, gender identity or expression,_ national origin, or age the employer:\n\n(1)  fails or refuses to hire an individual, discharges an individual, or discriminates in any other manner against an individual in connection with compensation or the terms, conditions, or privileges of employment; or\n\n(2)  limits, segregates, or classifies an employee or applicant for employment in a manner that would deprive or tend to deprive an individual of any employment opportunity or adversely affect in any other manner the status of an employee.\n\nSECTION 3.  HOUSING NONDISCRIMINATION.  Section 301.021(a), Property Code (Texas Fair Housing Act), is amended to read as follows:\n\n(a)  A person may not refuse to sell or rent, after the making of a bona fide offer, refuse to negotiate for the sale or rental of, or in any other manner make unavailable or deny a dwelling to another because of race, color, religion, sex, _sexual orientation, gender identity or expression,_ familial status, or national origin.\n\nSECTION 4.  PUBLIC ACCOMMODATIONS AND STATE SERVICES NONDISCRIMINATION.  Chapter 106, Civil Practice and Remedies Code, is amended by adding Section 106.0015 to read as follows:\n\n_Sec. 106.0015.  PROHIBITED DISCRIMINATION IN PUBLIC ACCOMMODATIONS AND STATE SERVICES.  (a)  A state agency, political subdivision, public school, or place of public accommodation may not deny any person full and equal enjoyment of goods, services, facilities, privileges, programs, or vital-records amendments because of the person's race, color, religion, sex, sexual orientation, gender identity or expression, national origin, or disability._\n\n_(b)  A person aggrieved by a violation of this section may bring a civil action for injunctive relief, actual damages, statutory damages of not less than ${{STATUTORY_DAMAGES_MIN_USD}} per violation, and reasonable attorney's fees._\n\nSECTION 5.  PROTECTION OF AFFIRMING, TRAUMA-INFORMED HEALTH CARE.  Subchapter A, Chapter 161, Health and Safety Code, is amended by adding Section 161.0005 to read as follows:\n\n_Sec. 161.0005.  ACCESS TO AFFIRMING PHYSICAL AND MENTAL HEALTH CARE.  (a)  Any state law, licensing rule, or Medicaid exclusion—including Subchapter X, Chapter 161, Health and Safety Code—that prohibits, penalizes, or restricts a licensed physician, nurse, mental health professional, or clinic from providing medically necessary, culturally sensitive, trauma-informed, and gender-affirming physical or mental health care in accordance with accepted clinical standards of care is superseded and unenforceable._\n\n_(b)  The Texas Medical Board, Texas Board of Nursing, and Health and Human Services Commission may not revoke a license, impose disciplinary sanctions, or withhold state health-program reimbursement solely for the provision of affirming care protected by this section._\n\nSECTION 6.  EFFECTIVE DATE.  This Act takes effect {{EFFECTIVE_DATE}}."
     }
   ]
 }

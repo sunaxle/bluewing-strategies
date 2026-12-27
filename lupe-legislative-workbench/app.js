@@ -20,6 +20,15 @@
     summits: [],
   };
 
+  const PUEBLO = window.LUPE_PUEBLO_AGENDA || {
+    title: "THE PUEBLO AGENDA",
+    subtitle: "90th Texas Legislative Session — Divest from Harm, Invest in El Pueblo",
+    preamble: [],
+    chapters: [],
+    defensive_red_lines: [],
+    contacts: [],
+  };
+
   const DISCOVERY_CATALOG = window.LUPE_DISCOVERY_CATALOG || [];
   const LS_WATCHLIST_KEY = "lupe_tracked_watchlist_v1";
   const LS_CUSTOM_BILLS_KEY = "lupe_custom_tracked_bills_v1";
@@ -139,27 +148,29 @@
     },
   };
 
-  // Short readable labels for the 7 LUPE Priority Pillars
+  // Short readable labels for the 8 Pueblo Agenda / Cumbre Priority Pillars
   const PILLAR_SHORT = {
-    luz_para_todos_streetlights_subdivision: "01 · Luz Para Todos (Streetlights)",
-    colonia_drainage_flood_mitigation: "02 · Colonia Drainage & Clean Water",
-    broadband_digital_inclusion: "03 · Colonia Broadband & Digital Equity",
-    immigrant_rights_border_accountability: "04 · Immigrant Rights & Border Oversight",
-    worker_rights_heat_protections: "05 · Worker Dignity & Heat Safety",
-    healthcare_medicaid_community_health: "06 · Medicaid, FQHCs & Food Security",
-    housing_contract_for_deed_voting_language_access: "07 · Housing Title, Voting & Language",
+    immigrant_rights_border_accountability: "01 · Immigration & Border Justice",
+    worker_rights_heat_protections: "02 · Economy, $18/hr Wage & Heat Safety",
+    healthcare_medicaid_community_health: "03 · Health Care & RGV Specialty Hospital",
+    luz_para_todos_streetlights_subdivision: "04A · Colonia Lights, Hydrants & Roads",
+    colonia_drainage_flood_mitigation: "04B · Colonia Drainage & Flood Mitigation",
+    housing_contract_for_deed_voting_language_access: "05 · Civic Voting, SB 1 Repeal & Census",
+    broadband_digital_inclusion: "06 · Youth, TX Dream Act, Plyler & CDLs",
+    lgbtq_equality_dignity: "07 · LGBTQ+ Equality & 2025 Repeals",
   };
 
   // Map pillar IDs to best default drafting template per chamber
   const PILLAR_DEFAULT_TEMPLATE = {
     TX: {
-      luz_para_todos_streetlights_subdivision: "tlc-luz-para-todos-streetlights",
+      luz_para_todos_streetlights_subdivision: "tlc-pueblo-colonia-hydrants-subdivision",
       colonia_drainage_flood_mitigation: "tlc-colonia-edap-fif-waiver",
-      broadband_digital_inclusion: "tlc-colonia-broadband-pole-row",
-      immigrant_rights_border_accountability: "tlc-defensive-floor-amendment",
-      worker_rights_heat_protections: "tlc-heat-safety-carveout",
-      healthcare_medicaid_community_health: "tlc-gaa-colonia-budget-rider",
-      housing_contract_for_deed_voting_language_access: "tlc-defensive-floor-amendment",
+      broadband_digital_inclusion: "tlc-pueblo-dream-plyler-cdl-licensure",
+      immigrant_rights_border_accountability: "tlc-pueblo-imm-omnibus-repeal",
+      worker_rights_heat_protections: "tlc-pueblo-18-minimum-wage-utility",
+      healthcare_medicaid_community_health: "tlc-pueblo-rgv-hospital-hhsc-rider",
+      housing_contract_for_deed_voting_language_access: "tlc-pueblo-voting-sb1-2030-census",
+      lgbtq_equality_dignity: "tlc-pueblo-lgbtq-equality-repeal",
     },
     DC: {
       luz_para_todos_streetlights_subdivision: "DC-1",
@@ -175,6 +186,7 @@
   // Application State
   const state = {
     view: "radar",
+    puebloChapter: "ALL",
     cumbreYear: "2026",
     jur: "ALL",
     stance: "ALL",
@@ -219,8 +231,11 @@
   // URL Search Params Sync
   function readUrlState() {
     const sp = new URLSearchParams(window.location.search);
-    if (sp.get("view") && ["radar", "cumbres", "drafter", "delegation", "swarm"].includes(sp.get("view"))) {
+    if (sp.get("view") && ["radar", "pueblo", "cumbres", "drafter", "delegation", "swarm"].includes(sp.get("view"))) {
       state.view = sp.get("view");
+    }
+    if (sp.get("pch")) {
+      state.puebloChapter = sp.get("pch");
     }
     if (sp.get("cumbre") && ["2026", "2024", "2022"].includes(sp.get("cumbre"))) {
       state.cumbreYear = sp.get("cumbre");
@@ -392,26 +407,28 @@
 
     el.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
-      '<div style="max-width:780px;">' +
-      '<div class="brand-kicker" style="font-size:10.3px;">★ Official Community Website Mandate · Posted on lupenet.org (Cumbre de Miembros 2026 · Aug 29, 2026 · Pharr, TX)</div>' +
-      '<div style="font-family:var(--serif);font-size:20px;line-height:1.18;margin:3px 0;">190+ LUPE Members Voted on Yellow Ballots to Rank These 8 Resolutions &amp; Comités for 2026–2028</div>' +
+      '<div style="max-width:760px;">' +
+      '<div class="brand-kicker" style="font-size:10.3px;">★ Official 90th Texas Session Platform · THE PUEBLO AGENDA ("Divest from Harm, Invest in El Pueblo") + 2026 Cumbre Yellow-Ballot Vote</div>' +
+      '<div style="font-family:var(--serif);font-size:21px;line-height:1.16;margin:3px 0;">7 Pueblo Agenda Chapters · 27 Legislative Demands · 11 OLS-Divestment Budget Priorities · 6 Defensive Red Lines</div>' +
       '<div style="font-size:12px;color:var(--ink-2);font-style:italic;">' +
       escHtml(s2026.quote_en) +
       "</div>" +
       "</div>" +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<button class="btn primary" id="btnOpenCumbresTab" type="button">Explore All 26 Cumbre Resolutions (2026 · 2024 · 2022) →</button>' +
-      '<a class="btn" href="' +
-      escHtml(s2026.hub_url_en) +
-      '" target="_blank" rel="noopener noreferrer">lupenet.org (EN) ↗</a>' +
-      '<a class="btn" href="' +
-      escHtml(s2026.hub_url_es) +
-      '" target="_blank" rel="noopener noreferrer">lupenet.org (ES) ↗</a>' +
+      '<button class="btn primary" id="btnOpenPuebloTab" type="button">★ Open Full Pueblo Agenda (90R) →</button>' +
+      '<button class="btn" id="btnOpenCumbresTab" type="button">26 Cumbre Resolutions (lupenet.org) →</button>' +
       "</div>" +
       "</div>" +
       '<div class="yellow-ballot-strip">' +
       chipsHtml +
       "</div>";
+
+    const openPuebloBtn = document.getElementById("btnOpenPuebloTab");
+    if (openPuebloBtn) {
+      openPuebloBtn.addEventListener("click", function () {
+        switchView("pueblo");
+      });
+    }
 
     const openBtn = document.getElementById("btnOpenCumbresTab");
     if (openBtn) {
@@ -426,6 +443,196 @@
         document.getElementById("pillarSelect").value = state.pillar;
         syncUrlState();
         renderRadar();
+      });
+    });
+  }
+
+  function renderPuebloAgenda() {
+    const stage = document.getElementById("puebloAgendaStage");
+    if (!stage || !PUEBLO.chapters || !PUEBLO.chapters.length) return;
+
+    const chFilterBtns =
+      '<button type="button" class="f-chip' +
+      (state.puebloChapter === "ALL" ? " active" : "") +
+      '" data-pch="ALL">All 7 Chapters + 6 Red Lines</button>' +
+      PUEBLO.chapters
+        .map(function (ch, idx) {
+          const isAct = state.puebloChapter === ch.id;
+          return (
+            '<button type="button" class="f-chip' +
+            (isAct ? " active" : "") +
+            '" data-pch="' +
+            escHtml(ch.id) +
+            '">' +
+            escHtml("0" + (idx + 1) + " · " + ch.title) +
+            "</button>"
+          );
+        })
+        .join("");
+
+    const visibleChapters = PUEBLO.chapters.filter(function (ch) {
+      return state.puebloChapter === "ALL" || ch.id === state.puebloChapter;
+    });
+
+    const chaptersHtml = visibleChapters
+      .map(function (ch, idx) {
+        const chNum = ch.number || idx + 1;
+        const billCount = BUNDLE.bills.filter(function (b) {
+          return b.primary_pillar === ch.mapped_pillar;
+        }).length;
+
+        const recsHtml = (ch.policy_recommendations || [])
+          .map(function (rec) {
+            const laws = Array.isArray(rec.target_statutes_or_laws)
+              ? rec.target_statutes_or_laws.join(" · ")
+              : rec.target_statutes_or_laws || "";
+            const tmplId = rec.template_id || ch.default_template_id || "tlc-pueblo-imm-omnibus-repeal";
+            return (
+              '<div class="pueblo-rec-item">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">' +
+              "<div>" +
+              '<div style="font-weight:700;font-size:13.2px;color:var(--ink);">• ' + escHtml(rec.headline) + "</div>" +
+              '<div style="font-size:12.4px;color:var(--ink-2);line-height:1.48;margin-top:2px;">' + escHtml(rec.detail) + "</div>" +
+              (laws ? '<div class="num" style="font-size:10.8px;color:var(--lupe-red);margin-top:4px;">Statutes / Laws: ' + escHtml(laws) + "</div>" : "") +
+              "</div>" +
+              '<button type="button" class="btn" data-pueblo-draft="' + escHtml(tmplId) + '" style="flex-shrink:0;">Draft 90R Bill →</button>' +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        const budgetList = ch.budget_priorities || [];
+        const budgetHtml = budgetList.length
+          ? '<div class="pueblo-budget-box">' +
+            '<div class="brand-kicker" style="color:var(--support-fg);margin-bottom:6px;">State Budget &amp; Operation Lone Star Reinvestment Priorities</div>' +
+            budgetList
+              .map(function (bp) {
+                const bTmpl = bp.template_id || "tlc-pueblo-rgv-hospital-hhsc-rider";
+                return (
+                  '<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px dotted var(--rule);">' +
+                  '<div style="font-weight:700;font-size:12.6px;">$ ' + escHtml(bp.headline) + "</div>" +
+                  '<div style="font-size:12px;color:var(--ink-2);line-height:1.44;margin:2px 0 6px 0;">' + escHtml(bp.detail) + "</div>" +
+                  '<button type="button" class="btn teal" data-pueblo-draft="' + escHtml(bTmpl) + '">Draft GAA Rider →</button>' +
+                  "</div>"
+                );
+              })
+              .join("") +
+            "</div>"
+          : '<div class="pueblo-budget-box">' +
+            '<div class="brand-kicker" style="color:var(--ink-2);margin-bottom:6px;">90R Statutory &amp; Constitutional Implementation</div>' +
+            '<div style="font-size:12px;color:var(--ink-2);line-height:1.46;margin-bottom:10px;">Enforced directly through statutory repeal, civil-rights codification, and companion constitutional amendment protection.</div>' +
+            '<button type="button" class="btn primary" data-pueblo-draft="' + escHtml(ch.default_template_id) + '">Open Chapter Statutory Draft →</button>' +
+            "</div>";
+
+        return (
+          '<article class="pueblo-ch-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px;">' +
+          "<div>" +
+          '<div class="brand-kicker">THE PUEBLO AGENDA · CHAPTER 0' + chNum + "</div>" +
+          '<h2 style="font-family:var(--serif);font-size:25px;margin:2px 0;">' + escHtml(ch.title) + "</h2>" +
+          '<div style="font-size:13px;font-weight:600;color:var(--ink-2);">' + escHtml(ch.subtitle) + "</div>" +
+          "</div>" +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn" data-pueblo-bills="' + escHtml(ch.mapped_pillar) + '">View ' + billCount + " Tracked Bills →</button>" +
+          '<button type="button" class="btn primary" data-pueblo-draft="' + escHtml(ch.default_template_id) + '">+ Draft Lead 90R Bill →</button>' +
+          "</div>" +
+          "</div>" +
+          '<p style="font-size:12.8px;color:var(--ink-2);line-height:1.52;margin:10px 0 6px 0;">' + escHtml(ch.narrative) + "</p>" +
+          '<div class="pueblo-two-col">' +
+          "<div>" +
+          '<div class="brand-kicker" style="color:var(--ink);margin-bottom:4px;">Legislative Policy Recommendations (' + (ch.policy_recommendations || []).length + ")</div>" +
+          recsHtml +
+          "</div>" +
+          "<div>" +
+          budgetHtml +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const redLinesHtml = (PUEBLO.defensive_red_lines || [])
+      .map(function (rl, i) {
+        return (
+          '<div class="redline-cell">' +
+          '<div class="num" style="font-size:10.5px;font-weight:700;color:var(--oppose-fg);">▼ DEFENSIVE RED LINE #0' + (i + 1) + "</div>" +
+          '<div style="font-weight:700;font-size:13.2px;margin:3px 0;">' + escHtml(rl.headline) + "</div>" +
+          '<div style="font-size:12.2px;color:var(--ink-2);line-height:1.45;margin-bottom:8px;">' + escHtml(rl.detail) + "</div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span class="num" style="font-size:10.5px;color:var(--ink-muted);">' + escHtml(rl.watch_target || "Senate & GAA Markup Watch") + "</span>" +
+          '<button type="button" class="btn" data-pueblo-draft="tlc-defensive-floor-amendment">Draft Floor Carve-Out →</button>' +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    const contactsHtml = (PUEBLO.contacts || [])
+      .map(function (c) {
+        return (
+          '<div style="padding-right:18px;">' +
+          '<div style="font-weight:700;font-size:13px;">' + escHtml(c.name) + "</div>" +
+          '<div style="font-size:11.8px;color:var(--ink-muted);">' + escHtml(c.role) + "</div>" +
+          '<a class="num" style="font-size:11.8px;color:var(--lupe-red);" href="mailto:' + escHtml(c.email) + '">' + escHtml(c.email) + "</a>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    stage.innerHTML =
+      '<div class="pueblo-manifesto-box">' +
+      '<div class="num" style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F07160;">' +
+      escHtml(PUEBLO.title + " · 90TH TEXAS LEGISLATIVE SESSION") +
+      "</div>" +
+      '<h2 style="font-family:var(--serif);font-size:30px;margin:4px 0 6px 0;color:#FFFFFF;font-weight:400;">Divest from Harm, Invest in El Pueblo</h2>' +
+      '<div style="font-size:12.8px;line-height:1.55;color:#E6E2D8;max-width:980px;">' +
+      (PUEBLO.preamble || []).slice(0, 2).map(function (p) { return '<p style="margin:0 0 8px 0;">' + escHtml(p) + "</p>"; }).join("") +
+      '<p style="margin:0;color:#FFF5CC;font-weight:500;">' + escHtml((PUEBLO.preamble && PUEBLO.preamble[4]) || "") + "</p>" +
+      "</div>" +
+      "</div>" +
+      '<div class="pueblo-chapter-nav"><div class="chip-group" style="flex-wrap:wrap;">' +
+      chFilterBtns +
+      "</div></div>" +
+      chaptersHtml +
+      '<div style="margin-top:24px;">' +
+      '<div class="brand-kicker" style="color:var(--oppose-fg);">Senate &amp; Budget Negotiations Firewall</div>' +
+      '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 4px 0;">6 Non-Negotiable Defensive Red Lines</h2>' +
+      '<div style="font-size:12.3px;color:var(--ink-2);">LUPE will oppose and mobilize against any 90th Session legislation or budget rider crossing these six red lines:</div>' +
+      '<div class="redline-grid">' +
+      redLinesHtml +
+      "</div>" +
+      "</div>" +
+      '<div style="margin-top:22px;padding:14px 18px;border:1px solid var(--ink);background:var(--bg-elev);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">' +
+      "<div>" +
+      '<div class="brand-kicker">Contact LUPE Legislative &amp; Civic Team</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;">' +
+      contactsHtml +
+      "</div>" +
+      "</div>" +
+      '<a class="btn primary" href="https://lupenet.org" target="_blank" rel="noopener noreferrer">lupenet.org ↗</a>' +
+      "</div>";
+
+    stage.querySelectorAll("[data-pch]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.puebloChapter = btn.getAttribute("data-pch");
+        renderPuebloAgenda();
+      });
+    });
+
+    stage.querySelectorAll("[data-pueblo-bills]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.pillar = btn.getAttribute("data-pueblo-bills");
+        document.getElementById("pillarSelect").value = state.pillar;
+        switchView("radar");
+        renderRadar();
+      });
+    });
+
+    stage.querySelectorAll("[data-pueblo-draft]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        loadTemplateIntoDrafter("TX", btn.getAttribute("data-pueblo-draft"), null, "bill");
       });
     });
   }
@@ -1876,6 +2083,10 @@
       heading: "90th Texas Session & 120th U.S. Congress Priority Docket",
       sub: "Grounded directly in LUPE's August 29, 2026 Cumbre de Miembros yellow-ballot resolutions and 2024/2022 lupenet.org mandates.",
     },
+    pueblo: {
+      heading: "THE PUEBLO AGENDA — 90th Texas Legislative Session (La Unión del Pueblo Entero)",
+      sub: "Divest from Harm, Invest in El Pueblo: All 7 chapters, 27 legislative recommendations, 11 OLS reinvestment priorities, and 6 defensive red lines.",
+    },
     cumbres: {
       heading: "Official LUPE Cumbre de Miembros & Cumbre de Colonias Resolutions (2026 · 2024 · 2022)",
       sub: "All 26 member-voted Cumbre resolutions posted on lupenet.org—from neighborhood Juntas Caseras to yellow ballots, Comités, and Austin/D.C. bills.",
@@ -2121,6 +2332,7 @@
   populateDrafterSelects();
   initEvents();
   renderRadar();
+  renderPuebloAgenda();
   renderCumbresArchive();
   renderDrafterOutput();
   renderDelegation();
