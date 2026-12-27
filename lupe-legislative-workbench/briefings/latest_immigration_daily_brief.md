@@ -1,9 +1,9 @@
 # LUPE Immigration War Room — Daily Research & Rapid-Response Briefing
 
 - **Brief Date:** `2026-12-27`
-- **Desk Mode:** `live_fetch`
+- **Desk Mode:** `offline_seeded`
 - **Active Researchers:** Researcher 01 (`Floor, H-2A & Federal Register Docket Monitor`) & Researcher 02 (`Member Persuasion & Daily Briefing Desk Writer`)
-- **Researcher 01 Triage Counts:** RAPID_REBUTTAL=1 | HEAT_SINK_WHIP=7 | COMMENT_DEADLINE=9 | ALLY_AMPLIFY=2
+- **Researcher 01 Triage Counts:** RAPID_REBUTTAL=1 | HEAT_SINK_WHIP=3 | COMMENT_DEADLINE=1 | ALLY_AMPLIFY=2
 
 ## 1. Today's Top 3 Rapid-Response Priorities
 
@@ -63,21 +63,16 @@
 - **DOL H-2A Adverse Effect Wage Rate (AEWR) & Bracero 2.0 Rider Watch** *(Source: `researcher_01_seeded_docket` | Urgency: 95 | Date: 2026-12-27)* — Pre-stage APA wage impact comments and brief Guestworker Wedge offices on portability red lines.
 - **[Priority #1] Counter Bracero 2.0 / H-2A Wage-Freeze & Enforcement Riders** *(Source: `researcher_02_briefing_desk` | Urgency: 96 | Date: 2026-12-27)* — Deploy Bracero 2.0 & H-2A Wage-Cut Rebuttal Kit toward Rick Crawford (AR-01)
 
-### `HEAT_SINK_WHIP` (9)
-- **[FR 2026-25257] Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program** *(Source: `federal_register_api` | Urgency: 84 | Date: 2026-12-11)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2024-29354] Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers** *(Source: `federal_register_api` | Urgency: 84 | Date: 2024-12-18)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2024-29353] Modernizing H-2 Program Requirements, Oversight, and Worker Protections** *(Source: `federal_register_api` | Urgency: 84 | Date: 2024-12-18)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
+### `HEAT_SINK_WHIP` (5)
 - **VEHICLE-1: Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.
 - **VEHICLE-3: Farm Workforce Modernization Act of 2025** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.
 - **VEHICLE-5: Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)** *(Source: `researcher_01_floor_monitor` | Urgency: 84 | Date: 2026-12-27)* — Active legislative/appropriations vehicle requiring member whip pressure.
+- **[Priority #2] Whip Heat-Sink Swing & Appropriations Gatekeepers on Dignity / DHS Guardrails** *(Source: `researcher_02_briefing_desk` | Urgency: 94 | Date: 2026-12-27)* — Deploy Heat-Sink District Whip Memo toward Maria Elvira Salazar (FL-27)
+- **Daily Heat-Sink & Guestworker Wedge Whip Slate (10 Targets)** *(Source: `researcher_02_persuasion_desk` | Urgency: 91 | Date: 2026-12-27)* — Assign rapid district whip calls and economic fact sheets.
 
-### `COMMENT_DEADLINE` (10)
+### `COMMENT_DEADLINE` (2)
 - **DHS / USCIS Asylum, TPS & Fee Rulemaking Comment Docket Scan** *(Source: `researcher_01_seeded_docket` | Urgency: 88 | Date: 2026-12-27)* — Queue 48-hour coalition APA comment template if a new NPRM drops.
-- **[FR 2026-23370] Modernizing the Labor Market Test and Improving Protections for U.S. Workers in the PERM Immigrant Visa Program** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-11-17)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2026-17324] Fee for Certain H-1B Petitions** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-08-25)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2026-16313] Mandatory Electronic Filing (e-Filing)** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-08-11)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2026-14439] Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-07-17)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
-- **[FR 2026-02965] Restoring Integrity to the Issuance of Non-Domiciled Commercial Drivers Licenses (CDL)** *(Source: `federal_register_api` | Urgency: 78 | Date: 2026-02-13)* — Review docket notice for H-2A, asylum, or border enforcement impacts.
+- **[Priority #3] Mobilize APA Comment Docket & Sensitive Locations Coalition Amplification** *(Source: `researcher_02_briefing_desk` | Urgency: 92 | Date: 2026-12-27)* — Deploy APA Comment & Sensitive Locations Kit toward Coalition Legal & Community Partners
 
 ### `ALLY_AMPLIFY` (2)
 - **VEHICLE-2: Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)** *(Source: `researcher_01_floor_monitor` | Urgency: 80 | Date: 2026-12-27)* — Pro-worker or pro-immigrant affirmative protection vehicle for coalition amplification.

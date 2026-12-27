@@ -14,6 +14,12 @@
     alerts: [],
   };
 
+  const CUMBRES = window.LUPE_CUMBRES_DATA || {
+    democratic_process: { steps: [], active_campaigns: [] },
+    pillar_to_cumbre_badge: {},
+    summits: [],
+  };
+
   // Verified RGV Colonia GIS, Census & Infrastructure Evidence Presets (100% Air-Gapped Civic Data)
   const COLONIA_PRESETS = {
     hidalgo_all: {
@@ -120,6 +126,7 @@
   // Application State
   const state = {
     view: "radar",
+    cumbreYear: "2026",
     jur: "ALL",
     stance: "ALL",
     pillar: "ALL",
@@ -161,8 +168,11 @@
   // URL Search Params Sync
   function readUrlState() {
     const sp = new URLSearchParams(window.location.search);
-    if (sp.get("view") && ["radar", "drafter", "delegation", "swarm"].includes(sp.get("view"))) {
+    if (sp.get("view") && ["radar", "cumbres", "drafter", "delegation", "swarm"].includes(sp.get("view"))) {
       state.view = sp.get("view");
+    }
+    if (sp.get("cumbre") && ["2026", "2024", "2022"].includes(sp.get("cumbre"))) {
+      state.cumbreYear = sp.get("cumbre");
     }
     if (sp.get("jur") && ["ALL", "TX", "DC"].includes(sp.get("jur"))) {
       state.jur = sp.get("jur");
@@ -190,6 +200,7 @@
   function syncUrlState() {
     const sp = new URLSearchParams();
     if (state.view !== "radar") sp.set("view", state.view);
+    if (state.view === "cumbres" && state.cumbreYear !== "2026") sp.set("cumbre", state.cumbreYear);
     if (state.jur !== "ALL") sp.set("jur", state.jur);
     if (state.stance !== "ALL") sp.set("stance", state.stance);
     if (state.pillar !== "ALL") sp.set("pillar", state.pillar);
@@ -286,8 +297,220 @@
     return "TX 89R Carryover Benchmarks & Threat Watch";
   }
 
+  function renderCumbreHeroRibbon() {
+    const el = document.getElementById("cumbreHeroRibbon");
+    if (!el || !CUMBRES.summits || !CUMBRES.summits.length) return;
+    const s2026 = CUMBRES.summits[0];
+
+    const chipsHtml = (s2026.resolutions || [])
+      .map(function (r) {
+        const isAct = state.pillar === r.linked_pillar;
+        const shortTitle = r.title_en.split("(")[0].trim();
+        return (
+          '<button type="button" class="ballot-chip' +
+          (isAct ? " active-ballot" : "") +
+          '" data-ballot-pillar="' +
+          escHtml(r.linked_pillar) +
+          '" title="Click to filter bills tied to Cumbre 2026 Priority #' +
+          r.rank +
+          '">' +
+          "<span>#" +
+          r.rank +
+          " " +
+          escHtml(shortTitle) +
+          "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    el.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">' +
+      '<div style="max-width:780px;">' +
+      '<div class="brand-kicker" style="font-size:10.3px;">★ Official Community Website Mandate · Posted on lupenet.org (Cumbre de Miembros 2026 · Aug 29, 2026 · Pharr, TX)</div>' +
+      '<div style="font-family:var(--serif);font-size:20px;line-height:1.18;margin:3px 0;">190+ LUPE Members Voted on Yellow Ballots to Rank These 8 Resolutions &amp; Comités for 2026–2028</div>' +
+      '<div style="font-size:12px;color:var(--ink-2);font-style:italic;">' +
+      escHtml(s2026.quote_en) +
+      "</div>" +
+      "</div>" +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      '<button class="btn primary" id="btnOpenCumbresTab" type="button">Explore All 26 Cumbre Resolutions (2026 · 2024 · 2022) →</button>' +
+      '<a class="btn" href="' +
+      escHtml(s2026.hub_url_en) +
+      '" target="_blank" rel="noopener noreferrer">lupenet.org (EN) ↗</a>' +
+      '<a class="btn" href="' +
+      escHtml(s2026.hub_url_es) +
+      '" target="_blank" rel="noopener noreferrer">lupenet.org (ES) ↗</a>' +
+      "</div>" +
+      "</div>" +
+      '<div class="yellow-ballot-strip">' +
+      chipsHtml +
+      "</div>";
+
+    const openBtn = document.getElementById("btnOpenCumbresTab");
+    if (openBtn) {
+      openBtn.addEventListener("click", function () {
+        switchView("cumbres");
+      });
+    }
+    el.querySelectorAll("[data-ballot-pillar]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const pid = btn.getAttribute("data-ballot-pillar");
+        state.pillar = state.pillar === pid ? "ALL" : pid;
+        document.getElementById("pillarSelect").value = state.pillar;
+        syncUrlState();
+        renderRadar();
+      });
+    });
+  }
+
+  function renderCumbresArchive() {
+    const stage = document.getElementById("cumbresArchiveStage");
+    if (!stage) return;
+    const summits = CUMBRES.summits || [];
+    const activeSummit =
+      summits.find(function (s) { return s.year === state.cumbreYear; }) || summits[0];
+    if (!activeSummit) return;
+
+    const procHtml = ((CUMBRES.democratic_process && CUMBRES.democratic_process.steps) || [])
+      .map(function (st) {
+        return (
+          '<div class="cumbre-proc-step">' +
+          '<div class="brand-kicker">' + escHtml(st.step) + "</div>" +
+          '<div style="font-weight:700;font-size:12.8px;margin:2px 0 4px 0;">' + escHtml(st.title) + "</div>" +
+          '<div style="font-size:11.8px;color:var(--ink-2);line-height:1.4;">' + escHtml(st.detail) + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    const yearTabsHtml = summits
+      .map(function (s) {
+        const isAct = s.year === activeSummit.year;
+        return (
+          '<button type="button" class="f-chip' +
+          (isAct ? " active" : "") +
+          '" data-cumbre-yr="' +
+          escHtml(s.year) +
+          '">' +
+          escHtml("Cumbre " + s.year + " (" + s.resolutions.length + " Resolutions)") +
+          "</button>"
+        );
+      })
+      .join("");
+
+    const cardsHtml = (activeSummit.resolutions || [])
+      .map(function (r) {
+        const billCount = BUNDLE.bills.filter(function (b) {
+          return b.primary_pillar === r.linked_pillar;
+        }).length;
+        return (
+          '<article class="cumbre-res-cell">' +
+          "<div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
+          '<span class="cumbre-tag-inline" style="margin-top:0;">★ ' + escHtml(r.code) + "</span>" +
+          '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + billCount + " Tracked TX/DC Bills</span>" +
+          "</div>" +
+          '<h3 style="font-family:var(--serif);font-size:21px;margin:4px 0 2px 0;line-height:1.15;">' + escHtml(r.title_en) + "</h3>" +
+          '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;margin-bottom:9px;">' + escHtml(r.title_es) + "</div>" +
+          '<div style="background:var(--bg-rail);border-left:3px solid var(--ink);padding:8px 10px;font-size:12.1px;line-height:1.45;margin-bottom:8px;">' +
+          "<strong>Community Reasoning (Whereas / Considerando que):</strong><br/>" +
+          escHtml(r.whereas_summary) +
+          "</div>" +
+          '<div style="background:#E8F4EF;border-left:3px solid var(--support-fg);padding:8px 10px;font-size:12.1px;line-height:1.45;margin-bottom:10px;">' +
+          "<strong>Member-Voted Action Mandate (Resolved / Se resuelve):</strong><br/>" +
+          escHtml(r.resolved_mandate) +
+          "</div>" +
+          "</div>" +
+          '<div style="border-top:1px dotted var(--rule);padding-top:9px;display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button class="btn primary" data-cumbre-filter="' + escHtml(r.linked_pillar) + '" type="button">Filter ' + billCount + " Bills →</button>" +
+          '<button class="btn teal" data-cumbre-draft="' + escHtml(r.linked_pillar) + '" type="button">Draft Bill / Testimony →</button>' +
+          '<a class="btn" href="' + escHtml(r.url_en) + '" target="_blank" rel="noopener noreferrer">Official EN (lupenet.org) ↗</a>' +
+          '<a class="btn" href="' + escHtml(r.url_es) + '" target="_blank" rel="noopener noreferrer">Oficial ES (lupenet.org) ↗</a>' +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const campaignsHtml = ((CUMBRES.democratic_process && CUMBRES.democratic_process.active_campaigns) || [])
+      .map(function (c) {
+        return (
+          "<tr>" +
+          '<td style="font-weight:700;">' + escHtml(c.name) + "</td>" +
+          "<td>" + escHtml(c.note) + "</td>" +
+          "<td>" +
+          '<a class="btn" href="' + escHtml(c.url_en) + '" target="_blank" rel="noopener noreferrer">lupenet.org Page ↗</a>' +
+          "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    stage.innerHTML =
+      '<div class="cumbre-process-strip">' +
+      procHtml +
+      "</div>" +
+      '<div style="background:#FFFDF6;border:1.5px solid var(--ink);padding:14px 18px;margin-bottom:14px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+      '<div class="chip-group">' +
+      yearTabsHtml +
+      "</div>" +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      '<a class="btn" href="' + escHtml(activeSummit.hub_url_en) + '" target="_blank" rel="noopener noreferrer">Official ' + escHtml(activeSummit.year) + " Cumbre Post (EN) ↗</a>" +
+      '<a class="btn" href="' + escHtml(activeSummit.hub_url_es) + '" target="_blank" rel="noopener noreferrer">Publicación Oficial ' + escHtml(activeSummit.year) + " (ES) ↗</a>" +
+      "</div>" +
+      "</div>" +
+      '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0;">' + escHtml(activeSummit.name_en) + "</h2>" +
+      '<div class="num" style="font-size:11.5px;color:var(--ink-2);margin-bottom:6px;">Held ' +
+      escHtml(activeSummit.date_held) +
+      " · " +
+      escHtml(activeSummit.location) +
+      " · " +
+      escHtml(activeSummit.attendance) +
+      "</div>" +
+      '<div style="font-size:12.6px;font-style:italic;color:var(--ink);">' + escHtml(activeSummit.quote_en) + "</div>" +
+      '<div style="font-size:12px;font-style:italic;color:var(--ink-muted);margin-top:2px;">' + escHtml(activeSummit.quote_es) + "</div>" +
+      "</div>" +
+      '<div class="cumbre-res-grid">' +
+      cardsHtml +
+      "</div>" +
+      '<div style="margin-top:22px;">' +
+      '<div class="chart-head"><h3 class="chart-takeaway">Active Cumbre-Driven Community Campaigns on lupenet.org</h3></div>' +
+      '<table class="delegation-table"><thead><tr><th style="width:28%">Campaign / Comité</th><th>How It Connects Cumbre Votes to Action</th><th style="width:16%">Official Link</th></tr></thead><tbody>' +
+      campaignsHtml +
+      "</tbody></table>" +
+      "</div>";
+
+    stage.querySelectorAll("[data-cumbre-yr]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.cumbreYear = btn.getAttribute("data-cumbre-yr");
+        syncUrlState();
+        renderCumbresArchive();
+      });
+    });
+
+    stage.querySelectorAll("[data-cumbre-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.pillar = btn.getAttribute("data-cumbre-filter");
+        document.getElementById("pillarSelect").value = state.pillar;
+        switchView("radar");
+        renderRadar();
+      });
+    });
+
+    stage.querySelectorAll("[data-cumbre-draft]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const pid = btn.getAttribute("data-cumbre-draft");
+        const tmpl = (PILLAR_DEFAULT_TEMPLATE.TX && PILLAR_DEFAULT_TEMPLATE.TX[pid]) || "tlc-luz-para-todos-streetlights";
+        loadTemplateIntoDrafter("TX", tmpl, null, "bill");
+      });
+    });
+  }
+
   // Render View 1: Radar Metrics, Charts & Table
   function renderRadar() {
+    renderCumbreHeroRibbon();
     const filtered = getFilteredBills();
     const totalAll = BUNDLE.bills.length;
     const txCount = filtered.filter(function (b) { return b.jurisdiction === "TX"; }).length;
@@ -414,6 +637,7 @@
     tbody.innerHTML = filtered
       .map(function (b) {
         const shortPillar = PILLAR_SHORT[b.primary_pillar] || b.primary_pillar;
+        const cBadge = (CUMBRES.pillar_to_cumbre_badge && CUMBRES.pillar_to_cumbre_badge[b.primary_pillar]) || null;
         const isSel = state.selectedBillUid === b.bill_uid;
         const displayTitle =
           b.title && b.title !== b.bill_number && b.title !== b.caption
@@ -447,7 +671,10 @@
             : "") +
           "</td>" +
           '<td style="font-size:12px;font-weight:600;color:var(--ink-2);">' +
-          escHtml(shortPillar) +
+          "<div>" + escHtml(shortPillar) + "</div>" +
+          (cBadge
+            ? '<div class="cumbre-tag-inline">★ ' + escHtml(cBadge.tag) + "</div>"
+            : "") +
           "</td>" +
           "<td>" +
           '<div style="font-size:12.6px;line-height:1.4;margin-bottom:4px;">' +
@@ -494,6 +721,7 @@
 
     const raw = bill.raw || {};
     const pillar = pillarById[bill.primary_pillar] || { name: bill.primary_pillar, name_es: "" };
+    const cBadge = (CUMBRES.pillar_to_cumbre_badge && CUMBRES.pillar_to_cumbre_badge[bill.primary_pillar]) || null;
     const noteKey = "lupe_note_" + bill.bill_uid;
     const savedNote = window.localStorage ? window.localStorage.getItem(noteKey) || "" : "";
 
@@ -520,9 +748,16 @@
       "</div>" +
       '<button class="btn" id="btnCloseDrawer" type="button">✕ Close</button>' +
       "</div>" +
-      '<div class="drawer-kicker">Priority Pillar Alignment</div>' +
+      '<div class="drawer-kicker">Priority Pillar &amp; Official Cumbre Mandate (lupenet.org)</div>' +
       '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
       (pillar.name_es ? '<div style="font-size:12px;color:var(--ink-muted);font-style:italic;">' + escHtml(pillar.name_es) + "</div>" : "") +
+      (cBadge
+        ? '<div style="margin-top:5px;"><span class="cumbre-tag-inline">★ ' +
+          escHtml(cBadge.tag) +
+          '</span> <a href="' +
+          escHtml(cBadge.res2024_url || cBadge.url) +
+          '" target="_blank" rel="noopener noreferrer" class="num" style="font-size:11px;color:var(--lupe-red);margin-left:6px;">Read Cumbre Resolution on lupenet.org ↗</a></div>'
+        : "") +
       '<div class="drawer-kicker">Official Caption / Scope</div>' +
       '<div style="font-size:13px;line-height:1.5;">' + escHtml(bill.caption) + "</div>" +
       '<div class="drawer-kicker">RGV Colonia &amp; Working-Family Impact</div>' +
@@ -1094,7 +1329,11 @@
   const VIEW_META = {
     radar: {
       heading: "90th Texas Session & 120th U.S. Congress Priority Docket",
-      sub: "Live legislative radar, statutory impact alignment, and bilingual committee action queue across LUPE's 7 organizing pillars.",
+      sub: "Grounded directly in LUPE's August 29, 2026 Cumbre de Miembros yellow-ballot resolutions and 2024/2022 lupenet.org mandates.",
+    },
+    cumbres: {
+      heading: "Official LUPE Cumbre de Miembros & Cumbre de Colonias Resolutions (2026 · 2024 · 2022)",
+      sub: "All 26 member-voted Cumbre resolutions posted on lupenet.org—from neighborhood Juntas Caseras to yellow ballots, Comités, and Austin/D.C. bills.",
     },
     drafter: {
       heading: "Statutory Bill, GAA Budget Rider & D.C. Appropriations Generator",
@@ -1311,6 +1550,7 @@
   populateDrafterSelects();
   initEvents();
   renderRadar();
+  renderCumbresArchive();
   renderDrafterOutput();
   renderDelegation();
   renderSwarm();

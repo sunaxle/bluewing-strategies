@@ -25,20 +25,24 @@
             <span>01 · Austin &amp; D.C. Bill Radar</span>
             <span class="nav-count" id="navCountBills">0</span>
           </button>
+          <button class="nav-btn" data-view="cumbres" type="button">
+            <span>02 · Cumbre Resolutions (26–22)</span>
+            <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">26</span>
+          </button>
           <button class="nav-btn" data-view="drafter" type="button">
-            <span>02 · Statutory Bill &amp; Rider Drafter</span>
+            <span>03 · Statutory Bill &amp; Rider Drafter</span>
             <span class="nav-count" id="navCountTemplates">10</span>
           </button>
           <button class="nav-btn" data-view="delegation" type="button">
-            <span>03 · RGV Delegation Whip Board</span>
+            <span>04 · RGV Delegation Whip Board</span>
             <span class="nav-count" id="navCountDelegation">0</span>
           </button>
           <button class="nav-btn" data-view="swarm" type="button">
-            <span>04 · 5-Agent Swarm &amp; Live Sync</span>
+            <span>05 · 5-Agent Swarm &amp; Live Sync</span>
             <span class="nav-count">SQLite</span>
           </button>
           <a class="nav-btn" href="immigration.html" style="text-decoration:none;margin-top:6px;border-top:1px solid var(--rule);border-left:2.5px solid var(--lupe-red);background:#F7EFEA;color:var(--ink);font-weight:700;">
-            <span>05 · National Immigration War Room ↗</span>
+            <span>06 · National Immigration War Room ↗</span>
             <span class="nav-count" style="color:var(--lupe-red);font-weight:700;">NEW</span>
           </a>
         </nav>
@@ -89,6 +93,9 @@
       <div class="stage-pad">
         <!-- VIEW 1: BILL RADAR & ANALYTICAL LEDGER -->
         <section class="view-panel active" id="view-radar">
+          <!-- Official lupenet.org Cumbre de Miembros 2026 Yellow-Ballot Mandate Banner -->
+          <div class="cumbre-hero-ribbon" id="cumbreHeroRibbon"></div>
+
           <div class="metric-hairline-strip">
             <div class="metric-cell">
               <div class="m-label">Tracked TX &amp; D.C. Dockets</div>
@@ -164,6 +171,11 @@
             </thead>
             <tbody id="billTableBody"></tbody>
           </table>
+        </section>
+
+        <!-- VIEW 1B: OFFICIAL LUPENET.ORG CUMBRE RESOLUTIONS ARCHIVE (2026, 2024, 2022) -->
+        <section class="view-panel" id="view-cumbres">
+          <div id="cumbresArchiveStage"></div>
         </section>
 
         <!-- VIEW 2: STATUTORY BILL, RIDER & DC APPROPRIATIONS GENERATOR -->
@@ -270,6 +282,7 @@
   <aside class="context-drawer" id="billDrawer" aria-label="Bill Detail &amp; Action Drawer"></aside>
 
   <script src="data/lupe_legislative_bundle.js"></script>
+  <script src="data/lupe_cumbres.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
