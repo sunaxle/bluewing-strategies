@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <title>DOM Swarm Lab — Live ASCII Page-Eating Swarm</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --surface: #0f1118;
+      --surface-2: #151823;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.18);
+      --text: #f3f5f9;
+      --muted: #939bb0;
+      --cyan: #22d3ee;
+      --blue: #60a5fa;
+      --coral: #fb7185;
+      --amber: #fbbf24;
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    /* Subtle top mobile control deck */
+    .lab-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+      background: rgba(7, 8, 12, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mini-btn.active-mode {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: var(--cyan);
+    }
+
+    .preset-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .preset-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-tab.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .wiki-bar {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .wiki-bar.visible {
+      display: flex;
+    }
+
+    .wiki-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .wiki-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .hint-strip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .hint-strip strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Live Target Webpage Stage */
+    #stage-page {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 140px;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .hero-badge-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .center-glyph-card {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1);
+      color: #090b10;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.12);
+    }
+
+    .center-glyph-sub {
+      font-size: 6.5px;
+      letter-spacing: 0.08em;
+      margin-top: 1px;
+      opacity: 0.75;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--emerald);
+    }
+
+    .stage-h1 {
+      font-size: clamp(24px, 6.4vw, 36px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+
+    .stage-lead {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #b5bdd0;
+      margin: 0 0 20px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 11px;
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .cards-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .cards-stack {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.2s ease;
+    }
+
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .card-copy {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #a4adc2;
+      margin: 0;
+    }
+
+    .code-panel {
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .code-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Individual trackable DOM word atoms */
+    .dom-atom {
+      display: inline-block;
+      border-radius: 3px;
+      transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.18s ease, color 0.18s ease;
+      will-change: transform, opacity;
+    }
+
+    .dom-atom.targeted {
+      background: rgba(34, 211, 238, 0.15);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.38);
+    }
+
+    .dom-atom.eaten {
+      opacity: 0.03;
+      transform: scale(0.72);
+      pointer-events: none;
+    }
+
+    .dom-atom.audited {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .container-eaten {
+      border-color: rgba(255, 255, 255, 0.025) !important;
+      background: rgba(15, 17, 24, 0.25) !important;
+    }
+
+    /* Laser scan bar sweep on initial DOM scan */
+    #scan-laser {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, var(--cyan) 25%, #fff 50%, var(--violet) 75%, transparent 100%);
+      box-shadow: 0 0 22px 4px rgba(34, 211, 238, 0.65);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
+    /* Full-screen transparent creature canvas */
+    #swarm-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Viral Bottom Floating Glass Pill (Exact Reel Aesthetic!) */
+    .bottom-hud-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      z-index: 70;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+
+    .bottom-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(100%, 460px);
+      background: rgba(18, 20, 28, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+    }
+
+    .pill-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      min-width: 112px;
+    }
+
+    .pill-track {
+      flex: 1;
+      height: 4px;
+      min-width: 44px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--coral));
+      border-radius: 999px;
+      transition: width 0.18s linear;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.93);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .pill-btn.icon-only {
+      padding: 6px 9px;
+    }
+
+    /* Bookmarklet Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: min(100%, 500px);
+      background: #12151f;
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .modal-sheet h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .modal-sheet p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .bm-box {
+      background: #080a0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      word-break: break-all;
+      max-height: 92px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .modal-row {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="lab-topbar">
+    <div class="topbar-row">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span>DOM SWARM LAB</span>
+      </div>
+      <div class="top-actions">
+        <button class="mini-btn" id="btn-mode" type="button" title="Switch between eating DOM vs X-Ray auditing">Mode: Devour</button>
+        <button class="mini-btn" id="btn-spawn" type="button">+5 Worms</button>
+        <button class="mini-btn" id="btn-bm" type="button">&lt;/&gt;</button>
+      </div>
+    </div>
+
+    <div class="preset-tabs" role="tablist">
+      <button class="preset-tab active" data-preset="studio" type="button">Dark Studio</button>
+      <button class="preset-tab" data-preset="wiki" type="button">Live Wikipedia</button>
+      <button class="preset-tab" data-preset="terminal" type="button">Server Logs</button>
+    </div>
+
+    <form class="wiki-bar" id="wiki-form">
+      <input class="wiki-input" id="wiki-query" type="text" value="Rio Grande Valley" placeholder="Enter any Wikipedia topic..." />
+      <button class="mini-btn active-mode" type="submit">Load &amp; Eat</button>
+    </form>
+
+    <div class="hint-strip">
+      <span id="swarm-stats">16 ASCII agents · 0/0 nodes</span>
+      <span><strong>Tap screen</strong> to lure swarm</span>
+    </div>
+  </header>
+
+  <div id="scan-laser"></div>
+
+  <main id="stage-page" aria-live="polite"></main>
+
+  <canvas id="swarm-canvas"></canvas>
+
+  <!-- Exact Viral Bottom Floating Pill Bar -->
+  <div class="bottom-hud-wrap">
+    <div class="bottom-pill">
+      <span class="pill-status" id="pill-status">Scanning page...</span>
+      <div class="pill-track"><div class="pill-fill" id="pill-fill"></div></div>
+      <button class="pill-btn" id="btn-pause" type="button">Pause</button>
+      <button class="pill-btn" id="btn-speed" type="button">1x</button>
+      <button class="pill-btn icon-only" id="btn-reset" type="button" title="Restore page and re-scan">↺</button>
+    </div>
+  </div>
+
+  <!-- 1-Tap Bookmarklet Drawer -->
+  <div class="modal-backdrop" id="bm-modal">
+    <div class="modal-sheet">
+      <h3>Run This on Any Website</h3>
+      <p>Copy this standalone JavaScript snippet and paste it as a browser bookmark URL (or into DevTools console) to unleash the ASCII swarm on any tab:</p>
+      <div class="bm-box" id="bm-code"></div>
+      <div class="modal-row">
+        <button class="mini-btn" id="btn-close-bm" type="button">Close</button>
+        <button class="mini-btn active-mode" id="btn-copy-bm" type="button">Copy Bookmarklet</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("stage-page");
+      const canvas = document.getElementById("swarm-canvas");
+      const ctx = canvas.getContext("2d");
+      const laser = document.getElementById("scan-laser");
+
+      const pillStatus = document.getElementById("pill-status");
+      const pillFill = document.getElementById("pill-fill");
+      const statsEl = document.getElementById("swarm-stats");
+      const btnPause = document.getElementById("btn-pause");
+      const btnSpeed = document.getElementById("btn-speed");
+      const btnReset = document.getElementById("btn-reset");
+      const btnMode = document.getElementById("btn-mode");
+      const btnSpawn = document.getElementById("btn-spawn");
+      const wikiForm = document.getElementById("wiki-form");
+      const wikiInput = document.getElementById("wiki-query");
+
+      const PALETTES = [
+        { head: "#67e8f9", body: "#22d3ee", glow: "rgba(34,211,238,0.55)" },
+        { head: "#93c5fd", body: "#3b82f6", glow: "rgba(59,130,246,0.55)" },
+        { head: "#fda4af", body: "#fb7185", glow: "rgba(251,113,133,0.55)" },
+        { head: "#fde68a", body: "#f59e0b", glow: "rgba(245,158,11,0.55)" },
+        { head: "#e9d5ff", body: "#c084fc", glow: "rgba(192,132,252,0.55)" },
+        { head: "#6ee7b7", body: "#10b981", glow: "rgba(16,185,129,0.55)" }
+      ];
+
+      const PRESETS = {
+        studio: () => `
+          <div class="hero-badge-wrap">
+            <div class="center-glyph-card" aria-hidden="true">
+              <span>⌘</span>
+              <span class="center-glyph-sub">CORE</span>
+            </div>
+            <span class="status-tag">● EDGE CLUSTER ONLINE</span>
+          </div>
+          <h1 class="stage-h1">Autonomous Systems &amp; High-Throughput Infrastructure.</h1>
+          <p class="stage-lead">
+            Watch the live content-script illusion in action: a TreeWalker maps every visible word on this DOM, and inverse-kinematics ASCII creatures swim in from off-screen to devour each node in real time.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="metric-val">99.98%</div>
+              <div class="metric-lbl">Uptime SLA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">1.4ms</div>
+              <div class="metric-lbl">P99 Edge Hop</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">60fps</div>
+              <div class="metric-lbl">IK Canvas</div>
+            </div>
+          </div>
+          <div class="cards-stack">
+            <article class="feature-card">
+              <div class="card-kicker">01 · TreeWalker Pass</div>
+              <h2 class="card-title">Live DOM Coordinate Map</h2>
+              <p class="card-copy">Every visible word is wrapped into an inline atom and indexed with getBoundingClientRect() so creatures hunt real typography.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-kicker">02 · Inverse Kinematics</div>
+              <h2 class="card-title">Segmented ASCII Spines</h2>
+              <p class="card-copy">Each worm chains 14 to 18 monospace chevron segments that undulate with sine-wave propulsion and lock onto nearby words.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-kicker">03 · Touch Gravity</div>
+              <h2 class="card-title">Interactive Phone Bait</h2>
+              <p class="card-copy">Tap anywhere on your phone screen to drop a neon sonar lure and redirect the entire ASCII school toward your thumb.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-kicker">04 · Non-Destructive</div>
+              <h2 class="card-title">Instant Tab Recovery</h2>
+              <p class="card-copy">Switch to X-Ray Audit mode to highlight tags instead of eating them, or tap the reset button below to restore the DOM.</p>
+            </article>
+          </div>
+          <div class="code-panel">
+            <div class="code-hdr">
+              <div class="dots"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+              <span>dom-swarm-engine.ts</span>
+            </div>
+            <div>const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);</div>
+            <div>const targets = atoms.map(el =&gt; el.getBoundingClientRect());</div>
+            <div>swarm.forEach(worm =&gt; worm.seekNearest(targets, deltaTime * speed));</div>
+          </div>
+        `,
+        terminal: () => `
+          <div class="hero-badge-wrap">
+            <div class="center-glyph-card" aria-hidden="true">
+              <span>&gt;_</span>
+              <span class="center-glyph-sub">SSH</span>
+            </div>
+            <span class="status-tag">● STREAMING TELEMETRY</span>
+          </div>
+          <h1 class="stage-h1">Production Node Telemetry &amp; Packet Buffer</h1>
+          <p class="stage-lead">Dense monospace logs and metric blocks give the ASCII centipedes hundreds of crisp character clusters to tear apart.</p>
+          <div class="code-panel" style="margin-bottom:14px">
+            <div class="code-hdr">
+              <div class="dots"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+              <span>/var/log/edge-gateway.log</span>
+            </div>
+            <div>[17:14:01] INFO  worker.01 handshake complete tls=1.3 cipher=CHACHA20</div>
+            <div>[17:14:02] INFO  dom.scanner indexed 214 visible text nodes in 3.2ms</div>
+            <div>[17:14:03] WARN  swarm.spawner releasing 18 segmented ASCII agents</div>
+            <div>[17:14:04] OK    kv.cache hit_ratio=0.994 region=dfw-edge-04</div>
+            <div>[17:14:05] INFO  audit.queue latency_p50=0.8ms latency_p99=2.1ms</div>
+          </div>
+          <div class="cards-stack">
+            <article class="feature-card">
+              <div class="card-kicker">Cluster A · Primary</div>
+              <h2 class="card-title">Zero-Copy Frame Pipeline</h2>
+              <p class="card-copy"> Worker threads stream structured JSON deltas over WebSockets while maintaining sub-2ms memory pressure across nodes.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-kicker">Cluster B · Replica</div>
+              <h2 class="card-title">Automated Drift Healing</h2>
+              <p class="card-copy">Checksum verifiers reconcile distributed snapshots every 15 seconds and prune stale blocks automatically.</p>
+            </article>
+          </div>
+        `
+      };
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+
+      let atoms = [];
+      let worms = [];
+      let particles = [];
+      let ripples = [];
+      let lure = null;
+
+      let currentPreset = "studio";
+      let mode = "devour"; // 'devour' | 'audit'
+      let paused = false;
+      let speeds = [1, 2, 4];
+      let speedIdx = 0;
+      let phase = "scanning"; // 'scanning' | 'active' | 'done'
+      let scanStart = 0;
+      let processedCount = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      // Tokenize visible text inside #stage-page into .dom-atom spans
+      function tokenizeStage() {
+        atoms = [];
+        processedCount = 0;
+        const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p || p.classList.contains("dom-atom")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(tNode => {
+          const parts = tNode.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "dom-atom";
+              span.textContent = part;
+              frag.appendChild(span);
+              atoms.push({
+                el: span,
+                text: part,
+                done: false,
+                claimedBy: null
+              });
+            }
+          });
+          tNode.parentNode.replaceChild(frag, tNode);
+        });
+      }
+
+      function createWorm(spawnEdge = null, customX = null, customY = null) {
+        const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        const segCount = 13 + Math.floor(Math.random() * 6);
+        const segSpacing = 8.5;
+        let x, y, angle;
+
+        if (customX !== null && customY !== null) {
+          x = customX;
+          y = customY;
+          angle = Math.random() * Math.PI * 2;
+        } else {
+          const edge = spawnEdge !== null ? spawnEdge : Math.floor(Math.random() * 2); // mostly left & right like the Reel!
+          if (edge === 0) {
+            x = -30 - Math.random() * 90;
+            y = 90 + Math.random() * (H - 180);
+            angle = (Math.random() - 0.5) * 0.5;
+          } else if (edge === 1) {
+            x = W + 30 + Math.random() * 90;
+            y = 90 + Math.random() * (H - 180);
+            angle = Math.PI + (Math.random() - 0.5) * 0.5;
+          } else {
+            x = 40 + Math.random() * (W - 80);
+            y = H + 40;
+            angle = -Math.PI / 2;
+          }
+        }
+
+        const segs = [];
+        for (let i = 0; i < segCount; i++) {
+          segs.push({
+            x: x - Math.cos(angle) * i * segSpacing,
+            y: y - Math.sin(angle) * i * segSpacing,
+            a: angle
+          });
+        }
+
+        // Species style: chevron centipede (>>>>>) vs ribbed ASCII fish (<°((((><)
+        const style = Math.random() < 0.65 ? "chevron" : "ribbed";
+
+        return {
+          segs,
+          segSpacing,
+          vx: Math.cos(angle) * 2.4,
+          vy: Math.sin(angle) * 2.4,
+          baseSpeed: 2.05 + Math.random() * 1.15,
+          phase: Math.random() * Math.PI * 2,
+          wiggleFreq: 0.14 + Math.random() * 0.06,
+          pal,
+          style,
+          target: null,
+          retargetCooldown: 0
+        };
+      }
+
+      function spawnInitialSwarm(count = 16) {
+        worms = [];
+        for (let i = 0; i < count; i++) {
+          worms.push(createWorm(i % 2));
+        }
+      }
+
+      function startScanSequence() {
+        phase = "scanning";
+        scanStart = performance.now();
+        pillStatus.textContent = "Scanning page...";
+        pillFill.style.width = "0%";
+        particles = [];
+
+        laser.style.transition = "none";
+        laser.style.opacity = "1";
+        laser.style.transform = "translateY(52px)";
+        requestAnimationFrame(() => {
+          laser.style.transition = "transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease 0.8s";
+          laser.style.transform = `translateY(${H - 40}px)`;
+          laser.style.opacity = "0";
+        });
+
+        spawnInitialSwarm(W < 520 ? 15 : 20);
+        updateHUD();
+      }
+
+      function loadPreset(name) {
+        currentPreset = name;
+        document.querySelectorAll(".preset-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.preset === name);
+        });
+        wikiForm.classList.toggle("visible", name === "wiki");
+
+        if (name === "wiki") {
+          fetchWikipediaTopic(wikiInput.value.trim() || "Rio Grande Valley");
+          return;
+        }
+
+        stage.innerHTML = PRESETS[name]();
+        tokenizeStage();
+        startScanSequence();
+      }
+
+      async function fetchWikipediaTopic(topic) {
+        stage.innerHTML = `
+          <div class="hero-badge-wrap">
+            <div class="center-glyph-card"><span>W</span><span class="center-glyph-sub">LIVE</span></div>
+            <span class="status-tag">● FETCHING LIVE DOM...</span>
+          </div>
+          <h1 class="stage-h1">Loading "${topic.replace(/</g, "&lt;")}"...</h1>
+        `;
+        try {
+          const slug = encodeURIComponent(topic.replace(/\s+/g, "_"));
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+          if (!res.ok) throw new Error("Topic not found");
+          const data = await res.json();
+          const title = (data.title || topic).replace(/</g, "&lt;");
+          const desc = (data.description || "Live Wikipedia REST Summary").replace(/</g, "&lt;");
+          const extract = (data.extract || "No summary text returned.").replace(/</g, "&lt;");
+
+          stage.innerHTML = `
+            <div class="hero-badge-wrap">
+              <div class="center-glyph-card"><span>W</span><span class="center-glyph-sub">WIKI</span></div>
+              <span class="status-tag">● LIVE CORS FETCH</span>
+            </div>
+            <h1 class="stage-h1">${title}</h1>
+            <p class="stage-lead">${desc}</p>
+            <div class="cards-stack" style="grid-template-columns:1fr">
+              <article class="feature-card">
+                <div class="card-kicker">en.wikipedia.org · Live Summary</div>
+                <p class="card-copy" style="font-size:14.5px;line-height:1.65;color:#dbe2f0">${extract}</p>
+              </article>
+            </div>
+          `;
+        } catch (err) {
+          stage.innerHTML = `
+            <h1 class="stage-h1">Couldn't find "${topic.replace(/</g, "&lt;")}"</h1>
+            <p class="stage-lead">Try another Wikipedia article title above (for example: Boids, Texas, Artificial intelligence, or SpaceX) — meanwhile the swarm will eat this error message!</p>
+          `;
+        }
+        tokenizeStage();
+        startScanSequence();
+      }
+
+      function getAtomViewportPos(atom) {
+        const r = atom.el.getBoundingClientRect();
+        if (r.bottom < 56 || r.top > H - 55 || r.width === 0) return null;
+        return {
+          x: r.left + r.width * 0.5,
+          y: r.top + r.height * 0.5,
+          w: r.width,
+          h: r.height
+        };
+      }
+
+      function pickTargetForWorm(w) {
+        if (w.target && !w.target.done) {
+          const p = getAtomViewportPos(w.target);
+          if (p) return p;
+        }
+        if (w.target) {
+          w.target.el.classList.remove("targeted");
+          w.target = null;
+        }
+
+        let best = null;
+        let bestPos = null;
+        let bestDist = Infinity;
+        const head = w.segs[0];
+
+        // Sample up to 36 unfinished atoms to keep 60fps silky smooth on mobile
+        const len = atoms.length;
+        if (!len) return null;
+        const step = Math.max(1, Math.floor(len / 40));
+        const offset = Math.floor(Math.random() * step);
+
+        for (let i = offset; i < len; i += step) {
+          const a = atoms[i];
+          if (a.done) continue;
+          const pos = getAtomViewportPos(a);
+          if (!pos) continue;
+          const d = Math.hypot(pos.x - head.x, pos.y - head.y) + (a.claimedBy && a.claimedBy !== w ? 90 : 0);
+          if (d < bestDist) {
+            bestDist = d;
+            best = a;
+            bestPos = pos;
+          }
+        }
+
+        if (best) {
+          w.target = best;
+          best.claimedBy = w;
+          best.el.classList.add("targeted");
+        }
+        return bestPos;
+      }
+
+      function burstAtom(atom, x, y, color) {
+        const chars = atom.text.slice(0, 6).split("");
+        chars.forEach((ch) => {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.8 + Math.random() * 2.6;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.7,
+            ch,
+            color,
+            life: 1
+          });
+        });
+      }
+
+      function checkEmptyContainers() {
+        stage.querySelectorAll(".feature-card, .metric-box, .code-panel").forEach(box => {
+          if (box.classList.contains("container-eaten")) return;
+          const remaining = box.querySelectorAll(".dom-atom:not(.eaten)");
+          if (remaining.length === 0 && mode === "devour") {
+            box.classList.add("container-eaten");
+          }
+        });
+      }
+
+      function updateHUD() {
+        const total = atoms.length || 1;
+        const pct = Math.min(100, Math.round((processedCount / total) * 100));
+        if (phase === "scanning") {
+          pillStatus.textContent = "Scanning page...";
+        } else if (processedCount >= atoms.length && atoms.length > 0) {
+          phase = "done";
+          pillStatus.textContent = mode === "devour" ? "Page devoured!" : "Audit complete!";
+        } else {
+          pillStatus.textContent = `${mode === "devour" ? "Scanning" : "Auditing"} · ${pct}%`;
+        }
+        pillFill.style.width = phase === "scanning"
+          ? `${Math.min(100, Math.round(((performance.now() - scanStart) / 950) * 100))}%`
+          : `${pct}%`;
+        statsEl.textContent = `${worms.length} ASCII agents · ${processedCount}/${atoms.length} nodes`;
+      }
+
+      function stepSimulation(now) {
+        ctx.clearRect(0, 0, W, H);
+
+        if (phase === "scanning") {
+          updateHUD();
+          if (now - scanStart >= 950) {
+            phase = "active";
+          }
+        }
+
+        const speedMult = speeds[speedIdx];
+
+        // Draw touch lure ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.4;
+          rp.alpha -= 0.028;
+          if (rp.alpha <= 0) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = `rgba(34, 211, 238, ${rp.alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (lure && now - lure.born > 2400) {
+          lure = null;
+        }
+
+        // Update & render each segmented ASCII creature
+        worms.forEach(w => {
+          const head = w.segs[0];
+
+          if (!paused) {
+            w.phase += w.wiggleFreq * speedMult;
+            let goal = null;
+
+            if (lure) {
+              goal = { x: lure.x, y: lure.y };
+            } else if (phase === "active") {
+              w.retargetCooldown -= speedMult;
+              if (w.retargetCooldown <= 0 || !w.target || w.target.done) {
+                goal = pickTargetForWorm(w);
+                w.retargetCooldown = 14;
+              } else {
+                goal = getAtomViewportPos(w.target);
+              }
+            }
+
+            const spd = w.baseSpeed * speedMult * (phase === "scanning" ? 0.65 : 1);
+
+            if (goal) {
+              const dx = goal.x - head.x;
+              const dy = goal.y - head.y;
+              const dist = Math.hypot(dx, dy) || 1;
+              const desiredVx = (dx / dist) * spd;
+              const desiredVy = (dy / dist) * spd;
+              w.vx += (desiredVx - w.vx) * 0.14 * Math.min(speedMult, 2);
+              w.vy += (desiredVy - w.vy) * 0.14 * Math.min(speedMult, 2);
+
+              // Draw faint target lock-on laser line when close
+              if (!lure && phase === "active" && dist < 95) {
+                ctx.save();
+                ctx.strokeStyle = w.pal.glow;
+                ctx.lineWidth = 1;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(head.x, head.y);
+                ctx.lineTo(goal.x, goal.y);
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              // Chomp / audit on contact!
+              if (!lure && phase === "active" && w.target && !w.target.done && dist < 20) {
+                w.target.done = true;
+                w.target.el.classList.remove("targeted");
+                if (mode === "devour") {
+                  w.target.el.classList.add("eaten");
+                  burstAtom(w.target, goal.x, goal.y, w.pal.head);
+                } else {
+                  w.target.el.classList.add("audited");
+                }
+                w.target = null;
+                processedCount++;
+                if (processedCount % 12 === 0) checkEmptyContainers();
+                updateHUD();
+              }
+            } else {
+              // Free-swim figure-8 patrol when page is clean or scanning
+              const centerPullX = (W * 0.5 - head.x) * 0.0025;
+              const centerPullY = (H * 0.48 - head.y) * 0.0025;
+              w.vx += centerPullX + Math.cos(w.phase * 0.7) * 0.16;
+              w.vy += centerPullY + Math.sin(w.phase * 0.7) * 0.16;
+            }
+
+            // Normalize velocity & add perpendicular swimming undulation
+            const curSpd = Math.hypot(w.vx, w.vy) || 1;
+            const nx = w.vx / curSpd;
+            const ny = w.vy / curSpd;
+            const wave = Math.sin(w.phase) * 0.95;
+
+            head.x += nx * spd + (-ny * wave);
+            head.y += ny * spd + (nx * wave);
+            head.a = Math.atan2(ny, nx);
+
+            // Soft screen wrap margin
+            if (head.x < -120) head.x = W + 60;
+            if (head.x > W + 120) head.x = -60;
+            if (head.y < 30) w.vy += 0.35;
+            if (head.y > H - 45) w.vy -= 0.35;
+
+            // Inverse kinematics chain follow
+            for (let i = 1; i < w.segs.length; i++) {
+              const prev = w.segs[i - 1];
+              const seg = w.segs[i];
+              const dx = prev.x - seg.x;
+              const dy = prev.y - seg.y;
+              const ang = Math.atan2(dy, dx);
+              seg.a = ang;
+              seg.x = prev.x - Math.cos(ang) * w.segSpacing;
+              seg.y = prev.y - Math.sin(ang) * w.segSpacing;
+            }
+          }
+
+          // Render ASCII segments from tail to head so head glows on top
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.shadowColor = w.pal.glow;
+          ctx.shadowBlur = 9;
+
+          for (let i = w.segs.length - 1; i >= 0; i--) {
+            const seg = w.segs[i];
+            const t = i / (w.segs.length - 1);
+            const size = i === 0 ? 15 : Math.max(9.5, 14 * (1 - t * 0.42));
+            ctx.font = `800 ${size}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+            ctx.fillStyle = i <= 1 ? w.pal.head : w.pal.body;
+            ctx.globalAlpha = 1 - t * 0.48;
+
+            let glyph = ">";
+            if (w.style === "chevron") {
+              glyph = i === 0 ? "»" : (i === w.segs.length - 1 ? "·" : ">");
+            } else {
+              glyph = i === 0 ? "◈" : (i > w.segs.length - 3 ? "×" : ")");
+            }
+
+            ctx.save();
+            ctx.translate(seg.x, seg.y);
+            ctx.rotate(seg.a);
+            ctx.fillText(glyph, 0, 0);
+            ctx.restore();
+          }
+          ctx.restore();
+        });
+
+        // Render eaten letter particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (!paused) {
+            p.x += p.vx * speedMult;
+            p.y += p.vy * speedMult;
+            p.vy += 0.07 * speedMult;
+            p.life -= 0.032 * speedMult;
+          }
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.font = `700 11px ui-monospace, "SF Mono", Menlo, monospace`;
+          ctx.fillText(p.ch, p.x, p.y);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(stepSimulation);
+      }
+
+      // Touch / click anywhere on stage to lure swarm
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, input, a")) return;
+        lure = { x: e.clientX, y: e.clientY, born: performance.now() };
+        ripples.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.9 });
+      });
+
+      // Controls
+      btnPause.addEventListener("click", () => {
+        paused = !paused;
+        btnPause.textContent = paused ? "Resume" : "Pause";
+      });
+
+      btnSpeed.addEventListener("click", () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        btnSpeed.textContent = `${speeds[speedIdx]}x`;
+      });
+
+      btnReset.addEventListener("click", () => {
+        paused = false;
+        btnPause.textContent = "Pause";
+        checkEmptyContainers();
+        loadPreset(currentPreset);
+      });
+
+      btnMode.addEventListener("click", () => {
+        mode = mode === "devour" ? "audit" : "devour";
+        btnMode.textContent = mode === "devour" ? "Mode: Devour" : "Mode: X-Ray";
+        btnMode.classList.toggle("active-mode", mode === "audit");
+        loadPreset(currentPreset);
+      });
+
+      btnSpawn.addEventListener("click", () => {
+        for (let i = 0; i < 5; i++) {
+          worms.push(createWorm(i % 2));
+        }
+        updateHUD();
+      });
+
+      document.querySelectorAll(".preset-tab").forEach(btn => {
+        btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+      });
+
+      wikiForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        fetchWikipediaTopic(wikiInput.value.trim() || "Rio Grande Valley");
+      });
+
+      // Scroll refreshes target rects naturally; clear stale claims
+      window.addEventListener("scroll", () => {
+        worms.forEach(w => { w.retargetCooldown = 0; });
+      }, { passive: true });
+
+      // Bookmarklet generator
+      const bmSnippet = `javascript:(()=>{if(document.getElementById('__dom_swarm'))return;const c=document.createElement('canvas');c.id='__dom_swarm';c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;pointer-events:none';document.body.appendChild(c);const x=c.getContext('2d');const r=()=>{c.width=innerWidth;c.height=innerHeight};r();addEventListener('resize',r);const els=[...document.querySelectorAll('p,h1,h2,h3,li,a,span,button')].filter(e=>e.children.length===0&&e.textContent.trim());const cols=['#22d3ee','#fb7185','#fbbf24','#c084fc','#34d399'];const ws=Array.from({length:16},(_,i)=>({s:Array.from({length:14},()=>({x:i%2?-40:innerWidth+40,y:Math.random()*innerHeight,a:0})),vx:0,vy:0,p:Math.random()*6,c:cols[i%5],t:null}));const loop=()=>{x.clearRect(0,0,c.width,c.height);ws.forEach(w=>{w.p+=0.18;const h=w.s[0];if(!w.t||w.t.dataset.eaten){w.t=els.find(e=>!e.dataset.eaten&&e.getBoundingClientRect().top>0&&e.getBoundingClientRect().bottom<innerHeight)}if(w.t){const b=w.t.getBoundingClientRect(),gx=b.left+b.width/2,gy=b.top+b.height/2,d=Math.hypot(gx-h.x,gy-h.y)||1;w.vx+=((gx-h.x)/d*3.2-w.vx)*0.15;w.vy+=((gy-h.y)/d*3.2-w.vy)*0.15;if(d<22){w.t.dataset.eaten=1;w.t.style.transition='opacity .2s';w.t.style.opacity='0.04';w.t=null}}else{w.vx+=Math.cos(w.p)*0.2;w.vy+=Math.sin(w.p)*0.2}h.x+=w.vx;h.y+=w.vy;h.a=Math.atan2(w.vy,w.vx);for(let i=1;i<w.s.length;i++){const P=w.s[i-1],S=w.s[i],a=Math.atan2(P.y-S.y,P.x-S.x);S.a=a;S.x=P.x-Math.cos(a)*9;S.y=P.y-Math.sin(a)*9}for(let i=w.s.length-1;i>=0;i--){const S=w.s[i];x.save();x.translate(S.x,S.y);x.rotate(S.a);x.fillStyle=w.c;x.font='bold '+(i?12:15)+'px monospace';x.fillText(i?'>':'»',0,0);x.restore()}});requestAnimationFrame(loop)};loop()})();`;
+      document.getElementById("bm-code").textContent = bmSnippet;
+      const bmModal = document.getElementById("bm-modal");
+      document.getElementById("btn-bm").addEventListener("click", () => bmModal.classList.add("open"));
+      document.getElementById("btn-close-bm").addEventListener("click", () => bmModal.classList.remove("open"));
+      document.getElementById("btn-copy-bm").addEventListener("click", async (e) => {
+        try {
+          await navigator.clipboard.writeText(bmSnippet);
+          e.target.textContent = "Copied!";
+          setTimeout(() => { e.target.textContent = "Copy Bookmarklet"; }, 1800);
+        } catch {
+          e.target.textContent = "Select & Copy Above";
+        }
+      });
+
+      // Boot!
+      loadPreset("studio");
+      requestAnimationFrame(stepSimulation);
+    })();
+  </script>
+</body>
+</html>
