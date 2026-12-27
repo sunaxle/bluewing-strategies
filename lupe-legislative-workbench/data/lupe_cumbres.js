@@ -37,7 +37,7 @@ window.LUPE_CUMBRES_DATA = {
         name: "Marcha del Pueblo 2027",
         url_en: "https://lupenet.org/marcha-del-pueblo-2027/",
         url_es: "https://lupenet.org/marcha-del-pueblo-2027/",
-        note: "Annual Cesar Chavez legacy mobilization uniting all Cumbre Comités across the Rio Grande Valley."
+        note: "Annual Marcha del Pueblo regional mobilization uniting all Cumbre Comités across the Rio Grande Valley."
       },
       {
         name: "From Resolutions to Reality: Colonia San Carlos Progress",
@@ -187,7 +187,7 @@ window.LUPE_CUMBRES_DATA = {
           title_en: "Fight and Solidarity (Unidad y Lucha)",
           title_es: "Unidad y Lucha (Solidaridad Comunitaria)",
           linked_pillar: "colonia_drainage_flood_mitigation",
-          whereas_summary: "Structural change across colonias, workplaces, and Congress requires disciplined cross-issue solidarity rooted in Cesar Chavez and Dolores Huerta's farmworker movement tradition.",
+          whereas_summary: "Structural change across colonias, workplaces, and Congress requires disciplined cross-issue solidarity uniting colonia families, farmworkers, and working-class residents across the Rio Grande Valley.",
           resolved_mandate: "Unite all member Comités in joint mobilizations—culminating in Marcha del Pueblo 2027, Capitol witness delegations, and rapid-response defense whenever any working family is attacked.",
           url_en: "https://lupenet.org/marcha-del-pueblo-2027/",
           url_es: "https://lupenet.org/2026/09/11/cumbre-de-miembros-del-2026/"

@@ -268,7 +268,7 @@
       <span class="lupe-brand-divider" aria-hidden="true"></span>
       <div>
         <div class="lupe-wordmark-title">LA UNIÓN DEL PUEBLO ENTERO</div>
-        <div class="lupe-wordmark-sub">Fundada por César Chávez y Dolores Huerta · San Juan, TX</div>
+        <div class="lupe-wordmark-sub">San Juan, TX · Rio Grande Valley</div>
       </div>
     </a>
     <nav class="portal-switcher" aria-label="LUPE Portals">
@@ -319,32 +319,36 @@
             <span class="nav-label-wrap"><span class="rail-num">02</span><span>Federal 120th &amp; Rules Tracker</span></span>
             <span class="nav-count" id="navFedCountBills">0</span>
           </button>
+          <button class="nav-btn" data-fview="fed_delegation" type="button">
+            <span class="nav-label-wrap"><span class="rail-num">03</span><span>TX &amp; Border Congressional Whip</span></span>
+            <span class="nav-count" id="navFedCountDelegation">0</span>
+          </button>
 
           <div class="rail-section-label">AMENDMENTS &amp; STRATEGY</div>
           <button class="nav-btn" data-fview="fed_amendments" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">03</span><span>Prior Federal Bills &amp; HOLC</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">04</span><span>Prior Federal Bills &amp; HOLC</span></span>
             <span class="nav-count" id="navFedCountAmend">0</span>
           </button>
           <button class="nav-btn" data-fview="fed_champions" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">04</span><span>Congressional Champions &amp; Gaps</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">05</span><span>Congressional Champions &amp; Gaps</span></span>
             <span class="nav-count" id="navFedCountChamps">0</span>
           </button>
 
           <div class="rail-section-label">LITIGATION, AI &amp; HOLC</div>
           <button class="nav-btn" data-fview="fed_drafter" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">05</span><span>Federal HOLC &amp; Appropriations Drafter</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">06</span><span>Federal HOLC &amp; Appropriations Drafter</span></span>
             <span class="nav-count" id="navFedCountTemplates">4</span>
           </button>
           <button class="nav-btn" data-fview="fed_legal" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">06</span><span>Federal Litigation &amp; 5th Cir.</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">07</span><span>Federal Litigation &amp; 5th Cir.</span></span>
             <span class="nav-count">Live</span>
           </button>
           <button class="nav-btn" data-fview="canvas" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">07</span><span>Strategy &amp; Precedent Canvas</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">08</span><span>Strategy &amp; Precedent Canvas</span></span>
             <span class="nav-count" style="color:var(--lupe-cobalt);font-weight:700;">3 Maps</span>
           </button>
           <button class="nav-btn" data-fview="briefing" type="button">
-            <span class="nav-label-wrap"><span class="rail-num">08</span><span>Ask the Session &amp; Hearings</span></span>
+            <span class="nav-label-wrap"><span class="rail-num">09</span><span>Ask the Session &amp; Hearings</span></span>
             <span class="nav-count" style="color:var(--support-fg);font-weight:700;">Live</span>
           </button>
 
@@ -417,7 +421,7 @@
           </button>
           <button class="btn primary" id="btnOpenFinderTop" type="button">
             <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <span>Search Congress &amp; Federal Register</span>
+            <span>Discover by Keyword / Bill #</span>
           </button>
           <button class="btn teal" id="btnOpenGdocTop" type="button">
             <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
@@ -511,25 +515,49 @@
             </div>
           </div>
 
-          <!-- Guided Quick-Launcher Bar -->
-          <div class="finder-quickbar">
-            <div class="finder-quickbar-left">
-              <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-cobalt);">Federal Rapid Intake:</span>
-              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected House/Senate floor amendment with <code>+ Add Pop-Up Bill</code> or query the live Federal Register API:</span>
+          <!-- Guided Keyword Legislation Discovery & 1-Click Track Studio -->
+          <div class="finder-quickbar keyword-studio">
+            <div class="keyword-studio-top">
+              <div class="finder-quickbar-left">
+                <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-cobalt);">Keyword Discovery &amp; 1-Click Track Studio (No Bill # Required):</span>
+                <span style="font-size:12.2px;color:var(--ink-2);">Search 120th Congress, Live Federal Register &amp; TX 90R simultaneously by keyword (e.g., <code>colonia definition</code>), or log an emergent topic watch.</span>
+              </div>
+              <div class="keyword-studio-actions">
+                <button class="btn gold" id="btnOpenPopupInline" type="button">
+                  <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>+ Add Pop-Up / Topic Watch</span>
+                </button>
+                <div class="watchlist-control-grp">
+                  <select class="f-select watchlist-select" id="watchlistListSelect" aria-label="Select Watchlist"></select>
+                  <button class="btn" id="btnToggleWatchlistOnly" type="button">
+                    <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    <span>Watchlist (<span id="watchlistCountLabel">0</span>)</span>
+                  </button>
+                  <button class="btn quiet" id="btnNewWatchlistInline" type="button" title="Create a new named watchlist">+ New List</button>
+                </div>
+              </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-              <button class="btn gold" id="btnOpenPopupInline" type="button">
-                <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>+ Add Pop-Up Bill</span>
-              </button>
-              <button class="btn primary" id="btnOpenFinderInline" type="button">
+            <div class="keyword-studio-search-row">
+              <input class="keyword-discover-input" id="inlineKeywordDiscoverInput" type="search" placeholder='Type any keyword (e.g., "colonia definition", "H-2A", "287(g)", "CDBG") or Bill # (H.R. 4498)...' aria-label="Discover federal and state legislation by keyword or bill number" />
+              <button class="btn primary" id="btnRunInlineKeywordDiscover" type="button">
                 <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <span>Search Federal Register &amp; Congress.gov</span>
+                <span>Search &amp; Track by Keyword</span>
               </button>
-              <button class="btn" id="btnToggleWatchlistOnly" type="button">
-                <svg class="btn-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                <span>My Watchlist (<span id="watchlistCountLabel">0</span>)</span>
-              </button>
+              <button class="btn" id="btnOpenFinderInline" type="button">Open Discovery Drawer</button>
+            </div>
+            <div class="keyword-studio-chips" role="group" aria-label="Quick keyword discovery searches">
+              <span class="num" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Try Keywords:</span>
+              <button class="kw-chip" type="button" data-quick-keyword="colonia definition">colonia definition</button>
+              <button class="kw-chip" type="button" data-quick-keyword="streetlights / Luz Para Todos">streetlights / Luz Para Todos</button>
+              <button class="kw-chip" type="button" data-quick-keyword="287(g) &amp; sensitive locations">287(g) &amp; sensitive locations</button>
+              <button class="kw-chip" type="button" data-quick-keyword="$18 minimum wage &amp; heat">$18 minimum wage &amp; heat</button>
+              <button class="kw-chip" type="button" data-quick-keyword="Dream Act &amp; tuition">Dream Act &amp; tuition</button>
+              <button class="kw-chip" type="button" data-quick-keyword="Bracero 2.0 / H-2A">Bracero 2.0 / H-2A</button>
+            </div>
+            <div class="inline-new-list-row" id="inlineNewWatchlistRow" style="display:none;">
+              <input type="text" id="inlineNewWatchlistName" class="keyword-discover-input" placeholder="New watchlist name (e.g., Floor Markup Priority)..." aria-label="New watchlist name" />
+              <button class="btn primary" id="btnCreateWatchlistConfirm" type="button">Create List</button>
+              <button class="btn quiet" id="btnCreateWatchlistCancel" type="button">Cancel</button>
             </div>
           </div>
 
@@ -575,7 +603,28 @@
           <div id="fedAgendaStage"></div>
         </section>
 
-        <!-- VIEW 3: PRIOR FEDERAL BILLS TO AMEND & HOLC STATUTORY LANGUAGE -->
+        <!-- VIEW 3: FEDERAL TX & BORDER CONGRESSIONAL DELEGATION WHIP -->
+        <section class="view-panel" id="fview-fed_delegation">
+          <div class="chart-head" style="margin-bottom:14px;">
+            <h2 class="chart-takeaway">Rio Grande Valley &amp; Texas Federal Congressional Delegation Whip (120th U.S. Congress)</h2>
+            <p class="chart-sub">Strictly U.S. Senate &amp; U.S. House members representing the RGV and Texas. Click &ldquo;Draft HOLC Packet →&rdquo; to pre-load their chamber, district, and committee leverage into the Federal HOLC Drafter.</p>
+          </div>
+          <table class="delegation-table" aria-label="Federal Texas and Border Congressional Delegation">
+            <thead>
+              <tr>
+                <th>Chamber &amp; District</th>
+                <th>Member of Congress</th>
+                <th>Counties / Border Corridor</th>
+                <th>Key Committees &amp; Leverage</th>
+                <th>Primary LUPE Alignment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fedDelegationTableBody"></tbody>
+          </table>
+        </section>
+
+        <!-- VIEW 4: PRIOR FEDERAL BILLS TO AMEND & HOLC STATUTORY LANGUAGE -->
         <section class="view-panel" id="fview-fed_amendments">
           <div id="fedAmendmentsStage"></div>
         </section>

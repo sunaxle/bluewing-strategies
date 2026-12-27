@@ -36,9 +36,19 @@
   });
 
   const LS_WATCHLIST_KEY = "lupe_fed_watchlist_v1";
+  const LS_SHARED_WATCHLIST_KEY = "lupe_watchlist_v1";
+  const LS_WATCHLISTS_KEY = "lupe_fed_watchlists_v1";
   const LS_POPUP_BILLS_KEY = "lupe_custom_popup_bills_v2";
+  const LS_FED_POPUP_BILLS_KEY = "lupe_fed_popup_bills_v2";
+  const LS_TX_WATCHLIST_KEY = "lupe_tracked_watchlist_v1";
   const LS_LEGACY_CUSTOM_KEY = "lupe_custom_tracked_bills_v1";
   const LS_GDOC_SYNC_KEY = "lupe_federal_gdoc_sync_v1";
+
+  const DEFAULT_WATCHLISTS = [
+    { id: "starred", name: "My Starred Watchlist", uids: [] },
+    { id: "urgent_hearing", name: "Urgent Hearing Watch", uids: [] },
+    { id: "colonia_infra", name: "Colonia & Infrastructure List", uids: [] },
+  ];
 
   function utf8ToBase64(str) {
     try {
@@ -62,42 +72,104 @@
     }
   }
 
-  function loadWatchlistSet() {
+  function loadWatchlistStore() {
+    let store = null;
     try {
-      const raw = window.localStorage ? window.localStorage.getItem(LS_WATCHLIST_KEY) : null;
-      const arr = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(arr) ? arr : []);
-    } catch (_) {
-      return new Set();
+      const raw = window.localStorage ? window.localStorage.getItem(LS_WATCHLISTS_KEY) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.lists)) store = parsed;
+      }
+    } catch (_) {}
+    if (!store) {
+      store = {
+        activeListId: "starred",
+        lists: DEFAULT_WATCHLISTS.map(function (l) {
+          return { id: l.id, name: l.name, uids: [] };
+        }),
+      };
     }
+    DEFAULT_WATCHLISTS.forEach(function (def) {
+      if (!store.lists.some(function (l) { return l.id === def.id; })) {
+        store.lists.push({ id: def.id, name: def.name, uids: [] });
+      }
+    });
+    const starredList = store.lists.find(function (l) { return l.id === "starred"; }) || store.lists[0];
+    try {
+      if (window.localStorage) {
+        [LS_WATCHLIST_KEY, LS_SHARED_WATCHLIST_KEY].forEach(function (key) {
+          const r = window.localStorage.getItem(key);
+          const arr = r ? JSON.parse(r) : [];
+          if (Array.isArray(arr)) {
+            arr.forEach(function (uid) {
+              if (uid && !starredList.uids.includes(uid)) starredList.uids.push(uid);
+            });
+          }
+        });
+      }
+    } catch (_) {}
+    if (!store.activeListId || !store.lists.some(function (l) { return l.id === store.activeListId; })) {
+      store.activeListId = "starred";
+    }
+    return store;
+  }
+
+  let watchlistStore = loadWatchlistStore();
+
+  function getActiveWatchlistObj() {
+    return (
+      watchlistStore.lists.find(function (l) { return l.id === watchlistStore.activeListId; }) ||
+      watchlistStore.lists[0]
+    );
+  }
+
+  function syncActiveWatchlistSetFromStore() {
+    const active = getActiveWatchlistObj();
+    watchlistSet.clear();
+    (active.uids || []).forEach(function (uid) {
+      watchlistSet.add(uid);
+    });
+  }
+
+  function saveWatchlistStore() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(LS_WATCHLISTS_KEY, JSON.stringify(watchlistStore));
+        const starred = watchlistStore.lists.find(function (l) { return l.id === "starred"; }) || watchlistStore.lists[0];
+        const active = getActiveWatchlistObj();
+        const combined = Array.from(new Set([].concat(starred.uids || [], active.uids || [])));
+        window.localStorage.setItem(LS_WATCHLIST_KEY, JSON.stringify(combined));
+        window.localStorage.setItem(LS_SHARED_WATCHLIST_KEY, JSON.stringify(combined));
+      }
+    } catch (_) {}
+  }
+
+  function loadWatchlistSet() {
+    const active = getActiveWatchlistObj();
+    return new Set(Array.isArray(active.uids) ? active.uids : []);
   }
 
   function saveWatchlistSet(setObj) {
-    try {
-      if (window.localStorage) {
-        window.localStorage.setItem(LS_WATCHLIST_KEY, JSON.stringify(Array.from(setObj)));
-      }
-    } catch (_) {}
+    const active = getActiveWatchlistObj();
+    active.uids = Array.from(setObj);
+    saveWatchlistStore();
   }
 
   function loadAllCustomBills() {
     const out = [];
     try {
       if (window.localStorage) {
-        const rawV2 = window.localStorage.getItem(LS_POPUP_BILLS_KEY);
-        const arrV2 = rawV2 ? JSON.parse(rawV2) : [];
-        if (Array.isArray(arrV2)) {
-          arrV2.forEach(function (x) { if (x && x.bill_uid) out.push(x); });
-        }
-        const rawV1 = window.localStorage.getItem(LS_LEGACY_CUSTOM_KEY);
-        const arrV1 = rawV1 ? JSON.parse(rawV1) : [];
-        if (Array.isArray(arrV1)) {
-          arrV1.forEach(function (x) {
-            if (x && x.bill_uid && !out.some(function (o) { return o.bill_uid === x.bill_uid; })) {
-              out.push(x);
-            }
-          });
-        }
+        [LS_FED_POPUP_BILLS_KEY, LS_POPUP_BILLS_KEY, LS_LEGACY_CUSTOM_KEY].forEach(function (key) {
+          const raw = window.localStorage.getItem(key);
+          const arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) {
+            arr.forEach(function (x) {
+              if (x && x.bill_uid && !out.some(function (o) { return o.bill_uid === x.bill_uid; })) {
+                out.push(x);
+              }
+            });
+          }
+        });
       }
     } catch (_) {}
     return out;
@@ -107,6 +179,10 @@
     try {
       if (window.localStorage) {
         window.localStorage.setItem(LS_POPUP_BILLS_KEY, JSON.stringify(list));
+        window.localStorage.setItem(
+          LS_FED_POPUP_BILLS_KEY,
+          JSON.stringify(list.filter(function (x) { return x && x.jurisdiction === "DC"; }))
+        );
       }
     } catch (_) {}
   }
@@ -217,6 +293,7 @@
   const VALID_VIEWS = [
     "fed_agenda",
     "fed_radar",
+    "fed_delegation",
     "fed_amendments",
     "fed_champions",
     "fed_drafter",
@@ -497,6 +574,8 @@
 
     document.getElementById("navFedCountBills").textContent = String(BUNDLE.bills.length);
     document.getElementById("navFedCountTemplates").textContent = String(BUNDLE.templates.length);
+    const elDel = document.getElementById("navFedCountDelegation");
+    if (elDel) elDel.textContent = String(BUNDLE.delegation.length);
     const amendArr = EXPANSION.federal_amendment_targets || [];
     const champArr = EXPANSION.federal_champion_matrix || [];
     document.getElementById("navFedCountAmend").textContent = String(amendArr.length);
@@ -513,22 +592,8 @@
       if (state.stance !== "ALL" && b.stance !== state.stance) return false;
       if (state.pillar !== "ALL" && b.primary_pillar !== state.pillar) return false;
       if (qLow) {
-        const hay = [
-          b.bill_number,
-          b.title,
-          b.caption,
-          b.summary,
-          b.author,
-          b.committee,
-          b.status,
-          b.last_action,
-          b.assigned_lead || "",
-          b.whip_notes || "",
-          (b.matched_statutes || []).join(" "),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(qLow)) return false;
+        const extra = ((b.assigned_lead || "") + " " + (b.whip_notes || "")).toLowerCase();
+        if (!extra.includes(qLow) && scoreDiscoveryItem(b, qLow).score <= 0) return false;
       }
       return true;
     });
@@ -557,28 +622,378 @@
   }
 
   function updateWatchlistUiBadge() {
+    const activeList = getActiveWatchlistObj();
     const lbl = document.getElementById("watchlistCountLabel");
-    if (lbl) lbl.textContent = String(watchlistSet.size);
+    if (lbl) lbl.textContent = String((activeList.uids || []).length);
     const btn = document.getElementById("btnToggleWatchlistOnly");
     if (btn) btn.classList.toggle("watchlist-active", state.watchlistOnly);
+    populateWatchlistSelect();
     const pBadge = document.getElementById("fedPopupCountBadge");
     if (pBadge) pBadge.textContent = String(BUNDLE.bills.filter(isPopUpBill).length);
     document.getElementById("navFedCountBills").textContent = String(BUNDLE.bills.length);
   }
 
-  function toggleBillWatchlist(uid, silent) {
+  function populateWatchlistSelect() {
+    const sel = document.getElementById("watchlistListSelect");
+    if (!sel) return;
+    sel.innerHTML = watchlistStore.lists
+      .map(function (l) {
+        return (
+          '<option value="' + escHtml(l.id) + '"' + (l.id === watchlistStore.activeListId ? " selected" : "") + ">" +
+          escHtml(l.name) + " (" + (l.uids || []).length + ")" +
+          "</option>"
+        );
+      })
+      .join("");
+  }
+
+  function toggleBillInNamedList(uid, listId, silent) {
     if (!uid) return;
-    if (watchlistSet.has(uid)) {
-      watchlistSet.delete(uid);
-      if (!silent) showToast("Removed federal docket from My Watchlist.");
+    const targetList = watchlistStore.lists.find(function (l) { return l.id === listId; }) || getActiveWatchlistObj();
+    if (!Array.isArray(targetList.uids)) targetList.uids = [];
+    const idx = targetList.uids.indexOf(uid);
+    if (idx >= 0) {
+      targetList.uids.splice(idx, 1);
+      if (!silent) showToast("Removed from " + targetList.name + ".");
     } else {
-      watchlistSet.add(uid);
-      if (!silent) showToast("Saved federal docket to My Watchlist!");
+      targetList.uids.push(uid);
+      if (!silent) showToast("Added to " + targetList.name + ".");
     }
-    saveWatchlistSet(watchlistSet);
+    syncActiveWatchlistSetFromStore();
+    saveWatchlistStore();
     updateWatchlistUiBadge();
     syncUrlState();
     renderFedRadar();
+  }
+
+  function createCustomWatchlist(rawName) {
+    const clean = String(rawName || "").trim();
+    if (!clean) {
+      showToast("Enter a name for the new watchlist.");
+      return null;
+    }
+    const existing = watchlistStore.lists.find(function (l) {
+      return l.name.toLowerCase() === clean.toLowerCase();
+    });
+    if (existing) {
+      watchlistStore.activeListId = existing.id;
+      syncActiveWatchlistSetFromStore();
+      saveWatchlistStore();
+      updateWatchlistUiBadge();
+      showToast("Switched to existing watchlist: " + existing.name);
+      return existing;
+    }
+    const newId = "custom_" + clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 24) + "_" + Date.now().toString(36).slice(-3);
+    const created = { id: newId, name: clean, uids: [] };
+    watchlistStore.lists.push(created);
+    watchlistStore.activeListId = newId;
+    syncActiveWatchlistSetFromStore();
+    saveWatchlistStore();
+    updateWatchlistUiBadge();
+    renderFedRadar();
+    showToast("Created watchlist: " + clean);
+    return created;
+  }
+
+  function toggleBillWatchlist(uid, silent) {
+    if (!uid) return;
+    toggleBillInNamedList(uid, watchlistStore.activeListId, silent);
+  }
+
+  const BUILTIN_KEYWORD_SYNONYMS = {
+    definition: ["definition", "define", "defined", "eligibility", "criteria", "cutoff", "1990", "2005", "5306", "17.921", "2306.581", "1926c", "designation", "statute"],
+    colonia: ["colonia", "colonias", "economically distressed", "edap", "cdbg", "subdivision", "unincorporated", "plat"],
+    streetlights: ["streetlight", "streetlights", "light", "lighting", "alumbrado", "luz", "280.003", "txdot", "dark"],
+    luz: ["luz", "streetlight", "streetlights", "alumbrado", "280.003", "lighting", "dark"],
+    drainage: ["drainage", "drain", "flood", "stormwater", "fema", "bric", "hmgp", "fif", "lidar"],
+    "287(g)": ["287(g)", "287g", "detainer", "ice", "sheriff", "sb 4", "sensitive", "locations", "protected", "1000-foot", "church", "school"],
+    sensitive: ["sensitive", "protected", "locations", "school", "church", "hospital", "fqhc", "1061", "455", "buffer"],
+    wage: ["wage", "wages", "$18", "18", "minimum", "overtime", "theft", "pay", "living"],
+    heat: ["heat", "osha", "shade", "water", "valdivia", "hb 2127", "preemption", "outdoor", "4443", "2298"],
+    dream: ["dream", "dreamer", "dreamers", "daca", "tuition", "plyler", "1589", "3348", "hb 1403", "education"],
+    tuition: ["tuition", "dream", "in-state", "higher", "college", "hb 1403", "dreamers"],
+    bracero: ["bracero", "h-2a", "h2a", "aewr", "guestworker", "farmworker", "4367", "9535", "3227"],
+    "h-2a": ["h-2a", "h2a", "bracero", "aewr", "guestworker", "agricultural", "4367", "9535"],
+    registry: ["registry", "249", "1259", "1929", "1972", "4696", "citizenship", "green card"],
+    medicaid: ["medicaid", "heal", "clinic", "fqhc", "health", "138%", "sb 31", "hb 101", "hjr 21"],
+    voting: ["voting", "vote", "voter", "vra", "save act", "sb 1", "ballot", "language", "bilingual"],
+  };
+
+  function getMergedSynonymMap() {
+    const ext = window.LUPE_KEYWORD_SYNONYMS || {};
+    const out = Object.assign({}, BUILTIN_KEYWORD_SYNONYMS);
+    Object.keys(ext).forEach(function (k) {
+      const lowK = String(k).toLowerCase();
+      const base = out[lowK] || [];
+      const add = Array.isArray(ext[k]) ? ext[k] : [];
+      out[lowK] = Array.from(new Set(base.concat(add.map(function (x) { return String(x).toLowerCase(); }))));
+    });
+    return out;
+  }
+
+  function tokenizeKeywordQuery(q) {
+    const stop = { and: 1, or: 1, the: 1, of: 1, for: 1, in: 1, to: 1, a: 1, an: 1, by: 1, with: 1, "2.0": 1, para: 1, todos: 1 };
+    const rawParts = String(q || "")
+      .toLowerCase()
+      .split(/[\s/&,;]+/)
+      .map(function (s) { return s.replace(/^[^a-z0-9$]+|[^a-z0-9)]+$/g, ""); })
+      .filter(function (s) { return s && s.length >= 2 && !stop[s]; });
+    return Array.from(new Set(rawParts));
+  }
+
+  function buildUnifiedDiscoveryPool() {
+    const map = new Map();
+    function normKey(jur, bnum) {
+      return String(jur || "DC").toUpperCase() + "::" + String(bnum || "").toUpperCase().replace(/\s+/g, " ").trim();
+    }
+    function upsert(item) {
+      if (!item || !item.bill_number) return;
+      const jur = item.jurisdiction === "TX" ? "TX" : "DC";
+      const k = normKey(jur, item.bill_number);
+      const prev = map.get(k);
+      if (!prev) {
+        map.set(k, Object.assign({ jurisdiction: jur }, item));
+      } else {
+        const mergedKw = Array.from(new Set([].concat(prev.keywords || [], prev.matched_keywords || [], item.keywords || [], item.matched_keywords || [])));
+        const mergedSt = Array.from(new Set([].concat(prev.matched_statutes || [], item.matched_statutes || [])));
+        prev.keywords = mergedKw;
+        prev.matched_keywords = mergedKw;
+        prev.matched_statutes = mergedSt;
+        if (!prev.summary && item.summary) prev.summary = item.summary;
+        if (!prev.source_url && item.source_url) prev.source_url = item.source_url;
+      }
+    }
+
+    (RAW_BUNDLE.bills || []).forEach(function (b) {
+      upsert(Object.assign({}, b, { _origin: "Core Tracked Docket" }));
+    });
+    loadAllCustomBills().forEach(function (b) {
+      upsert(Object.assign({}, b, { _origin: "Team Pop-Up / Watch" }));
+    });
+    (window.LUPE_DISCOVERY_CATALOG || []).forEach(function (c) {
+      upsert(Object.assign({}, c, { _origin: "Discovery Catalog" }));
+    });
+    (EXPANSION.state_amendment_targets || []).forEach(function (it) {
+      upsert({
+        jurisdiction: "TX",
+        session: it.prior_session || "89R -> 90R",
+        bill_number: it.target_bill_number,
+        title: it.chapter_title,
+        caption: it.what_prior_bill_did || it.chapter_title,
+        summary: [it.what_prior_bill_did, it.lupe_gap_analysis].filter(Boolean).join(" — "),
+        author: it.prior_author || "Prior TX Sponsor",
+        committee: it.amendment_strategy_type || "90R Amendment Vehicle",
+        stance: "Amend",
+        primary_pillar: it.priority_pillar || autoDetectPillarFromText(it.chapter_title + " " + it.what_prior_bill_did),
+        status: it.current_status || "90R Amendment Target",
+        keywords: [it.amendment_strategy_type, it.chapter_title, it.proposed_statutory_language || ""],
+        _origin: "TX Amendment Target",
+      });
+    });
+    (EXPANSION.federal_amendment_targets || []).forEach(function (it) {
+      upsert({
+        jurisdiction: "DC",
+        session: it.prior_session || "119th -> 120th",
+        bill_number: it.target_bill_number,
+        title: it.chapter_title,
+        caption: it.what_prior_bill_did || it.chapter_title,
+        summary: [it.what_prior_bill_did, it.lupe_gap_analysis].filter(Boolean).join(" — "),
+        author: it.prior_author || "Congressional Sponsor",
+        committee: it.amendment_strategy_type || "120th HOLC Amendment Vehicle",
+        stance: "Amend",
+        primary_pillar: it.priority_pillar || autoDetectPillarFromText(it.chapter_title + " " + it.what_prior_bill_did),
+        status: it.current_status || "Federal Amendment Target",
+        keywords: [it.amendment_strategy_type, it.chapter_title, it.proposed_statutory_language || ""],
+        _origin: "Federal Amendment Target",
+      });
+    });
+    return Array.from(map.values());
+  }
+
+  function scoreDiscoveryItem(item, rawQuery) {
+    const q = String(rawQuery || "").trim().toLowerCase();
+    if (!q) return { score: 1, matchedTerms: [], allMatched: true };
+    const synMap = getMergedSynonymMap();
+    const tokens = tokenizeKeywordQuery(q);
+    const hay = [
+      item.bill_number,
+      item.title,
+      item.caption,
+      item.summary,
+      item.author,
+      item.committee,
+      item.status,
+      item.primary_pillar,
+      (item.keywords || []).join(" "),
+      (item.matched_keywords || []).join(" "),
+      (item.matched_statutes || []).join(" "),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    let score = 0;
+    const matchedTerms = [];
+    if (hay.includes(q)) score += 45;
+    if ((item.bill_number || "").toLowerCase() === q) score += 60;
+
+    let groupsHit = 0;
+    tokens.forEach(function (tok) {
+      const stem = tok.replace(/(ing|tion|s)$/i, "");
+      const variants = [tok];
+      if (stem.length >= 3 && stem !== tok) variants.push(stem);
+      const syns = synMap[tok] || synMap[stem] || [];
+      const allSyns = variants.concat(syns);
+
+      let directHit = false;
+      let synHit = "";
+      for (let i = 0; i < variants.length; i++) {
+        if (hay.includes(variants[i])) {
+          directHit = true;
+          break;
+        }
+      }
+      if (!directHit) {
+        for (let j = 0; j < allSyns.length; j++) {
+          if (hay.includes(allSyns[j])) {
+            synHit = allSyns[j];
+            break;
+          }
+        }
+      }
+      if (directHit) {
+        groupsHit += 1;
+        score += 22;
+        if (!matchedTerms.includes(tok)) matchedTerms.push(tok);
+      } else if (synHit) {
+        groupsHit += 1;
+        score += 14;
+        if (!matchedTerms.includes(synHit)) matchedTerms.push(synHit);
+      }
+    });
+
+    if (tokens.length > 1 && groupsHit === tokens.length) {
+      score += 28;
+    }
+    if (tokens.length === 0 && hay.includes(q)) {
+      groupsHit = 1;
+      score += 20;
+    }
+    return {
+      score: groupsHit > 0 || hay.includes(q) ? score : 0,
+      matchedTerms: matchedTerms,
+      allMatched: tokens.length <= 1 ? groupsHit > 0 : groupsHit === tokens.length,
+    };
+  }
+
+  function generateKeywordWatchId(jur) {
+    const prefix = jur === "TX" ? "KW-TX-" : "KW-US-";
+    const allItems = (RAW_BUNDLE.bills || []).concat(loadAllCustomBills());
+    let maxNum = 0;
+    allItems.forEach(function (b) {
+      const m = String(b.bill_number || "").toUpperCase().match(new RegExp("^" + prefix.replace("-", "\\-") + "(\\d+)$"));
+      if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+    });
+    return prefix + String(maxNum + 1).padStart(2, "0");
+  }
+
+  function isTxBillSavedInStatePortal(item) {
+    const bnum = String(item.bill_number || "").toUpperCase();
+    let txWatch = [];
+    try {
+      const rw = window.localStorage ? window.localStorage.getItem(LS_TX_WATCHLIST_KEY) : null;
+      if (rw) txWatch = JSON.parse(rw) || [];
+    } catch (_) {}
+    const customTx = loadAllCustomBills().filter(function (c) { return !c.jurisdiction || c.jurisdiction === "TX"; });
+    if (customTx.some(function (c) { return String(c.bill_number || "").toUpperCase() === bnum; })) return true;
+    if (item.bill_uid && Array.isArray(txWatch) && txWatch.includes(item.bill_uid)) return true;
+    return false;
+  }
+
+  function saveCrossPortalTxBill(item) {
+    const bnum = (item.bill_number || generateKeywordWatchId("TX")).trim();
+    const uid =
+      item.bill_uid ||
+      "custom_tx_" + bnum.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase() + "_" + Date.now().toString(36).slice(-4);
+    const isCoreTx = (RAW_BUNDLE.bills || []).some(function (b) {
+      return b.jurisdiction === "TX" && (b.bill_uid === uid || String(b.bill_number || "").toUpperCase() === bnum.toUpperCase());
+    });
+    const newObj = isCoreTx
+      ? null
+      : {
+          bill_uid: uid,
+          jurisdiction: "TX",
+          session: item.session || "90R",
+          bill_number: bnum,
+          title: item.title || bnum,
+          caption: item.caption || item.title || bnum,
+          summary: item.summary || item.caption || "Tracked from Federal Portal cross-level keyword search.",
+          author: item.author || "Sponsor Pending",
+          status: item.status || "Tracked from Cross-Level Keyword Search",
+          last_action: "Saved from Federal Portal Cross-Level Discovery",
+          last_action_date: new Date().toISOString().slice(0, 10),
+          committee: item.committee || "Pending Committee Referral",
+          agenda_status: item.agenda_status || "popup",
+          is_popup: (item.agenda_status || "popup") === "popup",
+          primary_pillar: item.primary_pillar || autoDetectPillarFromText((item.title || "") + " " + (item.summary || "")),
+          relevance_score: 94,
+          stance: item.stance || "Amend",
+          urgent_flag: true,
+          threat_flag: item.stance === "Oppose",
+          source: "team_custom",
+          source_url: item.source_url || "https://capitol.texas.gov/Search/TextSearch.aspx",
+          is_custom: true,
+          raw: { action_needed: "Coordinate Texas 90R RGV delegation whip from TX State Portal." },
+        };
+
+    try {
+      if (window.localStorage) {
+        if (newObj) {
+          const curV2 = loadAllCustomBills();
+          if (!curV2.some(function (x) { return x.bill_uid === uid; })) {
+            curV2.unshift(newObj);
+            saveAllCustomBills(curV2);
+          }
+        }
+        [LS_TX_WATCHLIST_KEY, LS_SHARED_WATCHLIST_KEY].forEach(function (key) {
+          const raw = window.localStorage.getItem(key);
+          const arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr) && !arr.includes(uid)) {
+            arr.push(uid);
+            window.localStorage.setItem(key, JSON.stringify(arr));
+          }
+        });
+      }
+    } catch (_) {}
+    showToast("Saved " + bnum + " to Texas 90R State Portal & Watchlist.");
+    return uid;
+  }
+
+  function buildAiClassificationHtml(bill, pillar) {
+    const kws = (bill.matched_keywords && bill.matched_keywords.length ? bill.matched_keywords : []).slice(0, 5);
+    const stats = (bill.matched_statutes && bill.matched_statutes.length ? bill.matched_statutes : (bill.raw && bill.raw.statutory_citations) || []).slice(0, 3);
+    const rawRel = Number(bill.relevance_score || 0);
+    const confPct = rawRel >= 80 && rawRel <= 99 ? rawRel : Math.min(98, 86 + kws.length * 2 + stats.length * 2);
+
+    const criteria = [];
+    if (kws.length) criteria.push("Keywords: " + kws.join(", "));
+    if (stats.length) criteria.push("Statutes: " + stats.join(", "));
+    criteria.push("Stance Signal: " + (bill.stance === "Oppose" ? "Defensive Red-Line" : bill.stance === "Support" ? "Offensive Federal Priority" : "Amendment / Policy Fix"));
+    if (!kws.length && !stats.length) {
+      criteria.push("Topic Heuristic: " + (PILLAR_SHORT[bill.primary_pillar] || pillar.name));
+    }
+
+    return (
+      '<div class="ai-classify-card">' +
+      '<div class="ai-classify-head">' +
+      '<span class="drawer-kicker" style="margin:0;color:var(--lupe-cobalt);">AI Topic Classification &amp; Priority Criteria</span>' +
+      '<span class="ai-conf-badge">' + confPct + '% Pillar Match</span>' +
+      "</div>" +
+      '<div style="font-size:12.5px;font-weight:700;margin-top:4px;color:var(--ink);">Topic: ' + escHtml(pillar.name) + "</div>" +
+      '<div class="ai-criteria-chips">' +
+      criteria.map(function (c) { return '<span class="ai-criteria-chip">' + escHtml(c) + "</span>"; }).join("") +
+      "</div>" +
+      "</div>"
+    );
   }
 
   function autoDetectPillarFromText(txt) {
@@ -627,7 +1042,9 @@
   }
 
   function addNewFedBillToDocket(record) {
-    const bnum = (record.bill_number || "CUSTOM-DC").trim();
+    const rawBnum = String(record.bill_number || "").trim();
+    const bnum = rawBnum || generateKeywordWatchId("DC");
+    const isKwWatch = bnum.startsWith("KW-US-");
     const uid =
       record.bill_uid ||
       "custom_dc_" + bnum.replace(/[^A-Za-z0-9]+/g, "_").toLowerCase() + "_" + Date.now().toString(36).slice(-4);
@@ -636,12 +1053,12 @@
       return b.bill_number.toUpperCase() === bnum.toUpperCase();
     });
     if (existing) {
-      watchlistSet.add(existing.bill_uid);
-      saveWatchlistSet(watchlistSet);
-      updateWatchlistUiBadge();
+      if (!watchlistSet.has(existing.bill_uid)) {
+        toggleBillInNamedList(existing.bill_uid, watchlistStore.activeListId, true);
+      }
       closeFinderDrawer();
       closePopupBillModal();
-      showToast(existing.bill_number + " is already tracked — saved in Watchlist!");
+      showToast(existing.bill_number + " is already tracked — pinned to " + getActiveWatchlistObj().name + "!");
       renderFedRadar();
       return;
     }
@@ -662,8 +1079,8 @@
       author: record.author || "Sponsor Pending",
       status: record.hearing_date
         ? "Hearing / Action: " + record.hearing_date
-        : record.status || (isPopup ? "Pop-Up Federal Docket" : "Added to Federal Agenda"),
-      last_action: record.whip_notes || "Added via Federal Rapid Intake",
+        : record.status || (isKwWatch ? "Live Federal Keyword Watch" : isPopup ? "Pop-Up Federal Docket" : "Added to Federal Agenda"),
+      last_action: record.whip_notes || (isKwWatch ? "Tracked by Keyword (No Bill # Yet)" : "Added via Federal Rapid Intake"),
       last_action_date: new Date().toISOString().slice(0, 10),
       committee: record.committee || "Pending Committee Referral",
       hearing_date: record.hearing_date || "",
@@ -677,8 +1094,8 @@
       urgent_flag: true,
       threat_flag: record.stance === "Oppose",
       flag_reasons: isPopup ? ["POP_UP_OFF_AGENDA"] : ["CORE_AGENDA_ADDED"],
-      matched_keywords: [],
-      matched_statutes: [],
+      matched_keywords: Array.isArray(record.matched_keywords) ? record.matched_keywords : isKwWatch && record.title ? [record.title] : [],
+      matched_statutes: Array.isArray(record.matched_statutes) ? record.matched_statutes : [],
       source: "team_custom",
       source_url: record.source_url || defaultUrl,
       is_custom: true,
@@ -694,8 +1111,10 @@
     savedCustom.unshift(newBill);
     saveAllCustomBills(savedCustom);
 
-    watchlistSet.add(newBill.bill_uid);
-    saveWatchlistSet(watchlistSet);
+    const activeWl = getActiveWatchlistObj();
+    if (!activeWl.uids.includes(newBill.bill_uid)) activeWl.uids.push(newBill.bill_uid);
+    syncActiveWatchlistSetFromStore();
+    saveWatchlistStore();
     updateWatchlistUiBadge();
 
     state.agendaFilter = isPopup ? "POPUP" : "ALL";
@@ -713,7 +1132,7 @@
     syncUrlState();
     switchView("fed_radar");
     renderFedRadar();
-    showToast("Added " + (isPopup ? "Pop-Up " : "Core ") + newBill.bill_number + " to Federal Tracker!");
+    showToast("Added " + (isKwWatch ? "Keyword Watch " : isPopup ? "Pop-Up " : "Core ") + newBill.bill_number + " to Federal Tracker!");
   }
 
   // Render View 2 (Federal Radar)
@@ -1572,7 +1991,26 @@
       (bill.hearing_date ? '<div class="num" style="font-size:11px;color:var(--ink-2);margin-top:6px;"><strong>Hearing / Markup Window:</strong> ' + escHtml(bill.hearing_date) + "</div>" : "") +
       "</div>" +
       '<div class="drawer-kicker">LUPE Priority Pillar</div>' +
-      '<div style="font-weight:700;font-size:13px;">' + escHtml(pillar.name) + "</div>" +
+      buildAiClassificationHtml(bill, pillar) +
+      '<div class="watchlist-membership-box">' +
+      '<div class="drawer-kicker" style="margin:0;color:var(--lupe-navy);">Named Watchlists (Assign to 1 or More Lists)</div>' +
+      '<div class="wl-pills-wrap">' +
+      watchlistStore.lists
+        .map(function (wl) {
+          const inList = (wl.uids || []).includes(bill.bill_uid);
+          return (
+            '<button type="button" class="wl-pill-btn' + (inList ? " active" : "") + '" data-drawer-wllist="' + escHtml(wl.id) + '">' +
+            (inList ? "◆ " : "+ ") + escHtml(wl.name) +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      '<div style="display:flex;gap:6px;margin-top:8px;">' +
+      '<input id="drawerNewListInput" type="text" placeholder="Create new custom list..." style="flex:1;padding:4px 7px;border:1px solid var(--rule);font-size:11.5px;background:#FFF;" />' +
+      '<button type="button" class="btn quiet" id="btnDrawerCreateList">+ Add List</button>' +
+      "</div>" +
+      "</div>" +
       '<div class="drawer-kicker">Official Caption / Scope</div>' +
       '<div style="font-size:13px;line-height:1.5;">' + escHtml(bill.caption) + "</div>" +
       '<div class="drawer-kicker">Border &amp; Colonia Impact</div>' +
@@ -1625,6 +2063,23 @@
       toggleBillWatchlist(bill.bill_uid, false);
       openBillDrawer(bill.bill_uid);
     });
+    drawer.querySelectorAll("[data-drawer-wllist]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        toggleBillInNamedList(bill.bill_uid, btn.getAttribute("data-drawer-wllist"), false);
+        openBillDrawer(bill.bill_uid);
+      });
+    });
+    const btnNewWlDrawer = document.getElementById("btnDrawerCreateList");
+    if (btnNewWlDrawer) {
+      btnNewWlDrawer.addEventListener("click", function () {
+        const inp = document.getElementById("drawerNewListInput");
+        const created = createCustomWatchlist(inp ? inp.value : "");
+        if (created) {
+          toggleBillInNamedList(bill.bill_uid, created.id, true);
+          openBillDrawer(bill.bill_uid);
+        }
+      });
+    }
     const btnRem = document.getElementById("btnRemoveCustomBill");
     if (btnRem) {
       btnRem.addEventListener("click", function () {
@@ -1674,7 +2129,7 @@
     if (!state.selectedBillUid) document.getElementById("drawerBackdrop").classList.remove("open");
   }
 
-  // FEDERAL BILL FINDER + LIVE FEDERAL REGISTER API SEARCH
+  // FEDERAL & CROSS-LEVEL KEYWORD DISCOVERY DRAWER + LIVE FEDERAL REGISTER API
   function openFinderDrawer(prefillQuery) {
     closeBillDrawer();
     state.finderOpen = true;
@@ -1683,50 +2138,70 @@
       .map(function (p) { return '<option value="' + escHtml(p.id) + '">' + escHtml(PILLAR_SHORT[p.id] || p.name) + "</option>"; })
       .join("");
 
+    let scopeMode = "BOTH";
+    let fedRegDebounceTimer = null;
+    let lastFedRegQuery = "";
+
     fDrawer.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px;">' +
       "<div>" +
-      '<div class="brand-kicker" style="color:var(--lupe-cobalt);">120th Congress &amp; Live Federal Register API</div>' +
-      '<h2 style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;line-height:1.12;">Find &amp; + Track Federal Bills &amp; Rules</h2>' +
-      '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">Search by Congress bill (<code>H.R. 4367</code>, <code>S. 3348</code>) or keyword (<code>H-2A</code>, <code>colonia</code>, <code>CDBG</code>, <code>OSHA heat</code>).</div>' +
+      '<div class="brand-kicker" style="color:var(--lupe-cobalt);">Cross-Level Legislation Discovery &amp; Live Federal Register API</div>' +
+      '<h2 style="font-family:var(--serif);font-size:23px;margin:2px 0 0 0;line-height:1.12;">Discover &amp; Track Legislation by Keyword or Bill # (State &amp; Federal)</h2>' +
+      '<div style="font-size:11.8px;color:var(--ink-muted);margin-top:3px;">No bill number required. Searches 120th Congress, Live Federal Register API, TX 90R dockets, 20 amendment targets &amp; Discovery Catalog.</div>' +
       "</div>" +
-      '<button class="btn" id="btnCloseFinder" type="button">Close</button>' +
+      '<button class="btn" id="btnCloseFinder" type="button">✕ Close</button>' +
       "</div>" +
       '<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder="Type H.R./S. # or topic (H-2A, colonia, asylum, CDBG)..." value="' +
+      '<input id="finderQueryInput" type="search" style="flex:1;min-width:180px;border:1.5px solid var(--ink);padding:8px 10px;font-family:var(--sans);font-size:13px;" placeholder=\'Type any keyword like "colonia definition", "drainage", "287(g)", "heat", or a bill #...\' value="' +
       escHtml(prefillQuery || "") +
       '" />' +
-      '<button class="btn primary" id="btnRunFedRegLive" type="button">Search Federal Register API</button>' +
+      '<button class="btn primary" id="btnRunFedRegLive" type="button">Refresh FedReg API</button>' +
+      '<button class="btn gold" id="btnFinderOpenPopup" type="button">' + SVG_BOLT_XS + "<span>+ Topic Watch / Pop-Up</span></button>" +
+      "</div>" +
+      '<div class="finder-scope-pills" id="finderScopeGroup" role="group" aria-label="Jurisdiction Scope">' +
+      '<button type="button" class="finder-scope-pill active" data-fscope="BOTH">Both State &amp; Federal</button>' +
+      '<button type="button" class="finder-scope-pill" data-fscope="DC">Federal Only</button>' +
+      '<button type="button" class="finder-scope-pill" data-fscope="TX">Texas State Only</button>' +
       "</div>" +
       '<div id="finderSmartResolver" style="margin-top:10px;"></div>' +
-      '<div class="drawer-kicker">Federal Companion &amp; Discovery Catalog Bills</div>' +
-      '<div id="finderCatalogResults"></div>' +
-      '<div class="drawer-kicker">Live Federal Register API Results (DHS · DOL H-2A · HUD · FEMA · OSHA)</div>' +
-      '<div id="finderLiveApiResults" style="font-size:12px;color:var(--ink-muted);">Click <strong>Search Federal Register API</strong> above to query real-time federal rules &amp; notices.</div>' +
-      '<div class="drawer-rule-box" style="background:var(--bg-rail);padding:12px 14px;border:1px solid var(--rule);margin-top:16px;">' +
-      '<div class="brand-kicker" style="margin-bottom:6px;">+ Quick-Add Any Brand-New Federal Bill or Amendment</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
-      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">FEDERAL BILL / DOCKET #</label>' +
-      '<input id="qaBillNum" type="text" placeholder="e.g. H.R. 5210 or S. 412" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
-      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AGENDA STATUS</label>' +
-      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">Pop-Up / Off-Agenda</option><option value="core_added">Add to Federal Agenda</option></select></div>' +
+      '<div id="finderKeywordWatchCard"></div>' +
+      '<div id="finderDcSection">' +
+      '<div class="finder-section-hdr"><span>Federal Congress &amp; Rules (<span id="finderDcCount">0</span>)</span><span style="font-size:10px;color:var(--ink-muted);">120th / 119th · Federal Register</span></div>' +
+      '<div id="finderDcResults"></div>' +
+      '<div id="finderLiveApiResults" style="margin-top:6px;"></div>' +
       "</div>" +
-      '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">TITLE OR SUMMARY</label>' +
-      '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="Paste title or Congress.gov summary..."></textarea></div>' +
+      '<div id="finderTxSection">' +
+      '<div class="finder-section-hdr"><span>Texas State Legislation &amp; Statutes (<span id="finderTxCount">0</span>)</span><span style="font-size:10px;color:var(--ink-muted);">TX 90R · 89R · Amendments</span></div>' +
+      '<div id="finderTxResults"></div>' +
+      "</div>" +
+      '<div class="drawer-rule-box" style="background:var(--bg-rail);padding:12px 14px;border:1px solid var(--rule);margin-top:16px;">' +
+      '<div class="brand-kicker" style="margin-bottom:6px;">+ Quick-Add Brand-New Federal Bill or Keyword Watch</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">FEDERAL BILL # (OPTIONAL — BLANK FOR KEYWORD WATCH)</label>' +
+      '<input id="qaBillNum" type="text" placeholder="Optional (e.g. H.R. 5210) — or blank" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
+      '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">AGENDA STATUS</label>' +
+      '<select id="qaAgenda" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="popup">Pop-Up / Topic Watch</option><option value="core_added">Add to Federal Agenda</option></select></div>' +
+      "</div>" +
+      '<div style="margin-bottom:8px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">KEYWORD / TOPIC OR SUMMARY *</label>' +
+      '<textarea id="qaCaption" style="width:100%;min-height:52px;padding:6px;border:1px solid var(--rule);background:#FFF;font-family:var(--sans);font-size:12.3px;" placeholder="e.g. Colonia definition 42 USC 5306, or Congress.gov summary..."></textarea></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">SPONSOR</label>' +
-      '<input id="qaAuthor" type="text" placeholder="e.g. Rep. Casar / Sen. Padilla" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
+      '<input id="qaAuthor" type="text" placeholder="e.g. Rep. Casar / Sen. Padilla / Pending" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;" /></div>' +
       '<div><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">LUPE STANCE</label>' +
       '<select id="qaStance" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;"><option value="Support">▲ Support</option><option value="Amend" selected>◆ Amend / Fix</option><option value="Oppose">▼ Oppose</option><option value="Monitor">◉ Monitor</option></select></div>' +
       "</div>" +
       '<div style="margin-bottom:10px;"><label style="font-family:var(--mono);font-size:10px;font-weight:700;display:block;margin-bottom:3px;">LUPE PILLAR</label>' +
       '<select id="qaPillar" style="width:100%;padding:6px;border:1px solid var(--rule);background:#FFF;">' + pillarOpts + "</select></div>" +
-      '<button class="btn primary" id="btnSaveCustomBill" type="button" style="width:100%;justify-content:center;">+ Save &amp; Track Federal Bill</button>' +
+      '<button class="btn primary" id="btnSaveCustomBill" type="button" style="width:100%;justify-content:center;">+ Save &amp; Track on Federal Dashboard</button>' +
       "</div>";
 
     document.getElementById("drawerBackdrop").classList.add("open");
     fDrawer.classList.add("open");
     document.getElementById("btnCloseFinder").addEventListener("click", closeFinderDrawer);
+    document.getElementById("btnFinderOpenPopup").addEventListener("click", function () {
+      closeFinderDrawer();
+      openPopupBillModal();
+    });
 
     const qInp = document.getElementById("finderQueryInput");
     const qaCaption = document.getElementById("qaCaption");
@@ -1737,11 +2212,100 @@
       qaPillar.value = autoDetectPillarFromText(qaCaption.value);
     });
 
+    fDrawer.querySelectorAll("[data-fscope]").forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        scopeMode = pill.getAttribute("data-fscope");
+        fDrawer.querySelectorAll("[data-fscope]").forEach(function (p) {
+          p.classList.toggle("active", p === pill);
+        });
+        renderInstant();
+      });
+    });
+
+    async function runFedRegApi(forceRefresh) {
+      const q = qInp.value.trim();
+      const box = document.getElementById("finderLiveApiResults");
+      if (!box) return;
+      if (scopeMode === "TX") {
+        box.innerHTML = "";
+        return;
+      }
+      const queryToRun = q || (forceRefresh ? "colonia OR H-2A OR immigration" : "");
+      if (!queryToRun || queryToRun.length < 3) {
+        box.innerHTML = '<div style="font-size:11.6px;color:var(--ink-muted);padding:4px 0;">Type 3+ characters to auto-query live <code>FederalRegister.gov</code> rules &amp; notices.</div>';
+        return;
+      }
+      if (!forceRefresh && queryToRun === lastFedRegQuery && box.dataset.loaded === "1") return;
+      lastFedRegQuery = queryToRun;
+      box.dataset.loaded = "0";
+      box.innerHTML = '<div class="num" style="font-size:11px;color:var(--lupe-cobalt);padding:4px 0;">Querying live FederalRegister.gov API for "' + escHtml(queryToRun) + '"…</div>';
+      try {
+        const url = "https://www.federalregister.gov/api/v1/documents.json?per_page=6&order=newest&conditions%5Bterm%5D=" + encodeURIComponent(queryToRun);
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (q && qInp.value.trim() !== q) return;
+        const results = (data && data.results) || [];
+        box.dataset.loaded = "1";
+        if (!results.length) {
+          box.innerHTML = '<div style="font-size:11.6px;color:var(--ink-muted);padding:4px 0;">No live Federal Register documents matched "' + escHtml(queryToRun) + '".</div>';
+          return;
+        }
+        box.innerHTML =
+          '<div class="num" style="font-size:10px;font-weight:700;color:var(--lupe-cobalt);margin:8px 0 4px 0;">LIVE FEDERALREGISTER.GOV API (' + results.length + ")</div>" +
+          results
+            .map(function (doc, i) {
+              const docNum = "FR " + (doc.document_number || "Rule");
+              const alreadyIn = BUNDLE.bills.some(function (b) { return b.bill_number.toUpperCase() === docNum.toUpperCase(); });
+              return (
+                '<div class="finder-result-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+                "<div>" +
+                '<span class="jur-badge jur-DC">FED REG · ' + escHtml(doc.type || "Notice") + "</span> " +
+                '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + escHtml(doc.publication_date || "") + " · " + escHtml(doc.document_number || "") + "</span>" +
+                '<div style="font-weight:700;font-size:12.3px;margin-top:3px;">' + escHtml(doc.title || "") + "</div>" +
+                '<div style="font-size:11.4px;color:var(--ink-muted);margin-top:2px;">' + escHtml((doc.abstract || "").slice(0, 165)) + "…</div>" +
+                "</div>" +
+                '<button type="button" class="btn ' + (alreadyIn ? "watchlist-active" : "teal") + '" data-add-fr="' + i + '" style="flex-shrink:0;">' +
+                (alreadyIn ? "◆ Tracking" : "+ Track Federal Rule") +
+                "</button>" +
+                "</div></div>"
+              );
+            })
+            .join("");
+        box.querySelectorAll("[data-add-fr]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const doc = results[parseInt(btn.getAttribute("data-add-fr"), 10)];
+            if (!doc) return;
+            addNewFedBillToDocket({
+              jurisdiction: "DC",
+              session: "FedReg",
+              bill_number: "FR " + (doc.document_number || "Rule"),
+              title: doc.title || "Federal Register Rulemaking",
+              caption: doc.title || "Federal Register Rulemaking",
+              summary: doc.abstract || "Tracked from live Federal Register API.",
+              author: (doc.agencies && doc.agencies[0] && doc.agencies[0].name) || "Federal Agency",
+              committee: "Federal Register / APA Rulemaking",
+              status: (doc.type || "Notice") + " (" + (doc.publication_date || "") + ")",
+              stance: "Amend",
+              agenda_status: "popup",
+              primary_pillar: autoDetectPillarFromText((doc.title || "") + " " + (doc.abstract || "")),
+              source_url: doc.html_url || "https://www.federalregister.gov/",
+            });
+          });
+        });
+      } catch (_) {
+        box.innerHTML = '<div style="font-size:11.6px;color:var(--ink-muted);padding:4px 0;">Offline or network blocked — local Federal &amp; State catalog results remain active above.</div>';
+      }
+    }
+
     function renderInstant() {
       const q = qInp.value.trim();
-      const qLow = q.toLowerCase();
       const resolved = resolveDcBillUrls(q);
       const smartBox = document.getElementById("finderSmartResolver");
+      const kwLabel = q || "colonia definition";
+      const congUrl = "https://www.congress.gov/search?q=" + encodeURIComponent(JSON.stringify({ source: "legislation", search: kwLabel }));
+      const capUrl = "https://capitol.texas.gov/Search/TextSearch.aspx";
+
       if (resolved) {
         qaBillNum.value = resolved.formatted;
         smartBox.innerHTML =
@@ -1770,119 +2334,191 @@
           });
         }
       } else {
-        const congUrl = "https://www.congress.gov/search?q=" + encodeURIComponent(JSON.stringify({ source: "legislation", search: q || "colonia" }));
         smartBox.innerHTML =
           '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--bg-rail);padding:8px 10px;border:1px solid var(--rule);">' +
-          '<span class="num" style="font-size:10.5px;font-weight:700;">CONGRESS.GOV DEEP-LINK:</span>' +
-          '<a class="btn" href="' + escHtml(congUrl) + '" target="_blank" rel="noopener noreferrer">Search Congress.gov ↗</a>' +
+          '<span class="num" style="font-size:10.2px;font-weight:700;">FULL-TEXT BRIDGES:</span>' +
+          '<a class="btn" href="' + escHtml(congUrl) + '" target="_blank" rel="noopener noreferrer">Search &ldquo;' + escHtml(kwLabel) + '&rdquo; on Congress.gov ↗</a>' +
+          '<a class="btn" href="' + escHtml(capUrl) + '" target="_blank" rel="noopener noreferrer">Search &ldquo;' + escHtml(kwLabel) + '&rdquo; on Capitol.Texas.gov ↗</a>' +
           "</div>";
       }
 
-      const catMatches = DISCOVERY_CATALOG.filter(function (item) {
-        if (!qLow) return true;
-        return (item.bill_number + " " + item.title + " " + item.summary + " " + item.author).toLowerCase().includes(qLow);
-      }).slice(0, 6);
+      const kwWatchCard = document.getElementById("finderKeywordWatchCard");
+      if (q.length >= 2 && !resolved) {
+        kwWatchCard.innerHTML =
+          '<div class="finder-kw-watch-card">' +
+          '<div class="num" style="font-size:10.2px;font-weight:700;color:var(--lupe-navy);">NO BILL # YET? TRACK EMERGING TOPIC DIRECTLY</div>' +
+          '<div style="font-size:12.4px;font-weight:700;margin:3px 0 7px 0;">+ Track &ldquo;' + escHtml(q) + '&rdquo; as a Live Keyword / Topic Watch</div>' +
+          '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn primary" id="btnTrackKwWatchDc">+ Track Federal Keyword Watch</button>' +
+          '<button type="button" class="btn" id="btnTrackKwWatchTx">+ Track TX State Keyword Watch</button>' +
+          "</div></div>";
 
-      const catBox = document.getElementById("finderCatalogResults");
-      catBox.innerHTML = catMatches.length
-        ? catMatches
-            .map(function (item, idx) {
-              const alreadyIn = BUNDLE.bills.some(function (b) { return b.bill_number.toUpperCase() === item.bill_number.toUpperCase(); });
+        const btnKwDc = document.getElementById("btnTrackKwWatchDc");
+        if (btnKwDc) {
+          btnKwDc.addEventListener("click", function () {
+            addNewFedBillToDocket({
+              jurisdiction: "DC",
+              session: "120th",
+              bill_number: generateKeywordWatchId("DC"),
+              title: "Keyword Watch: " + q,
+              caption: "Live keyword watch for '" + q + "' across 120th Congress & Federal Register.",
+              summary: "Created from Keyword Discovery Bar to monitor emerging Federal bills & APA rules matching '" + q + "'.",
+              author: "Keyword Monitor",
+              stance: "Monitor",
+              agenda_status: "popup",
+              primary_pillar: autoDetectPillarFromText(q),
+              matched_keywords: tokenizeKeywordQuery(q),
+            });
+          });
+        }
+        const btnKwTx = document.getElementById("btnTrackKwWatchTx");
+        if (btnKwTx) {
+          btnKwTx.addEventListener("click", function () {
+            const kwId = generateKeywordWatchId("TX");
+            const savedUid = saveCrossPortalTxBill({
+              jurisdiction: "TX",
+              session: "90R",
+              bill_number: kwId,
+              title: "Keyword Watch: " + q,
+              caption: "Live keyword watch for '" + q + "' across Texas 90R filings.",
+              summary: "Created from Federal Portal Keyword Discovery to monitor Texas 90R bills matching '" + q + "'.",
+              author: "Keyword Monitor",
+              stance: "Monitor",
+              agenda_status: "popup",
+              primary_pillar: autoDetectPillarFromText(q),
+            });
+            btnKwTx.className = "btn watchlist-active";
+            btnKwTx.textContent = "◆ Saved to TX Portal";
+            if (!btnKwTx.parentElement.querySelector(".finder-cross-link")) {
+              btnKwTx.parentElement.insertAdjacentHTML("beforeend", '<a class="finder-cross-link" href="index.html?bill=' + encodeURIComponent(savedUid) + '">Open on TX State Portal →</a>');
+            }
+          });
+        }
+      } else {
+        kwWatchCard.innerHTML = "";
+      }
+
+      const pool = buildUnifiedDiscoveryPool();
+      const scored = pool
+        .map(function (item) {
+          const res = scoreDiscoveryItem(item, q);
+          return { item: item, score: res.score, matchedTerms: res.matchedTerms };
+        })
+        .filter(function (entry) { return entry.score > 0; })
+        .sort(function (a, b) { return b.score - a.score; });
+
+      const dcMatches = scored.filter(function (e) { return e.item.jurisdiction === "DC"; }).slice(0, 12);
+      const txMatches = scored.filter(function (e) { return e.item.jurisdiction === "TX"; }).slice(0, 12);
+
+      const dcSection = document.getElementById("finderDcSection");
+      const txSection = document.getElementById("finderTxSection");
+      dcSection.style.display = scopeMode === "TX" ? "none" : "block";
+      txSection.style.display = scopeMode === "DC" ? "none" : "block";
+
+      document.getElementById("finderDcCount").textContent = String(dcMatches.length);
+      document.getElementById("finderTxCount").textContent = String(txMatches.length);
+
+      const dcBox = document.getElementById("finderDcResults");
+      dcBox.innerHTML = dcMatches.length
+        ? dcMatches
+            .map(function (entry, idx) {
+              const item = entry.item;
+              const existingBill = BUNDLE.bills.find(function (b) { return b.bill_number.toUpperCase() === String(item.bill_number || "").toUpperCase(); });
+              const isWatched = existingBill && watchlistSet.has(existingBill.bill_uid);
               return (
                 '<div class="finder-result-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
                 "<div>" +
-                '<span class="jur-badge jur-DC">DC · ' + escHtml(item.session) + "</span> " +
+                '<span class="jur-badge jur-DC">DC · ' + escHtml(item.session || "120th") + "</span> " +
                 '<strong class="num" style="font-size:12.5px;">' + escHtml(item.bill_number) + "</strong> · " +
-                stanceBadgeHtml(item.stance) +
-                '<div style="font-weight:700;font-size:12.5px;margin-top:4px;">' + escHtml(item.title) + "</div>" +
-                '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml(item.summary) + "</div>" +
+                stanceBadgeHtml(item.stance || "Amend") +
+                (item._origin ? ' <span class="num" style="font-size:10px;color:var(--ink-muted);">· ' + escHtml(item._origin) + "</span>" : "") +
+                '<div style="font-weight:700;font-size:12.5px;margin-top:4px;">' + escHtml(item.title || item.caption) + "</div>" +
+                '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml((item.summary || "").slice(0, 170)) + ((item.summary || "").length > 170 ? "…" : "") + "</div>" +
+                (entry.matchedTerms.length ? '<div class="num" style="font-size:10px;color:var(--lupe-cobalt);margin-top:3px;">Matched: ' + escHtml(entry.matchedTerms.join(", ")) + "</div>" : "") +
                 "</div>" +
-                '<button type="button" class="btn ' + (alreadyIn ? "watchlist-active" : "primary") + '" data-fcat="' + idx + '" style="flex-shrink:0;">' +
-                (alreadyIn ? SVG_BOOKMARK_FILLED_XS + " Tracked" : "+ Track") +
+                '<button type="button" class="btn ' + (isWatched ? "watchlist-active" : "primary") + '" data-add-dc="' + idx + '" style="flex-shrink:0;">' +
+                (isWatched ? SVG_BOOKMARK_FILLED_XS + " Tracking" : existingBill ? "+ Pin to Watchlist" : "+ Track Federal Bill") +
                 "</button>" +
                 "</div></div>"
               );
             })
             .join("")
-        : '<div style="font-size:12px;color:var(--ink-muted);">No catalog entries match "' + escHtml(q) + '".</div>';
+        : '<div style="font-size:12px;color:var(--ink-muted);padding:4px 0;">No local Federal bills matched &ldquo;' + escHtml(q) + '&rdquo;.</div>';
 
-      catBox.querySelectorAll("[data-fcat]").forEach(function (btn) {
+      dcBox.querySelectorAll("[data-add-dc]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const item = catMatches[parseInt(btn.getAttribute("data-fcat"), 10)];
-          if (item) addNewFedBillToDocket(item);
+          const entry = dcMatches[parseInt(btn.getAttribute("data-add-dc"), 10)];
+          if (entry) addNewFedBillToDocket(entry.item);
         });
       });
-    }
 
-    async function runFedRegApi() {
-      const q = qInp.value.trim() || "colonia OR H-2A OR immigration";
-      const box = document.getElementById("finderLiveApiResults");
-      box.innerHTML = '<div class="num" style="font-size:11.5px;">Querying live Federal Register API for "' + escHtml(q) + '"…</div>';
-      try {
-        const url = "https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&conditions%5Bterm%5D=" + encodeURIComponent(q);
-        const resp = await fetch(url);
-        const data = await resp.json();
-        const results = (data && data.results) || [];
-        if (!results.length) {
-          box.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">No Federal Register notices found for "' + escHtml(q) + '".</div>';
-          return;
-        }
-        box.innerHTML = results
-          .map(function (doc, i) {
-            return (
-              '<div class="finder-result-card">' +
-              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-              "<div>" +
-              '<span class="jur-badge jur-DC">FED REG · ' + escHtml(doc.type || "Notice") + "</span> " +
-              '<span class="num" style="font-size:11px;color:var(--ink-muted);">' + escHtml(doc.publication_date || "") + " · " + escHtml(doc.document_number || "") + "</span>" +
-              '<div style="font-weight:700;font-size:12.3px;margin-top:3px;">' + escHtml(doc.title || "") + "</div>" +
-              '<div style="font-size:11.4px;color:var(--ink-muted);margin-top:2px;">' + escHtml((doc.abstract || "").slice(0, 165)) + "…</div>" +
-              "</div>" +
-              '<button type="button" class="btn teal" data-add-fr="' + i + '" style="flex-shrink:0;">+ Track Rule</button>' +
-              "</div></div>"
-            );
-          })
-          .join("");
-        box.querySelectorAll("[data-add-fr]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const doc = results[parseInt(btn.getAttribute("data-add-fr"), 10)];
-            if (!doc) return;
-            addNewFedBillToDocket({
-              jurisdiction: "DC",
-              session: "120th",
-              bill_number: "FR " + (doc.document_number || "Rule"),
-              title: doc.title || "Federal Register Rulemaking",
-              caption: doc.title || "Federal Register Rulemaking",
-              summary: doc.abstract || "Tracked from live Federal Register API.",
-              author: (doc.agencies && doc.agencies[0] && doc.agencies[0].name) || "Federal Agency",
-              committee: "Federal Register / APA Rulemaking",
-              status: (doc.type || "Notice") + " (" + (doc.publication_date || "") + ")",
-              stance: "Amend",
-              agenda_status: "popup",
-              primary_pillar: autoDetectPillarFromText((doc.title || "") + " " + (doc.abstract || "")),
-              source_url: doc.html_url || "https://www.federalregister.gov/",
-            });
-          });
+      const txBox = document.getElementById("finderTxResults");
+      txBox.innerHTML = txMatches.length
+        ? txMatches
+            .map(function (entry, idx) {
+              const item = entry.item;
+              const alreadySaved = isTxBillSavedInStatePortal(item);
+              return (
+                '<div class="finder-result-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+                "<div>" +
+                '<span class="jur-badge jur-TX">TX · ' + escHtml(item.session || "90R") + "</span> " +
+                '<strong class="num" style="font-size:12.5px;">' + escHtml(item.bill_number) + "</strong> · " +
+                stanceBadgeHtml(item.stance || "Amend") +
+                (item._origin ? ' <span class="num" style="font-size:10px;color:var(--ink-muted);">· ' + escHtml(item._origin) + "</span>" : "") +
+                '<div style="font-weight:700;font-size:12.5px;margin-top:4px;">' + escHtml(item.title || item.caption) + "</div>" +
+                '<div style="font-size:11.6px;color:var(--ink-muted);margin-top:2px;">' + escHtml((item.summary || "").slice(0, 170)) + ((item.summary || "").length > 170 ? "…" : "") + "</div>" +
+                (entry.matchedTerms.length ? '<div class="num" style="font-size:10px;color:var(--support-fg);margin-top:3px;">Matched: ' + escHtml(entry.matchedTerms.join(", ")) + "</div>" : "") +
+                "</div>" +
+                '<div style="flex-shrink:0;text-align:right;">' +
+                '<button type="button" class="btn ' + (alreadySaved ? "watchlist-active" : "primary") + '" data-add-tx="' + idx + '">' +
+                (alreadySaved ? "◆ Saved to TX Portal" : "+ Track on TX State Portal") +
+                "</button>" +
+                (alreadySaved ? '<div><a class="finder-cross-link" href="index.html?bill=' + encodeURIComponent(item.bill_uid || "") + '">Open on TX State Portal →</a></div>' : "") +
+                "</div>" +
+                "</div></div>"
+              );
+            })
+            .join("")
+        : '<div style="font-size:12px;color:var(--ink-muted);padding:4px 0;">No Texas bills matched &ldquo;' + escHtml(q) + '&rdquo;.</div>';
+
+      txBox.querySelectorAll("[data-add-tx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const entry = txMatches[parseInt(btn.getAttribute("data-add-tx"), 10)];
+          if (!entry) return;
+          const savedUid = saveCrossPortalTxBill(entry.item);
+          btn.className = "btn watchlist-active";
+          btn.textContent = "◆ Saved to TX Portal";
+          const parent = btn.parentElement;
+          if (parent && !parent.querySelector(".finder-cross-link")) {
+            parent.insertAdjacentHTML("beforeend", '<div><a class="finder-cross-link" href="index.html?bill=' + encodeURIComponent(savedUid) + '">Open on TX State Portal →</a></div>');
+          }
         });
-      } catch (_) {
-        box.innerHTML = '<div style="font-size:12px;color:var(--oppose-fg);">Offline or network blocked — use Quick-Add below to track any Federal docket offline.</div>';
-      }
+      });
+
+      if (fedRegDebounceTimer) clearTimeout(fedRegDebounceTimer);
+      fedRegDebounceTimer = setTimeout(function () {
+        runFedRegApi(false);
+      }, 350);
     }
 
     qInp.addEventListener("input", renderInstant);
-    document.getElementById("btnRunFedRegLive").addEventListener("click", runFedRegApi);
+    document.getElementById("btnRunFedRegLive").addEventListener("click", function () {
+      runFedRegApi(true);
+    });
     document.getElementById("btnSaveCustomBill").addEventListener("click", function () {
       const bnum = qaBillNum.value.trim();
       const cap = qaCaption.value.trim();
-      if (!bnum && !cap) {
-        showToast("Enter a Federal Bill # (e.g. H.R. 5210) or title.");
+      if (!cap && !bnum) {
+        showToast("Enter a keyword/topic or Federal Bill # to track.");
+        qaCaption.focus();
         return;
       }
       addNewFedBillToDocket({
         jurisdiction: "DC",
         session: "120th",
-        bill_number: bnum || "DRAFT-DC",
+        bill_number: bnum || generateKeywordWatchId("DC"),
         title: cap || bnum,
         caption: cap || bnum,
         summary: cap || "Custom Federal docket added by LUPE team.",
@@ -1897,7 +2533,7 @@
     setTimeout(function () { qInp.focus(); }, 60);
   }
 
-  // POP-UP / OFF-AGENDA FEDERAL BILL MODAL
+  // POP-UP / OFF-AGENDA FEDERAL BILL OR KEYWORD WATCH MODAL
   function openPopupBillModal() {
     const backdrop = document.getElementById("popupModalBackdrop");
     const modal = document.getElementById("popupModal");
@@ -1910,19 +2546,19 @@
     modal.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid var(--lupe-navy);padding-bottom:10px;margin-bottom:12px;">' +
       "<div>" +
-      '<div class="brand-kicker" style="color:var(--popup-fg);">Rapid Federal Intake · 120th Congress / Agency Rule</div>' +
-      '<h2 id="popupModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">+ Add Pop-Up / Off-Agenda Federal Bill</h2>' +
+      '<div class="brand-kicker" style="color:var(--popup-fg);">Rapid Federal Intake · 120th Congress / Agency Rule / Keyword Watch</div>' +
+      '<h2 id="popupModalTitle" style="font-family:var(--serif);font-size:24px;margin:2px 0 0 0;">+ Add Pop-Up Bill / Keyword Watch</h2>' +
       "</div>" +
-      '<button class="btn" id="btnClosePopupModal" type="button">Close</button>' +
+      '<button class="btn" id="btnClosePopupModal" type="button">✕ Close</button>' +
       "</div>" +
       '<div class="form-grid-2">' +
-      '<div class="field-grp"><label for="puBillNum">Bill / Docket # *</label>' +
-      '<input id="puBillNum" type="text" placeholder="e.g. H.R. 5210, S. 412, DHS Rule 2027-04" /></div>' +
+      '<div class="field-grp"><label for="puBillNum">Bill # (Optional — Leave Blank to Track by Keyword / Topic)</label>' +
+      '<input id="puBillNum" type="text" placeholder="Optional (e.g., H.R. 5210) — or leave blank to create a Keyword Watch" /></div>' +
       '<div class="field-grp"><label for="puSession">Congress / Venue</label>' +
       '<select id="puSession"><option value="120th">120th U.S. Congress</option><option value="119th">119th Carryover</option><option value="FedReg">Federal Register APA Rule</option></select></div>' +
       "</div>" +
-      '<div class="field-grp"><label for="puTitle">Short Title &amp; What Popped Up *</label>' +
-      '<input id="puTitle" type="text" placeholder="e.g. House Rules manager amendment expanding 287(g) jail reimbursements" /></div>' +
+      '<div class="field-grp"><label for="puTitle">Keyword / Topic or Short Title *</label>' +
+      '<input id="puTitle" type="text" placeholder="e.g. Colonia definition CDBG set-aside, or House Rules 287(g) amendment" /></div>' +
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="puAgendaRel">Relationship to LUPE Federal Agenda</label>' +
       '<select id="puAgendaRel">' +
@@ -1933,7 +2569,7 @@
       '<select id="puStance">' +
       '<option value="Oppose">▼ Oppose (Defensive Alert)</option>' +
       '<option value="Support">▲ Support</option>' +
-      '<option value="Amend">◆ Amend / Fix</option>' +
+      '<option value="Amend" selected>◆ Amend / Fix</option>' +
       '<option value="Monitor">◉ Monitor</option>' +
       "</select></div>" +
       "</div>" +
@@ -1941,7 +2577,7 @@
       '<div class="field-grp"><label for="puPillar">Pillar / Issue Area</label>' +
       '<select id="puPillar">' + pillarOpts + "</select></div>" +
       '<div class="field-grp"><label for="puAuthor">Author / Sponsor</label>' +
-      '<input id="puAuthor" type="text" placeholder="e.g. Rep. Casar / Sen. Padilla / DHS" /></div>' +
+      '<input id="puAuthor" type="text" placeholder="e.g. Rep. Casar / Sen. Padilla / DHS / Pending" /></div>' +
       "</div>" +
       '<div class="form-grid-2">' +
       '<div class="field-grp"><label for="puHearing">Hearing / Markup / Comment Date</label>' +
@@ -1953,7 +2589,7 @@
       '<textarea id="puNotes" placeholder="CHC whip target, Senate companion ask, rapid-response press plan..."></textarea></div>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">' +
       '<button class="btn" id="btnCancelPopupModal" type="button">Cancel</button>' +
-      '<button class="btn gold" id="btnSubmitPopupModal" type="button">' + SVG_BOLT_XS + " Save Pop-Up Bill to Federal Tracker</button>" +
+      '<button class="btn gold" id="btnSubmitPopupModal" type="button">' + SVG_BOLT_XS + " Save to Federal Tracker</button>" +
       "</div>";
 
     backdrop.classList.add("open");
@@ -1967,12 +2603,14 @@
     document.getElementById("btnClosePopupModal").addEventListener("click", closePopupBillModal);
     document.getElementById("btnCancelPopupModal").addEventListener("click", closePopupBillModal);
     document.getElementById("btnSubmitPopupModal").addEventListener("click", function () {
-      const bnum = document.getElementById("puBillNum").value.trim();
+      const rawBnum = document.getElementById("puBillNum").value.trim();
       const title = titleInp.value.trim();
-      if (!bnum || !title) {
-        showToast("Please enter both a Bill / Docket # and Short Title.");
+      if (!title) {
+        showToast("Please enter a Keyword / Topic or Short Title.");
+        titleInp.focus();
         return;
       }
+      const bnum = rawBnum || generateKeywordWatchId("DC");
       addNewFedBillToDocket({
         jurisdiction: "DC",
         session: document.getElementById("puSession").value,
@@ -1990,8 +2628,7 @@
     });
 
     setTimeout(function () {
-      const b = document.getElementById("puBillNum");
-      if (b) b.focus();
+      if (titleInp) titleInp.focus();
     }, 50);
   }
 
@@ -2008,6 +2645,10 @@
     fed_radar: {
       heading: "120th U.S. Congress & Federal Rules Priority Docket",
       sub: "Strictly Federal legislation, Federal Register APA rules, and team Pop-Up emergent dockets.",
+    },
+    fed_delegation: {
+      heading: "Texas & Border Congressional Delegation Whip (120th U.S. Congress)",
+      sub: "U.S. Senate and RGV/South Texas U.S. House members with committee leverage and 1-click HOLC packet drafting.",
     },
     fed_amendments: {
       heading: "Prior Federal Bills to Amend & HOLC Statutory Redlines",
@@ -2711,6 +3352,54 @@
     if (btnLogH) btnLogH.addEventListener("click", openNewFedHearingModal);
   }
 
+  function renderFedDelegation() {
+    const tbody = document.getElementById("fedDelegationTableBody");
+    if (!tbody) return;
+    const orderRank = { "U.S. Senate": 1, "U.S. House": 2 };
+    const sorted = BUNDLE.delegation.slice().sort(function (a, b) {
+      const ra = orderRank[a.chamber] || 9;
+      const rb = orderRank[b.chamber] || 9;
+      if (ra !== rb) return ra - rb;
+      return String(a.district || "").localeCompare(String(b.district || ""), undefined, { numeric: true });
+    });
+
+    tbody.innerHTML = sorted
+      .map(function (m) {
+        const roleNote = (m.contact && m.contact.role_note) || (m.raw && m.raw.role_note) || "";
+        const partyColor = m.party === "D" ? "var(--amend-fg)" : "var(--oppose-fg)";
+        const defaultTmpl = BUNDLE.templates.length ? BUNDLE.templates[0].template_id : "DC-1";
+        return (
+          "<tr>" +
+          "<td>" +
+          '<span class="jur-badge jur-DC">' + escHtml(m.chamber) + "</span>" +
+          '<div class="num" style="font-weight:700;font-size:13px;margin-top:4px;">' + escHtml(m.district) + "</div>" +
+          "</td>" +
+          "<td>" +
+          '<div style="font-weight:700;font-size:13.2px;">' + escHtml(m.name) + "</div>" +
+          '<div class="num" style="font-size:11px;font-weight:700;color:' + partyColor + ';">Party: ' + escHtml(m.party) + "</div>" +
+          "</td>" +
+          '<td style="font-size:12.2px;color:var(--ink-2);">' + escHtml(m.colonia_footprint || "Rio Grande Valley & Texas Border") + "</td>" +
+          '<td style="font-size:12px;">' +
+          (m.committees && m.committees.length
+            ? m.committees.map(function (c) { return "<div>• " + escHtml(c) + "</div>"; }).join("")
+            : '<span style="color:var(--ink-muted);">120th Congress Committee Assignments Pending</span>') +
+          "</td>" +
+          '<td style="font-size:12px;color:var(--ink-2);max-width:290px;">' + escHtml(roleNote) + "</td>" +
+          "<td>" +
+          '<button class="btn primary" data-fed-sponsor-jump="' + escHtml(m.id) + '" data-fed-sponsor-tmpl="' + escHtml(defaultTmpl) + '" type="button">Draft HOLC Packet →</button>' +
+          "</td>" +
+          "</tr>"
+        );
+      })
+      .join("");
+
+    tbody.querySelectorAll("[data-fed-sponsor-jump]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        loadTemplateIntoFedDrafter(btn.getAttribute("data-fed-sponsor-tmpl"), btn.getAttribute("data-fed-sponsor-jump"), "bill");
+      });
+    });
+  }
+
   function switchView(viewName) {
     state.view = VALID_VIEWS.includes(viewName) ? viewName : "fed_radar";
     document.querySelectorAll(".nav-btn[data-fview]").forEach(function (btn) {
@@ -2809,6 +3498,76 @@
     document.getElementById("btnOpenPopupInline").addEventListener("click", openPopupBillModal);
     document.getElementById("btnOpenFinderTop").addEventListener("click", function () { openFinderDrawer(state.q); });
     document.getElementById("btnOpenFinderInline").addEventListener("click", function () { openFinderDrawer(state.q); });
+
+    const inlineKwInp = document.getElementById("inlineKeywordDiscoverInput");
+    const btnRunInlineKw = document.getElementById("btnRunInlineKeywordDiscover");
+    if (inlineKwInp && btnRunInlineKw) {
+      function launchInlineKeywordDiscovery() {
+        openFinderDrawer(inlineKwInp.value.trim());
+      }
+      btnRunInlineKw.addEventListener("click", launchInlineKeywordDiscovery);
+      inlineKwInp.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          launchInlineKeywordDiscovery();
+        }
+      });
+    }
+
+    document.querySelectorAll(".kw-chip[data-quick-keyword]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const kw = chip.getAttribute("data-quick-keyword") || "";
+        if (inlineKwInp) inlineKwInp.value = kw;
+        openFinderDrawer(kw);
+      });
+    });
+
+    const wlSelect = document.getElementById("watchlistListSelect");
+    if (wlSelect) {
+      wlSelect.addEventListener("change", function () {
+        watchlistStore.activeListId = wlSelect.value;
+        syncActiveWatchlistSetFromStore();
+        saveWatchlistStore();
+        updateWatchlistUiBadge();
+        renderFedRadar();
+      });
+    }
+
+    const btnNewWl = document.getElementById("btnNewWatchlistInline");
+    const newWlRow = document.getElementById("inlineNewWatchlistRow");
+    const newWlInp = document.getElementById("inlineNewWatchlistName");
+    const btnCreateWlConfirm = document.getElementById("btnCreateWatchlistConfirm");
+    const btnCreateWlCancel = document.getElementById("btnCreateWatchlistCancel");
+    if (btnNewWl && newWlRow) {
+      btnNewWl.addEventListener("click", function () {
+        const isOpen = newWlRow.style.display !== "none";
+        newWlRow.style.display = isOpen ? "none" : "flex";
+        if (!isOpen && newWlInp) newWlInp.focus();
+      });
+    }
+    if (btnCreateWlCancel && newWlRow) {
+      btnCreateWlCancel.addEventListener("click", function () {
+        newWlRow.style.display = "none";
+        if (newWlInp) newWlInp.value = "";
+      });
+    }
+    if (btnCreateWlConfirm && newWlInp && newWlRow) {
+      function submitNewList() {
+        const created = createCustomWatchlist(newWlInp.value);
+        if (created) {
+          newWlInp.value = "";
+          newWlRow.style.display = "none";
+        }
+      }
+      btnCreateWlConfirm.addEventListener("click", submitNewList);
+      newWlInp.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          submitNewList();
+        }
+      });
+    }
+
     document.getElementById("btnOpenGdocTop").addEventListener("click", openGdocSyncModal);
     document.getElementById("btnJumpFedAgendaHero").addEventListener("click", function () { switchView("fed_agenda"); });
     const btnJumpAmend = document.getElementById("btnJumpFedAmendHero");
@@ -2817,8 +3576,9 @@
     if (btnJumpChamps) btnJumpChamps.addEventListener("click", function () { switchView("fed_champions"); });
 
     document.getElementById("btnToggleWatchlistOnly").addEventListener("click", function () {
-      if (!state.watchlistOnly && watchlistSet.size === 0) {
-        showToast("Click Track on any Federal row to build your Watchlist!");
+      const activeWl = getActiveWatchlistObj();
+      if (!state.watchlistOnly && (activeWl.uids || []).length === 0) {
+        showToast("Click + Track on any Federal row (or Discover by Keyword) to add bills to " + activeWl.name + "!");
         return;
       }
       state.watchlistOnly = !state.watchlistOnly;
@@ -2955,6 +3715,7 @@
     }
   })();
   renderFedRadar();
+  renderFedDelegation();
   renderFedAgenda();
   renderFedAmendments();
   renderFedChampions();

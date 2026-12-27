@@ -111,7 +111,7 @@
       timeline_kicker: "05 · DEMOCRATIC PROCESS & GRASSROOTS POWER",
       timeline_title: "From Juntas Caseras to Austin & Washington: Our Mandate",
       timeline_subtitle: "Every priority on this page was debated, testimonies heard, and voted on with yellow ballots by LUPE members across the Rio Grande Valley.",
-      footer_founded: "Founded by César Chávez & Dolores Huerta · San Juan, Texas",
+      footer_founded: "Community Union · San Juan, Texas · Rio Grande Valley",
       footer_hq: "<strong>LUPE San Juan Headquarters:</strong> 1601 US-83 BUS, San Juan, TX 78589 · Organizing across Hidalgo, Cameron, Starr, and Willacy Counties.",
       footer_cumbre_link: "2026 Cumbre Recap ↗",
       footer_contacts_title: "Official Pueblo Agenda Contacts",
@@ -212,7 +212,7 @@
       timeline_kicker: "05 · PROCESO DEMOCRÁTICO Y PODER POPULAR",
       timeline_title: "De las Juntas Caseras a Austin y Washington: Nuestro Mandato",
       timeline_subtitle: "Cada prioridad en esta página fue debatida, escuchada en testimonios y votada con boletas amarillas por miembros de LUPE en todo el Valle del Río Grande.",
-      footer_founded: "Fundada por César Chávez y Dolores Huerta · San Juan, Texas",
+      footer_founded: "Unión Comunitaria · San Juan, Texas · Valle del Río Grande",
       footer_hq: "<strong>Sede Central de LUPE en San Juan:</strong> 1601 US-83 BUS, San Juan, TX 78589 · Organizando en los condados de Hidalgo, Cameron, Starr y Willacy.",
       footer_cumbre_link: "Resumen Cumbre 2026 ↗",
       footer_contacts_title: "Contactos Oficiales de La Agenda del Pueblo",
@@ -1429,7 +1429,7 @@
           meta: "Pharr → Texas Capitol → Washington, D.C.",
           desc: state.lang === "es"
             ? "Movilización regional en el Valle del Río Grande, delegaciones de testigos en Austin y visitas al Congreso en Washington para convertir las demandas en ley."
-            : "Regional RGV Cesar Chavez legacy mobilization, Texas Capitol witness delegations, and D.C. congressional advocacy turning member demands into law.",
+            : "Marcha del Pueblo regional mobilization, Texas Capitol witness delegations, and D.C. congressional advocacy turning member demands into law.",
           url: "https://lupenet.org/marcha-del-pueblo-2027/",
           linkLabel: state.lang === "es" ? "Ver Marcha del Pueblo ↗" : "View Marcha del Pueblo ↗",
           highlight: true

@@ -17,8 +17,8 @@
       <img src="assets/lupe_logo_white_trim.png" alt="LUPE — La Unión del Pueblo Entero" class="lupe-official-logo-img" />
       <span class="lupe-brand-divider" aria-hidden="true"></span>
       <div>
-        <div class="lupe-wordmark-title">Fundada por César Chávez y Dolores Huerta</div>
-        <div class="lupe-wordmark-sub">San Juan, TX · 90th Session &amp; 120th Congress</div>
+        <div class="lupe-wordmark-title">LA UNIÓN DEL PUEBLO ENTERO</div>
+        <div class="lupe-wordmark-sub">San Juan, TX · Rio Grande Valley</div>
       </div>
     </a>
     <nav class="portal-switcher" aria-label="LUPE Portals">
@@ -173,7 +173,7 @@
           </button>
           <button class="btn primary" id="btnOpenFinderTop" type="button">
             <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <span>Find &amp; Track TX Bill</span>
+            <span>Discover by Keyword / Bill #</span>
           </button>
           <button class="btn quiet" id="btnJumpDrafter" type="button">Draft 90R Bill</button>
           <button class="btn quiet" id="btnCopyShareUrl" type="button">Share Link</button>
@@ -228,22 +228,46 @@
             </div>
           </div>
 
-          <!-- Guided Quick-Launcher Bar -->
-          <div class="finder-quickbar">
-            <div class="finder-quickbar-left">
-              <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-navy);">Rapid Team Intake:</span>
-              <span style="font-size:12.3px;color:var(--ink-2);">Log an unexpected hearing/floor bill with <code>+ Add Pop-Up Bill</code>, search Capitol.Texas.gov, or pin rows to your Watchlist:</span>
+          <!-- Guided Keyword Legislation Discovery & 1-Click Track Studio -->
+          <div class="finder-quickbar keyword-studio">
+            <div class="keyword-studio-top">
+              <div class="finder-quickbar-left">
+                <span class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-navy);">Keyword Discovery &amp; 1-Click Track Studio (No Bill # Required):</span>
+                <span style="font-size:12.2px;color:var(--ink-2);">Search State 90R &amp; Federal 120th Congress simultaneously by keyword (e.g., <code>colonia definition</code>), or log an emergent topic watch.</span>
+              </div>
+              <div class="keyword-studio-actions">
+                <button class="btn gold" id="btnOpenPopupInline" type="button">+ Add Pop-Up / Topic Watch</button>
+                <div class="watchlist-control-grp">
+                  <select class="f-select watchlist-select" id="watchlistListSelect" aria-label="Select Watchlist"></select>
+                  <button class="btn" id="btnToggleWatchlistOnly" type="button">
+                    <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Watchlist (<span id="watchlistCountLabel">0</span>)</span>
+                  </button>
+                  <button class="btn quiet" id="btnNewWatchlistInline" type="button" title="Create a new named watchlist">+ New List</button>
+                </div>
+              </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-              <button class="btn gold" id="btnOpenPopupInline" type="button">+ Add Pop-Up Bill</button>
-              <button class="btn primary" id="btnOpenFinderInline" type="button">
+            <div class="keyword-studio-search-row">
+              <input class="keyword-discover-input" id="inlineKeywordDiscoverInput" type="search" placeholder='Type any keyword (e.g., "colonia definition", "drainage", "287(g)", "heat") or Bill # (HB 151)...' aria-label="Discover legislation by keyword or bill number" />
+              <button class="btn primary" id="btnRunInlineKeywordDiscover" type="button">
                 <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                <span>Find &amp; Track TX 90R Bill</span>
+                <span>Search &amp; Track by Keyword</span>
               </button>
-              <button class="btn" id="btnToggleWatchlistOnly" type="button">
-                <svg class="portal-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                <span>My Watchlist (<span id="watchlistCountLabel">0</span>)</span>
-              </button>
+              <button class="btn" id="btnOpenFinderInline" type="button">Open Discovery Drawer</button>
+            </div>
+            <div class="keyword-studio-chips" role="group" aria-label="Quick keyword discovery searches">
+              <span class="num" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Try Keywords:</span>
+              <button class="kw-chip" type="button" data-quick-keyword="colonia definition">colonia definition</button>
+              <button class="kw-chip" type="button" data-quick-keyword="streetlights / Luz Para Todos">streetlights / Luz Para Todos</button>
+              <button class="kw-chip" type="button" data-quick-keyword="287(g) &amp; sensitive locations">287(g) &amp; sensitive locations</button>
+              <button class="kw-chip" type="button" data-quick-keyword="$18 minimum wage &amp; heat">$18 minimum wage &amp; heat</button>
+              <button class="kw-chip" type="button" data-quick-keyword="Dream Act &amp; tuition">Dream Act &amp; tuition</button>
+              <button class="kw-chip" type="button" data-quick-keyword="Bracero 2.0 / H-2A">Bracero 2.0 / H-2A</button>
+            </div>
+            <div class="inline-new-list-row" id="inlineNewWatchlistRow" style="display:none;">
+              <input type="text" id="inlineNewWatchlistName" class="keyword-discover-input" placeholder="New watchlist name (e.g., Senate Committee Priority)..." aria-label="New watchlist name" />
+              <button class="btn primary" id="btnCreateWatchlistConfirm" type="button">Create List</button>
+              <button class="btn quiet" id="btnCreateWatchlistCancel" type="button">Cancel</button>
             </div>
           </div>
 
