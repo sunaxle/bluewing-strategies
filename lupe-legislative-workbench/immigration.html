@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUPE National Immigration War Room — Persuasion Heatmap, Bracero 2.0 Audit &amp; Rapid-Response Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="immigration.css" />
+</head>
+<body>
+  <div class="warroom-shell" id="warroomShell">
+    <!-- Expanding / Collapsible Dark Editorial Icon-to-Label Sidebar (@ale.uiux #5 & #1 Mobile Overlay) -->
+    <aside class="exp-rail" id="expRail" aria-label="Immigration War Room Navigation">
+      <div>
+        <div class="rail-top-hdr">
+          <div class="rail-text-hide">
+            <div class="rail-kicker">La Unión del Pueblo Entero</div>
+            <div class="rail-brand">National Immigration War Room</div>
+            <div class="rail-sub">120th Congress Floor Radar, Heat-Sink Atlas &amp; Rapid-Response Desk</div>
+          </div>
+          <button class="rail-collapse-btn" id="btnToggleRail" type="button" title="Collapse / Expand Icon Rail">⇄</button>
+        </div>
+
+        <nav class="rail-menu">
+          <button class="r-item active" data-wview="heatmap" type="button" title="Persuasion Heat-Sink Map &amp; Member Briefings">
+            <span class="r-icon">01</span>
+            <span class="r-label rail-text-hide">Heat-Sink Map &amp; Briefings</span>
+            <span class="r-badge rail-text-hide" id="badgeRepCount">32</span>
+          </button>
+          <button class="r-item" data-wview="bracero" type="button" title="Floor Bills &amp; Bracero 2.0 Forensic Audit">
+            <span class="r-icon">02</span>
+            <span class="r-label rail-text-hide">Bracero 2.0 &amp; Floor Bills</span>
+            <span class="r-badge rail-text-hide" id="badgeFloorCount">11</span>
+          </button>
+          <button class="r-item" data-wview="ideaboard" type="button" title="Immigration Problem-Solving Idea Board">
+            <span class="r-icon">03</span>
+            <span class="r-label rail-text-hide">Policy Solutions Idea Board</span>
+            <span class="r-badge rail-text-hide" id="badgeIdeaCount">10</span>
+          </button>
+          <button class="r-item" data-wview="rapid" type="button" title="Rapid-Response Press, Op-Ed &amp; Whip Generator">
+            <span class="r-icon">04</span>
+            <span class="r-label rail-text-hide">Rapid-Response Press Studio</span>
+            <span class="r-badge rail-text-hide">&lt;2hr</span>
+          </button>
+          <button class="r-item" data-wview="calendar" type="button" title="2027 Calendar &amp; How Groups Support Reps">
+            <span class="r-icon">05</span>
+            <span class="r-label rail-text-hide">2027 Calendar &amp; Ally Playbook</span>
+            <span class="r-badge rail-text-hide">2027</span>
+          </button>
+          <button class="r-item" data-wview="researchers" type="button" title="Active 2-Researcher Daily Briefing Desk">
+            <span class="r-icon">06</span>
+            <span class="r-label rail-text-hide">2-Researcher Daily Briefings</span>
+            <span class="r-badge rail-text-hide" id="badgeDispatchCount">Live</span>
+          </button>
+
+          <div style="border-top:1px solid var(--rule-dark);margin:8px 4px;"></div>
+
+          <a class="r-item" href="index.html" title="Return to TX 90R &amp; D.C. 7-Pillar Workbench">
+            <span class="r-icon">←</span>
+            <span class="r-label rail-text-hide">TX 90R &amp; D.C. All-Pillar Docket</span>
+          </a>
+        </nav>
+
+        <div class="rail-desk-status rail-text-hide">
+          <div><span class="desk-pulse"></span><strong>2 Active Researchers Armed</strong></div>
+          <div style="color:#A7ACA8;margin-top:4px;line-height:1.38;">
+            <div>• <strong>R-01:</strong> Floor, H-2A &amp; Fed. Register</div>
+            <div>• <strong>R-02:</strong> Member Briefings &amp; Whips</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-bottom rail-text-hide">
+        <div class="num" id="syncStampText">Synced Dec 27, 2026</div>
+        <div style="margin-top:3px;">120th U.S. Congress gavels in <strong>Jan 3, 2027</strong> · TX 90R <strong>Jan 12, 2027</strong>.</div>
+      </div>
+    </aside>
+
+    <!-- Main War Room Stage -->
+    <main class="warroom-main">
+      <header class="warroom-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn mobile-menu-trigger" id="btnMobileDrawer" type="button">☰ Views</button>
+          <div class="top-titles">
+            <h1 id="wHeading">National Congressional Persuasion Heat-Sink Map &amp; Member Dossiers</h1>
+            <p id="wSubheading">Identifies who needs the most constituency pressure &amp; policy help right now, who can become an ally, and who requires rapid-response defense.</p>
+          </div>
+        </div>
+        <div class="top-btns">
+          <a class="btn" href="index.html">← All-Pillar TX/DC Docket</a>
+          <button class="btn" id="btnShareWarroom" type="button">Copy View Link</button>
+          <button class="btn amber" id="btnJumpRapid" type="button">⚡ Rapid-Response Press Kit →</button>
+          <button class="btn primary" id="btnJumpDailyBrief" type="button">Read Today's Researcher Brief →</button>
+        </div>
+      </header>
+
+      <div class="canvas-pad">
+        <!-- WORKSPACE 01: HEAT-SINK PERSUASION MAP & MEMBER DOSSIERS -->
+        <section class="w-panel active" id="wview-heatmap">
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-kicker">National Floor Profiles</div>
+              <div class="kpi-num" id="kTotalReps">32</div>
+              <div class="kpi-note" id="kStateSpan">Across key border, ag &amp; swing states</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-kicker">🔥 Primary Heat-Sink Targets</div>
+              <div class="kpi-num" id="kHeatSinkCount" style="color:var(--heatsink-amber);">0</div>
+              <div class="kpi-note">Movable swing, ag-district &amp; border votes</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-kicker">▲ Core &amp; Frontline Allies</div>
+              <div class="kpi-num" id="kAlliesCount" style="color:var(--ally-champion);">0</div>
+              <div class="kpi-note">Need district air-cover &amp; story amplification</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-kicker">▼ Guestworker / Hardline Watch</div>
+              <div class="kpi-num" id="kOppositionCount" style="color:var(--hardline-slate);">0</div>
+              <div class="kpi-note">Bracero 2.0 wedge &amp; floor rebuttal targets</div>
+            </div>
+          </div>
+
+          <div class="heatmap-arena">
+            <div class="map-stage-box">
+              <!-- @ale.uiux #8 Floating GIS Control Panel -->
+              <div class="floating-hud-panel">
+                <div>
+                  <div class="num" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--lupe-red);">50-State Congressional Persuasion Cartogram</div>
+                  <div style="font-size:11.5px;color:var(--ink-2);" id="mapSelectionHint">Click any state tile to filter member briefings · Darker amber = higher Heat-Sink persuasion urgency</div>
+                </div>
+                <div class="seg-group" id="mapMetricToggle">
+                  <button class="seg-btn active" data-mapmode="urgency" type="button">🔥 Heat-Sink Urgency</button>
+                  <button class="seg-btn" data-mapmode="ally" type="button">▲ Ally Alignment</button>
+                </div>
+              </div>
+              <div class="us-tile-grid" id="usTileGrid" aria-label="United States Congressional Heat-Sink Map"></div>
+            </div>
+
+            <div>
+              <div style="margin-bottom:8px;">
+                <h2 style="font-family:var(--serif);font-size:20px;margin:0;">5-Zone Persuasion &amp; Organizing Allocation</h2>
+                <p style="font-size:11.5px;color:var(--ink-muted);margin:2px 0 0 0;">Click any zone below to isolate members by rhetoric, constituency leverage &amp; legislative ROI.</p>
+              </div>
+              <div class="zone-legend-stack" id="zoneLegendStack"></div>
+            </div>
+          </div>
+
+          <div class="filter-strip">
+            <div class="seg-group" id="partyFilterGrp">
+              <button class="seg-btn active" data-party="ALL" type="button">All Parties</button>
+              <button class="seg-btn" data-party="D" type="button">Democrats</button>
+              <button class="seg-btn" data-party="R" type="button">Republicans (Swing / Ag / Hardline)</button>
+            </div>
+
+            <select class="inp-select" id="stateFilterSelect" aria-label="Filter by State">
+              <option value="ALL">All States (National View)</option>
+            </select>
+
+            <input class="inp-search" id="repSearchInput" type="search" placeholder="Search representative (De La Cruz, Pulido, Salazar, Valadao, Cuellar), bill (Bracero, Dignity, H.R. 3227), or state..." />
+
+            <button class="btn" id="btnResetRepFilters" type="button">Reset Filters</button>
+          </div>
+
+          <table class="data-table" aria-label="National Congressional Immigration Briefings">
+            <thead>
+              <tr>
+                <th style="width:15%">Member &amp; Seat</th>
+                <th style="width:15%">Persuasion Zone</th>
+                <th style="width:13%">Heat-Sink / Ally</th>
+                <th style="width:15%">Constituency Leverage</th>
+                <th style="width:24%">Floor Policies &amp; Rhetoric Audit</th>
+                <th style="width:18%">LUPE Briefing Move</th>
+              </tr>
+            </thead>
+            <tbody id="repTableBody"></tbody>
+          </table>
+        </section>
+
+        <!-- WORKSPACE 02: BRACERO 2.0 FORENSIC AUDIT & NATIONAL FLOOR VEHICLES -->
+        <section class="w-panel" id="wview-bracero">
+          <div id="braceroSpotlightStage"></div>
+          <div style="margin:24px 0 10px 0;">
+            <h2 style="font-family:var(--serif);font-size:22px;margin:0;">National Floor &amp; Committee Immigration Vehicles (119th Carryover → 120th Congress)</h2>
+            <p style="font-size:12px;color:var(--ink-muted);margin:2px 0 0 0;">Click "Launch Rapid Response →" on any floor bill to pre-load its press release, op-ed, and Hill whip memo.</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:13%">Bill / Vehicle</th>
+                <th style="width:11%">LUPE Stance</th>
+                <th style="width:20%">Title &amp; Lead Sponsors</th>
+                <th style="width:28%">Policy Mechanics &amp; Floor Momentum</th>
+                <th style="width:18%">LUPE Strategic Angle</th>
+                <th style="width:10%">Action</th>
+              </tr>
+            </thead>
+            <tbody id="floorVehiclesBody"></tbody>
+          </table>
+        </section>
+
+        <!-- WORKSPACE 03: IMMIGRATION PROBLEM-SOLVING IDEA BOARD -->
+        <section class="w-panel" id="wview-ideaboard">
+          <div class="filter-strip" style="margin-bottom:14px;">
+            <div class="seg-group" id="ideaCatGroup">
+              <button class="seg-btn active" data-ideacat="ALL" type="button">All 10 Structural Solutions</button>
+              <button class="seg-btn" data-ideacat="Labor &amp; Farmworker Dignity" type="button">Labor &amp; Farmworker Dignity</button>
+              <button class="seg-btn" data-ideacat="Earned Legalization &amp; Family Unity" type="button">Earned Legalization</button>
+              <button class="seg-btn" data-ideacat="Border Governance &amp; Ports of Entry" type="button">Border &amp; Ports of Entry</button>
+              <button class="seg-btn" data-ideacat="Community Safety &amp; Local Mobility" type="button">Community Safety &amp; Mobility</button>
+            </div>
+          </div>
+          <div class="idea-grid" id="ideaBoardGrid"></div>
+        </section>
+
+        <!-- WORKSPACE 04: RAPID-RESPONSE PRESS, OP-ED & WHIP STUDIO -->
+        <section class="w-panel" id="wview-rapid">
+          <div class="studio-split">
+            <div class="control-dock">
+              <div class="rail-kicker" style="color:var(--lupe-red);margin-bottom:8px;">&lt;2-Hour Rapid-Response Comms Engine</div>
+
+              <div class="ctrl-grp">
+                <label for="rrPlaybookSelect">1. Trigger Scenario / Rapid-Response Kit</label>
+                <select id="rrPlaybookSelect"></select>
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrTargetRepSelect">2. Target Representative / Bill Sponsor</label>
+                <select id="rrTargetRepSelect"></select>
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrBillInput">3. Bill Number / Floor Action / Rule</label>
+                <input type="text" id="rrBillInput" value="(H.R. 4367 &amp; H.R. 9535)" />
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrRegionInput">4. Focus Constituency / Region</label>
+                <input type="text" id="rrRegionInput" value="Rio Grande Valley Colonias &amp; U.S. Agricultural Heartland Districts" />
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrSpokespersonInput">5. LUPE Spokesperson &amp; Title</label>
+                <input type="text" id="rrSpokespersonInput" value="Tania A. Chávez Camacho, President &amp; Executive Director, La Unión del Pueblo Entero (LUPE)" />
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrStatInput">6. Verified Economic / Colonia Proof Point</label>
+                <textarea id="rrStatInput">Immigrant and farmworker families power over 70% of U.S. crop harvesting and anchor South Texas border commerce, yet captive single-employer H-2A guestworker schemes strip workers of the right to change abusive employers or earn permanent residency.</textarea>
+              </div>
+
+              <div class="ctrl-grp">
+                <label for="rrQuoteInput">7. Custom Community / Cumbre Quote</label>
+                <textarea id="rrQuoteInput">Founded by César Chávez and Dolores Huerta, LUPE knows firsthand from the original 1942–1964 Bracero era that importing workers without labor mobility, wage floors, or a path to citizenship is a recipe for wage theft and human exploitation—not a real solution.</textarea>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button class="btn primary" id="btnCopyRapid" type="button" style="flex:1;justify-content:center;">Copy Text</button>
+                <button class="btn teal" id="btnDownloadRapid" type="button" style="flex:1;justify-content:center;">Download .md</button>
+                <button class="btn" onclick="window.print()" type="button">Print PDF</button>
+              </div>
+            </div>
+
+            <div class="output-sheet">
+              <div class="output-bar">
+                <div class="tab-strip" id="rrTabStrip">
+                  <button class="out-tab active" data-rrtab="press_release_en" type="button">Press Release (EN)</button>
+                  <button class="out-tab" data-rrtab="press_release_es" type="button">Comunicado (ES)</button>
+                  <button class="out-tab" data-rrtab="oped_pitch_en" type="button">Newspaper Op-Ed</button>
+                  <button class="out-tab" data-rrtab="hill_whip_memo" type="button">Capitol Hill Whip Memo</button>
+                  <button class="out-tab" data-rrtab="community_whatsapp_es_en" type="button">WhatsApp / SMS Alert</button>
+                </div>
+                <span class="num" style="font-size:10.8px;color:var(--ink-muted);" id="rrSlaBadge">SLA: &lt; 2 Hours</span>
+              </div>
+              <div class="press-paper" id="rrOutputPaper"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORKSPACE 05: 2027 CALENDAR & HOW COALITIONS SUPPORT REPRESENTATIVES -->
+        <section class="w-panel" id="wview-calendar">
+          <div id="allyPlaybookStage" style="margin-bottom:24px;"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h2 style="font-family:var(--serif);font-size:22px;margin:0;">2027 Immigration Legislative, Appropriations &amp; In-District Recess Calendar</h2>
+              <p style="font-size:12px;color:var(--ink-muted);margin:2px 0 0 0;">Synchronizes D.C. 120th Congress floor windows, Austin 90R deadlines, and August/Spring congressional district work periods.</p>
+            </div>
+            <div class="seg-group" id="calVenueGroup">
+              <button class="seg-btn active" data-calvenue="ALL" type="button">All Venues</button>
+              <button class="seg-btn" data-calvenue="D.C." type="button">D.C. Congress</button>
+              <button class="seg-btn" data-calvenue="Austin" type="button">Austin 90R</button>
+              <button class="seg-btn" data-calvenue="District" type="button">In-District / Coalition</button>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:14%">2027 Window</th>
+                <th style="width:14%">Arena / Venue</th>
+                <th style="width:22%">Milestone / Trigger</th>
+                <th style="width:25%">Immigration &amp; Colonia Stakes</th>
+                <th style="width:25%">LUPE &amp; Coalition Representative Action</th>
+              </tr>
+            </thead>
+            <tbody id="calendarTableBody"></tbody>
+          </table>
+        </section>
+
+        <!-- WORKSPACE 06: ACTIVE 2-RESEARCHER DAILY BRIEFING DESK -->
+        <section class="w-panel" id="wview-researchers">
+          <div id="researcherDeskHeader"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Rail Backdrop & Slide-Over Representative Dossier Drawer -->
+  <div class="drawer-mask" id="drawerMask"></div>
+  <aside class="rep-drawer" id="repDrawer" aria-label="Representative Immigration Briefing Dossier"></aside>
+
+  <script src="data/immigration_war_room_bundle.js"></script>
+  <script src="immigration.js"></script>
+</body>
+</html>

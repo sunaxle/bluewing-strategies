@@ -1,0 +1,1028 @@
+{
+  "metadata": {
+    "title": "LUPE National Congressional Immigration Floor Radar, Bracero 2.0 Audit & Persuasion Heat-Sink Atlas",
+    "verified_as_of": "2026-12-27",
+    "congress": "119th Carryover -> 120th U.S. Congress (Convening Jan 3, 2027)",
+    "total_profiles": 32
+  },
+  "bracero_2_spotlight": {
+    "headline": "Bracero Program 2.0 (H.R. 4367) & H-2A Wage-Cut Proposals: Why Guestworker-Only 'Reforms' Threaten South Texas Farmworkers",
+    "proponents": [
+      "Outgoing Rep. Monica De La Cruz (R-TX-15, 119th Congress proposal — H.R. 4367 & Fair Wages for Farm Workers Act)",
+      "House Agriculture H-2A Working Group (Rep. Rick Crawford, Rep. GT Thompson — H.R. 9535 Securing Agriculture's Workforce Act)",
+      "Rep. Maria Elvira Salazar (R-FL-27, Fair Wages for Farm Workers Act co-sponsor on AEWR/USCIS concurrent processing)"
+    ],
+    "what_it_proposes": "Introduced in July 2025 as H.R. 4367 ('Bracero Program 2.0 Act'), the proposal restructures the H-2A agricultural guestworker system by creating a centralized electronic employer portal, expanding H-2A eligibility to year-round indoor farms and greenhouses, extending maximum H-2A contracts from 10 months to 12 months, piloting state-level regional permits allowing workers to transfer only between registered agricultural employers, replacing the USDA/DOL Adverse Effect Wage Rate (AEWR) with a statutory floor of the state minimum wage plus $2.00 per hour, and mandating GAO program integrity studies. In December 2025 and June 2026, companion/successor efforts (the Fair Wages for Farm Workers Act and House Agriculture Chairman GT Thompson's H.R. 9535, the Securing Agriculture's Workforce Act) pushed to codify lower BLS-based AEWR tiers and concurrent DOL/USCIS filing without granting a path to permanent residency.",
+    "historical_context_1942_1964": "Between 1942 and 1964, the original Mexican Farm Labor Program (the Bracero Program, authorized under Public Law 78 during its postwar era) issued roughly 4.6 million labor contracts. While marketed as a bilateral win-win, archival records and farmworker testimonies document systemic wage theft, the unlawful withholding of mandatory 10% savings deductions, overcrowded labor camps, hazardous pesticide exposure, blacklisting of workers who protested conditions, and zero pathways to family unity or citizenship. In the Rio Grande Valley and across Texas, employer preference for captive Bracero labor depressed wages for resident Mexican American and immigrant farmworkers alike, while parallel enforcement drives such as the 1954 'Operation Wetback' sweep weaponized deportations against settled families.",
+    "five_structural_dangers_for_workers": [
+      "1. Severe Wage Suppression ($9.25/hr Ceiling Risk in Texas): Tying H-2A wages to 'state minimum wage + $2.00/hr' in states like Texas ($7.25/hr state minimum) locks farmworker pay near $9.25/hr — cutting roughly $5 to $7 per hour below existing AEWR levels and dragging down wages for resident RGV harvest and packinghouse workers.",
+      "2. Permanent Guestworker Caste with Zero Residency Path: Unlike earned legalization frameworks, H.R. 4367 and H.R. 9535 create a rotating temporary workforce excluded from Lawful Permanent Resident (LPR) status, leaving workers permanently vulnerable to deportation if contracts end.",
+      "3. Employer-Tied Vulnerability & Whistleblower Retaliation: Even with limited intrastate agricultural permit transfers, H-2A workers rely on employer petitions, housing, and re-hire invitations; reporting wage theft, heat illness, or unsafe transport risks blacklisting in future recruitment cycles.",
+      "4. Exclusion of Settled Colonia Farmworkers & Family Separation: Guestworker-only bills ignore undocumented farmworkers already rooted in South Texas colonias and prohibit or omit derivative residency/work rights for spouses and children.",
+      "5. Unchecked Contract Expansion Without Binding OSHA Heat or Enforcement Guardrails: Stretching H-2A contracts to 12 months and indoor greenhouses without enforceable federal OSHA heat standards, strong DOL Wage and Hour staffing, or worker private rights of action replaces accountability with after-the-fact GAO reports."
+    ],
+    "lupe_and_farmworker_counter_demand": "LUPE and South Texas farmworker coalitions reject any 'Bracero 2.0' wage-cutting guestworker expansion. Incoming TX-15 Rep. Bobby Pulido, the RGV delegation, and Senate allies must refuse to co-sponsor H.R. 4367 or H.R. 9535 carryovers and instead anchor agricultural reform on: (1) immediate earned legal status and a clear LPR path for current undocumented farmworkers and their families; (2) full protection and upward indexing of the AEWR with zero minimum-wage loopholes; (3) unrestricted worker-held visa portability across employers and sectors; (4) binding federal OSHA heat-safety standards, safe housing inspections, and anti-retaliation protections; and (5) exclusion of punitive mandatory E-Verify mandates absent universal legalization.",
+    "side_by_side_comparison": [
+      {
+        "dimension": "Legal Status & Residency Path",
+        "bracero_2_h2a": "Strictly temporary non-immigrant guestworker visa (12-month contracts); zero pathway to green card or citizenship for H-2A workers or settled undocumented farmworkers.",
+        "farm_workforce_hr3227": "Creates 5.5-year renewable Certified Agricultural Worker (CAW) status for current undocumented farmworkers with an earned LPR (green card) path after 4-8 additional years of ag service and fees.",
+        "lupe_dignidad_standard": "Immediate, accessible pathway to Lawful Permanent Residence and citizenship for all long-term farmworkers, essential workers, and mixed-status colonia families without prohibitive fines."
+      },
+      {
+        "dimension": "Employer Mobility (Visa Portability)",
+        "bracero_2_h2a": "Creates a pilot regional permit allowing transfers only between pre-registered agricultural employers within one state; workers remain sector-locked and dependent on employer registration.",
+        "farm_workforce_hr3227": "Grants CAW holders broad work and travel authorization; expands portable/at-will pilot slots inside H-2A while preserving employer-sponsored petitions for most guestworkers.",
+        "lupe_dignidad_standard": "Full, worker-held open-market portability so any farmworker can leave an abusive or wage-stealing employer immediately without losing legal status or housing security."
+      },
+      {
+        "dimension": "Wages (AEWR) & Housing Rules",
+        "bracero_2_h2a": "Replaces AEWR with state minimum wage + $2.00/hr ($9.25/hr in TX) or lower BLS tiers; relies on GAO studies rather than binding housing/heat enforcement.",
+        "farm_workforce_hr3227": "Stabilizes/caps annual AEWR fluctuations with statutory guardrails and authorizes USDA rural farmworker housing grants/loans, though advocates seek stronger wage floors.",
+        "lupe_dignidad_standard": "Protects and strengthens full AEWR prevailing wages, prohibits piece-rate wage theft, enforces binding federal OSHA 80F/90F heat protections, and funds safe family housing."
+      },
+      {
+        "dimension": "Family Unity & Labor Whistleblower Rights",
+        "bracero_2_h2a": "No derivative work authorization or permanent family unity protections; high risk of recruitment blacklisting for workers filing DOL complaints.",
+        "farm_workforce_hr3227": "Includes spouses and minor children in CAW status; retains federal labor protections though advocates press for stronger U-visa/deferred action whistleblower shields.",
+        "lupe_dignidad_standard": "Automatic derivative status for spouses and children, enforceable whistleblower anti-retaliation visas, multilingual Spanish know-your-rights access, and union/collective bargaining freedom."
+      },
+      {
+        "dimension": "Mandatory E-Verify Impact",
+        "bracero_2_h2a": "Pairs tightened border enforcement with employer-portal verification pressures without legalizing the existing domestic workforce.",
+        "farm_workforce_hr3227": "Phases in mandatory nationwide agricultural E-Verify once CAW application windows open, creating risk of erroneous lockouts for mixed-status households.",
+        "lupe_dignidad_standard": "Opposes mandatory E-Verify mandates that trigger mass layoffs, wage suppression, and racial profiling unless paired with universal, barrier-free legalization and strict error due process."
+      }
+    ]
+  },
+  "national_floor_vehicles": [
+    {
+      "id": "FLR-01",
+      "bill_code": "H.R. 4367 / H.R. 9535",
+      "title": "Bracero Program 2.0 Act & Securing Agriculture's Workforce Act (H-2A Reform)",
+      "lead_sponsors": [
+        "Rep. Monica De La Cruz (R-TX-15, outgoing Jan 3, 2027 — H.R. 4367)",
+        "Rep. GT Thompson (R-PA-15 — H.R. 9535)",
+        "Rep. Rick Crawford (R-AR-01 — Ag Labor Working Group)"
+      ],
+      "category": "Guestworker & Agricultural Labor",
+      "lupe_stance": "Oppose",
+      "floor_risk_or_momentum": "High 120th Congress Reintroduction Risk — House Agriculture GOP leadership plans to carry H-2A wage-cut riders into 2027 Farm Bill and appropriations debates.",
+      "summary": "Expands H-2A to year-round and greenhouse work, extends contracts to 12 months, and slashes farmworker wages by replacing AEWR with state minimum wage + $2.00/hr (or reduced BLS tiers) with zero pathway to permanent residency.",
+      "lupe_rapid_angle": "Frame as 'Bracero 2.0 Wage Theft by Statute': $7.25 + $2.00 = $9.25/hr in Texas destroys RGV farmworker family incomes while locking workers into employer-controlled visas. Demand Bobby Pulido and the RGV caucus lead the No whip."
+    },
+    {
+      "id": "FLR-02",
+      "bill_code": "H.R. 4393",
+      "title": "Dignity for Immigrants while Guarding our Nation to Ignite and Deliver the American Dream Act (Dignity Act of 2025)",
+      "lead_sponsors": [
+        "Rep. Maria Elvira Salazar (R-FL-27)",
+        "Rep. Veronica Escobar (D-TX-16)"
+      ],
+      "category": "Comprehensive / Bipartisan Compromise",
+      "lupe_stance": "Amend",
+      "floor_risk_or_momentum": "Active 120th Congress Bipartisan Benchmark — Salazar survived a tight 2026 recount and is pitching the framework to a divided or narrower 2027 House.",
+      "summary": "Pairs border enforcement, 60-day expedited border asylum adjudication, and mandatory nationwide E-Verify (Division A) with a 7-year 'Dignity Program' work/travel permit lacking a direct citizenship track plus Dream Act LPR eligibility (Division B) and legal visa backlog relief (Division C).",
+      "lupe_rapid_angle": "Split-and-Improve Strategy: Welcome Dreamer and family-backlog provisions, but draw hard red lines against mandatory nationwide E-Verify, steep restitution taxes on working-poor families, expedited border detention, and second-class status with no citizenship path."
+    },
+    {
+      "id": "FLR-03",
+      "bill_code": "H.R. 3227",
+      "title": "Farm Workforce Modernization Act of 2025",
+      "lead_sponsors": [
+        "Rep. Zoe Lofgren (D-CA-18)",
+        "Rep. Dan Newhouse (R-WA-04, retiring Jan 3, 2027)",
+        "Rep. David Valadao (R-CA-22, outgoing Jan 3, 2027)"
+      ],
+      "category": "Agricultural Labor & Earned Legalization",
+      "lupe_stance": "Amend",
+      "floor_risk_or_momentum": "Key 2027 Ag-Coalition Counterweight — Needs new GOP co-leads in 120th Congress after Newhouse's retirement and Valadao's defeat.",
+      "summary": "Establishes 5.5-year renewable Certified Agricultural Worker (CAW) status and an earned green-card path for current undocumented farmworkers while creating year-round H-2A pilots, AEWR stabilization, USDA housing funds, and phased agricultural E-Verify.",
+      "lupe_rapid_angle": "Use H.R. 3227 as the tactical foil to crush Bracero 2.0 wage cuts while pressing Lofgren and incoming Central Valley/RGV Democrats to strip mandatory ag E-Verify and protect full AEWR wage floors."
+    },
+    {
+      "id": "FLR-04",
+      "bill_code": "H.R. 1589 / S. 3348",
+      "title": "American Dream and Promise Act of 2025 & Dream Act of 2025",
+      "lead_sponsors": [
+        "Rep. Sylvia Garcia (D-TX-29)",
+        "Rep. Maria Elvira Salazar (R-FL-27)",
+        "Sen. Dick Durbin (D-IL, retiring Jan 3, 2027) & Sen. Lisa Murkowski (R-AK)"
+      ],
+      "category": "Dreamers, TPS & DED Permanent Protection",
+      "lupe_stance": "Support",
+      "floor_risk_or_momentum": "Top Offensive Priority for Jan 2027 Reintroduction — Bipartisan Garcia-Salazar and Murkowski anchors give it immediate 120th Congress viability.",
+      "summary": "H.R. 1589 creates a permanent pathway to Lawful Permanent Residence and citizenship for Dreamers (including DACA recipients and Documented Dreamers), TPS holders, and DED recipients; S. 3348 provides an 8-year conditional LPR pathway for Dreamers.",
+      "lupe_rapid_angle": "Demand clean reintroduction in Week 1 of the 120th Congress with incoming Sen. James Talarico and Rep. Bobby Pulido signed on as Day-1 cosponsors — no border-militarization poison pills attached."
+    },
+    {
+      "id": "FLR-05",
+      "bill_code": "H.R. 4696 (8 U.S.C. § 1259)",
+      "title": "Renewing Immigration Provisions of the Immigration Act of 1929 (Registry Bill)",
+      "lead_sponsors": [
+        "Rep. Zoe Lofgren (D-CA-18)",
+        "Sen. Alex Padilla (D-CA)"
+      ],
+      "category": "Long-Term Resident Legalization (Registry)",
+      "lupe_stance": "Support",
+      "floor_risk_or_momentum": "High Coalition Priority — 119th Congress bill H.R. 4696 sets the 120th Congress baseline for updating INA Section 249.",
+      "summary": "Updates the 1929 Registry cutoff (frozen at January 1, 1972 since 1986) to a rolling 7-year continuous physical presence requirement, allowing an estimated 8 million+ long-term undocumented residents, Dreamers, and TPS holders to apply for green cards.",
+      "lupe_rapid_angle": "Best clean legalization mechanism for long-settled RGV colonia parents and mixed-status breadwinners who lack employer or family sponsors. Push front-line border Democrats to embrace Registry as a practical, Reagan-era precedent."
+    },
+    {
+      "id": "FLR-06",
+      "bill_code": "H.R. 1061 / S. 455",
+      "title": "Protecting Sensitive Locations Act",
+      "lead_sponsors": [
+        "Rep. Adriano Espaillat (D-NY-13, outgoing Jan 3, 2027)",
+        "Sen. Richard Blumenthal (D-CT)"
+      ],
+      "category": "Enforcement Guardrails & Community Safety",
+      "lupe_stance": "Support",
+      "floor_risk_or_momentum": "Urgent 120th Congress Reintroduction — Needs a new House lead champion (such as Rep. Delia Ramirez or Rep. Joaquin Castro) after Espaillat's primary loss.",
+      "summary": "Codifies into federal statute strict prohibitions against ICE and CBP immigration arrests, searches, and surveillance within 1,000 feet of schools, hospitals, churches, food banks, shelters, courthouses, and disaster relief sites.",
+      "lupe_rapid_angle": "Directly protects RGV colonia mothers, school pickups, community clinics, and churches following the 2025 rescission of DHS sensitive-locations memos. Pair with local know-your-rights rapid response."
+    },
+    {
+      "id": "FLR-07",
+      "bill_code": "P.L. 119-1 (S. 5 / H.R. 29)",
+      "title": "Laken Riley Act (Enacted — Mandatory Detention & State AG Standing Defense)",
+      "lead_sponsors": [
+        "Sen. Katie Britt (R-AL)",
+        "Rep. Mike Collins (R-GA-10)"
+      ],
+      "category": "Mandatory Detention & State Litigation",
+      "lupe_stance": "Oppose",
+      "floor_risk_or_momentum": "Enacted Law Driving 2027 Detention Crisis — Ongoing oversight, repeal/amendment efforts, and constitutional due-process challenges continue in 120th Congress.",
+      "summary": "Requires mandatory federal detention without bond for undocumented immigrants merely arrested or charged (without conviction) for theft, shoplifting, burglary, or larceny, and grants state attorneys general standing to sue DHS over parole and visa decisions.",
+      "lupe_rapid_angle": "Expose how arrest-without-conviction detention and state AG veto lawsuits fuel racial profiling, overcrowd South Texas private detention centers, and block humanitarian parole for mixed-status families."
+    },
+    {
+      "id": "FLR-08",
+      "bill_code": "H.R. 2 (Blueprint Carryover)",
+      "title": "Secure the Border Act Framework (Asylum Ban, Mandatory Detention & Parole Cutoffs)",
+      "lead_sponsors": [
+        "House Judiciary & Homeland Security GOP Leadership"
+      ],
+      "category": "Border Militarization & Asylum Restriction",
+      "lupe_stance": "Oppose",
+      "floor_risk_or_momentum": "Persistent Legislative Rider Threat — Core provisions repeatedly resurface inside reconciliation, border supplementals, and bipartisan negotiations.",
+      "summary": "Terminates humanitarian parole programs, imposes near-total bars on asylum claims between ports of entry, mandates family detention expansion, resumes border wall construction, and forces nationwide E-Verify.",
+      "lupe_rapid_angle": "Hold the line with border Democrats (Pulido, Gonzalez, Cuellar, Vasquez, Talarico) so H.R. 2 provisions are never traded for Dreamer or farmworker relief in 120th Congress dealmaking."
+    },
+    {
+      "id": "FLR-09",
+      "bill_code": "FY27-FY28 DHS Appropriations & OBBBA",
+      "title": "DHS Enforcement, ICE Bed Quotas & Detention Oversight Riders",
+      "lead_sponsors": [
+        "House & Senate Homeland Security Appropriations Subcommittees"
+      ],
+      "category": "Appropriations & Detention Funding",
+      "lupe_stance": "Oppose",
+      "floor_risk_or_momentum": "Immediate Q1-Q3 2027 Floor Battle — FY27-FY28 spending bills govern ICE detention bed quotas, family detention, and CBP oversight.",
+      "summary": "Appropriations riders and reconciliation implementation channels seeking historic ICE detention bed minimums, GPS/electronic ankle-shackle mandates, sanctuary-city funding cuts, and rollbacks of DHS civil-rights and detention inspection offices.",
+      "lupe_rapid_angle": "Mobilize appropriations whips (Cuellar, Escobar, Garcia, Padilla) to strip detention bed quotas, block family detention funding, and restore DHS Office for Civil Rights and Civil Liberties (CRCL) oversight."
+    },
+    {
+      "id": "FLR-10",
+      "bill_code": "H.R. 22 / S. 128",
+      "title": "SAVE Act (Safeguard American Voter Eligibility Act)",
+      "lead_sponsors": [
+        "Rep. Chip Roy (R-TX-21, outgoing Jan 3, 2027)",
+        "Sen. Mike Lee (R-UT)"
+      ],
+      "category": "Voting Access & Documentary Citizenship Barriers",
+      "lupe_stance": "Oppose",
+      "floor_risk_or_momentum": "High Carryover Threat — Will be picked up by hardline House GOP successors in the 120th Congress after Chip Roy's departure.",
+      "summary": "Amends the National Voter Registration Act to require in-person documentary proof of U.S. citizenship (such as a passport or certified birth certificate) for every federal voter registration or update, effectively dismantling mail, online, and community voter registration drives.",
+      "lupe_rapid_angle": "Direct threat to naturalized citizens, rural colonia voters lacking passports, and married women with name changes; cuts directly against LUPE Votos nonpartisan civic engagement across Hidalgo, Cameron, Starr, and Willacy counties."
+    },
+    {
+      "id": "FLR-11",
+      "bill_code": "H.R. 11343 / H.R. 1689",
+      "title": "Work Permit Reform Act & TPS / Parole Protection Bills",
+      "lead_sponsors": [
+        "Rep. Maxwell Frost (D-FL-10 — H.R. 11343)",
+        "House Democratic Immigration Task Force"
+      ],
+      "category": "Work Authorization (EAD) & TPS Protection",
+      "lupe_stance": "Support",
+      "floor_risk_or_momentum": "Rising 2027 Economic Defense Priority — Introduced Dec. 10, 2026 to counter 1-year EAD validity caps and fee hikes imposed in 2025-2026.",
+      "summary": "Establishes automatic work permit (EAD) extensions during USCIS renewal backlogs, requires timely TPS designation reviews, and reverses punitive 2025-2026 cuts to TPS and parole work-authorization validity periods.",
+      "lupe_rapid_angle": "Frames work permits as family survival and local small-business stability: preventing sudden EAD expirations keeps nurses, construction workers, and farmworkers legally employed across South Texas."
+    },
+    {
+      "id": "FLR-12",
+      "bill_code": "H.R. 11080 / S. 3683",
+      "title": "DHS Body-Worn Camera & CBP/ICE Use-of-Force Accountability Acts",
+      "lead_sponsors": [
+        "Rep. Bennie G. Thompson (D-MS-02)",
+        "Senate Homeland Security Allies"
+      ],
+      "category": "CBP/ICE Accountability & Civil Rights",
+      "lupe_stance": "Support",
+      "floor_risk_or_momentum": "Key Oversight Vehicle in 120th Congress — Ready for attachment to FY27-FY28 DHS authorization and appropriations oversight amendments.",
+      "summary": "Mandates continuous body-worn camera activation, unedited footage preservation, public reporting of border deaths and vehicle pursuits, and independent use-of-force standards for CBP and ICE agents operating in border communities.",
+      "lupe_rapid_angle": "Non-negotiable border-community safety baseline: residents in Starr, Hidalgo, and Cameron counties deserve transparent accountability whenever armed federal agents operate on neighborhood streets and highways."
+    }
+  ],
+  "persuasion_zones": [
+    {
+      "id": "heat_sink_swing",
+      "label": "Primary Heat-Sink Swing Targets",
+      "score_range": "36-64",
+      "priority_tier": "Tier 1 — Maximum Persuasion & Briefing Heat-Sink",
+      "description": "Swing-district, agricultural-economy, or Latino-plurality Republicans and ultra-moderate cross-pressured members who determine whether bipartisan Dreamer/farmworker bills advance or whether anti-immigrant floor riders pass. Includes 2027 transition handoff targets where outgoing swing lawmakers are handing districts to incoming 120th Congress members.",
+      "strategic_playbook": "Absorb political heat with district-specific economic data (farm output, construction labor, healthcare staffing, taxpayer contributions), faith/business coalition sign-ons, and surgical pressure on Dignity Act / Farm Workforce / Dream Act co-sponsorships while blocking E-Verify and Bracero 2.0 wage cuts."
+    },
+    {
+      "id": "border_frontline_allies",
+      "label": "Frontline RGV & Border Allies",
+      "score_range": "65-84",
+      "priority_tier": "Tier 1 — Air-Cover, Local Constituent Backing & Hold-the-Line Whips",
+      "description": "South Texas, Rio Grande Valley, and Southwest border Democrats representing competitive or redrawn districts. They support core immigrant protections but face intense conservative media pressure on border enforcement and employer guestworker lobbying.",
+      "strategic_playbook": "Deliver visible constituent air-cover from colonia families, mayors, growers who support fair wages, and local churches; keep them firmly against Bracero 2.0 (H.R. 4367), SAVE Act (H.R. 22), and H.R. 2 riders while locking them onto clean Dreamer, Registry, and Sensitive Locations co-sponsorships."
+    },
+    {
+      "id": "champion_co_leads",
+      "label": "Core Congressional Champions",
+      "score_range": "85-100",
+      "priority_tier": "Tier 2 — Offensive Bill Authors, Dear-Colleague Whips & Oversight",
+      "description": "Dependable progressive and Congressional Hispanic Caucus / Judiciary leaders who author offensive pro-immigrant legislation, lead appropriations defense, and convene oversight hearings against DHS/ICE abuses.",
+      "strategic_playbook": "Equip with RGV testimonio, HOLC/statutory amendment language (such as stripping E-Verify from Farm Workforce or protecting AEWR), Dear-Colleague letter timing, and committee markup coordination."
+    },
+    {
+      "id": "guestworker_wedge",
+      "label": "Ag / Business Guestworker-Only Wedge",
+      "score_range": "18-35",
+      "priority_tier": "Tier 2 — Counter Bracero 2.0 & Split from Mass-Deportation Hardliners",
+      "description": "Conservative agricultural and business-oriented Republicans who push H-2A wage freezes and Bracero 2.0 captive guestworker frameworks while feeling real economic pain from workplace raids and farm labor shortages.",
+      "strategic_playbook": "Exploit their internal contradiction: document how mass-deportation enforcement wrecks local agriculture while demonstrating that Bracero 2.0 wage cuts ($9.25/hr in TX) drive away experienced labor; peel ag-dependent votes away from mandatory E-Verify and detention riders."
+    },
+    {
+      "id": "immovable_opposition",
+      "label": "Hardline Restrictionist Architects",
+      "score_range": "0-17",
+      "priority_tier": "Tier 3 — Zero Persuasion ROI; Rapid Rebuttal & Litigation Record",
+      "description": "Ideological restrictionists who author mass-detention, asylum-ban, and proof-of-citizenship voter suppression bills. Persuasion briefings yield zero vote shifts.",
+      "strategic_playbook": "Invest zero persuasion capital; instead track committee amendments early, build rapid-response bilingual fact checks for local press, and document statutory animus/harm for federal civil-rights litigation."
+    }
+  ],
+  "representatives": [
+    {
+      "id": "rep-tx15-pulido",
+      "name": "Bobby Pulido",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-15",
+      "party": "D",
+      "status_2027": "Incoming Member-Elect (120th Congress, taking office Jan 3, 2027; flipped seat 62.3% to 37.7% over Monica De La Cruz)",
+      "persuasion_zone": "border_frontline_allies",
+      "ally_score": 78,
+      "heat_sink_urgency": 96,
+      "latino_voter_pct": 82.4,
+      "foreign_born_pct": 26.8,
+      "district_economy_drivers": "Citrus and row-crop agriculture, produce packing and cold storage, cross-border logistics, healthcare, public education, retail",
+      "signature_bills": [
+        "Priority Target: Clean Dream & Promise Act (H.R. 1589) Day-1 Cosponsor",
+        "Priority Target: Protecting Sensitive Locations Act (H.R. 1061) & Colonia CDBG/Drainage Bills",
+        "Priority Target: Formal Opposition to Bracero 2.0 (H.R. 4367) Wage-Cut Carryovers"
+      ],
+      "rhetoric_profile": "Culturally rooted Tejano populist framing focused on working families, border dignity, small-business vitality, and rejecting both chaotic enforcement raids and exploitative corporate guestworker schemes.",
+      "briefing_summary": "As the incoming representative for LUPE's home Rio Grande Valley district (Hidalgo County and Brooks-to-Guadalupe corridor), Pulido replaces Bracero 2.0 author Monica De La Cruz with a decisive 24.6-point mandate. Agricultural trade associations will lobby him early on H-2A; LUPE must reach his transition team before January 3, 2027 to lock in farmworker-first red lines.",
+      "wedge_opportunity": "Can repudiate his defeated predecessor's $9.25/hr Bracero 2.0 wage floor by championing earned legalization for settled RGV farmworkers alongside USDA support for local family growers.",
+      "recommended_action": "Schedule immediate December/January transition briefing with LUPE members, citrus/melon harvest workers, and colonia leaders; secure Day-1 co-sponsorship on H.R. 1589 and H.R. 1061."
+    },
+    {
+      "id": "rep-tx15-delacruz",
+      "name": "Monica De La Cruz",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-15",
+      "party": "R",
+      "status_2027": "Outgoing Lame-Duck (Defeated Nov 2026 by Bobby Pulido; leaves office Jan 3, 2027 — Benchmark Bracero 2.0 Dossier)",
+      "persuasion_zone": "guestworker_wedge",
+      "ally_score": 28,
+      "heat_sink_urgency": 74,
+      "latino_voter_pct": 82.4,
+      "foreign_born_pct": 26.8,
+      "district_economy_drivers": "Agriculture, produce packing, cross-border trade, healthcare, oilfield services",
+      "signature_bills": [
+        "H.R. 4367 (Bracero Program 2.0 Act)",
+        "Fair Wages for Farm Workers Act (Dec 2025 H-2A AEWR/USCIS bill)",
+        "H.R. 4498 (Ensuring Continued Access to Funding for Colonias Act, bipartisan cosponsor)"
+      ],
+      "rhetoric_profile": "Paired border-security enforcement talking points with grower-focused 'revive the Bracero spirit' H-2A deregulation, pitching temporary non-immigrant visas as an alternative to unauthorized migration.",
+      "briefing_summary": "Although defeated in November 2026, De La Cruz's H.R. 4367 ('Bracero Program 2.0 Act') and December 2025 AEWR bill remain the exact legislative templates that House Agriculture Republicans intend to re-introduce in the 120th Congress. Her 37.7% loss in a majority-Latino border district demonstrates the political rejection of pairing mass enforcement with wage-cutting guestworker bills.",
+      "wedge_opportunity": "Use her defeat as empirical proof for swing/ag Republicans that backing ICE sweeps and $9.25/hr guestworker floors alienates South Texas working families.",
+      "recommended_action": "Archive her H.R. 4367 text and December 2025 AEWR bill as the primary opposition benchmark in LUPE's 2027 Hill packet; brief incoming GOP Ag members on why TX-15 voters rejected Bracero 2.0."
+    },
+    {
+      "id": "rep-tx34-gonzalez",
+      "name": "Vicente Gonzalez",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-34",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; defeated Eric Flores in redrawn South Texas district)",
+      "persuasion_zone": "border_frontline_allies",
+      "ally_score": 72,
+      "heat_sink_urgency": 92,
+      "latino_voter_pct": 85.2,
+      "foreign_born_pct": 21.5,
+      "district_economy_drivers": "Port of Brownsville maritime trade, space/aerospace, citrus and row-crop agriculture, winter tourism, healthcare",
+      "signature_bills": [
+        "H.R. 4498 (Colonia CDBG MSA Cap Fix, bipartisan cosponsor)",
+        "H.R. 1589 (American Dream and Promise Act supporter)",
+        "Border Trade & Port-of-Entry Modernization Initiatives"
+      ],
+      "rhetoric_profile": "Pragmatic, pro-trade South Texas moderate emphasizing legal port commerce, veteran/family protections, and humane border management while distancing himself from harsh anti-immigrant rhetoric.",
+      "briefing_summary": "Surviving a tougher redrawn map covering Cameron and Willacy counties through the Coastal Bend, Gonzalez is a pivotal RGV bellwether. He generally supports Dreamers and colonia infrastructure, but intense GOP pressure on border security makes him susceptible to bipartisan enforcement compromises unless grounded by local constituent mobilization.",
+      "wedge_opportunity": "Port of Brownsville, shrimping, hospitality, and Willacy/Cameron produce sectors depend heavily on immigrant and mixed-status workers; frame work permits and Dreamer protections as non-negotiable economic infrastructure.",
+      "recommended_action": "Deliver Cameron/Willacy colonia member letters opposing SAVE Act voter barriers and Bracero 2.0 AEWR cuts; lock in his vote against H.R. 2/detention riders."
+    },
+    {
+      "id": "rep-tx28-cuellar",
+      "name": "Henry Cuellar",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-28",
+      "party": "D",
+      "status_2027": "Re-elected to 11th Term (120th Congress Incumbent; defeated Tano Tijerina despite redrawn map)",
+      "persuasion_zone": "border_frontline_allies",
+      "ally_score": 66,
+      "heat_sink_urgency": 95,
+      "latino_voter_pct": 78.6,
+      "foreign_born_pct": 22.1,
+      "district_economy_drivers": "Laredo land-port logistics & customs brokerage, oil/gas, Starr/Hidalgo agriculture, cross-border retail, federal detention/border operations",
+      "signature_bills": [
+        "FY27-FY28 House Homeland Security Appropriations (Senior Subcommittee Democrat)",
+        "H.R. 4498 (Colonia CDBG Fix, bipartisan cosponsor)",
+        "H.R. 3227 / H.R. 4393 (Moderate Bipartisan Negotiating Target)"
+      ],
+      "rhetoric_profile": "Law-and-order border Democrat who emphasizes CBP port staffing, border-city mayors' fiscal relief, and legal trade lanes, while periodically breaking left on asylum restrictions or DHS funding.",
+      "briefing_summary": "As a senior Democrat on the House Homeland Security Appropriations Subcommittee representing Laredo and Starr/western Hidalgo counties, Cuellar holds outsized leverage over ICE detention bed quotas, CBP oversight riders, and Shelter and Services Program funding. He is the single highest-stakes Democratic appropriations persuasion target on the border.",
+      "wedge_opportunity": "Laredo's cross-border trucking and Starr County's colonia families suffer immediately from workplace raids, highway checkpoints, and CBP abuse; push funding for port staffing and legal trade over family detention beds.",
+      "recommended_action": "Target Cuellar's Appropriations staff directly on FY27-FY28 DHS bill text: demand elimination of mandatory ICE detention bed minimums, preservation of CRCL oversight, and Starr County colonia infrastructure."
+    },
+    {
+      "id": "rep-tx23-gonzales",
+      "name": "Tony Gonzales",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-23",
+      "party": "R",
+      "status_2027": "Resigned April 2026 (Former 119th Incumbent; Democrat Katy Padilla Stout flipped TX-23 in Nov 2026 over Brandon Herrera — taking office Jan 3, 2027)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 38,
+      "heat_sink_urgency": 88,
+      "latino_voter_pct": 63.1,
+      "foreign_born_pct": 14.8,
+      "district_economy_drivers": "Cross-border ranching and agriculture, military bases, border security, tourism, El Paso/San Antonio corridor colonias",
+      "signature_bills": [
+        "H.R. 4498 (Ensuring Continued Access to Funding for Colonias Act, Lead Sponsor)",
+        "Dignity Act / Bipartisan Border Workforce Discussions (119th Congress)",
+        "H-2A / Border Mayors Infrastructure Initiatives"
+      ],
+      "rhetoric_profile": "Positioned himself during 2025-early 2026 as a pragmatic border Republican balancing tough border-wall/CBP funding with colonia infrastructure and limited guestworker/Dreamer pragmatism.",
+      "briefing_summary": "Gonzales resigned in April 2026, and Democrat Katy Padilla Stout scored a major upset over Brandon Herrera in November 2026 to take TX-23 in the 120th Congress. Retaining Gonzales's 119th Congress profile alongside the incoming seat transition is critical because TX-23 spans 800+ border miles and holds dozens of colonias covered by H.R. 4498.",
+      "wedge_opportunity": "Immediate handoff opportunity: urge incoming Rep. Katy Padilla Stout to reintroduce Gonzales's bipartisan H.R. 4498 colonia funding bill on Day 1 while rejecting H.R. 2 detention mandates.",
+      "recommended_action": "Archive Gonzales's 119th H.R. 4498 record and launch an immediate January 2027 onboarding brief for incoming TX-23 Rep. Katy Padilla Stout on colonia infrastructure and Dreamer protections."
+    },
+    {
+      "id": "rep-tx29-garcia",
+      "name": "Sylvia Garcia",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-29",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; House Judiciary & Financial Services)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 94,
+      "heat_sink_urgency": 42,
+      "latino_voter_pct": 75.5,
+      "foreign_born_pct": 31.2,
+      "district_economy_drivers": "Houston Ship Channel petrochemicals, port logistics, construction, hospitality, healthcare",
+      "signature_bills": [
+        "H.R. 1589 (American Dream and Promise Act of 2025 — Lead Sponsor)",
+        "H.R. 4696 (Registry Bill — Co-Sponsor)",
+        "H.R. 1061 (Protecting Sensitive Locations Act — Co-Sponsor)"
+      ],
+      "rhetoric_profile": "Unwavering champion of Dreamers, TPS families, and mixed-status working households; frames legalization as moral urgency and vital for Texas Gulf Coast labor stability.",
+      "briefing_summary": "As lead House sponsor of H.R. 1589 (American Dream and Promise Act) and a senior House Judiciary Democrat, Garcia anchors the Texas delegation's offensive immigration legislative agenda entering the 120th Congress.",
+      "wedge_opportunity": "Coordinate her H.R. 1589 reintroduction rollout with Bobby Pulido (TX-15) and James Talarico (TX-Sen) to showcase unified Texas momentum for Dreamers and TPS holders.",
+      "recommended_action": "Provide RGV DACA and TPS member testimonials for her January 2027 H.R. 1589 press launch and House Judiciary markup prep."
+    },
+    {
+      "id": "rep-tx16-escobar",
+      "name": "Veronica Escobar",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-16",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; House Appropriations & Ethics)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 89,
+      "heat_sink_urgency": 68,
+      "latino_voter_pct": 83.4,
+      "foreign_born_pct": 25.4,
+      "district_economy_drivers": "El Paso cross-border manufacturing, Fort Bliss defense, healthcare, logistics, binational retail",
+      "signature_bills": [
+        "H.R. 4393 (Dignity Act of 2025 — Democratic Co-Lead)",
+        "H.R. 4498 (Colonia CDBG Fix — Original Cosponsor)",
+        "H.R. 1061 (Protecting Sensitive Locations Act — Supporter)"
+      ],
+      "rhetoric_profile": "Articulate border-community voice emphasizing humane asylum processing at ports of entry, legal pathways, and bipartisan compromise, while drawing intense progressive scrutiny over Dignity Act enforcement trade-offs.",
+      "briefing_summary": "Escobar's co-authorship of H.R. 4393 (Dignity Act) alongside Maria Elvira Salazar makes her the central Democratic bridge on comprehensive House immigration negotiations, while her House Appropriations seat gives her direct say over DHS and HUD colonia accounts.",
+      "wedge_opportunity": "Press Escobar to strip mandatory nationwide E-Verify, steep restitution fees, and 60-day expedited border asylum hurdles out of any 120th Congress Dignity Act redraft.",
+      "recommended_action": "Convene a border-coalition markup review with Escobar's staff before H.R. 4393 is reintroduced in the 120th Congress; lock in strong colonia and DHS CRCL appropriations amendments."
+    },
+    {
+      "id": "rep-tx20-castro",
+      "name": "Joaquin Castro",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-20",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; House Foreign Affairs & Intelligence)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 93,
+      "heat_sink_urgency": 40,
+      "latino_voter_pct": 66.8,
+      "foreign_born_pct": 16.5,
+      "district_economy_drivers": "San Antonio healthcare, military/cybersecurity, hospitality, construction, higher-ed services",
+      "signature_bills": [
+        "H.R. 1589 (American Dream and Promise Act — Co-Sponsor)",
+        "H.R. 1061 (Protecting Sensitive Locations Act — Co-Sponsor)",
+        "Hemispheric Migration & Operation Lone Star Civil Rights Oversight"
+      ],
+      "rhetoric_profile": "Connects U.S. foreign policy in Latin America with domestic immigrant dignity, aggressively calling out state-level border militarization and family separation.",
+      "briefing_summary": "A veteran Texas Hispanic Caucus leader with deep national media reach, Castro reliably amplifies South Texas border-humanitarian alerts and defends TPS/parole protections against legislative rollbacks.",
+      "wedge_opportunity": "Strong candidate to partner on House oversight against Bracero 2.0 wage exploitation and DHS/state enforcement abuses affecting San Antonio and RGV families.",
+      "recommended_action": "Engage Castro's office for rapid earned-media amplification and bipartisan/CHC Dear-Colleague letters against ICE detention riders and SAVE Act restrictions."
+    },
+    {
+      "id": "rep-tx35-casar",
+      "name": "Greg Casar",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-35 (TX-37 in 120th)",
+      "party": "D",
+      "status_2027": "Re-elected in Redrawn TX-37 (120th Congress Incumbent; Congressional Progressive Caucus Chair)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 97,
+      "heat_sink_urgency": 35,
+      "latino_voter_pct": 64.2,
+      "foreign_born_pct": 19.3,
+      "district_economy_drivers": "Construction, tech/manufacturing, hospitality, service trades, public sector",
+      "signature_bills": [
+        "Asuncion Valdivia Heat Illness, Injury, and Fatality Prevention Act (OSHA Heat Standard Companion)",
+        "H.R. 4696 (Registry Bill — Co-Sponsor)",
+        "H.R. 1061 (Protecting Sensitive Locations Act — Co-Sponsor)"
+      ],
+      "rhetoric_profile": "Labor-rooted Texas organizer who links immigrant legalization directly with workplace heat safety, anti-wage-theft enforcement, and union rights.",
+      "briefing_summary": "Re-elected to Congress in Texas's newly drawn 37th district after serving TX-35, Congressional Progressive Caucus Chair Greg Casar is LUPE's fiercest floor whip on heat protections, worker-held visa portability, and blocking mandatory E-Verify or Bracero 2.0 wage cuts.",
+      "wedge_opportunity": "Natural House floor leader to unite labor unions and immigrant rights groups against any Bracero 2.0 or H.R. 3227 E-Verify/wage concessions.",
+      "recommended_action": "Partner with Casar's CPC whip team to pair OSHA heat-safety standards with farmworker legalization demands and organize joint Texas worker hearings."
+    },
+    {
+      "id": "sen-tx-talarico",
+      "name": "James Talarico",
+      "chamber": "U.S. Senate",
+      "state": "TX",
+      "district": "TX (Statewide)",
+      "party": "D",
+      "status_2027": "Incoming U.S. Senator-Elect (Taking office Jan 3, 2027; defeated Ken Paxton 55.1% to 42.9%)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 87,
+      "heat_sink_urgency": 88,
+      "latino_voter_pct": 39.7,
+      "foreign_born_pct": 17.8,
+      "district_economy_drivers": "Statewide Texas economy: logistics, agriculture, construction, energy, healthcare, tech, border trade",
+      "signature_bills": [
+        "Priority Target: S. 3348 (Dream Act of 2025) 120th Congress Co-Sponsor",
+        "Priority Target: S. 455 (Protecting Sensitive Locations Act) Co-Sponsor",
+        "Priority Target: Colonia Infrastructure & Farm Labor Dignity Advocacy"
+      ],
+      "rhetoric_profile": "Moral, faith-informed Texas populist who emphasizes loving neighbors, dignity for working families, public-school stability, and pragmatic border order without cruelty.",
+      "briefing_summary": "Winning the first Democratic Texas U.S. Senate seat in over 30 years with a 12-point margin, Talarico transforms Texas's federal immigration posture overnight. He gives RGV communities a direct Senate voice to counter Ted Cruz, oppose P.L. 119-1 expansions, and champion Dreamers and colonia infrastructure.",
+      "wedge_opportunity": "Talarico's broad statewide coalition (urban suburbs + South Texas) gives him unique credibility to pitch earned legalization and Dreamer relief as pro-Texas family and economic policy rather than partisan dogma.",
+      "recommended_action": "Deliver a unified RGV transition brief to Talarico's Senate transition team before Jan 3, 2027 requesting a South Texas Regional Director and Day-1 Dream Act / Sensitive Locations co-sponsorship."
+    },
+    {
+      "id": "rep-tx21-roy",
+      "name": "Chip Roy",
+      "chamber": "U.S. House",
+      "state": "TX",
+      "district": "TX-21",
+      "party": "R",
+      "status_2027": "Outgoing Member (Vacating House seat Jan 3, 2027; lost 2026 TX Attorney General GOP primary runoff to Mayes Middleton)",
+      "persuasion_zone": "immovable_opposition",
+      "ally_score": 4,
+      "heat_sink_urgency": 20,
+      "latino_voter_pct": 32.8,
+      "foreign_born_pct": 11.4,
+      "district_economy_drivers": "San Antonio-Austin suburban services, defense, healthcare, Hill Country ranching and tourism",
+      "signature_bills": [
+        "H.R. 22 (SAVE Act — Lead House Sponsor)",
+        "H.R. 2 (Secure the Border Act Architect)",
+        "Border Safety and Security Act (Asylum Shutdown Proposals)"
+      ],
+      "rhetoric_profile": "House Freedom Caucus restrictionist architect who frames migration as an 'invasion,' weaponizes DHS shutdown threats, and pushes documentary citizenship voting barriers.",
+      "briefing_summary": "Although Roy exits Congress in January 2027 after losing the 2026 Texas AG primary runoff, his legislative playbook (H.R. 22 SAVE Act and H.R. 2 detention/asylum bans) remains the core blueprint for House Freedom Caucus holdovers in the 120th Congress.",
+      "wedge_opportunity": "Zero persuasion ROI; use his exit to remind swing Republicans that hardline restrictionism and voter-suppression postures face growing backlash across Texas.",
+      "recommended_action": "Monitor whichever House Freedom Caucus successor picks up H.R. 22 (SAVE Act) sponsorship in Jan 2027 and deploy pre-built LUPE Votos voter-impact fact sheets."
+    },
+    {
+      "id": "sen-tx-cruz",
+      "name": "Ted Cruz",
+      "chamber": "U.S. Senate",
+      "state": "TX",
+      "district": "TX (Statewide)",
+      "party": "R",
+      "status_2027": "Senior U.S. Senator (Continuing in 120th Congress; Term through Jan 2031)",
+      "persuasion_zone": "immovable_opposition",
+      "ally_score": 6,
+      "heat_sink_urgency": 35,
+      "latino_voter_pct": 39.7,
+      "foreign_born_pct": 17.8,
+      "district_economy_drivers": "Statewide Texas economy: energy, logistics, border trade, agriculture, construction, technology",
+      "signature_bills": [
+        "P.L. 119-1 (Laken Riley Act — Vocal Supporter)",
+        "H.R. 22 / S. 128 (SAVE Act Supporter)",
+        "Asylum & Parole Restriction Riders"
+      ],
+      "rhetoric_profile": "Hardline national media restrictionist focused on border-wall completion, mass detention, asylum termination, and opposing any legalization pathway.",
+      "briefing_summary": "Entering 2027 as Texas's senior senator alongside incoming Democrat James Talarico, Cruz sits on Senate Judiciary and consistently opposes Dreamer, Registry, and farmworker legalization bills while championing aggressive detention expansion.",
+      "wedge_opportunity": "No vote-flip potential on comprehensive reform, though Cruz occasionally backs port-of-entry trade facilitation when Texas Chambers of Commerce press him on border wait times.",
+      "recommended_action": "Skip persuasion investment; use Cruz's Judiciary floor statements as contrast material in earned media with Sen. Talarico and mobilize Texas business voices strictly on port-of-entry trade delays."
+    },
+    {
+      "id": "rep-fl27-salazar",
+      "name": "Maria Elvira Salazar",
+      "chamber": "U.S. House",
+      "state": "FL",
+      "district": "FL-27",
+      "party": "R",
+      "status_2027": "Re-elected (120th Congress Incumbent; survived tight Nov 2026 recount over Eliott Rodriguez)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 54,
+      "heat_sink_urgency": 96,
+      "latino_voter_pct": 72.1,
+      "foreign_born_pct": 52.4,
+      "district_economy_drivers": "Miami hospitality, healthcare, international trade/banking, small business, construction",
+      "signature_bills": [
+        "H.R. 4393 (Dignity Act of 2025 — Lead Republican Sponsor)",
+        "H.R. 1589 (American Dream and Promise Act — Bipartisan Co-Lead)",
+        "Fair Wages for Farm Workers Act (Dec 2025 H-2A bill co-sponsor)"
+      ],
+      "rhetoric_profile": "Bilingual Republican populist who warns her party against alienating Hispanic voters, advocates work permits and dignity for long-term taxpayers, yet co-sponsors H-2A wage changes and E-Verify compromises.",
+      "briefing_summary": "Fresh off a razor-thin November 2026 recount survival, Salazar is the single highest-value Republican persuasion heat-sink in the U.S. House. She co-leads both H.R. 1589 (Dream & Promise) and H.R. 4393 (Dignity Act), yet also backed De La Cruz's Dec 2025 H-2A wage-rule bill.",
+      "wedge_opportunity": "Her narrow recount victory proved Miami-Dade Latino and foreign-born voters punish GOP alignment with mass-deportation raids and TPS rollbacks; press her to prioritize clean H.R. 1589 and TPS/EAD protections while dropping Bracero/AEWR wage cuts and E-Verify.",
+      "recommended_action": "Deploy Florida/national coalition allies to congratulate her recount survival and lock her into advancing H.R. 1589 + Work Permit Reform (H.R. 11343) without E-Verify or H-2A wage rollbacks."
+    },
+    {
+      "id": "rep-ca18-lofgren",
+      "name": "Zoe Lofgren",
+      "chamber": "U.S. House",
+      "state": "CA",
+      "district": "CA-18",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; won 73.1%; Senior House Judiciary Immigration Democrat)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 94,
+      "heat_sink_urgency": 48,
+      "latino_voter_pct": 51.4,
+      "foreign_born_pct": 33.8,
+      "district_economy_drivers": "Salinas Valley specialty crop agriculture, Silicon Valley tech, food processing, logistics",
+      "signature_bills": [
+        "H.R. 3227 (Farm Workforce Modernization Act — Lead Sponsor)",
+        "H.R. 4696 (Renewing Immigration Provisions of the Immigration Act of 1929 / Registry Bill — Lead Sponsor)"
+      ],
+      "rhetoric_profile": "Deep statutory technocrat who pairs Silicon Valley and Salinas Valley grower alliances with robust legalization vehicles like the 1929 Registry update.",
+      "briefing_summary": "Representing both San Jose and the agricultural Salinas Valley, Lofgren authors Congress's two central legalization templates: H.R. 4696 (Registry) and H.R. 3227 (Farm Workforce Modernization Act).",
+      "wedge_opportunity": "Because Lofgren must recruit a new GOP co-lead for H.R. 3227 after Dan Newhouse's retirement and David Valadao's defeat, farmworker groups have strong leverage to demand tighter wage and E-Verify protections in the 2027 text.",
+      "recommended_action": "Submit LUPE's side-by-side Bracero 2.0 vs. H.R. 3227 amendment memo to Lofgren's Judiciary counsel before 120th Congress reintroduction; co-anchor H.R. 4696 Registry briefings."
+    },
+    {
+      "id": "sen-ca-padilla",
+      "name": "Alex Padilla",
+      "chamber": "U.S. Senate",
+      "state": "CA",
+      "district": "CA (Statewide)",
+      "party": "D",
+      "status_2027": "Incumbent U.S. Senator (120th Congress; Chair/Ranking Member on Senate Judiciary Immigration Subcommittee)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 96,
+      "heat_sink_urgency": 44,
+      "latino_voter_pct": 40.2,
+      "foreign_born_pct": 27.2,
+      "district_economy_drivers": "Central Valley agriculture, tech, ports/logistics, entertainment, construction, healthcare",
+      "signature_bills": [
+        "Renewing Immigration Provisions of the Immigration Act of 1929 (Senate Registry Lead)",
+        "S. 3348 (Dream Act Cosponsor)",
+        "Asylum & Parole Oversight Leadership"
+      ],
+      "rhetoric_profile": "Clear, resolute Senate champion connecting essential immigrant workers, California agriculture, and long-term mixed-status families to federal legislative reform.",
+      "briefing_summary": "As the leading Senate voice on the Registry Bill (8 U.S.C. § 1259) and a key gatekeeper on Senate Judiciary, Padilla provides the institutional counterweight to P.L. 119-1 and H-2A wage-cut riders.",
+      "wedge_opportunity": "Partner Padilla's Senate Registry coalition with incoming Texas Sen. James Talarico to build a bi-state CA-TX frontline alliance.",
+      "recommended_action": "Coordinate RGV farmworker and colonia family testimony for Padilla's 2027 Senate Judiciary hearings and Registry reintroduction."
+    },
+    {
+      "id": "rep-ca22-valadao",
+      "name": "David Valadao",
+      "chamber": "U.S. House",
+      "state": "CA",
+      "district": "CA-22",
+      "party": "R",
+      "status_2027": "Outgoing Lame-Duck (Defeated Nov 2026 by Democrat Randy Villegas 68.2% to 31.8%; leaves office Jan 3, 2027)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 46,
+      "heat_sink_urgency": 85,
+      "latino_voter_pct": 76.4,
+      "foreign_born_pct": 24.5,
+      "district_economy_drivers": "Central Valley dairy, tree fruit, nut farming, food processing, oil/logistics",
+      "signature_bills": [
+        "H.R. 3227 (Farm Workforce Modernization Act — Original GOP Co-Sponsor)",
+        "H.R. 1589 (American Dream and Promise Act — Historical Bipartisan Ally)",
+        "H.R. 4393 (Dignity Act — Target)"
+      ],
+      "rhetoric_profile": "Dairy-farmer Republican who broke with his party to support Dreamers and earned farmworker legalization, yet lost after CA redistricting and national GOP backlash.",
+      "briefing_summary": "Valadao's defeat by progressive Democrat Randy Villegas flips a critical Central Valley farmworker seat from a moderate GOP co-sponsor to a solid pro-worker ally, though it shrinks the thin bench of House Republicans willing to co-lead H.R. 3227.",
+      "wedge_opportunity": "Immediately transition CA-22 advocacy to incoming Rep.-elect Randy Villegas so Central Valley and RGV farmworker delegations form a unified House caucus against Bracero 2.0.",
+      "recommended_action": "Archive Valadao's H.R. 3227 coalition role and schedule a January 2027 farmworker solidarity call between incoming CA-22 (Villegas) and TX-15 (Pulido)."
+    },
+    {
+      "id": "rep-ca40-kim",
+      "name": "Young Kim",
+      "chamber": "U.S. House",
+      "state": "CA",
+      "district": "CA-40",
+      "party": "R",
+      "status_2027": "Outgoing Lame-Duck (Defeated by Ken Calvert in redrawn CA-40 incumbent matchup Nov 2026; leaves office Jan 3, 2027)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 40,
+      "heat_sink_urgency": 78,
+      "latino_voter_pct": 33.4,
+      "foreign_born_pct": 23.1,
+      "district_economy_drivers": "Suburban Orange/Inland Empire logistics, healthcare, aerospace, small business",
+      "signature_bills": [
+        "Dignity Act / Dreamer Discussions (119th Swing Target)",
+        "High-Skilled & Family Visa Backlog Relief Proposals"
+      ],
+      "rhetoric_profile": "Korean-American immigrant who invoked legal-immigration fairness and Dreamer sympathy in swing campaigns while frequently voting with House GOP leadership on border-enforcement bills.",
+      "briefing_summary": "With Young Kim defeated by hardline conservative Ken Calvert following California's redistricting, Southern California loses a moderate GOP persuasion target, further concentrating Republican swing leverage in districts like FL-27 and Senate moderates.",
+      "wedge_opportunity": "Use the loss of suburban GOP moderates in CA-40 and NY-17 to remind remaining GOP survivors (Salazar, Murkowski) that dodging clean Dreamer votes carries high political cost.",
+      "recommended_action": "Reallocate Southern California persuasion capacity from CA-40 (Calvert = opposition) to coalition defense and CA-22 / TX-15 offensive organizing."
+    },
+    {
+      "id": "rep-ca05-mcclintock",
+      "name": "Tom McClintock",
+      "chamber": "U.S. House",
+      "state": "CA",
+      "district": "CA-05",
+      "party": "R",
+      "status_2027": "Re-elected (120th Congress Incumbent; won 55.6%; House Judiciary Immigration Subcommittee Chairman/Leader)",
+      "persuasion_zone": "immovable_opposition",
+      "ally_score": 9,
+      "heat_sink_urgency": 28,
+      "latino_voter_pct": 31.2,
+      "foreign_born_pct": 14.1,
+      "district_economy_drivers": "Central Valley/Sierra foothills agriculture, forestry, tourism, suburban retail",
+      "signature_bills": [
+        "H.R. 2 (Secure the Border Act — Judiciary Architect)",
+        "Mandatory E-Verify & Asylum-Restriction Legislation"
+      ],
+      "rhetoric_profile": "Constitutional-strictness restrictionist who opposes both earned legalization and expanded guestworker programs, viewing any amnesty or non-citizen pathway as a rule-of-law breach.",
+      "briefing_summary": "As a top House Judiciary Immigration Subcommittee gatekeeper, McClintock bottles up H.R. 1589, H.R. 3227, and H.R. 4696 while advancing restrictionist enforcement bills.",
+      "wedge_opportunity": "Notably skeptical of agricultural guestworker expansions as well as legalization, making him an obstacle even to House Ag H-2A bills—which coalition lobbyists can monitor during committee gridlock.",
+      "recommended_action": "Track his subcommittee markup calendar for H.R. 2 / E-Verify bills and supply Democratic Judiciary champions with rapid counter-amendments."
+    },
+    {
+      "id": "rep-wa07-jayapal",
+      "name": "Pramila Jayapal",
+      "chamber": "U.S. House",
+      "state": "WA",
+      "district": "WA-07",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; won 87.6%; House Judiciary Immigration Subcommittee Ranking Member)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 98,
+      "heat_sink_urgency": 34,
+      "latino_voter_pct": 9.6,
+      "foreign_born_pct": 18.9,
+      "district_economy_drivers": "Seattle tech, maritime ports, healthcare, higher education, hospitality",
+      "signature_bills": [
+        "H.R. 4696 (Registry Bill — Lead Supporter)",
+        "H.R. 1589 (American Dream and Promise Act — Judiciary Champion)",
+        "Dignity for Detained Immigrants Act & Detention Oversight"
+      ],
+      "rhetoric_profile": "First South Asian woman in the House and former immigrant-rights organizer who leads Judiciary Democrats against detention abuse, E-Verify traps, and guestworker exploitation.",
+      "briefing_summary": "Jayapal's Judiciary Immigration Subcommittee role makes her indispensable for blocking Bracero 2.0 wage cuts, dismantling mandatory ICE detention quotas, and defending family-unity reforms.",
+      "wedge_opportunity": "Key House Judiciary ally to ensure any compromise on Farm Workforce or Dignity Act strips punitive enforcement and second-class worker tiers.",
+      "recommended_action": "Share LUPE's 5-point Bracero 2.0 worker danger dossier with Jayapal's Judiciary staff to anchor committee opposition."
+    },
+    {
+      "id": "rep-wa04-newhouse",
+      "name": "Dan Newhouse",
+      "chamber": "U.S. House",
+      "state": "WA",
+      "district": "WA-04",
+      "party": "R",
+      "status_2027": "Retiring Jan 3, 2027 (Did not seek re-election; succeeded by Republican Amanda McKinney)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 44,
+      "heat_sink_urgency": 84,
+      "latino_voter_pct": 44.8,
+      "foreign_born_pct": 17.6,
+      "district_economy_drivers": "Yakima Valley tree fruit, hops, wine grapes, dairy, food processing, Hanford energy",
+      "signature_bills": [
+        "H.R. 3227 (Farm Workforce Modernization Act — Lead Republican Co-Sponsor)"
+      ],
+      "rhetoric_profile": "Third-generation farmer who defended earned legal status for experienced farmworkers as essential to U.S. food security and family orchards.",
+      "briefing_summary": "Newhouse's retirement removes the primary Republican co-author of the Farm Workforce Modernization Act (H.R. 3227). His successor Amanda McKinney enters a heavily agricultural, 45%-Latino Central Washington district where orchards rely heavily on both H-2A and settled immigrant labor.",
+      "wedge_opportunity": "With Newhouse exiting, House Ag conservatives will push H.R. 9535 / Bracero 2.0 to fill the vacuum unless coalition partners engage incoming Rep. Amanda McKinney and other farm-state Republicans.",
+      "recommended_action": "Monitor incoming Rep. Amanda McKinney's committee assignments in Jan 2027 and brief her on why Yakima/RGV growers need stable, legal resident workforces rather than unstable H-2A churn."
+    },
+    {
+      "id": "rep-az06-ciscomani",
+      "name": "Juan Ciscomani",
+      "chamber": "U.S. House",
+      "state": "AZ",
+      "district": "AZ-06",
+      "party": "R",
+      "status_2027": "Outgoing Lame-Duck (Defeated Nov 2026 by Democrat JoAnna Mendoza; leaves office Jan 3, 2027)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 41,
+      "heat_sink_urgency": 84,
+      "latino_voter_pct": 41.8,
+      "foreign_born_pct": 11.9,
+      "district_economy_drivers": "Tucson aerospace/defense, cross-border produce trade, healthcare, tourism, Cochise ranching",
+      "signature_bills": [
+        "H.R. 4498 / Border Appropriations Discussions",
+        "Dignity Act / Dreamer Swing Target (119th Congress)"
+      ],
+      "rhetoric_profile": "Naturalized Mexican-born Republican who stressed 'earned legal entry' and CBP border enforcement while avoiding the harshest rhetoric, yet voted with GOP leadership on enforcement packages.",
+      "briefing_summary": "Ciscomani's defeat by Democrat JoAnna Mendoza flips a critical Arizona border battleground to the Democrats for the 120th Congress, strengthening House Appropriations and border-caucus support for humane border management and Dreamer relief.",
+      "wedge_opportunity": "Pair incoming Rep.-elect JoAnna Mendoza (AZ-06) with Bobby Pulido (TX-15), Katy Padilla Stout (TX-23), and Gabe Vasquez (NM-02) to form a revitalized Southwest Border Caucus.",
+      "recommended_action": "Provide a Southwest border transition packet to JoAnna Mendoza's team linking Arizona and Texas colonia infrastructure, Dreamers, and CBP body-worn camera oversight."
+    },
+    {
+      "id": "sen-az-gallego",
+      "name": "Ruben Gallego",
+      "chamber": "U.S. Senate",
+      "state": "AZ",
+      "district": "AZ (Statewide)",
+      "party": "D",
+      "status_2027": "Incumbent U.S. Senator (120th Congress; First term through Jan 2031)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 85,
+      "heat_sink_urgency": 72,
+      "latino_voter_pct": 31.4,
+      "foreign_born_pct": 13.1,
+      "district_economy_drivers": "Semiconductors/manufacturing, cross-border produce logistics, construction, hospitality, defense",
+      "signature_bills": [
+        "Comprehensive Border Security + Citizenship for Dreamers & Long-Term Residents",
+        "Port-of-Entry Staffing & Fentanyl Interdiction Modernization"
+      ],
+      "rhetoric_profile": "Marine veteran and border-state Democrat who rejects enforcement-only cruelty while pairing tough port-of-entry technology pitches with adamant support for Dreamers and mixed-status families.",
+      "briefing_summary": "Gallego carries high credibility among swing-state voters on border security and provides a crucial Senate vote to block H.R. 2 / SAVE Act excesses while championing Dream Act and fair-trade border ports.",
+      "wedge_opportunity": "Keep Gallego anchored against overly punitive asylum or mandatory detention concessions during any 2027 Senate bipartisan border talks.",
+      "recommended_action": "Coordinate AZ-TX border coalition briefings ahead of 2027 Senate floor votes on DHS appropriations and Dream Act (S. 3348)."
+    },
+    {
+      "id": "rep-nm02-vasquez",
+      "name": "Gabe Vasquez",
+      "chamber": "U.S. House",
+      "state": "NM",
+      "district": "NM-02",
+      "party": "D",
+      "status_2027": "Re-elected to 3rd Term (120th Congress Incumbent; won ~59% over Greg Cunningham)",
+      "persuasion_zone": "border_frontline_allies",
+      "ally_score": 76,
+      "heat_sink_urgency": 89,
+      "latino_voter_pct": 54.2,
+      "foreign_born_pct": 12.1,
+      "district_economy_drivers": "Chile/pecan/dairy agriculture, Permian Basin energy, Las Cruces/border trade, defense",
+      "signature_bills": [
+        "House Agriculture Committee Member (Farm Bill & Ag Labor)",
+        "Border Port Modernization & Colonia Infrastructure Ally",
+        "H.R. 1589 (American Dream and Promise Act Supporter)"
+      ],
+      "rhetoric_profile": "Pragmatic southern New Mexico Democrat fluent in rural ranching and agricultural economics; strongly backs both border-port funding and fair wages/legal pathways for farmworkers.",
+      "briefing_summary": "Winning a decisive 18-point victory in a historically competitive border-ag district, Vasquez sits directly on the House Agriculture Committee—making him a frontline firewall against GT Thompson and Rick Crawford's Bracero 2.0 / H.R. 9535 push in 2027.",
+      "wedge_opportunity": "As an Agriculture Committee Democrat representing Doña Ana County colonias and chile/dairy farms, Vasquez can expose how Bracero 2.0's state-minimum + $2/hr formula devastates border farm wages.",
+      "recommended_action": "Make Vasquez LUPE's primary House Agriculture Committee partner in 2027 to block Bracero 2.0 / SAWA amendments in Farm Bill and ag labor markups."
+    },
+    {
+      "id": "sen-nm-lujan",
+      "name": "Ben Ray Lujan",
+      "chamber": "U.S. Senate",
+      "state": "NM",
+      "district": "NM (Statewide)",
+      "party": "D",
+      "status_2027": "Re-elected to 2nd Senate Term (120th Congress Incumbent; defeated Larry Marker Nov 2026)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 91,
+      "heat_sink_urgency": 46,
+      "latino_voter_pct": 48.4,
+      "foreign_born_pct": 9.8,
+      "district_economy_drivers": "Energy, agriculture, national labs/tech, rural healthcare, cross-border commerce",
+      "signature_bills": [
+        "S. 3348 (Dream Act Supporter)",
+        "Colonia & Rural Broadband/Water Infrastructure Legislation",
+        "S. 455 (Protecting Sensitive Locations Act Supporter)"
+      ],
+      "rhetoric_profile": "Steady Southwest Hispanic Caucus leader linking rural broadband, colonia clean water, and immigrant family protections.",
+      "briefing_summary": "Freshly re-elected in November 2026, Lujan serves on Senate Agriculture and Finance—giving LUPE an essential senior Senate ally on USDA colonia housing/water grants and ag-labor protections.",
+      "wedge_opportunity": "Pair Lujan with incoming TX Sen. James Talarico on Senate Agriculture to defend AEWR wages and block H-2A wage-freeze riders.",
+      "recommended_action": "Brief Lujan's Senate Agriculture staff on Bracero 2.0's wage impacts across New Mexico and South Texas farms."
+    },
+    {
+      "id": "sen-nv-cortez-masto",
+      "name": "Catherine Cortez Masto",
+      "chamber": "U.S. Senate",
+      "state": "NV",
+      "district": "NV (Statewide)",
+      "party": "D",
+      "status_2027": "Incumbent U.S. Senator (120th Congress; First Latina U.S. Senator)",
+      "persuasion_zone": "border_frontline_allies",
+      "ally_score": 79,
+      "heat_sink_urgency": 86,
+      "latino_voter_pct": 29.6,
+      "foreign_born_pct": 19.2,
+      "district_economy_drivers": "Hospitality/tourism, service unions, construction, logistics, mining, healthcare",
+      "signature_bills": [
+        "S. 3348 (Dream Act Co-Sponsor)",
+        "TPS & Work-Authorization Protections for Nevada Culinary/Hospitality Workers",
+        "Border Port & Enforcement Resource Proposals"
+      ],
+      "rhetoric_profile": "Pragmatic Western Democrat balancing Culinary Union pro-immigrant priorities (TPS, Dreamers, EADs) with law-enforcement and border-order messaging.",
+      "briefing_summary": "Cortez Masto is a key bellwether among swing-state Senate Democrats; because Nevada's hospitality economy relies heavily on TPS holders and DACA recipients, she is firmly reachable on Dreamers and work permits while occasionally cautious on border-asylum votes.",
+      "wedge_opportunity": "Hospitality and construction labor shortages give her immense incentive to back the Work Permit Reform Act and Dream Act while rejecting SAVE Act and DHS bed-quota riders.",
+      "recommended_action": "Coordinate hospitality/labor coalition pressure on Cortez Masto to hold firm against detention/E-Verify poison pills in 2027 Senate packages."
+    },
+    {
+      "id": "rep-il03-ramirez",
+      "name": "Delia Ramirez",
+      "chamber": "U.S. House",
+      "state": "IL",
+      "district": "IL-03",
+      "party": "D",
+      "status_2027": "Re-elected (120th Congress Incumbent; won 77.5%; House Homeland Security Committee)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 97,
+      "heat_sink_urgency": 36,
+      "latino_voter_pct": 33.8,
+      "foreign_born_pct": 21.6,
+      "district_economy_drivers": "Chicago manufacturing, logistics/warehousing, healthcare, hospitality, municipal services",
+      "signature_bills": [
+        "H.R. 1061 (Protecting Sensitive Locations Act — Key Champion)",
+        "H.R. 11080 (DHS Body-Worn Camera & Oversight — Co-Sponsor)",
+        "H.R. 4696 (Registry Bill — Co-Sponsor)"
+      ],
+      "rhetoric_profile": "Daughter of Guatemalan immigrants who leads House Homeland Security Democrats in challenging CBP/ICE misconduct, private detention profiteering, and sensitive-location raids.",
+      "briefing_summary": "Ramirez sits directly on the House Homeland Security Committee and is poised to step up as a primary House champion for the Protecting Sensitive Locations Act (H.R. 1061) following Adriano Espaillat's departure.",
+      "wedge_opportunity": "High-impact oversight partner to expose South Texas detention conditions and demand accountability under DHS body-worn camera bills.",
+      "recommended_action": "Urge Ramirez to co-lead H.R. 1061's January 2027 reintroduction and coordinate joint Chicago-RGV rapid-response oversight hearings."
+    },
+    {
+      "id": "sen-il-durbin",
+      "name": "Dick Durbin",
+      "chamber": "U.S. Senate",
+      "state": "IL",
+      "district": "IL (Statewide)",
+      "party": "D",
+      "status_2027": "Retiring Jan 3, 2027 (Stepping down after 44 years; succeeded by Democrat Juliana Stratton)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 92,
+      "heat_sink_urgency": 75,
+      "latino_voter_pct": 18.8,
+      "foreign_born_pct": 14.9,
+      "district_economy_drivers": "Manufacturing, logistics, agriculture, finance, healthcare, education",
+      "signature_bills": [
+        "S. 3348 (Dream Act of 2025 — Original Author & Lead Sponsor with Lisa Murkowski)"
+      ],
+      "rhetoric_profile": "Historic Senate author of the Dream Act (since 2001) and senior Judiciary leader who built bipartisan coalitions with moderate Republicans.",
+      "briefing_summary": "Durbin's retirement at the end of the 119th Congress creates an immediate Senate leadership handoff for S. 3348 (the Dream Act) alongside Republican co-lead Lisa Murkowski. Incoming Illinois Sen. Juliana Stratton takes office January 3, 2027.",
+      "wedge_opportunity": "Ensure Durbin's S. 3348 baton passes seamlessly to a Senate Judiciary Democrat (Padilla, Talarico, or Stratton) paired with Murkowski so bipartisan Dreamer momentum never stalls.",
+      "recommended_action": "Coordinate transition outreach with Sen. Alex Padilla, Sen.-elect Juliana Stratton, and Sen.-elect James Talarico to reintroduce S. 3348 in January 2027."
+    },
+    {
+      "id": "rep-ny13-espaillat",
+      "name": "Adriano Espaillat",
+      "chamber": "U.S. House",
+      "state": "NY",
+      "district": "NY-13",
+      "party": "D",
+      "status_2027": "Outgoing Member (Lost June 2026 Democratic primary to Darializa Avila Chevalier; leaves office Jan 3, 2027)",
+      "persuasion_zone": "champion_co_leads",
+      "ally_score": 95,
+      "heat_sink_urgency": 72,
+      "latino_voter_pct": 51.6,
+      "foreign_born_pct": 34.2,
+      "district_economy_drivers": "Upper Manhattan/Bronx healthcare, hospitality, retail, education, small business",
+      "signature_bills": [
+        "H.R. 1061 (Protecting Sensitive Locations Act — Lead House Sponsor)",
+        "TPS & Work Permit Advocacy"
+      ],
+      "rhetoric_profile": "First formerly undocumented Dominican-American in Congress; championed school/hospital/church enforcement bans and CHC priorities.",
+      "briefing_summary": "Espaillat leaves Congress on January 3, 2027 after his 2026 primary defeat to progressive challenger Darializa Avila Chevalier, who won the general election. Because Espaillat was the lead sponsor of H.R. 1061 (Protecting Sensitive Locations Act), his exit requires an immediate House sponsor handoff.",
+      "wedge_opportunity": "Engage incoming NY-13 Rep.-elect Darializa Avila Chevalier alongside Delia Ramirez and Bobby Pulido to co-sponsor H.R. 1061 immediately upon swearing in.",
+      "recommended_action": "Lock in H.R. 1061 reintroduction sponsorship with incoming Rep. Darializa Avila Chevalier and Rep. Delia Ramirez before February 2027."
+    },
+    {
+      "id": "rep-ny17-lawler",
+      "name": "Mike Lawler",
+      "chamber": "U.S. House",
+      "state": "NY",
+      "district": "NY-17",
+      "party": "R",
+      "status_2027": "Outgoing Lame-Duck (Defeated Nov 2026 by Democrat Cait Conley; leaves office Jan 3, 2027)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 42,
+      "heat_sink_urgency": 82,
+      "latino_voter_pct": 21.1,
+      "foreign_born_pct": 18.4,
+      "district_economy_drivers": "Lower Hudson Valley healthcare, finance commuting, small business, construction, education",
+      "signature_bills": [
+        "H.R. 4393 (Dignity Act — Bipartisan Swing Target)",
+        "Suburban Legal Workforce & Visa Backlog Initiatives"
+      ],
+      "rhetoric_profile": "Suburban New York Republican who criticized chaotic shelter/border policies while pitching himself as open to bipartisan work-permit and Dreamer fixes.",
+      "briefing_summary": "Lawler's defeat by Democrat Cait Conley in November 2026 flips a pivotal suburban New York swing seat away from the GOP, strengthening Democratic House leverage to block H.R. 2 and SAVE Act bills in the 120th Congress.",
+      "wedge_opportunity": "Brief incoming Rep. Cait Conley on Work Permit Reform (H.R. 11343) and Protecting Sensitive Locations (H.R. 1061) as kitchen-table healthcare and small-business stability issues.",
+      "recommended_action": "Send onboarding briefing to Rep.-elect Cait Conley connecting Hudson Valley and Texas work-permit stability and opposing SAVE Act documentary registration barriers."
+    },
+    {
+      "id": "sen-ak-murkowski",
+      "name": "Lisa Murkowski",
+      "chamber": "U.S. Senate",
+      "state": "AK",
+      "district": "AK (Statewide)",
+      "party": "R",
+      "status_2027": "Incumbent U.S. Senator (120th Congress; Term through Jan 2029)",
+      "persuasion_zone": "heat_sink_swing",
+      "ally_score": 58,
+      "heat_sink_urgency": 93,
+      "latino_voter_pct": 9.5,
+      "foreign_born_pct": 7.4,
+      "district_economy_drivers": "Seafood processing, tourism/hospitality, energy, healthcare, rural aviation",
+      "signature_bills": [
+        "S. 3348 (Dream Act of 2025 — Lead Republican Co-Sponsor)",
+        "Unaccompanied Migrant Children Legal Protection Measures"
+      ],
+      "rhetoric_profile": "Institutionalist Republican moderate who routinely breaks with party hardliners to protect Dreamers, unaccompanied children, and seasonal seafood/tourism labor.",
+      "briefing_summary": "With Dick Durbin retiring, Lisa Murkowski stands as the indispensable Republican co-author of the Dream Act (S. 3348) and a decisive Senate Appropriations swing vote against punitive DHS detention riders and SAVE Act voter barriers.",
+      "wedge_opportunity": "Alaska's seafood processing and tourism industries depend acutely on lawful immigrant and seasonal workers; Murkowski is highly receptive to clean Dreamer, child-protection, and fair work-permit solutions.",
+      "recommended_action": "Coordinate bipartisan faith, business, and Dreamer outreach to Murkowski's Judiciary and Appropriations staff to lock in early 120th Congress S. 3348 reintroduction with a new Senate Democratic co-lead."
+    },
+    {
+      "id": "rep-ar01-crawford",
+      "name": "Rick Crawford",
+      "chamber": "U.S. House",
+      "state": "AR",
+      "district": "AR-01",
+      "party": "R",
+      "status_2027": "Re-elected (120th Congress Incumbent; House Agriculture Committee / H-2A Working Group Leader)",
+      "persuasion_zone": "guestworker_wedge",
+      "ally_score": 24,
+      "heat_sink_urgency": 79,
+      "latino_voter_pct": 4.3,
+      "foreign_born_pct": 2.4,
+      "district_economy_drivers": "Delta rice/soybean/cotton farming, poultry processing, ag-equipment logistics, forestry",
+      "signature_bills": [
+        "House Agriculture H-2A Working Group Blueprint",
+        "H-2A AEWR Wage Freeze Appropriations Riders",
+        "H.R. 9535 (Securing Agriculture's Workforce Act — Ag Labor Coalition)"
+      ],
+      "rhetoric_profile": "Conservative Arkansas Delta farm-policy lawmaker who supports strict border enforcement while aggressively pursuing H-2A guestworker wage freezes and year-round agricultural visa deregulation.",
+      "briefing_summary": "As former co-chair of the House Agriculture Agricultural Labor Working Group, Crawford drives the conservative H-2A wage-freeze and guestworker-only blueprint alongside Chairman GT Thompson—the exact wing pushing Bracero 2.0-style labor rules into 2027 Farm Bill debates.",
+      "wedge_opportunity": "Crawford opposes amnesty and favors strict enforcement, yet Arkansas rice and poultry operations face acute labor shortfalls; press farm-economics data showing wage cuts and lack of worker mobility cause high H-2A turnover and unharvested losses.",
+      "recommended_action": "Counter Crawford's AEWR freeze riders inside House Agriculture and Appropriations by arming Gabe Vasquez and Bobby Pulido with South Texas/Delta wage-retention analyses."
+    },
+    {
+      "id": "sen-al-britt",
+      "name": "Katie Britt",
+      "chamber": "U.S. Senate",
+      "state": "AL",
+      "district": "AL (Statewide)",
+      "party": "R",
+      "status_2027": "Incumbent U.S. Senator (120th Congress; Senate Homeland Security Appropriations & Judiciary)",
+      "persuasion_zone": "guestworker_wedge",
+      "ally_score": 20,
+      "heat_sink_urgency": 72,
+      "latino_voter_pct": 6.0,
+      "foreign_born_pct": 4.0,
+      "district_economy_drivers": "Poultry and row-crop agriculture, automotive manufacturing, aerospace, timber, Gulf Coast shipbuilding",
+      "signature_bills": [
+        "P.L. 119-1 (Laken Riley Act — Lead Senate Author)",
+        "DHS Appropriations Detention Capacity Riders"
+      ],
+      "rhetoric_profile": "Combines hardline border-detention authorship (Laken Riley Act) with Chamber-of-Commerce pragmatism on Alabama poultry, forestry, and manufacturing labor supply.",
+      "briefing_summary": "Britt authored P.L. 119-1 (Laken Riley Act) and sits on Senate Appropriations (Homeland Security), giving her major power over ICE detention beds. At the same time, Alabama poultry, ag, and manufacturing lobbies pressure her quietly when enforcement sweeps disrupt legal and H-2A/H-2B labor pipelines.",
+      "wedge_opportunity": "Unlikely to back legalization, but vulnerable to business-chamber pushback on mandatory E-Verify and detention-surge disruptions to rural employers.",
+      "recommended_action": "Monitor her Senate Homeland Security Appropriations markups for P.L. 119-1 bed-quota expansions and coordinate national business/faith counter-briefings with Senate appropriators."
+    }
+  ]
+}
