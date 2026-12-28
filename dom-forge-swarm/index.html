@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06080d" />
+  <title>DOM Forge Swarm — Generative ASCII Web Builder</title>
+  <style>
+    :root {
+      --bg: #06080d;
+      --grid: rgba(56, 189, 248, 0.055);
+      --surface: #0e121b;
+      --surface-2: #141a27;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.19);
+      --text: #f3f6fc;
+      --muted: #8f9bb3;
+      --cyan: #22d3ee;
+      --blue: #60a5fa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --coral: #fb7185;
+      --violet: #c084fc;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    /* Top Mobile Control Deck */
+    .forge-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 9px;
+      background: rgba(6, 8, 13, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .forge-spark-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 11px var(--emerald);
+      animation: pulseForge 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseForge {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.8); opacity: 0.45; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.94);
+    }
+
+    .mini-btn.accent {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.52);
+      color: var(--emerald);
+    }
+
+    .blueprint-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .bp-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bp-tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .prompt-bar {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .prompt-bar.visible {
+      display: flex;
+    }
+
+    .prompt-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .prompt-input:focus {
+      border-color: var(--emerald);
+    }
+
+    .role-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      padding: 0 2px;
+      gap: 6px;
+    }
+
+    .role-pills {
+      display: flex;
+      gap: 7px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .role-pills span i {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    /* Stage where the swarm constructs live working UI! */
+    #forge-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 136px;
+      z-index: 10;
+      overflow-x: hidden;
+    }
+
+    /* Constructible Block States: hidden -> blueprint -> solid */
+    .forge-block {
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.25s ease;
+    }
+
+    .forge-block.unbuilt {
+      background: transparent !important;
+      border-color: rgba(34, 211, 238, 0.14) !important;
+      border-style: dashed !important;
+      box-shadow: none !important;
+    }
+
+    .forge-block.unbuilt::before {
+      content: attr(data-bp-tag);
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: rgba(34, 211, 238, 0.45);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .forge-block.welding {
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.14);
+    }
+
+    /* Constructible Atoms (words, numbers, chart bars, synth pads, SVG shapes) */
+    .forge-atom {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(5px) scale(0.86);
+      filter: blur(2px);
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.22s ease;
+    }
+
+    .forge-atom.queued {
+      opacity: 0.14;
+      filter: blur(0px);
+      outline: 1px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 3px;
+    }
+
+    .forge-atom.forged {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      outline: none;
+    }
+
+    .forge-atom.just-forged {
+      color: #a7f3d0;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    }
+
+    svg .forge-atom {
+      display: block;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Shared UI Components Constructed by the Swarm */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--emerald);
+    }
+
+    .forge-h1 {
+      font-size: clamp(22px, 6vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .forge-sub {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #aeb7cc;
+      margin: 0 0 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      min-height: 76px;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-note {
+      font-size: 11px;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+    }
+
+    /* Bar chart constructed bar-by-bar by the worms */
+    .bars-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 104px;
+      padding-top: 10px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, var(--cyan), rgba(59, 130, 246, 0.35));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+      transform-origin: bottom center;
+    }
+
+    .bar-fill.forge-atom {
+      display: block;
+      transform: scaleY(0.05);
+    }
+
+    .bar-fill.forge-atom.forged {
+      transform: scaleY(1);
+    }
+
+    .bar-lbl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .bar-num {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+
+    /* Interactive Calculator / Slider inside Weather Station */
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .calc-slider {
+      width: 100%;
+      accent-color: var(--emerald);
+    }
+
+    /* Blueprint 3: Real Playable 8-Pad WebAudio Synth! */
+    .synth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 420px) {
+      .synth-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .synth-pad {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border-radius: 13px;
+      padding: 14px 10px;
+      color: var(--text);
+      font-family: var(--mono);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .synth-pad.forge-atom {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .synth-pad:active, .synth-pad.playing {
+      transform: scale(0.95);
+      border-color: var(--pad-color, var(--cyan));
+      box-shadow: 0 0 22px var(--pad-glow, rgba(34, 211, 238, 0.45));
+    }
+
+    .pad-note {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .pad-role {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .seq-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Blueprint 4: Generative Editorial Art Poster */
+    .poster-frame {
+      background: #f4efe4;
+      color: #12151c;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      margin-bottom: 12px;
+    }
+
+    .poster-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #12151c;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      color: #12151c;
+    }
+
+    .poster-svg-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #10141d;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #111318;
+    }
+
+    .poster-caption {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #374151;
+      margin: 0;
+    }
+
+    /* Wikipedia Zine Hero Image */
+    .zine-thumb {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-hi);
+    }
+
+    .zine-thumb.forge-atom {
+      display: block;
+    }
+
+    /* Full-screen Creature & Welding Spark Canvas */
+    #forge-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Viral Bottom Glass Pill HUD */
+    .bottom-hud-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      z-index: 70;
+      display: flex;
+      justify-content: center;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+
+    .bottom-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: min(100%, 440px);
+      background: rgba(16, 20, 30, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.68);
+      border-radius: 999px;
+      padding: 7px 8px 7px 12px;
+    }
+
+    .pill-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .pill-track {
+      flex: 1;
+      height: 4px;
+      min-width: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--amber));
+      border-radius: 999px;
+      transition: width 0.16s linear;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.93);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="forge-topbar">
+    <div class="topbar-row">
+      <div class="brand-chip">
+        <span class="forge-spark-dot"></span>
+        <span>DOM FORGE SWARM</span>
+      </div>
+      <div class="top-actions">
+        <button class="mini-btn accent" id="btn-add-builders" type="button">+4 Builders</button>
+        <a class="mini-btn" href="../dom-swarm-lab/" title="Switch to Eater Mode">Eat Mode ↗</a>
+      </div>
+    </div>
+
+    <div class="blueprint-tabs" role="tablist">
+      <button class="bp-tab active" data-bp="weather" type="button">Live Weather</button>
+      <button class="bp-tab" data-bp="zine" type="button">Topic Zine</button>
+      <button class="bp-tab" data-bp="synth" type="button">Beat Synth</button>
+      <button class="bp-tab" data-bp="poster" type="button">Art Poster</button>
+    </div>
+
+    <form class="prompt-bar" id="zine-form">
+      <input class="prompt-input" id="zine-input" type="text" value="Rio Grande Valley" placeholder="Type any topic for the swarm to build..." />
+      <button class="mini-btn accent" type="submit">Forge</button>
+    </form>
+
+    <div class="role-legend">
+      <div class="role-pills">
+        <span><i style="background:#22d3ee"></i>Architect</span>
+        <span><i style="background:#c084fc"></i>Mason</span>
+        <span><i style="background:#34d399"></i>Data</span>
+        <span><i style="background:#fbbf24"></i>Type</span>
+      </div>
+      <span id="forge-counter">0/0 welded</span>
+    </div>
+  </header>
+
+  <main id="forge-stage" aria-live="polite"></main>
+
+  <canvas id="forge-canvas"></canvas>
+
+  <div class="bottom-hud-wrap">
+    <div class="bottom-pill">
+      <span class="pill-status" id="pill-status">Drafting...</span>
+      <div class="pill-track"><div class="pill-fill" id="pill-fill"></div></div>
+      <button class="pill-btn" id="btn-pause" type="button">Pause</button>
+      <button class="pill-btn" id="btn-speed" type="button">1x</button>
+      <button class="pill-btn" id="btn-reforge" type="button" title="Clear & watch swarm rebuild">↺</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("forge-stage");
+      const canvas = document.getElementById("forge-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const pillStatus = document.getElementById("pill-status");
+      const pillFill = document.getElementById("pill-fill");
+      const counterEl = document.getElementById("forge-counter");
+      const btnPause = document.getElementById("btn-pause");
+      const btnSpeed = document.getElementById("btn-speed");
+      const btnReforge = document.getElementById("btn-reforge");
+      const btnAdd = document.getElementById("btn-add-builders");
+      const zineForm = document.getElementById("zine-form");
+      const zineInput = document.getElementById("zine-input");
+
+      const ROLES = [
+        { name: "Architect", head: "#67e8f9", body: "#22d3ee", glow: "rgba(34,211,238,0.6)", glyph: "◈", seg: "=", tag: "<grid>" },
+        { name: "Mason", head: "#e9d5ff", body: "#c084fc", glow: "rgba(192,132,252,0.6)", glyph: "»", seg: "›", tag: "<card>" },
+        { name: "Data", head: "#6ee7b7", body: "#10b981", glow: "rgba(16,185,129,0.6)", glyph: "✦", seg: "~", tag: "JSON" },
+        { name: "Type", head: "#fde68a", body: "#f59e0b", glow: "rgba(245,158,11,0.6)", glyph: "»", seg: ">", tag: "Aa" }
+      ];
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+
+      let currentBp = "weather";
+      let tasks = [];   // Ordered / spatial build queue of blocks & atoms
+      let builders = [];
+      let sparks = [];
+      let beacons = [];
+      let forgedCount = 0;
+      let paused = false;
+      let speeds = [1, 2, 4];
+      let speedIdx = 0;
+      let buildDone = false;
+      let synthTimer = null;
+      let audioCtx = null;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      // Tokenize text inside any element marked [data-tokenize] into .forge-atom word spans
+      function prepareConstructibleDOM() {
+        tasks = [];
+        forgedCount = 0;
+        buildDone = false;
+
+        // 1. Structural container blocks first (so Architects frame cards before text fills in!)
+        stage.querySelectorAll(".forge-block").forEach((blk, idx) => {
+          blk.classList.add("unbuilt");
+          tasks.push({
+            kind: "block",
+            el: blk,
+            label: blk.dataset.bpTag || `<div>`,
+            order: idx * 2,
+            done: false,
+            claimedBy: null
+          });
+        });
+
+        // 2. Tokenize text paragraphs/headings marked data-tokenize
+        stage.querySelectorAll("[data-tokenize]").forEach((container) => {
+          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+            acceptNode(n) {
+              if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              if (n.parentElement && n.parentElement.classList.contains("forge-atom")) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          nodes.forEach(tNode => {
+            const parts = tNode.nodeValue.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            parts.forEach(p => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) {
+                frag.appendChild(document.createTextNode(p));
+              } else {
+                const s = document.createElement("span");
+                s.className = "forge-atom";
+                s.textContent = p;
+                frag.appendChild(s);
+              }
+            });
+            tNode.parentNode.replaceChild(frag, tNode);
+          });
+        });
+
+        // 3. Collect all .forge-atom elements (words, chart bars, synth pads, SVG shapes, images)
+        stage.querySelectorAll(".forge-atom").forEach((el, idx) => {
+          el.classList.remove("forged", "just-forged", "queued");
+          const label = el.dataset.payload || (el.textContent ? el.textContent.trim().slice(0, 8) : "<svg>");
+          tasks.push({
+            kind: "atom",
+            el,
+            label,
+            order: 10 + idx,
+            done: false,
+            claimedBy: null
+          });
+        });
+      }
+
+      function createBuilder(index) {
+        const role = ROLES[index % ROLES.length];
+        const segCount = 12 + (index % 5);
+        const spacing = 8.5;
+        const fromLeft = index % 2 === 0;
+        const x = fromLeft ? -40 - Math.random() * 80 : W + 40 + Math.random() * 80;
+        const y = 90 + Math.random() * (H - 180);
+        const angle = fromLeft ? 0 : Math.PI;
+
+        const segs = [];
+        for (let i = 0; i < segCount; i++) {
+          segs.push({
+            x: x - Math.cos(angle) * i * spacing,
+            y: y - Math.sin(angle) * i * spacing,
+            a: angle
+          });
+        }
+
+        return {
+          role,
+          segs,
+          spacing,
+          vx: Math.cos(angle) * 2.6,
+          vy: Math.sin(angle) * 2.6,
+          baseSpeed: 2.5 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.16 + Math.random() * 0.05,
+          target: null,
+          carrying: role.tag
+        };
+      }
+
+      function spawnBuilders(n = 14) {
+        builders = [];
+        for (let i = 0; i < n; i++) {
+          builders.push(createBuilder(i));
+        }
+      }
+
+      // ==================== BLUEPRINT 1: LIVE EDINBURG WEATHER & AWG STATION ====================
+      async function buildWeatherBlueprint() {
+        let tempF = 79, rh = 68, windMph = 11, dewF = 67;
+        let hours = [
+          { lbl: "6a", rh: 86 }, { lbl: "9a", rh: 74 }, { lbl: "12p", rh: 54 }, { lbl: "3p", rh: 47 },
+          { lbl: "6p", rh: 58 }, { lbl: "9p", rh: 75 }, { lbl: "12a", rh: 83 }, { lbl: "3a", rh: 87 }
+        ];
+        let sourceTag = "LIVE OPEN-METEO · 26.30°N";
+
+        try {
+          const url = "https://api.open-meteo.com/v1/forecast?latitude=26.3017&longitude=-98.1633&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m&hourly=relative_humidity_2m&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=1&timezone=auto";
+          const res = await fetch(url);
+          if (res.ok) {
+            const d = await res.json();
+            if (d.current) {
+              tempF = Math.round(d.current.temperature_2m);
+              rh = Math.round(d.current.relative_humidity_2m);
+              dewF = Math.round(d.current.dew_point_2m);
+              windMph = Math.round(d.current.wind_speed_10m);
+            }
+            if (d.hourly && d.hourly.relative_humidity_2m) {
+              const idxs = [6, 9, 12, 15, 18, 21, 0, 3];
+              const lbls = ["6a", "9a", "12p", "3p", "6p", "9p", "12a", "3a"];
+              hours = idxs.map((hrIdx, i) => ({
+                lbl: lbls[i],
+                rh: Math.round(d.hourly.relative_humidity_2m[hrIdx] || rh)
+              }));
+            }
+          }
+        } catch {
+          sourceTag = "CLIMATOLOGY BASELINE · EDINBURG TX";
+        }
+
+        // Estimate tabletop AWG yield (liters/day scaled by psychrometric RH/dew factor)
+        const calcLiters = (humidity, dew) => {
+          if (humidity < 35 || dew < 45) return "1.8";
+          return Math.min(12.5, Math.max(2.2, ((humidity - 30) * 0.14 + (dew - 45) * 0.12))).toFixed(1);
+        };
+        const litersToday = calcLiters(rh, dewF);
+
+        const barsHTML = hours.map(h => `
+          <div class="bar-col">
+            <span class="bar-num forge-atom" data-payload="${h.rh}%">${h.rh}%</span>
+            <div class="bar-fill forge-atom" data-payload="bar" style="height:${Math.max(16, h.rh * 0.72)}px"></div>
+            <span class="bar-lbl forge-atom" data-payload="${h.lbl}">${h.lbl}</span>
+          </div>
+        `).join("");
+
+        stage.innerHTML = `
+          <div class="kicker-row">
+            <span class="live-pill forge-atom" data-payload="● API">● ${sourceTag}</span>
+          </div>
+          <h1 class="forge-h1" data-tokenize>Edinburg Atmospheric &amp; Dew-Point Telemetry</h1>
+          <p class="forge-sub" data-tokenize>Constructed live on your screen from real-time Gulf moisture telemetry—complete with an interactive tabletop water-harvest estimator below.</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card forge-block" data-bp-tag="<kpi:temp>">
+              <div class="kpi-label" data-tokenize>Air Temp</div>
+              <div class="kpi-val forge-atom" data-payload="${tempF}°F">${tempF}°F</div>
+              <div class="kpi-note" data-tokenize>Wind ${windMph} mph</div>
+            </div>
+            <div class="kpi-card forge-block" data-bp-tag="<kpi:rh>">
+              <div class="kpi-label" data-tokenize>Rel. Humidity</div>
+              <div class="kpi-val forge-atom" data-payload="${rh}%">${rh}%</div>
+              <div class="kpi-note" data-tokenize>Gulf moisture feed</div>
+            </div>
+            <div class="kpi-card forge-block" data-bp-tag="<kpi:dew>">
+              <div class="kpi-label" data-tokenize>Dew Point</div>
+              <div class="kpi-val forge-atom" data-payload="${dewF}°F">${dewF}°F</div>
+              <div class="kpi-note" data-tokenize>${dewF >= 65 ? "Prime condensation" : "Moderate yield"}</div>
+            </div>
+            <div class="kpi-card forge-block" data-bp-tag="<kpi:awg>">
+              <div class="kpi-label" data-tokenize>Countertop AWG</div>
+              <div class="kpi-val forge-atom" id="awg-out" data-payload="${litersToday}L">${litersToday} L/day</div>
+              <div class="kpi-note" data-tokenize>Est. pure drinking water</div>
+            </div>
+          </div>
+
+          <div class="panel-card forge-block" data-bp-tag="<svg:24h-rh>">
+            <div class="panel-hdr">
+              <span data-tokenize>24-Hour Intraday Humidity Curve</span>
+              <span class="forge-atom" data-payload="RH%">RH %</span>
+            </div>
+            <div class="bars-row">${barsHTML}</div>
+          </div>
+
+          <div class="panel-card forge-block" data-bp-tag="<ui:simulator>">
+            <div class="panel-hdr">
+              <span data-tokenize>Interactive Night-Harvest Simulator</span>
+              <span id="sim-rh-lbl" class="forge-atom" data-payload="${rh}% RH">${rh}% RH</span>
+            </div>
+            <div class="calc-row">
+              <input type="range" min="30" max="96" value="${rh}" class="calc-slider forge-atom" id="sim-slider" data-payload="<range>" />
+              <div style="font-size:12px;color:#aeb7cc" data-tokenize>Drag the slider once forged to test how 6:00 AM humidity spikes boost daily water output.</div>
+            </div>
+          </div>
+        `;
+
+        const slider = document.getElementById("sim-slider");
+        const awgOut = document.getElementById("awg-out");
+        const simLbl = document.getElementById("sim-rh-lbl");
+        if (slider) {
+          slider.addEventListener("input", () => {
+            const v = Number(slider.value);
+            simLbl.textContent = `${v}% RH`;
+            awgOut.textContent = `${calcLiters(v, dewF)} L/day`;
+          });
+        }
+      }
+
+      // ==================== BLUEPRINT 2: LIVE WIKIPEDIA EDITORIAL ZINE ====================
+      async function buildZineBlueprint(topic) {
+        let title = topic;
+        let desc = "Live Knowledge Brief";
+        let extract = "The builder swarm fetched this summary in real time and typeset each card, stat chip, and paragraph directly onto the canvas.";
+        let thumb = "";
+
+        try {
+          const slug = encodeURIComponent(topic.trim().replace(/\s+/g, "_"));
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+          if (res.ok) {
+            const d = await res.json();
+            title = d.title || topic;
+            desc = d.description || "Verified Encyclopedia Entry";
+            extract = d.extract || extract;
+            thumb = (d.thumbnail && d.thumbnail.source) ? d.thumbnail.source : "";
+          }
+        } catch { /* fallback copy */ }
+
+        const sentences = extract.split(/(?<=[.!?])\s+/).filter(Boolean);
+        const lead = sentences.slice(0, 2).join(" ") || extract;
+        const more = sentences.slice(2, 5).join(" ") || "Tap any tab above or type a new topic to watch the ASCII builders draft a brand-new editorial zine.";
+        const wordCount = extract.split(/\s+/).length;
+
+        stage.innerHTML = `
+          <div class="kicker-row">
+            <span class="live-pill forge-atom" data-payload="WIKI API">● LIVE WIKIPEDIA ZINE</span>
+          </div>
+          <h1 class="forge-h1" data-tokenize>${title.replace(/</g, "&lt;")}</h1>
+          <p class="forge-sub" data-tokenize>${desc.replace(/</g, "&lt;")}</p>
+
+          ${thumb ? `<img class="zine-thumb forge-atom" src="${thumb}" alt="${title.replace(/"/g, "")}" data-payload="<img>" />` : ""}
+
+          <div class="kpi-grid">
+            <div class="kpi-card forge-block" data-bp-tag="<stat:words>">
+              <div class="kpi-label" data-tokenize>Summary Words</div>
+              <div class="kpi-val forge-atom" data-payload="${wordCount}">${wordCount}</div>
+              <div class="kpi-note" data-tokenize>Typeset by swarm</div>
+            </div>
+            <div class="kpi-card forge-block" data-bp-tag="<stat:nodes>">
+              <div class="kpi-label" data-tokenize>Edition Format</div>
+              <div class="kpi-val forge-atom" data-payload="Field Zine">Zine #01</div>
+              <div class="kpi-note" data-tokenize>Mobile-first card</div>
+            </div>
+          </div>
+
+          <div class="panel-card forge-block" data-bp-tag="<article:lead>">
+            <div class="panel-hdr"><span data-tokenize>01 · Core Overview</span></div>
+            <p style="margin:0;font-size:14px;line-height:1.62;color:#e2e8f0" data-tokenize>${lead.replace(/</g, "&lt;")}</p>
+          </div>
+
+          <div class="panel-card forge-block" data-bp-tag="<article:context>">
+            <div class="panel-hdr"><span data-tokenize>02 · Context &amp; Notes</span></div>
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:#b8c2d6" data-tokenize>${more.replace(/</g, "&lt;")}</p>
+          </div>
+        `;
+      }
+
+      // ==================== BLUEPRINT 3: WORKING WEBAUDIO BEAT SYNTH ====================
+      function triggerSynthVoice(type, freq) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          if (type === "kick") {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+            g.gain.setValueAtTime(0.7, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(g).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === "hat") {
+            const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.06, audioCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = "highpass";
+            hp.frequency.value = 6500;
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.22, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            src.connect(hp).connect(g).connect(audioCtx.destination);
+            src.start(now);
+          } else {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = type === "bass" ? "sawtooth" : "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.28, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.connect(g).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          }
+        } catch { /* ignore audio block */ }
+      }
+
+      function buildSynthBlueprint() {
+        const pads = [
+          { note: "KICK", role: "808 Sub", type: "kick", freq: 60, col: "#fb7185" },
+          { note: "HI-HAT", role: "Crisp Tick", type: "hat", freq: 0, col: "#fbbf24" },
+          { note: "BASS C2", role: "Warm Saw", type: "bass", freq: 65.41, col: "#c084fc" },
+          { note: "BASS G2", role: "Fifth Sub", type: "bass", freq: 98.00, col: "#c084fc" },
+          { note: "CHORD C4", role: "Synth Pad", type: "lead", freq: 261.63, col: "#22d3ee" },
+          { note: "CHORD Eb4", role: "Minor 3rd", type: "lead", freq: 311.13, col: "#22d3ee" },
+          { note: "CHORD G4", role: "Fifth", type: "lead", freq: 392.00, col: "#34d399" },
+          { note: "LEAD Bb4", role: "7th Glow", type: "lead", freq: 466.16, col: "#34d399" }
+        ];
+
+        stage.innerHTML = `
+          <div class="kicker-row">
+            <span class="live-pill forge-atom" data-payload="WEBAUDIO">● PLAYABLE WEBAUDIO INSTRUMENT</span>
+          </div>
+          <h1 class="forge-h1" data-tokenize>Swarm-Wired Pocket Chiptune Synth</h1>
+          <p class="forge-sub" data-tokenize>Watch the ASCII engineers wire 8 real WebAudio oscillators onto your screen—tap any pad (or hit Auto-Groove) to hear it play!</p>
+
+          <div class="synth-grid forge-block" data-bp-tag="<audio:8-pads>" style="padding:10px;border-radius:14px;border:1px solid var(--border)">
+            ${pads.map((p, i) => `
+              <button type="button" class="synth-pad forge-atom" data-idx="${i}" data-payload="${p.note}" style="--pad-color:${p.col}">
+                <span class="pad-note" style="color:${p.col}">${p.note}</span>
+                <span class="pad-role">${p.role}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="panel-card forge-block" data-bp-tag="<seq:transport>">
+            <div class="panel-hdr"><span data-tokenize>Live Pocket Sequencer</span></div>
+            <div class="seq-bar">
+              <button type="button" class="mini-btn accent forge-atom" id="btn-groove" data-payload="▶ Groove">▶ Start Auto-Groove</button>
+              <span style="font-size:12px;color:#aeb7cc" data-tokenize>Unmute your phone ringer switch to hear C-minor synth chords.</span>
+            </div>
+          </div>
+        `;
+
+        const padEls = stage.querySelectorAll(".synth-pad");
+        padEls.forEach(btn => {
+          btn.addEventListener("pointerdown", () => {
+            const p = pads[Number(btn.dataset.idx)];
+            triggerSynthVoice(p.type, p.freq);
+            btn.classList.add("playing");
+            setTimeout(() => btn.classList.remove("playing"), 160);
+          });
+        });
+
+        const grooveBtn = document.getElementById("btn-groove");
+        const pattern = [0, 4, 1, 5, 0, 6, 1, 7, 2, 4, 1, 6, 3, 7, 1, 5];
+        let step = 0;
+        if (grooveBtn) {
+          grooveBtn.addEventListener("click", () => {
+            if (synthTimer) {
+              clearInterval(synthTimer);
+              synthTimer = null;
+              grooveBtn.textContent = "▶ Start Auto-Groove";
+              return;
+            }
+            grooveBtn.textContent = "■ Stop Groove";
+            synthTimer = setInterval(() => {
+              const idx = pattern[step % pattern.length];
+              const p = pads[idx];
+              triggerSynthVoice(p.type, p.freq);
+              if (padEls[idx]) {
+                padEls[idx].classList.add("playing");
+                setTimeout(() => padEls[idx].classList.remove("playing"), 140);
+              }
+              step++;
+            }, 190);
+          });
+        }
+      }
+
+      // ==================== BLUEPRINT 4: GENERATIVE SWISS ART POSTER + PNG SAVE ====================
+      function buildPosterBlueprint() {
+        const palettes = [
+          ["#e63946", "#f4a261", "#2a9d8f", "#457b9d", "#f1faee"],
+          ["#fb7185", "#fbbf24", "#22d3ee", "#818cf8", "#f8fafc"],
+          ["#d97706", "#059669", "#2563eb", "#dc2626", "#fef3c7"]
+        ];
+        const pal = palettes[Math.floor(Math.random() * palettes.length)];
+        const edition = Math.floor(100 + Math.random() * 899);
+
+        // Build 14 geometric Bauhaus SVG shapes that each get welded one by one!
+        let shapes = "";
+        for (let i = 0; i < 14; i++) {
+          const col = pal[i % pal.length];
+          const cx = 40 + ((i * 67) % 320);
+          const cy = 36 + ((i * 53) % 228);
+          const r = 18 + (i % 4) * 16;
+          if (i % 3 === 0) {
+            shapes += `<circle class="forge-atom" data-payload="<circle>" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="0.86" />`;
+          } else if (i % 3 === 1) {
+            shapes += `<rect class="forge-atom" data-payload="<rect>" x="${cx - r}" y="${cy - r * 0.6}" width="${r * 1.8}" height="${r * 1.2}" rx="6" fill="${col}" fill-opacity="0.82" />`;
+          } else {
+            shapes += `<polygon class="forge-atom" data-payload="<poly>" points="${cx},${cy - r} ${cx + r},${cy + r} ${cx - r},${cy + r}" fill="${col}" fill-opacity="0.85" />`;
+          }
+        }
+
+        stage.innerHTML = `
+          <div class="kicker-row">
+            <span class="live-pill forge-atom" data-payload="EDITION">● GENERATIVE SWISS PRINT #${edition}</span>
+            <button type="button" class="mini-btn accent forge-atom" id="btn-new-seed" data-payload="New Seed">New Seed ✦</button>
+          </div>
+
+          <div class="poster-frame forge-block" data-bp-tag="<poster:print>">
+            <div class="poster-meta">
+              <span data-tokenize>DOM FORGE ATELIER</span>
+              <span class="forge-atom" data-payload="NO.${edition}">EDITION NO. ${edition}</span>
+            </div>
+            <div class="poster-svg-wrap">
+              <svg id="poster-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#10141d" />
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="0" y1="100" x2="400" y2="100" />
+                  <line x1="0" y1="200" x2="400" y2="200" />
+                  <line x1="133" y1="0" x2="133" y2="300" />
+                  <line x1="266" y1="0" x2="266" y2="300" />
+                </g>
+                ${shapes}
+              </svg>
+            </div>
+            <h2 class="poster-title" data-tokenize>Emergent Geometry from Autonomous Agents.</h2>
+            <p class="poster-caption" data-tokenize>Fourteen vector primitives welded sequentially by inverse-kinematics ASCII masons on an archival Swiss grid.</p>
+          </div>
+        `;
+
+        const seedBtn = document.getElementById("btn-new-seed");
+        if (seedBtn) {
+          seedBtn.addEventListener("click", () => loadBlueprint("poster"));
+        }
+      }
+
+      async function loadBlueprint(name) {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        currentBp = name;
+        document.querySelectorAll(".bp-tab").forEach(t => {
+          t.classList.toggle("active", t.dataset.bp === name);
+        });
+        zineForm.classList.toggle("visible", name === "zine");
+
+        pillStatus.textContent = "Drafting...";
+        pillFill.style.width = "4%";
+
+        if (name === "weather") {
+          await buildWeatherBlueprint();
+        } else if (name === "zine") {
+          await buildZineBlueprint(zineInput.value || "Rio Grande Valley");
+        } else if (name === "synth") {
+          buildSynthBlueprint();
+        } else {
+          buildPosterBlueprint();
+        }
+
+        prepareConstructibleDOM();
+        spawnBuilders(W < 520 ? 14 : 18);
+        updateHUD();
+      }
+
+      function getTaskPos(task) {
+        const r = task.el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return null;
+        // Clamp target Y inside visible screen if tall block
+        const cy = Math.max(65, Math.min(H - 65, r.top + Math.min(r.height * 0.5, 40)));
+        const cx = Math.max(20, Math.min(W - 20, r.left + r.width * 0.5));
+        return { x: cx, y: cy, inView: r.bottom > 52 && r.top < H - 45 };
+      }
+
+      function assignNextTask(b) {
+        if (b.target && !b.target.done) {
+          const p = getTaskPos(b.target);
+          if (p && p.inView) return p;
+        }
+        if (b.target) {
+          b.target.claimedBy = null;
+          b.target = null;
+        }
+
+        // Prefer earliest unbuilt tasks in reading/structural order so page builds top-down naturally!
+        let best = null;
+        let bestPos = null;
+        let bestScore = Infinity;
+        const head = b.segs[0];
+
+        let checked = 0;
+        for (let i = 0; i < tasks.length; i++) {
+          const t = tasks[i];
+          if (t.done) continue;
+          const pos = getTaskPos(t);
+          if (!pos || !pos.inView) continue;
+          checked++;
+          if (t.kind === "atom") t.el.classList.add("queued");
+
+          const dist = Math.hypot(pos.x - head.x, pos.y - head.y);
+          const orderPenalty = checked * 16;
+          const claimPenalty = (t.claimedBy && t.claimedBy !== b) ? 160 : 0;
+          const score = dist * 0.55 + orderPenalty + claimPenalty;
+          if (score < bestScore) {
+            bestScore = score;
+            best = t;
+            bestPos = pos;
+          }
+          if (checked >= 28) break;
+        }
+
+        // Fallback: if remaining tasks are scrolled off-screen, forge them remotely so build always reaches 100%!
+        if (!best) {
+          const offscreen = tasks.find(t => !t.done);
+          if (offscreen) {
+            completeTask(offscreen, head.x, head.y, b.role.head);
+          }
+          return null;
+        }
+
+        b.target = best;
+        b.carrying = best.label;
+        best.claimedBy = b;
+        return bestPos;
+      }
+
+      function emitWeldSparks(x, y, color, label) {
+        const glyphs = ["+", "✦", "·", "*", ...(label ? label.slice(0, 3).split("") : [])];
+        for (let i = 0; i < 6; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.9 + Math.random() * 2.5;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.8,
+            ch: glyphs[i % glyphs.length],
+            color,
+            life: 1
+          });
+        }
+      }
+
+      function completeTask(task, x, y, color) {
+        if (task.done) return;
+        task.done = true;
+        forgedCount++;
+
+        if (task.kind === "block") {
+          task.el.classList.remove("unbuilt");
+          task.el.classList.add("welding");
+          setTimeout(() => task.el.classList.remove("welding"), 420);
+        } else {
+          task.el.classList.remove("queued");
+          task.el.classList.add("forged", "just-forged");
+          setTimeout(() => task.el.classList.remove("just-forged"), 380);
+        }
+
+        emitWeldSparks(x, y, color, task.label);
+        updateHUD();
+      }
+
+      function updateHUD() {
+        const total = tasks.length || 1;
+        const pct = Math.min(100, Math.round((forgedCount / total) * 100));
+        pillFill.style.width = `${pct}%`;
+        counterEl.textContent = `${forgedCount}/${tasks.length} welded`;
+
+        if (forgedCount >= tasks.length && tasks.length > 0) {
+          buildDone = true;
+          pillStatus.textContent = "Live & Ready ✦";
+        } else if (pct < 20) {
+          pillStatus.textContent = `Framing · ${pct}%`;
+        } else {
+          pillStatus.textContent = `Forging · ${pct}%`;
+        }
+      }
+
+      function animate(now) {
+        ctx.clearRect(0, 0, W, H);
+        const speedMult = speeds[speedIdx];
+
+        // Render touch turbo beacons
+        for (let i = beacons.length - 1; i >= 0; i--) {
+          const bc = beacons[i];
+          bc.r += 2.6;
+          bc.alpha -= 0.026;
+          if (bc.alpha <= 0) {
+            beacons.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = `rgba(52, 211, 153, ${bc.alpha})`;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(bc.x, bc.y, bc.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        builders.forEach(b => {
+          const head = b.segs[0];
+
+          if (!paused) {
+            b.phase += b.freq * speedMult;
+            const goal = buildDone ? null : assignNextTask(b);
+            const spd = b.baseSpeed * speedMult;
+
+            if (goal) {
+              const dx = goal.x - head.x;
+              const dy = goal.y - head.y;
+              const dist = Math.hypot(dx, dy) || 1;
+              b.vx += ((dx / dist) * spd - b.vx) * 0.17 * Math.min(speedMult, 2);
+              b.vy += ((dy / dist) * spd - b.vy) * 0.17 * Math.min(speedMult, 2);
+
+              // Glowing green/cyan welding beam when approaching target slot!
+              if (dist < 105) {
+                ctx.save();
+                ctx.strokeStyle = b.role.glow;
+                ctx.lineWidth = 1.3;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(head.x, head.y);
+                ctx.lineTo(goal.x, goal.y);
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              if (b.target && !b.target.done && dist < 24) {
+                completeTask(b.target, goal.x, goal.y, b.role.head);
+                b.target = null;
+              }
+            } else {
+              // Victory orbit around screen edges once UI is live & interactive so user can tap UI unobstructed!
+              const orbitX = W * 0.5 + Math.cos(now * 0.0008 + b.phase) * (W * 0.42);
+              const orbitY = H * 0.5 + Math.sin(now * 0.0011 + b.phase) * (H * 0.38);
+              const dx = orbitX - head.x;
+              const dy = orbitY - head.y;
+              const d = Math.hypot(dx, dy) || 1;
+              b.vx += ((dx / d) * (spd * 0.7) - b.vx) * 0.06;
+              b.vy += ((dy / d) * (spd * 0.7) - b.vy) * 0.06;
+            }
+
+            const cur = Math.hypot(b.vx, b.vy) || 1;
+            const nx = b.vx / cur;
+            const ny = b.vy / cur;
+            const wave = Math.sin(b.phase) * 0.85;
+
+            head.x += nx * spd + (-ny * wave);
+            head.y += ny * spd + (nx * wave);
+            head.a = Math.atan2(ny, nx);
+
+            // Inverse-kinematics spine follow
+            for (let i = 1; i < b.segs.length; i++) {
+              const prev = b.segs[i - 1];
+              const seg = b.segs[i];
+              const ang = Math.atan2(prev.y - seg.y, prev.x - seg.x);
+              seg.a = ang;
+              seg.x = prev.x - Math.cos(ang) * b.spacing;
+              seg.y = prev.y - Math.sin(ang) * b.spacing;
+            }
+          }
+
+          // Render builder creature (fades to subtle 45% opacity once app is 100% forged so UI is clean to use!)
+          const masterAlpha = buildDone ? 0.38 : 1;
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.shadowColor = b.role.glow;
+          ctx.shadowBlur = 8;
+
+          for (let i = b.segs.length - 1; i >= 0; i--) {
+            const seg = b.segs[i];
+            const t = i / (b.segs.length - 1);
+            const sz = i === 0 ? 15 : Math.max(9.5, 13.5 * (1 - t * 0.4));
+            ctx.font = `800 ${sz}px ui-monospace, "SF Mono", Menlo, monospace`;
+            ctx.fillStyle = i <= 1 ? b.role.head : b.role.body;
+            ctx.globalAlpha = masterAlpha * (1 - t * 0.48);
+
+            const ch = i === 0 ? b.role.glyph : (i === b.segs.length - 1 ? "·" : b.role.seg);
+            ctx.save();
+            ctx.translate(seg.x, seg.y);
+            ctx.rotate(seg.a);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          }
+
+          // Floating payload tag carried right in front of builder's mouth while actively forging!
+          if (!buildDone && b.target && b.carrying) {
+            ctx.globalAlpha = 0.88;
+            ctx.font = `700 9.5px ui-monospace, "SF Mono", Menlo, monospace`;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(b.carrying, head.x + Math.cos(head.a) * 16, head.y + Math.sin(head.a) * 16 - 8);
+          }
+          ctx.restore();
+        });
+
+        // Render welding sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          if (!paused) {
+            sp.x += sp.vx * speedMult;
+            sp.y += sp.vy * speedMult;
+            sp.vy += 0.06 * speedMult;
+            sp.life -= 0.036 * speedMult;
+          }
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.font = `700 11px ui-monospace, "SF Mono", Menlo, monospace`;
+          ctx.fillText(sp.ch, sp.x, sp.y);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      // Tap anywhere on empty stage while building to turbo-weld the nearest 4 items with a burst of sparks!
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, input, a")) return;
+        beacons.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.95 });
+        let welded = 0;
+        for (let i = 0; i < tasks.length && welded < 4; i++) {
+          if (!tasks[i].done) {
+            completeTask(tasks[i], e.clientX + (Math.random() - 0.5) * 30, e.clientY + (Math.random() - 0.5) * 30, "#34d399");
+            welded++;
+          }
+        }
+      });
+
+      btnPause.addEventListener("click", () => {
+        paused = !paused;
+        btnPause.textContent = paused ? "Resume" : "Pause";
+      });
+
+      btnSpeed.addEventListener("click", () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        btnSpeed.textContent = `${speeds[speedIdx]}x`;
+      });
+
+      btnReforge.addEventListener("click", () => {
+        paused = false;
+        btnPause.textContent = "Pause";
+        loadBlueprint(currentBp);
+      });
+
+      btnAdd.addEventListener("click", () => {
+        const base = builders.length;
+        for (let i = 0; i < 4; i++) builders.push(createBuilder(base + i));
+      });
+
+      document.querySelectorAll(".bp-tab").forEach(btn => {
+        btn.addEventListener("click", () => loadBlueprint(btn.dataset.bp));
+      });
+
+      zineForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        loadBlueprint("zine");
+      });
+
+      // Also wire cross-link back on DOM Swarm Lab if desired; boot Weather station first!
+      const params = new URLSearchParams(window.location.search);
+      const initialBp = params.get("bp") || "weather";
+      loadBlueprint(["weather", "zine", "synth", "poster"].includes(initialBp) ? initialBp : "weather");
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
