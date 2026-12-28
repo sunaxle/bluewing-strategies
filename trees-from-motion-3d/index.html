@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070a" />
+  <title>ARBOREAL FROM MOVEMENT // 01 — Canopy Wind Motion to 3D Sculpture</title>
+  <style>
+    :root {
+      --bg: #05070a;
+      --panel: #0a0d13;
+      --line: rgba(255, 255, 255, 0.2);
+      --line-soft: rgba(255, 255, 255, 0.1);
+      --text: #f3f5f8;
+      --muted: #8b95a7;
+      --red: #ea4335;
+      --green: #34a853;
+      --blue: #4285f4;
+      --amber: #fbbc04;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    }
+
+    /* Brutalist @googlefordevs Telemetry Header */
+    .telemetry-hdr {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hdr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .title-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .src-tag {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .metrics-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: #d6dce8;
+      flex-wrap: wrap;
+    }
+
+    .led {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* View Mode & Species Toolbars */
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--line-soft);
+      background: #070a0f;
+    }
+
+    .species-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--line);
+      background: #070a0f;
+    }
+
+    @media (max-width: 480px) {
+      .species-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tech-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #cfd6e3;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 4px;
+      cursor: pointer;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tech-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tech-btn.active {
+      background: #ffffff;
+      color: #05070a;
+      border-color: #ffffff;
+    }
+
+    .tech-btn.cam-btn {
+      border-color: rgba(52, 168, 83, 0.7);
+      color: #6ee7b7;
+    }
+
+    .tech-btn.cam-btn.active {
+      background: #34a853;
+      color: #05070a;
+    }
+
+    /* Main Stage Viewport(s) */
+    .stage-grid {
+      position: relative;
+      flex: 1;
+      min-height: 350px;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #030508;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage-grid.mode-split {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    @media (min-width: 820px) {
+      .stage-grid.mode-split {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
+      }
+    }
+
+    .pane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .stage-grid.mode-split .pane-cv {
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 820px) {
+      .stage-grid.mode-split .pane-cv {
+        border-bottom: none;
+        border-right: 1px solid var(--line);
+      }
+    }
+
+    /* In OVERLAY mode, pane-3d floats transparently right over pane-cv! */
+    .stage-grid.mode-overlay .pane-3d {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+    }
+
+    .stage-grid.mode-3d .pane-cv {
+      display: none;
+    }
+
+    .stage-grid.mode-cv .pane-3d {
+      display: none;
+    }
+
+    .pane-label {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      z-index: 25;
+      background: rgba(5, 7, 10, 0.78);
+      border: 1px solid var(--line-soft);
+      padding: 3px 6px;
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+
+    .pane-hint {
+      position: absolute;
+      bottom: 7px;
+      right: 8px;
+      z-index: 25;
+      background: rgba(5, 7, 10, 0.78);
+      border: 1px solid var(--line-soft);
+      padding: 3px 6px;
+      font-size: 9px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    #video-canvas, #cv-overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #cv-overlay-canvas {
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    #three-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Bottom Telemetry & Fabrication Console */
+    .console-wrap {
+      background: var(--panel);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tog-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #05070a;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 5px 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tog-btn .box {
+      width: 7px;
+      height: 7px;
+      border: 1px solid var(--muted);
+      display: inline-block;
+    }
+
+    .tog-btn.on {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .tog-btn.on .box {
+      background: #34a853;
+      border-color: #34a853;
+      box-shadow: 0 0 6px rgba(52, 168, 83, 0.8);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .slider-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--line-soft);
+      padding: 4px 8px;
+      background: #06080c;
+    }
+
+    .slider-lbl {
+      font-size: 9.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      min-width: 88px;
+    }
+
+    .slider-item input[type="range"] {
+      flex: 1;
+      accent-color: #ffffff;
+      height: 4px;
+    }
+
+    .slider-val {
+      font-size: 9.5px;
+      color: var(--amber);
+      min-width: 30px;
+      text-align: right;
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .exp-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 7px 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .exp-btn.primary {
+      background: #ffffff;
+      color: #05070a;
+    }
+
+    #file-video-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Brutalist Telemetry Header -->
+    <header class="telemetry-hdr">
+      <div class="hdr-top">
+        <span class="title-tag">ARBOREAL FROM MOVEMENT // 01</span>
+        <span class="src-tag" id="telemetry-src">SRC: MESQUITE_WIND.SIM</span>
+      </div>
+      <div class="metrics-strip">
+        <span><i class="led" style="background:var(--red)"></i>TRACKS: <strong id="m-tracks">0</strong></span>
+        <span><i class="led" style="background:var(--green)"></i>LINKS: <strong id="m-links">0</strong></span>
+        <span><i class="led" style="background:var(--blue)"></i>TRIS: <strong id="m-tris">0</strong></span>
+        <span><i class="led" style="background:var(--amber)"></i>FPS: <strong id="m-fps">60</strong></span>
+      </div>
+    </header>
+
+    <!-- View Mode Selector (Exact @googlefordevs Modes) -->
+    <nav class="toolbar-row" aria-label="View Modes">
+      <button class="tech-btn active" data-view="overlay" type="button">Overlay</button>
+      <button class="tech-btn" data-view="3d" type="button">3D Volume</button>
+      <button class="tech-btn" data-view="split" type="button">Split View</button>
+      <button class="tech-btn" data-view="cv" type="button">CV Tracker</button>
+    </nav>
+
+    <!-- Tree Canopy Species + Live iPhone Camera / MP4 Upload -->
+    <nav class="species-row" aria-label="Tree Species and Video Input">
+      <button class="tech-btn active" data-species="mesquite" type="button">Mesquite</button>
+      <button class="tech-btn" data-species="ebony" type="button">TX Ebony</button>
+      <button class="tech-btn" data-species="cypress" type="button">Cypress</button>
+      <button class="tech-btn" data-species="anacua" type="button">Anacua</button>
+      <button class="tech-btn cam-btn" id="btn-live-cam" type="button">📷 Live Cam</button>
+      <button class="tech-btn cam-btn" id="btn-upload-mp4" type="button">📁 .MP4</button>
+      <input type="file" id="file-video-input" accept="video/*" />
+    </nav>
+
+    <!-- Dual / Overlay CV + Three.js Stage -->
+    <main class="stage-grid mode-overlay" id="stage-grid">
+      <section class="pane pane-cv" id="pane-cv">
+        <div class="pane-label" id="lbl-pane-1">01 // CANOPY INPUT &amp; CV TRACKING</div>
+        <canvas id="video-canvas"></canvas>
+        <canvas id="cv-overlay-canvas"></canvas>
+      </section>
+
+      <section class="pane pane-3d" id="pane-3d">
+        <div class="pane-label" id="lbl-pane-2" style="display:none">02 // 3D SCULPTURAL VOLUME</div>
+        <div id="three-container"></div>
+        <div class="pane-hint">DRAG TO ORBIT · PINCH ZOOM</div>
+      </section>
+    </main>
+
+    <!-- Bottom Telemetry & 3D Fabrication Console -->
+    <footer class="console-wrap">
+      <div class="toggle-strip">
+        <button class="tog-btn on" id="tog-video" type="button"><i class="box"></i>VIDEO</button>
+        <button class="tog-btn on" id="tog-boxes" type="button"><i class="box"></i>TRACK BOXES</button>
+        <button class="tog-btn on" id="tog-ids" type="button"><i class="box"></i>TRACK IDS</button>
+        <button class="tog-btn on" id="tog-web" type="button"><i class="box"></i>3D WEB</button>
+        <button class="tog-btn on" id="tog-rotate" type="button"><i class="box"></i>AUTO-ROTATE</button>
+        <button class="tog-btn" id="btn-palette" type="button" style="color:#fbbc04">PALETTE: GOOGLE</button>
+        <button class="tog-btn" id="btn-pause" type="button">PAUSE</button>
+      </div>
+
+      <div class="sliders-grid">
+        <label class="slider-item">
+          <span class="slider-lbl">WIND / GAIN</span>
+          <input type="range" id="sl-wind" min="0.2" max="2.5" step="0.1" value="1.1" />
+          <span class="slider-val" id="val-wind">1.1x</span>
+        </label>
+        <label class="slider-item">
+          <span class="slider-lbl">TUBE RADIUS</span>
+          <input type="range" id="sl-radius" min="0.008" max="0.065" step="0.002" value="0.020" />
+          <span class="slider-val" id="val-radius">0.02</span>
+        </label>
+        <label class="slider-item">
+          <span class="slider-lbl">WEB LINK DIST</span>
+          <input type="range" id="sl-link" min="0.15" max="0.95" step="0.05" value="0.50" />
+          <span class="slider-val" id="val-link">0.50</span>
+        </label>
+      </div>
+
+      <div class="export-row">
+        <button class="exp-btn primary" id="btn-exp-stl" type="button">EXPORT .STL</button>
+        <button class="exp-btn" id="btn-exp-obj" type="button">EXPORT .OBJ</button>
+        <button class="exp-btn" id="btn-exp-png" type="button">SAVE .PNG</button>
+        <button class="exp-btn" id="btn-clear" type="button">RESET 3D</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
