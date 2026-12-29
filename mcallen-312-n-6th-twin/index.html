@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>312 N 6th St · McAllen Site-Analysis &amp; 3D Native Canopy Twin</title>
+  <meta name="description" content="All-in-one 3D solar shadow (ShadeMap + SunCalc), SE Gulf wind, USGS 3DEP micro-drainage, CAD (.DXF) export, Streetmix section, and 23-species South Texas native tree twin for 312 N 6th St, McAllen, TX 78501 (0.924-acre Barrio Antiguo Lot 38)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261229a" />
+</head>
+
+<body>
+
+  <!-- TOP ARCHITECTURAL HEADER -->
+  <header class="st-topbar">
+    <div class="st-brand">
+      <div class="st-kicker-row">
+        <span class="st-pill-tag">BARRIO ANTIGUO · LOT 38</span>
+        <span class="st-coords">26.2057° N, 98.2246° W · 0.924 Acres (40,254 sq ft) · 115.0 ft Elev</span>
+      </div>
+      <h1 class="st-title">312 N 6th St, McAllen</h1>
+    </div>
+
+    <div class="st-export-group">
+      <button type="button" id="btnAutoDesign" class="st-btn st-btn-accent" title="Drop an optimal 8-tree native shade & SE-breeze infill plan into the open sunny pockets">
+        ✨ Auto-Plant 8-Tree Plan
+      </button>
+      <button type="button" id="btnExportDxf" class="st-btn" title="Download CAD .DXF (Parcel + 70 FEMA 3D Buildings + Trees + Streets)">
+        ⬇ CAD (.DXF)
+      </button>
+      <button type="button" id="btnExportGeoJson" class="st-btn" title="Download GIS .GeoJSON">
+        ⬇ .GeoJSON
+      </button>
+    </div>
+  </header>
+
+  <!-- LIVE KPI TELEMETRY RIBBON -->
+  <section class="st-kpi-strip" aria-label="Live parcel site-analysis metrics">
+    <div class="st-kpi">
+      <span class="st-kpi-lbl">Lot Tree Canopy</span>
+      <strong class="st-kpi-val" id="kpiCanopyPct">41.8%</strong>
+      <span class="st-kpi-sub" id="kpiTreeCount">44 mature + 0 planted</span>
+    </div>
+    <div class="st-kpi">
+      <span class="st-kpi-lbl">Sun Angle (<span id="kpiClockLbl">3:30 PM</span>)</span>
+      <strong class="st-kpi-val" id="kpiSunAngle">54° Alt · 258° WSW</strong>
+      <span class="st-kpi-sub" id="kpiShadowRatio">Shadow length 0.73× H</span>
+    </div>
+    <div class="st-kpi">
+      <span class="st-kpi-lbl">Home &amp; Yard Shade</span>
+      <strong class="st-kpi-val" id="kpiRoofShade">46%</strong>
+      <span class="st-kpi-sub" id="kpiTempDrop">Courtyard ~96°F vs 128°F asphalt</span>
+    </div>
+    <div class="st-kpi">
+      <span class="st-kpi-lbl">Prevailing Wind &amp; Drain</span>
+      <strong class="st-kpi-val">135° SE · 12.4 mph</strong>
+      <span class="st-kpi-sub">115.08 &rarr; 113.86 ft (Zone X)</span>
+    </div>
+    <div class="st-kpi">
+      <span class="st-kpi-lbl">3D Block Context</span>
+      <strong class="st-kpi-val" id="kpiBldCount">70 FEMA Roofs</strong>
+      <span class="st-kpi-sub">OSM/Cadmapper had 0 mapped</span>
+    </div>
+  </section>
+
+  <!-- MAIN WORKBENCH: 3D SITE TWIN (LEFT) + 8-TOOL INSPECTOR & 23-SPECIES PLANTER (RIGHT) -->
+  <main class="st-workbench">
+
+    <!-- LEFT: 3D SHADEMAP + SUNCALC + WIND + DRAINAGE + CANOPY VIEWPORT -->
+    <section class="st-stage-panel" aria-label="Interactive 3D solar shadow and native canopy twin">
+
+      <!-- Top-Left Basemap & Layer Toggles -->
+      <div class="st-layer-bar" role="toolbar" aria-label="Site analysis layers">
+        <div class="st-seg" role="group" aria-label="Ground basemap">
+          <button type="button" class="st-seg-btn is-active" data-ground="2026">2026 6-In</button>
+          <button type="button" class="st-seg-btn" data-ground="1996">1996 Ortho</button>
+          <button type="button" class="st-seg-btn" data-ground="cad">CAD Grid</button>
+        </div>
+
+        <button type="button" class="st-toggle is-on" id="togSunArc" aria-pressed="true">☀️ Sun Arc</button>
+        <button type="button" class="st-toggle is-on" id="togWind" aria-pressed="true">🌬️ SE Breeze</button>
+        <button type="button" class="st-toggle" id="togDrain" aria-pressed="false">💧 1m Drain</button>
+        <button type="button" class="st-toggle is-on" id="togHotspots" aria-pressed="true">🔥 Sunny Glades</button>
+        <button type="button" class="st-toggle is-on" id="togNeighbors" aria-pressed="true">🏘️ 70 Roofs</button>
+      </div>
+
+      <!-- Top-Right Camera Presets -->
+      <div class="st-cam-bar" role="group" aria-label="Camera views">
+        <button type="button" class="st-cam-btn is-active" data-cam="iso">3D South</button>
+        <button type="button" class="st-cam-btn" data-cam="corner">N 6th Corner</button>
+        <button type="button" class="st-cam-btn" data-cam="top">Top Plan</button>
+      </div>
+
+      <!-- Plant Mode Banner -->
+      <div id="plantBanner" class="st-plant-banner" hidden>
+        <span>🌱 <strong>Planting Mode Active:</strong> Tap anywhere inside the gold Lot 38 boundary to plant <strong id="plantBannerSpecies">Montezuma Bald Cypress</strong></span>
+        <button type="button" id="btnExitPlant" class="st-mini-close">Done</button>
+      </div>
+
+      <!-- WebGL Three.js Canvas -->
+      <div id="threeStage" class="st-three-stage" role="img" aria-label="Interactive 3D digital twin of 312 N 6th St McAllen"></div>
+
+      <!-- Bottom SunCalc + ShadeMap Hour & Season Scrubber -->
+      <div class="st-sun-dock">
+        <div class="st-sun-top">
+          <button type="button" id="btnPlaySun" class="st-play-btn" aria-pressed="false">▶ Sweep Shadows</button>
+          <div class="st-season-pills" role="group" aria-label="Solar season date">
+            <button type="button" class="st-season-btn is-active" data-date="08-15">Aug 15 Heat</button>
+            <button type="button" class="st-season-btn" data-date="06-21">Jun 21 Solstice</button>
+            <button type="button" class="st-season-btn" data-date="03-20">Mar 20 Equinox</button>
+            <button type="button" class="st-season-btn" data-date="12-21">Dec 21 Winter</button>
+          </div>
+          <span class="st-time-badge" id="sunTimeReadout">3:30 PM CDT · 101°F Air</span>
+        </div>
+        <div class="st-slider-wrap">
+          <span class="st-hr-tick">7 AM</span>
+          <input type="range" id="sunHourSlider" min="7.0" max="19.25" step="0.15" value="15.5" aria-label="Hour of day solar shadow slider" />
+          <span class="st-hr-tick">7:15 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 3-TAB ARCHITECTURAL INSPECTOR (1. PLANT 23 RGV TREES | 2. SELECTED TREE & LEAF LAB | 3. STREETMIX & SITE BRIEF) -->
+    <aside class="st-side-panel">
+      <div class="st-side-tabs" role="tablist">
+        <button type="button" class="st-side-tab is-active" role="tab" aria-selected="true" data-panetab="planter">
+          🌱 Plant 23 Trees
+        </button>
+        <button type="button" class="st-side-tab" role="tab" aria-selected="false" data-panetab="specimen">
+          🍃 Leaf &amp; Tree ID
+        </button>
+        <button type="button" class="st-side-tab" role="tab" aria-selected="false" data-panetab="section">
+          📐 Streetmix &amp; Site
+        </button>
+      </div>
+
+      <!-- TAB 1: 23-SPECIES INTERACTIVE YARDSCAPING PLANTER -->
+      <div id="panePlanter" class="st-pane">
+        <div class="st-planter-controls">
+          <div class="st-planter-row">
+            <button type="button" id="btnTogglePlantMode" class="st-btn st-btn-primary" aria-pressed="false">
+              🌱 + Click Lot to Plant Selected Tree
+            </button>
+            <button type="button" id="btnClearPlanted" class="st-btn" title="Remove newly planted trees">
+              Clear New
+            </button>
+          </div>
+
+          <div class="st-growth-box">
+            <div class="st-growth-head">
+              <span>Planted Grove Growth Projection</span>
+              <strong id="plantedAgeLabel">Year 25 Established</strong>
+            </div>
+            <input type="range" id="plantedBeatSlider" min="1" max="8" step="1" value="5" aria-label="Planted tree growth beat from Year 1 to Year 100" />
+            <div class="st-growth-ticks">
+              <span>Yr 1</span><span>Yr 3</span><span>Yr 7</span><span>Yr 15</span><span>Yr 25</span><span>Yr 50</span><span>Yr 75</span><span>Yr 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-pocket-box">
+          <h4>4 Open Sunny Opportunity Glades on Lot 38 (Tap to Focus / Quick-Plant)</h4>
+          <div id="sunnyPocketList" class="st-pocket-list"></div>
+        </div>
+
+        <div class="st-sp-picker-head">
+          <h4>Choose from 23 Local RGV Native Trees</h4>
+          <input type="search" id="spSearchInput" placeholder="Filter 23 trees (Ebony, Cypress, Palm, Colima...)" aria-label="Filter 23 native trees" />
+        </div>
+        <div id="spCardList" class="st-sp-list" role="listbox" aria-label="23 local South Texas native tree species"></div>
+      </div>
+
+      <!-- TAB 2: SELECTED TREE & RETINA LEAF-PATTERN INSPECTOR -->
+      <div id="paneSpecimen" class="st-pane" hidden>
+        <div class="st-spec-header">
+          <div>
+            <span class="st-spec-kicker" id="specTag">LOT38-T01 · West N 6th St Buffer</span>
+            <h3 class="st-spec-title" id="specCommon">Southern Live Oak</h3>
+            <p class="st-spec-sci"><em id="specSci">Quercus virginiana</em> · <span id="specSpanish">Encino Siempreverde</span></p>
+          </div>
+          <button type="button" id="btnDeleteThisTree" class="st-btn st-btn-danger" hidden>Remove</button>
+        </div>
+
+        <div class="st-leaf-wrap">
+          <canvas id="specLeafCanvas" class="st-leaf-canvas"></canvas>
+        </div>
+
+        <dl class="st-spec-metrics">
+          <div><dt>Height × Spread</dt><dd id="specDims">&mdash;</dd></div>
+          <div><dt>Leaf Division</dt><dd id="specDivision">&mdash;</dd></div>
+          <div><dt>Twig / Thorns</dt><dd id="specThorns">&mdash;</dd></div>
+          <div><dt>Habitat &amp; Habit</dt><dd id="specHabitat">&mdash;</dd></div>
+        </dl>
+
+        <div class="st-tip-card">
+          <strong>Up-Close Look-Alike Key:</strong>
+          <p id="specLookAlike"></p>
+        </div>
+      </div>
+
+      <!-- TAB 3: STREETMIX N 6TH ST CROSS-SECTION & 8-TOOL SITE AUDIT -->
+      <div id="paneSection" class="st-pane" hidden>
+        <div class="st-sec-block">
+          <h4>Streetmix Cross-Section · N 6th St Looking North</h4>
+          <p class="st-sec-note">Scaled architectural cut through N 6th St right-of-way, west thornforest buffer, sunny courtyard glade, and the 1969 residence (12.8 ft roof).</p>
+          <canvas id="streetmixCanvas" class="st-streetmix-canvas"></canvas>
+        </div>
+
+        <div class="st-sec-block">
+          <h4>45-Year Lot 38 Canopy Resilience (6-Inch Ortho Audit)</h4>
+          <div class="st-era-bars" id="eraBarsMount"></div>
+        </div>
+
+        <div class="st-sec-block">
+          <h4>8-Tool Site-Analysis Summary (312 N 6th St)</h4>
+          <ul class="st-audit-list">
+            <li><strong>Solar &amp; Shadows (SunCalc + ShadeMap):</strong> Brutal peak load hits from `245°–278° WSW` between `2:30 PM – 6:30 PM`. The existing west N 6th St tree belt shields the front curb, while planting 2–3 tall canopy trees in the SW/NW pockets drops west roof &amp; driveway heat by `-26°F` to `-34°F`.</li>
+            <li><strong>Airflow (Ventusky SE Breeze):</strong> Prevailing `135° SE` Gulf breeze enters across the southeast corner at `12–19 mph`—keep understory clear below `6 ft` on the SE edge to funnel breeze into the courtyard while maintaining dense upper shade.</li>
+            <li><strong>Topography &amp; Drainage (USGS 1m 3DEP):</strong> High ground (`115.08 ft`) along NW `N 6th St` drains gently `1.22 ft` down toward the ESE corner (`113.86 ft`, FEMA Zone X)—ideal spot for a *Montezuma Bald Cypress* or *Mexican Ash* bioswale sponge.</li>
+            <li><strong>3D Massing &amp; CAD (FEMA vs OSM):</strong> OpenStreetMap/Cadmapper has `0` buildings mapped on this block; this twin embeds all `70` real FEMA 3D footprints ready for 1-click `.DXF` CAD download.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="js/three.min.js?v=20261229a"></script>
+  <script src="js/OrbitControls.js?v=20261229a"></script>
+  <script src="js/rgv_23_species_db.js?v=20261229a"></script>
+  <script src="js/rgv_3d_botanical_engine.js?v=20261229a"></script>
+  <script src="js/rgv_leaf_macro_plate.js?v=20261229a"></script>
+  <script src="data/site_312_bundle.js?v=20261229a"></script>
+  <script src="site_twin_app.js?v=20261229a"></script>
+</body>
+
+</html>
