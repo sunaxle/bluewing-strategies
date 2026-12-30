@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      var tv = /[?&]tv=1(&|$)/.test(location.search);
+      if (tv) document.documentElement.classList.add('tvmap');
+    })();
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RGVTreeMap · Live Native &amp; Heritage Trees of the Rio Grande Valley</title>
+  <meta name="description" content="Every native and heritage tree across Cameron, Hidalgo, Starr, and Willacy Counties: old-growth champions, rare thornscrub relics, rain-triggered blooms, 3D silhouettes, leaf-pattern keys, and The Daily Sabino." />
+  <meta name="theme-color" content="#0E2823" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+  <link rel="stylesheet" href="style.css?v=20261230a" />
+</head>
+<body>
+
+  <!-- FULL-BLEED MAPLIBRE VECTOR + ORTHO MAP & CALM-SMART WIND CANVAS -->
+  <div id="map" role="application" aria-label="Interactive 4-county Rio Grande Valley native tree map"></div>
+  <canvas id="windCanvas" aria-hidden="true"></canvas>
+
+  <!-- TOP FLOATING EDITORIAL BAR (RGVBIRDMAP SISTER ARCHITECTURE) -->
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="RGVTreeMap Home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="18" r="15" fill="#153F35" stroke="#E59A23" stroke-width="2.4" />
+        <path d="M20 31V19M20 22l-5-4M20 20l6-5" stroke="#E6D5B8" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="20" cy="13" r="7.5" fill="#7CC668" fill-opacity="0.92" />
+        <circle cx="15" cy="16" r="5.2" fill="#4C9A4A" fill-opacity="0.92" />
+        <circle cx="25" cy="16" r="5.2" fill="#5CB356" fill-opacity="0.92" />
+      </svg>
+      <div class="brand-text">
+        <strong>RGVTreeMap</strong>
+        <span>4-County Thornforest</span>
+      </div>
+    </a>
+
+    <div class="live-pill" id="livePill">
+      <i class="live-dot" aria-hidden="true"></i>
+      <span id="liveCountLbl">Loading RGV trees…</span>
+      <button type="button" id="btnRefreshLive" class="btn-refresh" title="Fetch newest live iNaturalist native tree sightings across the 4-county RGV">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="searchInput" placeholder="Search trees (Ebony, Sabino, Barreta), parks, towns…" autocomplete="off" />
+      <div id="searchSuggest" class="search-suggest" hidden></div>
+    </div>
+
+    <!-- FILTERS POPOVER WITH "HIDE MOST COMMON BRUSH" DUAL-HANDLE HISTOGRAM -->
+    <div class="filter-wrap">
+      <button type="button" id="btnFilters" class="btn-filter" aria-expanded="false">
+        Filters <span id="filterBadge" class="filter-cnt" hidden>0</span>
+      </button>
+      <div id="filtersPopover" class="filters-box" hidden>
+        <label class="fl-row">
+          <span>County</span>
+          <select id="selCounty">
+            <option value="">All 4 RGV Counties</option>
+            <option value="Hidalgo">Hidalgo County</option>
+            <option value="Cameron">Cameron County</option>
+            <option value="Starr">Starr County</option>
+            <option value="Willacy">Willacy County</option>
+          </select>
+        </label>
+        <label class="fl-row">
+          <span>Rarity / Tier</span>
+          <select id="selTier">
+            <option value="">All Native Trees</option>
+            <option value="mega_rare">Mega-Rare &amp; Relics Only</option>
+            <option value="rare_plus">Rarities &amp; Champions</option>
+            <option value="blooming">Blooming This Month</option>
+          </select>
+        </label>
+
+        <!-- RGVBIRDMAP-STYLE ABUNDANCE HISTOGRAM CUTOFF SLIDER -->
+        <div class="cut-box">
+          <div class="cut-head">
+            <b>Hide the most common brush</b>
+            <button type="button" id="btnCutReset" class="link-reset" hidden>Reset</button>
+          </div>
+          <p class="cut-help">Drag right to hide abundant Anacahuita, Mesquite &amp; Ebony so rare native relics stand out.</p>
+          <div id="cutBars" class="cut-bars" aria-hidden="true"></div>
+          <input type="range" id="cutSlider" min="0" max="20" value="0" step="1" aria-label="Hide top N most common tree species" />
+          <div class="cut-ends">
+            <span>Most reported</span>
+            <span id="cutReadout">Showing all 26 species</span>
+            <span>Rarest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="top-ctas" aria-label="Editorial guides">
+      <button type="button" id="btnStartPlanting" class="cta-start">Planting? Start here</button>
+      <button type="button" id="btnDailySabino" class="cta-paper">The Daily Sabino</button>
+    </nav>
+  </header>
+
+  <!-- QUICK FLOATING CONTEXT CHIPS -->
+  <div class="chip-strip" id="chipStrip">
+    <button type="button" class="q-chip" id="chipNearMe">📍 Trees near me</button>
+    <button type="button" class="q-chip" id="chipRarities">⭐ Champions &amp; Relics</button>
+    <button type="button" class="q-chip" id="chipBlooming">🌸 Blooming now</button>
+    <button type="button" class="q-chip" id="chipSatToggle">🛰️ Satellite ortho</button>
+    <button type="button" class="q-chip" id="chipResetView" hidden>↺ Reset filters</button>
+  </div>
+
+  <!-- LEFT 9-ICON DARK VERTICAL RAIL -->
+  <nav class="left-rail" id="leftRail" aria-label="Map exploration panels">
+    <button type="button" class="rail-btn is-gold" data-panel="giants">
+      <span class="r-ico" aria-hidden="true">★</span>
+      <span>GIANTS</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="blooming">
+      <span class="r-ico" aria-hidden="true">✿</span>
+      <span>BLOOM</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="species">
+      <span class="r-ico" aria-hidden="true">🌿</span>
+      <span>SPECIES</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="corridors">
+      <span class="r-ico" aria-hidden="true">〰</span>
+      <span>CORRIDORS</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="weather">
+      <span class="r-ico" aria-hidden="true">⛅</span>
+      <span>RAIN/WIND</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="counties">
+      <span class="r-ico" aria-hidden="true">◎</span>
+      <span>COUNTIES</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="planting">
+      <span class="r-ico" aria-hidden="true">🌱</span>
+      <span>NURSERIES</span>
+    </button>
+    <button type="button" class="rail-btn" data-panel="paper">
+      <span class="r-ico" aria-hidden="true">📰</span>
+      <span>SABINO</span>
+    </button>
+    <button type="button" class="rail-btn" id="btnTvMode" title="Toggle clean Smart-TV Lobby Kiosk view (?tv=1)">
+      <span class="r-ico" aria-hidden="true">📺</span>
+      <span>TV</span>
+    </button>
+  </nav>
+
+  <!-- LEFT SLIDE-OUT EXPLORATION PANEL -->
+  <aside id="leftDrawer" class="side-drawer left-drawer" hidden aria-label="Exploration panel">
+    <header class="drawer-head">
+      <div>
+        <span class="drawer-eyebrow" id="leftDrawerEyebrow">4-County Heritage</span>
+        <h2 class="drawer-title" id="leftDrawerTitle">Champions &amp; Rare Relics</h2>
+      </div>
+      <button type="button" id="btnCloseLeft" class="btn-x" aria-label="Close panel">&times;</button>
+    </header>
+    <div id="leftDrawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- RIGHT SPECIMEN / SPECIES DETAIL DRAWER (PHOTO + 2x LEAF LOUPE + 3D SILHOUETTE) -->
+  <aside id="rightDrawer" class="side-drawer right-drawer" hidden aria-label="Tree observation and botanical identification">
+    <header class="drawer-head">
+      <div>
+        <span class="drawer-eyebrow" id="spDrawerKicker">Research-Grade Pin · Hidalgo Co.</span>
+        <h2 class="drawer-title" id="spDrawerTitle">Texas Ebony</h2>
+        <p class="drawer-sub"><em id="spDrawerSci">Ebenopsis ebano</em> &middot; <span id="spDrawerEs">Ébano Texano</span></p>
+      </div>
+      <button type="button" id="btnCloseRight" class="btn-x" aria-label="Close tree details">&times;</button>
+    </header>
+
+    <div class="sp-media-tabs" role="tablist">
+      <button type="button" class="sp-mtab is-active" data-mtab="photo">📸 Field Photo</button>
+      <button type="button" class="sp-mtab" data-mtab="leaf">🍃 Leaf &amp; 2× Loupe</button>
+      <button type="button" class="sp-mtab" data-mtab="sil3d">🌳 3D Silhouette</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="spPhotoWrap" class="sp-media-stage">
+        <img id="spPhotoImg" alt="Verified Rio Grande Valley tree observation" />
+        <div class="sp-photo-cap" id="spPhotoCap"></div>
+      </div>
+
+      <div id="spLeafWrap" class="sp-media-stage" hidden>
+        <canvas id="spLeafCanvas" class="sp-canvas"></canvas>
+      </div>
+
+      <div id="sp3dWrap" class="sp-media-stage sp-3d-stage" hidden>
+        <div id="sp3dMount" class="sp-3d-mount"></div>
+      </div>
+
+      <div class="sp-action-row">
+        <a id="spDirectionsLink" class="sp-act-btn is-primary" href="#" target="_blank" rel="noopener">↗ Directions</a>
+        <a id="spInatLink" class="sp-act-btn" href="#" target="_blank" rel="noopener">↗ iNaturalist Record</a>
+        <button type="button" id="spFilterOnlyBtn" class="sp-act-btn">Filter Map to Species</button>
+      </div>
+
+      <div class="sp-key-box">
+        <h4>Up-Close Leaf &amp; Look-Alike Rule</h4>
+        <p id="spLookAlikeTxt"></p>
+      </div>
+
+      <dl class="sp-meta-grid">
+        <div><dt>Leaf Pattern</dt><dd id="spMetaLeaf">&mdash;</dd></div>
+        <div><dt>Twig / Thorns</dt><dd id="spMetaThorn">&mdash;</dd></div>
+        <div><dt>RGV Records</dt><dd id="spMetaCount">&mdash;</dd></div>
+        <div><dt>Mature Stature</dt><dd id="spMetaSize">&mdash;</dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <!-- TV KIOSK EXIT PILL -->
+  <button type="button" id="btnExitTv" class="tv-exit-pill">Exit TV Mode</button>
+
+  <!-- BOTTOM 12-MONTH PHENOLOGY & TIER LEGEND STRIP -->
+  <footer class="bottom-strip" aria-label="12-month Valley bloom bar and map legend">
+    <div class="bs-left">
+      <strong id="bsTotalStat">26 Native Trees</strong>
+      <span>4-County RGV</span>
+    </div>
+    <div class="bs-months" id="bsMonthBar" role="group" aria-label="Filter by peak bloom month"></div>
+    <div class="bs-legend">
+      <span><i class="dot dot-rare"></i>Rare / Giant</span>
+      <span><i class="dot dot-core"></i>Core Native</span>
+      <span><i class="dot dot-common"></i>Abundant</span>
+    </div>
+  </footer>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/rgv_23_species_db.js"></script>
+  <script src="js/rgv_3d_botanical_engine.js"></script>
+  <script src="js/rgv_leaf_macro_plate.js"></script>
+  <script src="data/rgv_inat_trees_seed.js"></script>
+  <script src="data/rgv_corridors_and_nurseries.js"></script>
+  <script src="app.js?v=20261230a"></script>
+</body>
+</html>
