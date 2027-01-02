@@ -1,0 +1,354 @@
+{
+  "generated": "2027-01-02",
+  "nodes": [
+    {
+      "id": "AG-668",
+      "label": "Cine El Rey & Azteca (McAllen, TX)",
+      "group": "theater",
+      "era": "1939 / 1947",
+      "url": "theater.html?id=AG-668",
+      "summary": "Interstate / W.E. Crawford Art Deco landmark (NRHP #02000402); Tin Tan live opening & border transit anchor."
+    },
+    {
+      "id": "AG-669",
+      "label": "Fiesta Drive-In (McAllen, TX)",
+      "group": "theater",
+      "era": "1951 / 1956",
+      "url": "theater.html?id=AG-669",
+      "summary": "400-car Spanish-language drive-in whose 10 concentric curved speaker ramps still survive in 2026 as La Pulga de la 23 flea-market aisles!"
+    },
+    {
+      "id": "AG-534",
+      "label": "Teatro Juárez & Azteca (Edinburg, TX)",
+      "group": "theater",
+      "era": "1930 / 1939",
+      "url": "theater.html?id=AG-534",
+      "summary": "'222 E. Harriman' solved on 1963 USGS quad (renamed SH 107); remodeled to 600 seats by the Miguel Benítez family circuit."
+    },
+    {
+      "id": "AG-777",
+      "label": "Teatro Nacional & Alameda (San Antonio, TX)",
+      "group": "theater",
+      "era": "1917 / 1949",
+      "url": "theater.html?id=AG-777",
+      "summary": "Sam Lucchese's Plaza del Zacate vaudeville palace (erased 1970 urban renewal) & N. Straus Nayfach's 1949 black-light Alameda."
+    },
+    {
+      "id": "AG-541",
+      "label": "Teatro Colón & Alcázar (El Paso, TX)",
+      "group": "theater",
+      "era": "1916 / 1919",
+      "url": "theater.html?id=AG-541",
+      "summary": "507 & 506 S. El Paso St. on the Segundo Barrio streetcar spine: birthplace of Rafael Calderón's Azteca Films empire."
+    },
+    {
+      "id": "AG-866",
+      "label": "Teatro Rex (Submerged Old Zapata, TX)",
+      "group": "theater",
+      "era": "1944–1953",
+      "url": "theater.html?id=AG-866",
+      "summary": "Humberto González's riverfront cinema drowned beneath Falcon Reservoir in Oct 1953; street grid re-emerges in 1996 drought orthos!"
+    },
+    {
+      "id": "AG-087",
+      "label": "Teatro California & Mason (Los Angeles, CA)",
+      "group": "theater",
+      "era": "1932 / 1937",
+      "url": "theater.html?id=AG-087",
+      "summary": "Frank Fouce's Main St. & Broadway palaces: May 1932 U.S. premiere of 'Santa', star caravans, demolished ca. 1990 for parking."
+    },
+    {
+      "id": "AG-077",
+      "label": "Royal Theatre (Guadalupe, CA)",
+      "group": "theater",
+      "era": "1940",
+      "url": "theater.html?id=AG-077",
+      "summary": "Built Aug 1940 by Japanese-American impresarios Fukuda & Takeuchi before EO 9066 internment; renumbered from 437 to 848 Guadalupe St."
+    },
+    {
+      "id": "AG-353",
+      "label": "Teatro El Cobre (Santa Rita, NM)",
+      "group": "theater",
+      "era": "1938 / 1943",
+      "url": "theater.html?id=AG-353",
+      "summary": "Segregated company-town cinema encircled on an island in 1951 and blasted into thin air by the 1,500-ft Chino Open-Pit Copper Mine."
+    },
+    {
+      "id": "AG-303",
+      "label": "Dawson Opera House (Dawson, NM)",
+      "group": "theater",
+      "era": "1907–1950",
+      "url": "theater.html?id=AG-303",
+      "summary": "Trost & Trost coal-camp auditorium for Chihuahua/Zacatecas miners between 1913 & 1923 disasters; entire town sold for scrap in 1950."
+    },
+    {
+      "id": "AG-240",
+      "label": "Teatro Tampico & Globe (Chicago, IL)",
+      "group": "theater",
+      "era": "1943 / 1952",
+      "url": "theater.html?id=AG-240",
+      "summary": "Abraham Gómez's 1611 W. Roosevelt Rd. & Blue Island Ave. rail/packinghouse barrio theaters cleared by Medical District & UIC renewal."
+    },
+    {
+      "id": "AG-383",
+      "label": "Teatro Hispano / Campoamor (East Harlem, NY)",
+      "group": "theater",
+      "era": "1913 / 1934",
+      "url": "theater.html?id=AG-383",
+      "summary": "1421 Fifth Ave.: inaugurated by Carlos Gardel (1934); 1996 NYC aerial reveals the 1913 shell survived intact while its whole block was razed!"
+    },
+    {
+      "id": "CIR-AZTECA",
+      "label": "Azteca Films (Calderón & Salas Porras)",
+      "group": "circuit",
+      "era": "1932–1960s",
+      "summary": "Founded out of El Paso's Teatro Colón/Alcázar corridor; distributed Mexican Golden Age prints from border towns to Chicago & Harlem."
+    },
+    {
+      "id": "CIR-CLASA",
+      "label": "Clasa-Mohme Distributing",
+      "group": "circuit",
+      "era": "1935–1960s",
+      "summary": "Rival powerhouse distributor supplying Cantinflas, Negrete, and María Félix features across LA, San Antonio, RGV drive-ins, and Midwest."
+    },
+    {
+      "id": "CIR-BENITEZ",
+      "label": "Miguel Benítez Family Circuit",
+      "group": "circuit",
+      "era": "1927–1960s",
+      "summary": "Independent RGV family circuit operating theaters across Weslaco, Donna, Edinburg (Juárez, Roxy, Alameda), Elsa, and Santa Rosa."
+    },
+    {
+      "id": "CIR-FOUCE",
+      "label": "Frank Fouce LA Circuit",
+      "group": "circuit",
+      "era": "1932–1962",
+      "summary": "Turned Downtown LA's Main St. & Broadway palaces into glamorous Mexican cinema + live MGM/Churubusco star-caravan showcases."
+    },
+    {
+      "id": "CIR-INTERSTATE",
+      "label": "Interstate / R.E. Griffith Theatres",
+      "group": "circuit",
+      "era": "1935–1960",
+      "summary": "Anglo regional chains that built dedicated Spanish-language B-houses & palaces like McAllen's Cine El Rey to capture border box-office."
+    },
+    {
+      "id": "PER-TINTAN",
+      "label": "Germán Valdés 'Tin Tan' & Pachuco Era",
+      "group": "person",
+      "era": "1940s–1950s",
+      "summary": "Forged his bilingual border pachuco persona in Ciudad Juárez/El Paso before appearing live at McAllen's Cine El Rey & LA's Teatro California."
+    },
+    {
+      "id": "PER-MENDOZA",
+      "label": "Lydia Mendoza & 'La Chata' Noloesca",
+      "group": "person",
+      "era": "1920s–1950s",
+      "summary": "From Plaza del Zacate outside San Antonio's Teatro Nacional to touring carpas and Harlem's Teatro Hispano."
+    },
+    {
+      "id": "PER-MAMBO",
+      "label": "Carlos Gardel, Tito Puente & Machito",
+      "group": "person",
+      "era": "1934–1955",
+      "summary": "Pan-Latino stage bills in East Harlem & LA where Mexican rancheras shared double bills with tango, Afro-Cuban mambo, and boleros."
+    },
+    {
+      "id": "PER-FSA",
+      "label": "FSA/OWI Camera Lens (Russell Lee, Dorothea Lange, Jack Delano)",
+      "group": "person",
+      "era": "1937–1943",
+      "summary": "Captured 1937–43 street-level micro-clues (hats, zoot predecessors, bilingual posters, citrus camps, boxcars) across 7 of our 12 cities!"
+    },
+    {
+      "id": "PHN-RENAME",
+      "label": "Pre-911 Street & Postal Renumbering",
+      "group": "phenomenon",
+      "era": "1950s–1980s",
+      "summary": "Why modern geocoders fail: Edinburg's '222 E. Harriman' became SH 107; Guadalupe's '437' became 848; San Antonio's W. Commerce shifted."
+    },
+    {
+      "id": "PHN-EXTRACTION",
+      "label": "Extractive & Dam Erasure (Pits, Coal & Reservoirs)",
+      "group": "phenomenon",
+      "era": "1950–1975",
+      "summary": "Entire cinema towns physically drowned (Old Zapata 1953), scrapped (Dawson 1950), or excavated into open-pit craters (Santa Rita 1952–70s)."
+    },
+    {
+      "id": "PHN-RENEWAL",
+      "label": "Mid-Century Urban Renewal & Adaptive Survival",
+      "group": "phenomenon",
+      "era": "1955–1998",
+      "summary": "Bulldozed barrios in San Antonio (Nacional), Chicago (Tampico/Globe), and Harlem tenements—while shells like Hispano & Fiesta ramps hid in plain sight!"
+    },
+    {
+      "id": "PHN-DISPLACE",
+      "label": "Wartime & Border Labor Movements (EO 9066 / Salt of the Earth)",
+      "group": "phenomenon",
+      "era": "1942–1954",
+      "summary": "Japanese-American internment transferring Guadalupe's Royal Theatre (1942) and Mine-Mill Local 890's 1951 strike beside Santa Rita."
+    }
+  ],
+  "edges": [
+    {
+      "source": "AG-541",
+      "target": "CIR-AZTECA",
+      "label": "Birthplace (1932 'Santa')"
+    },
+    {
+      "source": "CIR-AZTECA",
+      "target": "AG-087",
+      "label": "U.S. Premiere Prints"
+    },
+    {
+      "source": "CIR-AZTECA",
+      "target": "AG-777",
+      "label": "Texas Flagship Prints"
+    },
+    {
+      "source": "CIR-AZTECA",
+      "target": "AG-383",
+      "label": "East Harlem Distribution"
+    },
+    {
+      "source": "CIR-CLASA",
+      "target": "AG-669",
+      "label": "Drive-In 35mm Bookings"
+    },
+    {
+      "source": "CIR-CLASA",
+      "target": "AG-240",
+      "label": "Midwest Barrio Circuit"
+    },
+    {
+      "source": "CIR-BENITEZ",
+      "target": "AG-534",
+      "label": "1949 Remodel (600 Seats)"
+    },
+    {
+      "source": "CIR-FOUCE",
+      "target": "AG-087",
+      "label": "Star Caravans"
+    },
+    {
+      "source": "CIR-INTERSTATE",
+      "target": "AG-668",
+      "label": "Built 1947 Spanish Palace"
+    },
+    {
+      "source": "PER-TINTAN",
+      "target": "AG-541",
+      "label": "Juárez/El Paso Origins"
+    },
+    {
+      "source": "PER-TINTAN",
+      "target": "AG-668",
+      "label": "Live Stage Opening"
+    },
+    {
+      "source": "PER-TINTAN",
+      "target": "AG-087",
+      "label": "LA Box-Office Smashes"
+    },
+    {
+      "source": "PER-MENDOZA",
+      "target": "AG-777",
+      "label": "Plaza del Zacate Concursos"
+    },
+    {
+      "source": "PER-MENDOZA",
+      "target": "AG-383",
+      "label": "Chata Noloesca NY Run"
+    },
+    {
+      "source": "PER-MAMBO",
+      "target": "AG-383",
+      "label": "Gardel 1934 / Puente 1950s"
+    },
+    {
+      "source": "PER-FSA",
+      "target": "AG-668",
+      "label": "Russell Lee Feb 1939"
+    },
+    {
+      "source": "PER-FSA",
+      "target": "AG-534",
+      "label": "Russell Lee Feb 1939"
+    },
+    {
+      "source": "PER-FSA",
+      "target": "AG-777",
+      "label": "1939 Bilingual Poster Photo"
+    },
+    {
+      "source": "PER-FSA",
+      "target": "AG-077",
+      "label": "Dorothea Lange Mar 1937"
+    },
+    {
+      "source": "PER-FSA",
+      "target": "AG-240",
+      "label": "Jack Delano 1943 Boxcars"
+    },
+    {
+      "source": "PHN-RENAME",
+      "target": "AG-534",
+      "label": "Harriman -> SH 107"
+    },
+    {
+      "source": "PHN-RENAME",
+      "target": "AG-077",
+      "label": "437 -> 848 Guadalupe"
+    },
+    {
+      "source": "PHN-RENAME",
+      "target": "AG-777",
+      "label": "819 vs 501 W. Commerce"
+    },
+    {
+      "source": "PHN-EXTRACTION",
+      "target": "AG-866",
+      "label": "1953 Falcon Dam Flood"
+    },
+    {
+      "source": "PHN-EXTRACTION",
+      "target": "AG-353",
+      "label": "Chino Copper Crater"
+    },
+    {
+      "source": "PHN-EXTRACTION",
+      "target": "AG-303",
+      "label": "1950 Phelps Dodge Scrap"
+    },
+    {
+      "source": "PHN-RENEWAL",
+      "target": "AG-777",
+      "label": "1970 West Side Clearance"
+    },
+    {
+      "source": "PHN-RENEWAL",
+      "target": "AG-240",
+      "label": "Medical District / UIC"
+    },
+    {
+      "source": "PHN-RENEWAL",
+      "target": "AG-383",
+      "label": "1996 Block Razed Around Shell"
+    },
+    {
+      "source": "PHN-RENEWAL",
+      "target": "AG-669",
+      "label": "Ramps Reused as Flea Market"
+    },
+    {
+      "source": "PHN-DISPLACE",
+      "target": "AG-077",
+      "label": "EO 9066 Internment Sale"
+    },
+    {
+      "source": "PHN-DISPLACE",
+      "target": "AG-353",
+      "label": "1951 Empire Zinc Strike"
+    }
+  ]
+}

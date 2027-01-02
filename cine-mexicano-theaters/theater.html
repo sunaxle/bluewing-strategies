@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartografía del Cine Mexicano · Standardized Theater Discovery Profiles (Batch 1: 165 Sites)</title>
+  <title>Cartografía del Cine Mexicano · Century Time-Lapse &amp; Standardized Theater Dossiers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
     body {
       background: #F4EFE6; color: #201E1B;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      line-height: 1.5; -webkit-font-smoothing: antialiased;
+      line-height: 1.54; -webkit-font-smoothing: antialiased;
     }
     .topbar {
       background: #132540; color: #F4EFE6; padding: 12px 24px;
@@ -26,9 +26,10 @@
       font-size: 12px; font-weight: 700; text-decoration: none; padding: 6px 12px;
       border: 1px solid rgba(244,239,230,0.4); color: #F4EFE6; background: transparent; cursor: pointer;
     }
+    .topbar-nav a.gold { background: #C88A1E; border-color: #C88A1E; color: #132540; }
     .topbar-nav button.accent { background: #9E3B24; border-color: #9E3B24; }
 
-    .layout { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 56px); }
+    .layout { display: grid; grid-template-columns: 345px 1fr; min-height: calc(100vh - 56px); }
     .sidebar {
       background: #EBE4D6; border-right: 1px solid #C8BFB0;
       display: flex; flex-direction: column; height: calc(100vh - 56px); position: sticky; top: 0;
@@ -38,6 +39,11 @@
       width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #B8AE9E;
       background: #FAF7F2; color: #201E1B; margin-bottom: 8px;
     }
+    .f-btn-hero {
+      width: 100%; font-size: 12px; font-weight: 700; padding: 7px 9px; margin-bottom: 6px;
+      border: 1.5px solid #9E3B24; background: #FAF7F2; color: #9E3B24; cursor: pointer; text-align: left;
+    }
+    .f-btn-hero.active { background: #9E3B24; color: #F4EFE6; }
     .sb-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .f-btn {
       font-size: 11px; font-weight: 700; padding: 5px 6px; border: 1px solid #132540;
@@ -46,30 +52,29 @@
     .f-btn.active { background: #132540; color: #F4EFE6; }
     .sb-count { font-size: 11.5px; color: #5C564D; margin-top: 8px; font-weight: 600; }
     .sb-list { overflow-y: auto; flex: 1; }
-    .t-item {
-      padding: 10px 14px; border-bottom: 1px solid #D2CABB; cursor: pointer;
-      transition: background 0.12s;
-    }
+    .t-item { padding: 10px 14px; border-bottom: 1px solid #D2CABB; cursor: pointer; transition: background 0.12s; }
     .t-item:hover { background: #E3DAC8; }
     .t-item.active { background: #132540; color: #F4EFE6; }
     .t-item-name { font-weight: 700; font-size: 13.5px; }
     .t-item-sub { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
     .t-item-tag {
       display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
-      margin-top: 4px; padding: 1px 5px; border: 1px solid currentColor; opacity: 0.9;
+      margin-top: 4px; padding: 1px 5px; border: 1px solid currentColor; opacity: 0.92;
     }
+    .star-pill { background: #9E3B24; color: #F4EFE6; border-color: #9E3B24; margin-right: 4px; }
 
-    .main { padding: 28px 36px 64px 36px; max-width: 1040px; }
+    .main { padding: 28px 36px 72px 36px; max-width: 1120px; }
     .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9E3B24; }
     h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; color: #132540; line-height: 1.12; margin: 6px 0; }
-    .subline { font-size: 15px; color: #4A453E; margin-bottom: 16px; }
-    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .subline { font-size: 15px; color: #4A453E; margin-bottom: 14px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
     .badge {
       font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-      padding: 3px 8px; border: 1px solid #132540; color: #132540; background: #FAF7F2;
+      padding: 3px 8px; border: 1px solid #132540; color: #132540; background: #FAF7F2; text-decoration: none;
     }
     .badge.verified { background: #1F5E3B; border-color: #1F5E3B; color: #F4EFE6; }
     .badge.pending { background: #9E3B24; border-color: #9E3B24; color: #F4EFE6; }
+    .badge.graph-link { background: #132540; color: #E7B95B; border-color: #132540; font-weight: 700; }
 
     .review-bar {
       background: #EBE4D6; border-left: 4px solid #132540; padding: 14px 16px;
@@ -84,12 +89,49 @@
     .rev-btn.is-adjust { background: #B86B11; border-color: #B86B11; color: #fff; }
     .rev-btn.is-flag { background: #9E3B24; border-color: #9E3B24; color: #fff; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-bottom: 24px; }
-    .card { background: #FAF7F2; border: 1px solid #D2CABB; padding: 16px; }
+    .card { background: #FAF7F2; border: 1px solid #D2CABB; padding: 18px; margin-bottom: 22px; }
     .card h2 {
-      font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #132540;
-      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #D2CABB;
+      font-family: 'Playfair Display', Georgia, serif; font-size: 21px; color: #132540;
+      margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #D2CABB;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
     }
+
+    /* CENTURY TIME-LAPSE SLIDER & ERA TABS */
+    .tl-controls { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    .tl-pair-selects { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 12.5px; font-weight: 700; color: #132540; }
+    .tl-pair-selects select { padding: 5px 8px; font-family: inherit; font-size: 12.5px; border: 1px solid #132540; background: #F4EFE6; font-weight: 600; }
+    .wipe-stage {
+      position: relative; width: 100%; max-width: 880px; aspect-ratio: 880 / 620;
+      border: 2px solid #132540; overflow: hidden; background: #181512; user-select: none; margin: 0 auto;
+    }
+    .wipe-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wipe-overlay { position: absolute; inset: 0; overflow: hidden; width: 50%; border-right: 3px solid #F6C234; }
+    .wipe-overlay img { width: 100%; height: 100%; max-width: none; }
+    .wipe-slider {
+      width: 100%; max-width: 880px; display: block; margin: 10px auto 6px auto; accent-color: #9E3B24; cursor: ew-resize;
+    }
+    .era-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .era-thumb {
+      border: 1px solid #C8BFB0; background: #F4EFE6; padding: 7px; cursor: pointer; font-size: 11.5px;
+    }
+    .era-thumb:hover { border-color: #9E3B24; }
+    .era-thumb img { width: 100%; aspect-ratio: 880 / 620; object-fit: cover; display: block; margin-bottom: 5px; border: 1px solid #132540; }
+    .era-thumb strong { color: #132540; display: block; font-size: 12px; }
+
+    /* ARCHIVAL PHOTOS & MICRO CLUES */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
+    .photo-card { background: #F4EFE6; border: 1px solid #C8BFB0; padding: 12px; }
+    .photo-card img { width: 100%; height: 270px; object-fit: contain; background: #181512; border: 1px solid #132540; display: block; margin-bottom: 8px; }
+    .photo-title { font-weight: 700; color: #132540; font-size: 13.5px; }
+    .photo-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9E3B24; margin: 3px 0 6px 0; }
+    .photo-cap { font-size: 12.5px; color: #2F2B25; line-height: 1.48; }
+
+    .clue-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .clue-list li { background: #F4EFE6; border-left: 3px solid #C88A1E; padding: 8px 12px; font-size: 13px; color: #2A2621; }
+
+    .narrative-prose p { font-size: 14px; color: #23201C; line-height: 1.65; margin-bottom: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
     .kv { display: grid; grid-template-columns: 135px 1fr; gap: 6px 10px; font-size: 13px; }
     .kv dt { font-weight: 700; color: #5C564D; }
     .kv dd { color: #201E1B; word-break: break-word; }
@@ -108,27 +150,24 @@
     .step-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9E3B24; }
     .step-detail { font-size: 13px; color: #3A352F; margin-top: 4px; }
 
-    .note-box { font-size: 13.5px; color: #2A2621; line-height: 1.55; }
-    .note-input {
-      width: 100%; margin-top: 10px; padding: 8px; font-family: inherit; font-size: 12.5px;
-      border: 1px solid #B8AE9E; background: #fff;
-    }
+    .note-input { width: 100%; margin-top: 10px; padding: 8px; font-family: inherit; font-size: 12.5px; border: 1px solid #B8AE9E; background: #fff; }
 
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar { height: 340px; position: static; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .photo-grid, .era-grid-4 { grid-template-columns: 1fr; }
       .main { padding: 20px 16px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-title">Cartografía del Cine Mexicano · Standardized Theater Discovery Profiles (Batch 1)</div>
+    <div class="topbar-title">Cartografía del Cine Mexicano · 100-Year Time-Lapse &amp; Standardized Theater Dossiers</div>
     <nav class="topbar-nav">
+      <a href="knowledge-graph.html" class="gold">✦ Obsidian-Style Knowledge Graph</a>
       <a href="index.html">← 872-Theater WebGIS</a>
       <a href="studio-command-center.html">Research Hub &amp; Embeds</a>
-      <a href="docs/09_RENE_165_THEATER_PROFILE_BATCH_AND_DISCOVERY_BRIEFING.md">René Briefing Doc</a>
+      <a href="docs/10_CENTURY_TIMELAPSE_AND_ARCHIVAL_RABBIT_HOLE_BRIEFING.md">100-Yr Rabbit-Hole Briefing</a>
       <button type="button" class="accent" id="btn-export-reviews">Export René Review Log (JSON)</button>
     </nav>
   </header>
@@ -136,14 +175,15 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="sb-head">
-        <input id="sb-search" class="sb-search" type="search" placeholder="Search city, theater, owner, ID..." />
+        <input id="sb-search" class="sb-search" type="search" placeholder="Search city, theater, Tin Tan, pit, dam..." />
+        <button type="button" class="f-btn-hero" id="btn-deep-only" data-batch="DEEP_FLAGSHIPS">★ 100-Yr Deep-Time Flagships (12 Cases / 16 Sites)</button>
         <div class="sb-filters">
-          <button type="button" class="f-btn active" data-batch="ALL">All Batch 1 (165)</button>
+          <button type="button" class="f-btn active" data-batch="ALL">All Batch 1 (171)</button>
           <button type="button" class="f-btn" data-batch="ALL_RGV">All RGV (72)</button>
           <button type="button" class="f-btn" data-batch="RENE_VERIFIED_SAMPLE">René Verified (46)</button>
-          <button type="button" class="f-btn" data-batch="UNVERIFIED_DISCOVERY">Discovery Queue (52)</button>
+          <button type="button" class="f-btn" data-batch="UNVERIFIED_DISCOVERY">Discovery Queue (58)</button>
         </div>
-        <div class="sb-count" id="sb-count">Loading 165 profiles...</div>
+        <div class="sb-count" id="sb-count">Loading 171 profiles...</div>
       </div>
       <div class="sb-list" id="sb-list"></div>
     </aside>
@@ -156,38 +196,85 @@
 
       <div class="review-bar">
         <div>
-          <strong style="font-size:13px; color:#132540;">Historian Review Status (René Ballesteros):</strong>
+          <strong style="font-size:13px; color:#132540;">Historian Review &amp; Geek-Out Sign-Off (René Ballesteros):</strong>
           <div id="d-rev-label" style="font-size:12px; color:#4A453E;">Not yet reviewed in browser</div>
         </div>
         <div class="review-actions">
           <button type="button" class="rev-btn" data-rev="APPROVED">✓ Approve Pin &amp; Profile</button>
           <button type="button" class="rev-btn" data-rev="ADJUST_PIN">✎ Adjust Lat/Lon</button>
-          <button type="button" class="rev-btn" data-rev="FLAG_STORY">⚑ Needs Story/Photo</button>
+          <button type="button" class="rev-btn" data-rev="FLAG_STORY">⚑ Add Story / Photo Lead</button>
         </div>
       </div>
 
+      <!-- DEEP-TIME CENTURY TIME-LAPSE SECTION (SHOWN FOR THE 12 FLAGSHIPS) -->
+      <section class="card" id="sec-timelapse" style="display:none;">
+        <h2>
+          <span>★ 100-Year Aerial, Plane &amp; Topographic Time-Lapse (1900–2026)</span>
+          <a href="#" target="_blank" id="tl-plate-link" class="tool-link">Open Full Retina 2×2 Century Plate ↗</a>
+        </h2>
+        <p id="tl-subtitle" style="font-size:13.5px; color:#4A453E; margin-bottom:12px;"></p>
+
+        <div class="tl-controls">
+          <div class="tl-pair-selects">
+            <span>Left Curtain (Before):</span>
+            <select id="tl-sel-left"></select>
+            <span>Right Curtain (After):</span>
+            <select id="tl-sel-right"></select>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#9E3B24;">Drag slider below to wipe across a century →</span>
+        </div>
+
+        <div class="wipe-stage" id="wipe-stage">
+          <img id="wipe-img-right" src="" alt="Later Era" />
+          <div class="wipe-overlay" id="wipe-overlay">
+            <img id="wipe-img-left" src="" alt="Earlier Era" />
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="wipe-slider" id="wipe-slider" />
+
+        <div class="era-grid-4" id="tl-thumbs"></div>
+      </section>
+
+      <!-- ARCHIVAL PHOTOGRAPHS & MICRO-FORENSIC CLUES (SHOWN FOR THE 12 FLAGSHIPS) -->
+      <section class="card" id="sec-archival-photos" style="display:none;">
+        <h2>
+          <span>★ Historical Photographs &amp; Visual Micro-Forensics (LoC FSA/OWI, HABS &amp; Archives)</span>
+        </h2>
+        <div class="photo-grid" id="d-photo-grid"></div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:17px; color:#132540; margin-top:8px;">History-Nerd Visual Micro-Clues (Signage, Dress, Streetcars &amp; Background Details)</h3>
+        <ul class="clue-list" id="d-micro-clues"></ul>
+      </section>
+
+      <!-- DEEP RABBIT-HOLE NARRATIVE & NEWSPAPER MENTIONS (SHOWN FOR THE 12 FLAGSHIPS) -->
+      <section class="card" id="sec-deep-narrative" style="display:none;">
+        <h2><span>★ 100-Year Transformation Narrative &amp; Newspaper / Archival Mentions</span></h2>
+        <div class="narrative-prose" id="d-narrative"></div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:17px; color:#132540; margin:14px 0 8px 0;">Verified Newspaper Playbills, Trade Notices &amp; Primary Records</h3>
+        <div class="step-list" id="d-mentions"></div>
+      </section>
+
       <div class="grid-2">
         <div class="card">
-          <h2>1. Identity, Lineage &amp; Spatial Metadata</h2>
+          <h2><span>1. Identity, Lineage &amp; Spatial Metadata</span></h2>
           <dl class="kv" id="d-kv"></dl>
         </div>
 
         <div class="card">
-          <h2>2. z19 Esri Satellite &amp; Street Verification</h2>
+          <h2><span>2. Live z19 Esri Satellite &amp; Verification Tools</span></h2>
           <div id="mini-map"></div>
           <div class="map-tools" id="d-tools"></div>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:22px;">
-        <h2>3. Standardized 5-Step Lat/Long Discovery &amp; Corroboration Protocol</h2>
+      <div class="card">
+        <h2><span>3. Standardized 5-Step Lat/Long Discovery &amp; Corroboration Protocol</span></h2>
         <div class="step-list" id="d-steps"></div>
       </div>
 
       <div class="card">
-        <h2>4. Historical Context, Stories &amp; Visual Evidence</h2>
-        <div class="note-box" id="d-history"></div>
-        <textarea id="d-historian-note" class="note-input" rows="2" placeholder="Optional René review note (e.g., corrected street number, oral history, or photo lead)..."></textarea>
+        <h2><span>4. Summary Notes &amp; Historian Annotation Box</span></h2>
+        <div style="font-size:13.5px; color:#2A2621;" id="d-history"></div>
+        <textarea id="d-historian-note" class="note-input" rows="3" placeholder="Optional René / historian geek-out note (e.g., oral history memory, costume/era observation, corrected street number, or cross-connection)..."></textarea>
       </div>
     </main>
   </div>
@@ -213,7 +300,7 @@
       }
 
       function initMap() {
-        miniMap = L.map("mini-map", { zoomControl: true }).setView([26.2034, -98.23], 17);
+        miniMap = L.map("mini-map", { zoomControl: true }).setView([26.2015, -98.2382], 17);
         const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
           maxZoom: 19, attribution: "Esri World Imagery"
         }).addTo(miniMap);
@@ -223,15 +310,33 @@
         L.control.layers({ "Esri Satellite (z19)": sat, "Esri / USGS Topo": topo }, null, { position: "topright" }).addTo(miniMap);
       }
 
+      function syncWipeWidth() {
+        const stage = document.getElementById("wipe-stage");
+        const leftImg = document.getElementById("wipe-img-left");
+        if (stage && leftImg) {
+          leftImg.style.width = stage.clientWidth + "px";
+        }
+      }
+      window.addEventListener("resize", syncWipeWidth);
+
+      document.getElementById("wipe-slider").addEventListener("input", (e) => {
+        document.getElementById("wipe-overlay").style.width = e.target.value + "%";
+        syncWipeWidth();
+      });
+
       function applyFilter() {
         const q = document.getElementById("sb-search").value.trim().toLowerCase();
         filtered = allProfiles.filter((p) => {
+          if (activeBatch === "DEEP_FLAGSHIPS" && !p.is_deep_flagship) return false;
           if (activeBatch === "ALL_RGV" && !p.is_rgv) return false;
           if (activeBatch === "RENE_VERIFIED_SAMPLE" && p.precision_tier !== "RENE_VERIFIED") return false;
           if (activeBatch === "UNVERIFIED_DISCOVERY" && p.batch_group !== "UNVERIFIED_DISCOVERY") return false;
           if (!q) return true;
-          return [p.theater_id, p.theater_name, p.city, p.state, p.owner, p.precision_tier].join(" ").toLowerCase().includes(q);
+          const deepTxt = p.deep_dossier ? JSON.stringify(p.deep_dossier) : "";
+          return [p.theater_id, p.theater_name, p.city, p.state, p.owner, p.precision_tier, deepTxt].join(" ").toLowerCase().includes(q);
         });
+        // Put deep flagships at the top when viewing ALL so they are immediately discoverable
+        filtered.sort((a, b) => (Number(Boolean(b.is_deep_flagship)) - Number(Boolean(a.is_deep_flagship))));
         document.getElementById("sb-count").textContent = `Showing ${filtered.length} of ${allProfiles.length} profiled theaters`;
         renderSidebar();
       }
@@ -245,14 +350,98 @@
           div.className = "t-item" + (p.theater_id === currentId ? " active" : "");
           const rev = reviews[p.theater_id];
           const revTag = rev && rev.status ? ` · ${rev.status}` : "";
+          const star = p.is_deep_flagship ? '<span class="t-item-tag star-pill">★ 100-YR DEEP</span>' : "";
           div.innerHTML = `
             <div class="t-item-name">${p.theater_name}</div>
             <div class="t-item-sub">${p.city}, ${p.state_abbr} · ${p.theater_id}</div>
-            <span class="t-item-tag">${p.precision_tier}${revTag}</span>
+            <div>${star}<span class="t-item-tag">${p.precision_tier}${revTag}</span></div>
           `;
           div.onclick = () => selectProfile(p.theater_id, true);
           list.appendChild(div);
         });
+      }
+
+      function renderDeepSections(p) {
+        const secTl = document.getElementById("sec-timelapse");
+        const secPh = document.getElementById("sec-archival-photos");
+        const secNa = document.getElementById("sec-deep-narrative");
+
+        if (!p.is_deep_flagship || !p.deep_dossier) {
+          secTl.style.display = "none";
+          secPh.style.display = "none";
+          secNa.style.display = "none";
+          return;
+        }
+
+        const dd = p.deep_dossier;
+        const tl = dd.timelapse || {};
+        const eras = tl.eras || [];
+
+        if (eras.length >= 2) {
+          secTl.style.display = "block";
+          document.getElementById("tl-plate-link").href = tl.plate_url || "#";
+          document.getElementById("tl-subtitle").textContent = tl.plate_subtitle || "";
+          const selL = document.getElementById("tl-sel-left");
+          const selR = document.getElementById("tl-sel-right");
+          selL.innerHTML = eras.map((e, i) => `<option value="${i}">${e.year_label} (${e.source_label})</option>`).join("");
+          selR.innerHTML = eras.map((e, i) => `<option value="${i}">${e.year_label} (${e.source_label})</option>`).join("");
+          selL.value = eras.length >= 3 ? "1" : "0";
+          selR.value = String(eras.length - 1);
+
+          const updateCompare = () => {
+            const eL = eras[Number(selL.value)] || eras[0];
+            const eR = eras[Number(selR.value)] || eras[eras.length - 1];
+            document.getElementById("wipe-img-left").src = eL.image_url;
+            document.getElementById("wipe-img-right").src = eR.image_url;
+            setTimeout(syncWipeWidth, 40);
+          };
+          selL.onchange = updateCompare;
+          selR.onchange = updateCompare;
+          updateCompare();
+
+          document.getElementById("tl-thumbs").innerHTML = eras.map((e, idx) => `
+            <div class="era-thumb" data-idx="${idx}">
+              <img src="${e.image_url}" alt="${e.year_label}" />
+              <strong>${e.year_label}</strong>
+              <div style="color:#5C564D; font-size:11px; margin-bottom:3px;">${e.source_label}</div>
+              <div>${e.clue}</div>
+            </div>
+          `).join("");
+          document.querySelectorAll(".era-thumb").forEach((el) => {
+            el.onclick = () => {
+              const i = Number(el.dataset.idx);
+              if (i < eras.length - 1) { selL.value = String(i); selR.value = String(eras.length - 1); }
+              else { selL.value = "0"; selR.value = String(i); }
+              updateCompare();
+            };
+          });
+        } else {
+          secTl.style.display = "none";
+        }
+
+        // Photos & Micro-Clues
+        secPh.style.display = "block";
+        document.getElementById("d-photo-grid").innerHTML = (dd.archival_photos || []).map((ph) => `
+          <div class="photo-card">
+            <a href="${ph.image_url}" target="_blank" rel="noopener"><img src="${ph.image_url}" alt="${ph.title}" /></a>
+            <div class="photo-title">${ph.title} (${ph.date})</div>
+            <div class="photo-meta">${ph.archive} · <a href="${ph.source_url}" target="_blank" rel="noopener" style="color:#132540;">Source Record ↗</a></div>
+            <div class="photo-cap">${ph.caption}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("d-micro-clues").innerHTML = (dd.visual_micro_clues || []).map((cl) => `<li>${cl}</li>`).join("");
+
+        // Narrative & Newspaper Mentions
+        secNa.style.display = "block";
+        const paras = String(dd.century_transformation_narrative || "").split(/\n\n+/).filter(Boolean);
+        document.getElementById("d-narrative").innerHTML = paras.map((tx) => `<p>${tx}</p>`).join("");
+        document.getElementById("d-mentions").innerHTML = (dd.newspaper_and_archival_mentions || []).map((m) => `
+          <div class="step-card">
+            <div class="step-head"><span>${m.source}</span><span class="step-status">${m.date}</span></div>
+            <div class="step-detail">${m.detail}</div>
+          </div>
+        `).join("");
       }
 
       function selectProfile(id, pushUrl) {
@@ -269,26 +458,23 @@
       }
 
       function renderDossier(p) {
-        const batchLabel = p.is_rgv && p.precision_tier === "RENE_VERIFIED"
-          ? "Batch A + B · All RGV & René Verified"
-          : p.batch_group === "ALL_RGV"
-            ? "Batch A · All Rio Grande Valley (72)"
-            : p.precision_tier === "RENE_VERIFIED"
-              ? "Batch B · René Verified 50% Sample (46)"
-              : "Batch C · Unverified Discovery Showcase (52)";
+        const dispLat = p.true_historic_lat || p.lat;
+        const dispLon = p.true_historic_lon || p.lon;
+        const graphFocus = (p.deep_dossier && p.deep_dossier.primary_id) ? p.deep_dossier.primary_id : p.theater_id;
 
-        document.getElementById("d-eyebrow").textContent = `${p.theater_id} · ${p.book_page_ref} · ${batchLabel}`;
+        document.getElementById("d-eyebrow").textContent = `${p.theater_id} · ${p.book_page_ref}`;
         document.getElementById("d-title").textContent = `${p.theater_name} (${p.city}, ${p.state_abbr})`;
         document.getElementById("d-sub").textContent = p.modern_address || p.historical_address || `${p.city}, ${p.state}`;
 
         const tierClass = p.precision_tier === "RENE_VERIFIED" ? "verified" : "pending";
         document.getElementById("d-badges").innerHTML = `
+          ${p.is_deep_flagship ? '<span class="badge pending">★ 100-YEAR DEEP FLAGSHIP</span>' : ""}
           <span class="badge ${tierClass}">${p.precision_tier}</span>
           <span class="badge">${p.building_status_2026}</span>
-          ${p.is_rgv ? '<span class="badge">Rio Grande Valley</span>' : ""}
-          ${p.is_drive_in ? '<span class="badge">Drive-In</span>' : ""}
-          ${p.is_ghost_or_mining_town ? '<span class="badge">Ghost / Mining Town</span>' : ""}
+          ${p.is_deep_flagship ? `<a class="badge graph-link" href="knowledge-graph.html?focus=${encodeURIComponent(graphFocus)}">✦ View in Knowledge Graph →</a>` : ""}
         `;
+
+        renderDeepSections(p);
 
         const cap = p.seat_capacity ? `${p.seat_capacity.toLocaleString()} ${p.seats_or_cars}` : "Not reported in appendix";
         document.getElementById("d-kv").innerHTML = `
@@ -298,24 +484,24 @@
           <dt>Owner / Circuit</dt><dd>${p.owner || p.circuit_or_operator || "Not listed"}</dd>
           <dt>Capacity</dt><dd>${cap}</dd>
           <dt>Mexican Films Since</dt><dd>${p.showing_mexican_films_since || "Not reported"}</dd>
-          <dt>WGS84 Coordinates</dt><dd><code>${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</code></dd>
+          <dt>Historic WGS84 Pin</dt><dd><code>${dispLat.toFixed(6)}, ${dispLon.toFixed(6)}</code></dd>
           <dt>Geocode Method</dt><dd>${p.geocode_method}</dd>
         `;
 
         if (miniMap) {
-          miniMap.setView([p.lat, p.lon], p.is_drive_in ? 17 : 18);
+          miniMap.setView([dispLat, dispLon], p.is_ghost_or_mining_town ? 16 : (p.is_drive_in ? 17 : 18));
           if (miniMarker) miniMap.removeLayer(miniMarker);
-          miniMarker = L.circleMarker([p.lat, p.lon], {
+          miniMarker = L.circleMarker([dispLat, dispLon], {
             radius: 9, color: "#FAF7F2", weight: 2,
             fillColor: p.precision_tier === "RENE_VERIFIED" ? "#1F5E3B" : "#9E3B24", fillOpacity: 0.92
-          }).addTo(miniMap).bindPopup(`<strong>${p.theater_name}</strong><br>${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);
+          }).addTo(miniMap).bindPopup(`<strong>${p.theater_name}</strong><br>${dispLat.toFixed(6)}, ${dispLon.toFixed(6)}`);
         }
 
         document.getElementById("d-tools").innerHTML = `
-          <a class="tool-link" href="${p.links.street_view}" target="_blank" rel="noopener">Google Street View ↗</a>
+          <a class="tool-link" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${dispLat},${dispLon}" target="_blank" rel="noopener">Google Street View ↗</a>
           <a class="tool-link" href="${p.links.cinema_treasures}" target="_blank" rel="noopener">${p.links.cinema_treasures_direct ? "Cinema Treasures ✓" : "Search Cinema Treasures"} ↗</a>
           <a class="tool-link" href="${p.links.sanborn_loc}" target="_blank" rel="noopener">LoC Sanborn Maps ↗</a>
-          <a class="tool-link" href="${p.links.esri_z19}" target="_blank" rel="noopener">Esri z19 Viewer ↗</a>
+          <a class="tool-link" href="https://www.arcgis.com/apps/mapviewer/index.html?center=${dispLon},${dispLat}&level=19" target="_blank" rel="noopener">Esri z19 Viewer ↗</a>
           <a class="tool-link" href="index.html?theater=${encodeURIComponent(p.theater_id)}">Open on Main Map</a>
         `;
 
@@ -326,14 +512,13 @@
           </div>
         `).join("");
 
+        const coordDisc = p.deep_dossier ? `<p style="margin-bottom:8px;"><strong>Century Coordinate Forensics:</strong> ${p.deep_dossier.coordinate_forensic_discovery}</p>` : "";
         document.getElementById("d-history").innerHTML = `
-          <p><strong>Archival Narrative &amp; Notes:</strong> ${p.historical_notes}</p>
-          ${p.street_or_name_change_note ? `<p style="margin-top:8px;"><strong>Street / Name Change Forensics:</strong> ${p.street_or_name_change_note}</p>` : ""}
-          <p style="margin-top:8px;"><strong>Corroboration Sources:</strong> ${p.corroboration_source}</p>
-          <p style="margin-top:8px;"><strong>Photo &amp; Visual Evidence:</strong> ${p.photo_status}${p.plate08_featured ? ' — <a href="docs/08_rgv_historic_teatros_aerial_vs_2026_satellite_proof.png" target="_blank">View Plate 08 Aerial Comparison ↗</a>' : ""}</p>
+          ${coordDisc}
+          <p><strong>Archival Summary:</strong> ${p.historical_notes}</p>
+          <p style="margin-top:6px;"><strong>Corroboration Sources:</strong> ${p.corroboration_source}</p>
         `;
 
-        // Sync review UI
         const rev = getReviews()[p.theater_id] || {};
         document.getElementById("d-rev-label").textContent = rev.status
           ? `${rev.status} (saved locally ${new Date(rev.updatedAt).toLocaleDateString()})`
@@ -349,17 +534,19 @@
         document.getElementById("d-historian-note").value = rev.note || "";
       }
 
-      document.querySelectorAll(".f-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".f-btn").forEach((x) => x.classList.remove("active"));
-          btn.classList.add("active");
-          activeBatch = btn.dataset.batch;
-          applyFilter();
+      function setBatchButtons(batch) {
+        activeBatch = batch;
+        document.querySelectorAll(".f-btn, .f-btn-hero").forEach((x) => {
+          x.classList.toggle("active", x.dataset.batch === batch);
         });
+        applyFilter();
+      }
+
+      document.querySelectorAll(".f-btn, .f-btn-hero").forEach((btn) => {
+        btn.addEventListener("click", () => setBatchButtons(btn.dataset.batch));
       });
 
       document.getElementById("sb-search").addEventListener("input", applyFilter);
-
       document.querySelectorAll(".rev-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (!currentId) return;
@@ -368,17 +555,15 @@
           if (p) { renderSidebar(); renderDossier(p); }
         });
       });
-
       document.getElementById("d-historian-note").addEventListener("input", (e) => {
         if (!currentId) return;
         saveReview(currentId, { note: e.target.value });
       });
-
       document.getElementById("btn-export-reviews").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(getReviews(), null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "rene_batch1_165_review_decisions.json";
+        a.download = "rene_batch1_review_decisions.json";
         a.click();
       });
 
@@ -388,8 +573,9 @@
         .then((data) => {
           allProfiles = data.profiles || [];
           const params = new URLSearchParams(window.location.search);
-          const reqId = params.get("id") || "AG-595";
-          applyFilter();
+          const initBatch = params.get("batch") || "DEEP_FLAGSHIPS";
+          const reqId = params.get("id") || "AG-668";
+          setBatchButtons(params.get("id") ? "ALL" : initBatch);
           selectProfile(reqId, false);
         });
     })();

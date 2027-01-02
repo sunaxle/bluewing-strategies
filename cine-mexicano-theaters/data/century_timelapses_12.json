@@ -1,0 +1,578 @@
+{
+  "generated": "2027-01-02",
+  "sites": [
+    {
+      "slug": "01_mcallen_cine_el_rey",
+      "primary_id": "AG-668",
+      "companion_ids": [
+        "AG-667"
+      ],
+      "city": "McAllen",
+      "state": "Texas",
+      "lat": 26.20188,
+      "lon": -98.23821,
+      "plate_title": "McAllen, TX \u00b7 Cine El Rey (1947) & Teatro Mexico/Azteca (1939): 112-Year Evolution",
+      "plate_subtitle": "From 1914 canal survey and 1939 USDA biplane aerials south of the Missouri Pacific tracks to 1972 dual-theater peak and 2026 landmark survival.",
+      "plate_url": "docs/timelapse_plates/plate_01_mcallen_cine_el_rey.jpg",
+      "eras": [
+        {
+          "year": 1914,
+          "year_label": "1914 Survey",
+          "source_label": "USGS 1:48,000 San Juan Quad",
+          "width_m": 1800,
+          "clue": "Early McAllen townsite & irrigation laterals before S. 17th St. brick commercial buildout.",
+          "image_url": "docs/timelapse_frames/01_mcallen_cine_el_rey_era1_1914.jpg"
+        },
+        {
+          "year": 1939,
+          "year_label": "1939 Plane Aerial",
+          "source_label": "USDA AAA Silver-Gelatin Flight",
+          "width_m": 340,
+          "clue": "Exact opening year of Teatro Mexico (200 S. Guerra); early parcel visible at 311 S. 17th St. eight years before Cine El Rey.",
+          "image_url": "docs/timelapse_frames/01_mcallen_cine_el_rey_era2_1939.jpg"
+        },
+        {
+          "year": 1972,
+          "year_label": "1972 Municipal Ortho",
+          "source_label": "City of McAllen Sub-Meter Aerial",
+          "width_m": 280,
+          "clue": "Both Spanish-language theaters stand intact one block apart along McAllen's bustling Mexican commercial spine.",
+          "image_url": "docs/timelapse_frames/01_mcallen_cine_el_rey_era3_1972.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 6-Inch Ortho",
+          "source_label": "City of McAllen 6-Inch Aircraft Ortho",
+          "width_m": 280,
+          "clue": "Cine El Rey survives intact on the National Register at 311 S. 17th St. while adjacent downtown blocks transformed.",
+          "image_url": "docs/timelapse_frames/01_mcallen_cine_el_rey_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "02_mcallen_fiesta_drive_in",
+      "primary_id": "AG-669",
+      "companion_ids": [],
+      "city": "McAllen",
+      "state": "Texas",
+      "lat": 26.184276,
+      "lon": -98.249941,
+      "plate_title": "McAllen, TX \u00b7 Fiesta Drive-In (2400 S. 23rd St., 400 Cars): Citrus Grove to Vanished Ramps",
+      "plate_subtitle": "Tracking an open-air Spanish-language family drive-in across 87 years: pre-war farmland (1939), carved speaker arcs (1954 & 1972), and industrial erasure (2026).",
+      "plate_url": "docs/timelapse_plates/plate_02_mcallen_fiesta_drive_in.jpg",
+      "eras": [
+        {
+          "year": 1939,
+          "year_label": "1939 Plane Aerial",
+          "source_label": "USDA AAA Silver-Gelatin Flight",
+          "width_m": 460,
+          "clue": "Irrigated agricultural fields & citrus groves south of McAllen prior to S. 23rd St. highway expansion.",
+          "image_url": "docs/timelapse_frames/02_mcallen_fiesta_drive_in_era1_1939.jpg"
+        },
+        {
+          "year": 1954,
+          "year_label": "1954 Plane Aerial",
+          "source_label": "USDA ASCS Historical Flight",
+          "width_m": 460,
+          "clue": "Newly graded concentric fan-shaped automobile ramps, central projection/snack building, and screen tower!",
+          "image_url": "docs/timelapse_frames/02_mcallen_fiesta_drive_in_era2_1954.jpg"
+        },
+        {
+          "year": 1972,
+          "year_label": "1972 Municipal Ortho",
+          "source_label": "City of McAllen Sub-Meter Aerial",
+          "width_m": 420,
+          "clue": "Crisp sub-meter view of all 400-car speaker arcs operating under H.C. Gunter as warehouses encroach.",
+          "image_url": "docs/timelapse_frames/02_mcallen_fiesta_drive_in_era3_1972.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 6-Inch Ortho",
+          "source_label": "City of McAllen 6-Inch Aircraft Ortho",
+          "width_m": 420,
+          "clue": "Extraordinary survival: all 10 curved 1951 speaker ramps & central projection island endure as curved aisles of McAllen Flea Market (La Pulga)!",
+          "image_url": "docs/timelapse_frames/02_mcallen_fiesta_drive_in_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "03_edinburg_teatro_juarez",
+      "primary_id": "AG-534",
+      "companion_ids": [
+        "AG-532",
+        "AG-531",
+        "AG-535"
+      ],
+      "city": "Edinburg",
+      "state": "Texas",
+      "lat": 26.3007,
+      "lon": -98.1613,
+      "plate_title": "Edinburg, TX \u00b7 Teatro Juarez (222 E. Harriman) & Azteca (214 E. Cano): Renamed-Street Forensics",
+      "plate_subtitle": "Solving why modern geocoders fail on '222 E. Harriman': tracing East Barrio blocks from 1939 & 1954 USDA aerials to the 1963 USGS quad proving Harriman = SH 107.",
+      "plate_url": "docs/timelapse_plates/plate_03_edinburg_teatro_juarez.jpg",
+      "eras": [
+        {
+          "year": 1939,
+          "year_label": "1939 Plane Aerial",
+          "source_label": "USDA AAA Silver-Gelatin Flight",
+          "width_m": 480,
+          "clue": "Courthouse Square at left and the East Harriman / East Cano barrio commercial blocks as Teatro Azteca & Juarez open.",
+          "image_url": "docs/timelapse_frames/03_edinburg_teatro_juarez_era1_1939.jpg"
+        },
+        {
+          "year": 1954,
+          "year_label": "1954 Plane Aerial",
+          "source_label": "USDA ASCS Historical Flight",
+          "width_m": 480,
+          "clue": "Peak Miguel Benitez family circuit era across Edinburg (operating Roxy & Alameda alongside Juarez & Azteca).",
+          "image_url": "docs/timelapse_frames/03_edinburg_teatro_juarez_era2_1954.jpg"
+        },
+        {
+          "year": 1963,
+          "year_label": "1963 Topographic Quad",
+          "source_label": "USGS 1:24,000 Edinburg Survey",
+          "width_m": 1150,
+          "clue": "Smoking-gun street recovery: prints 'HARRIMAN' directly along today's SH 107 corridor one block north of Cano!",
+          "image_url": "docs/timelapse_frames/03_edinburg_teatro_juarez_era3_1963.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z19)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 430,
+          "clue": "Modern 222 E. SH 107 and 214 E. Cano parcels verified east of Hidalgo County Courthouse Square.",
+          "image_url": "docs/timelapse_frames/03_edinburg_teatro_juarez_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "04_san_antonio_nacional_alameda",
+      "primary_id": "AG-777",
+      "companion_ids": [
+        "AG-768",
+        "AG-775"
+      ],
+      "city": "San Antonio",
+      "state": "Texas",
+      "lat": 29.4257,
+      "lon": -98.4992,
+      "plate_title": "San Antonio, TX \u00b7 Teatro Nacional (1917) & Teatro Alameda (1949): Plaza del Zacate & Urban Renewal",
+      "plate_subtitle": "Comparing Gaetano Lucchese's vanished 1917 vaudeville flagship at 819 W. Commerce (erased by urban renewal & I-35) against the surviving 1949 Alameda palace.",
+      "plate_url": "docs/timelapse_plates/plate_04_san_antonio_nacional_alameda.jpg",
+      "eras": [
+        {
+          "year": 1953,
+          "year_label": "1953 Topographic Quad",
+          "source_label": "USGS 1:24,000 San Antonio Survey",
+          "width_m": 1300,
+          "clue": "Intact pre-freeway West Side street grid connecting downtown Houston St. (Alameda) across Santa Rosa to Plaza del Zacate (Nacional).",
+          "image_url": "docs/timelapse_frames/04_san_antonio_nacional_alameda_era1_1953.jpg"
+        },
+        {
+          "year": 1973,
+          "year_label": "1973 Photorevised Quad",
+          "source_label": "USGS 1:24,000 Photorevision",
+          "width_m": 1300,
+          "clue": "Post-1956 urban-renewal clearance around Santa Rosa Hospital & Produce Row plus the new I-35 trench severing the West Side.",
+          "image_url": "docs/timelapse_frames/04_san_antonio_nacional_alameda_era2_1973.jpg"
+        },
+        {
+          "year": 1996,
+          "year_label": "1995-96 Archival Ortho",
+          "source_label": "Texas DOQQ 1m Aerial Archive",
+          "width_m": 760,
+          "clue": "Hospital & Market Square superblocks occupy Teatro Nacional's 1917 footprint while Alameda's auditorium roof endures.",
+          "image_url": "docs/timelapse_frames/04_san_antonio_nacional_alameda_era3_1996.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z18)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 760,
+          "clue": "Teatro Alameda's 76-ft neon blade tower survives at right (318 W. Houston); Nacional's former corner sits inside the hospital/market complex.",
+          "image_url": "docs/timelapse_frames/04_san_antonio_nacional_alameda_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "05_el_paso_colon_alcazar",
+      "primary_id": "AG-541",
+      "companion_ids": [
+        "AG-538",
+        "AG-544"
+      ],
+      "city": "El Paso",
+      "state": "Texas",
+      "lat": 31.7548,
+      "lon": -106.488,
+      "plate_title": "El Paso, TX \u00b7 Teatro Colon (507 S. El Paso St.) & Alcazar (506 S. El Paso): Cradle of Azteca Films",
+      "plate_subtitle": "Over a century on the Segundo Barrio streetcar spine from the Juarez bridge: where Rafael Calderon built Azteca Films and Tin Tan's border pachuco world took shape.",
+      "plate_url": "docs/timelapse_plates/plate_05_el_paso_colon_alcazar.jpg",
+      "eras": [
+        {
+          "year": 1908,
+          "year_label": "1908 Border Survey",
+          "source_label": "USGS El Paso Historical Quad",
+          "width_m": 3200,
+          "clue": "Turn-of-the-century El Paso & Ciudad Juarez river crossing funneling streetcar & pedestrian traffic straight up S. El Paso St.",
+          "image_url": "docs/timelapse_frames/05_el_paso_colon_alcazar_era1_1908.jpg"
+        },
+        {
+          "year": 1941,
+          "year_label": "1941 Wartime Survey",
+          "source_label": "USGS 1:31,680 El Paso Urban Quad",
+          "width_m": 1500,
+          "clue": "Peak WWII border boom: Calderon's Colon (507) & Alcazar (506) face each other five blocks north of the Paso del Norte bridge.",
+          "image_url": "docs/timelapse_frames/05_el_paso_colon_alcazar_era2_1941.jpg"
+        },
+        {
+          "year": 1996,
+          "year_label": "1996 Archival Ortho",
+          "source_label": "Texas DOQQ 1m Aerial Archive",
+          "width_m": 360,
+          "clue": "Dense Segundo Barrio brick commercial corridor remains intact along S. El Paso St. despite railyard & border-highway shifts.",
+          "image_url": "docs/timelapse_frames/05_el_paso_colon_alcazar_era3_1996.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z19)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 320,
+          "clue": "Teatro Colon's historic 1921 auditorium shell still stands at 507 S. El Paso St., anchoring El Paso's surviving Mexican cinema heritage.",
+          "image_url": "docs/timelapse_frames/05_el_paso_colon_alcazar_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "06_old_zapata_teatro_rex_submerged",
+      "primary_id": "AG-866",
+      "companion_ids": [],
+      "city": "Old Zapata",
+      "state": "Texas",
+      "lat": 26.8825,
+      "lon": -99.3155,
+      "plate_title": "Old Zapata, TX \u00b7 Teatro Rex (1944): The Border Cinema Drowned Beneath Falcon Reservoir in 1953",
+      "plate_subtitle": "Modern geocoders drop Humberto Gonzalez's 1944 Teatro Rex into post-1953 New Zapata; historic quads and 1996 drought aerials recover Old Zapata on the lakebed!",
+      "plate_url": "docs/timelapse_plates/plate_06_old_zapata_teatro_rex_submerged.jpg",
+      "eras": [
+        {
+          "year": 1956,
+          "year_label": "1956 Inundation Quad",
+          "source_label": "USGS 1:62,500 Zapata Survey",
+          "width_m": 3400,
+          "clue": "Drawn right after Falcon Dam closed in 1953-54, showing the flooded Rio Grande floodplain over Old Zapata and relocated New Zapata inland.",
+          "image_url": "docs/timelapse_frames/06_old_zapata_teatro_rex_submerged_era1_1956.jpg"
+        },
+        {
+          "year": 1979,
+          "year_label": "1979 Lakebed Quad",
+          "source_label": "USGS 1:24,000 Zapata Survey",
+          "width_m": 1800,
+          "clue": "Submerged river-terrace contours mark the drowned townsite bench where Old Zapata's plaza and Teatro Rex stood prior to evacuation.",
+          "image_url": "docs/timelapse_frames/06_old_zapata_teatro_rex_submerged_era2_1979.jpg"
+        },
+        {
+          "year": 1996,
+          "year_label": "1996 Drought Lakebed Ortho",
+          "source_label": "Texas DOQQ 1m Low-Water Flight",
+          "width_m": 950,
+          "clue": "Historic 1996 Falcon Lake drought recession exposes the drowned rectangular street grid and stone foundations of Old Zapata!",
+          "image_url": "docs/timelapse_frames/06_old_zapata_teatro_rex_submerged_era3_1996.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Low-Water Satellite",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 950,
+          "clue": "Exposed brush-covered street traces and shoreline ruins on the Falcon Reservoir bed 3.5 miles southwest of modern Zapata.",
+          "image_url": "docs/timelapse_frames/06_old_zapata_teatro_rex_submerged_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "07_los_angeles_fouce_california_mason",
+      "primary_id": "AG-087",
+      "companion_ids": [
+        "AG-088",
+        "AG-084"
+      ],
+      "city": "Los Angeles",
+      "state": "California",
+      "lat": 34.04239,
+      "lon": -118.25349,
+      "plate_title": "Los Angeles, CA \u00b7 Frank Fouce's Teatro California (810 S. Main St., 1932-1960s): Palace to Parking Lot",
+      "plate_subtitle": "Tracing Downtown LA's Spanish-language premiere palace from 1900 streetcar grids and 1928 pre-depression boom through 1953 Epoca de Oro crowds to 2026 asphalt.",
+      "plate_url": "docs/timelapse_plates/plate_07_los_angeles_fouce_california_mason.jpg",
+      "eras": [
+        {
+          "year": 1900,
+          "year_label": "1900 Early Urban Quad",
+          "source_label": "USGS 1:62,500 Los Angeles Survey",
+          "width_m": 2800,
+          "clue": "Downtown Los Angeles streetcar spine along Main St., Spring St., and Broadway before the great 1910s-20s movie-palace boom.",
+          "image_url": "docs/timelapse_frames/07_los_angeles_fouce_california_mason_era1_1900.jpg"
+        },
+        {
+          "year": 1928,
+          "year_label": "1928 Pre-Fouce Quad",
+          "source_label": "USGS 1:24,000 Los Angeles Survey",
+          "width_m": 1200,
+          "clue": "Built as Miller's California Theatre (1918); mapped four years before Frank Fouce converted 810 S. Main St. into LA's Mexican film flagship (1932).",
+          "image_url": "docs/timelapse_frames/07_los_angeles_fouce_california_mason_era2_1928.jpg"
+        },
+        {
+          "year": 1953,
+          "year_label": "1953 Golden Age Quad",
+          "source_label": "USGS 1:24,000 Los Angeles Survey",
+          "width_m": 1200,
+          "clue": "Peak era of Jorge Negrete, Maria Felix, Pedro Infante, and Cantinflas star caravans packing 810 S. Main St.",
+          "image_url": "docs/timelapse_frames/07_los_angeles_fouce_california_mason_era3_1953.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z19)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 320,
+          "clue": "Demolished ca. 1990: 810 S. Main St. is today an open surface parking lot flanked by surviving historic Beaux-Arts loft buildings.",
+          "image_url": "docs/timelapse_frames/07_los_angeles_fouce_california_mason_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "08_guadalupe_royal_theatre",
+      "primary_id": "AG-077",
+      "companion_ids": [],
+      "city": "Guadalupe",
+      "state": "California",
+      "lat": 34.96943,
+      "lon": -120.57362,
+      "plate_title": "Guadalupe, CA \u00b7 Royal Theatre (1940): Japanese-American Built, Mexican Farmworker Palace (848 Guadalupe)",
+      "plate_subtitle": "Built in 1940 by Arthur Shogo Fukuda & Jack Takeuchi before EO 9066 internment; postal renumbering shifted appendix '437' to NRHP-verified 848 Guadalupe St.",
+      "plate_url": "docs/timelapse_plates/plate_08_guadalupe_royal_theatre.jpg",
+      "eras": [
+        {
+          "year": 1905,
+          "year_label": "1905 Rail Valley Quad",
+          "source_label": "USGS 1:125,000 Guadalupe Survey",
+          "width_m": 3600,
+          "clue": "Southern Pacific coastal railroad town surrounded by Santa Maria River sugar-beet and vegetable fields.",
+          "image_url": "docs/timelapse_frames/08_guadalupe_royal_theatre_era1_1905.jpg"
+        },
+        {
+          "year": 1947,
+          "year_label": "1947 Postwar Quad",
+          "source_label": "USGS 1:24,000 Guadalupe Survey",
+          "width_m": 1150,
+          "clue": "Captures downtown Guadalupe St. (Hwy 1) seven years after the 515-seat Streamline Moderne Royal Theatre opened in 1940.",
+          "image_url": "docs/timelapse_frames/08_guadalupe_royal_theatre_era2_1947.jpg"
+        },
+        {
+          "year": 1974,
+          "year_label": "1974 Photorevised Quad",
+          "source_label": "USGS 1:24,000 Photorevision",
+          "width_m": 1150,
+          "clue": "Mid-century street-grid expansion renumbered older 400-block storefronts along Guadalupe St. into the modern 800 block (848 Guadalupe St.).",
+          "image_url": "docs/timelapse_frames/08_guadalupe_royal_theatre_era3_1974.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z19)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 320,
+          "clue": "Pinpoints the true 1940 Art Deco auditorium roof & marquee tower at 848 Guadalupe St. (correcting the 0.8-km south offset of raw '437' geocoding!).",
+          "image_url": "docs/timelapse_frames/08_guadalupe_royal_theatre_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "09_santa_rita_el_cobre_open_pit",
+      "primary_id": "AG-353",
+      "companion_ids": [],
+      "city": "Santa Rita",
+      "state": "New Mexico",
+      "lat": 32.8028,
+      "lon": -108.0615,
+      "plate_title": "Santa Rita, NM \u00b7 Teatro El Cobre (1943): A Mining Town Literally Eaten Into Thin Air by an Open Pit",
+      "plate_subtitle": "Watching Kennecott's Chino Copper Pit devour an entire company town: intact streets in 1937, surrounded on an island in 1951, and a 1,500-ft terraced crater in 2026.",
+      "plate_url": "docs/timelapse_plates/plate_09_santa_rita_el_cobre_open_pit.jpg",
+      "eras": [
+        {
+          "year": 1937,
+          "year_label": "1937 Intact Town Quad",
+          "source_label": "USGS 1:24,000 Santa Rita Survey",
+          "width_m": 2100,
+          "clue": "Complete street grid of Santa Rita, segregated Mexican mining barrio, hospital, and downtown where Silco's Teatro El Cobre screened Mexican films.",
+          "image_url": "docs/timelapse_frames/09_santa_rita_el_cobre_open_pit_era1_1937.jpg"
+        },
+        {
+          "year": 1951,
+          "year_label": "1951 Island-in-the-Pit",
+          "source_label": "USGS 1:24,000 Santa Rita Survey",
+          "width_m": 2100,
+          "clue": "Extraordinary cartographic moment (year of neighboring Empire Zinc 'Salt of the Earth' strike): open-pit benches encircle the surviving town peninsula!",
+          "image_url": "docs/timelapse_frames/09_santa_rita_el_cobre_open_pit_era2_1951.jpg"
+        },
+        {
+          "year": 1992,
+          "year_label": "1992 Excavated Crater",
+          "source_label": "USGS 1:24,000 Santa Rita Mine Quad",
+          "width_m": 2100,
+          "clue": "Even the quadrangle was renamed 'Santa Rita Mine': the entire town and Teatro El Cobre have been blasted and hauled away.",
+          "image_url": "docs/timelapse_frames/09_santa_rita_el_cobre_open_pit_era3_1992.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z16)",
+          "source_label": "Esri World Imagery Orbital View",
+          "width_m": 2100,
+          "clue": "Teatro El Cobre's historic coordinate now floats hundreds of feet in mid-air above the concentric benches of the Chino Open-Pit Copper Mine.",
+          "image_url": "docs/timelapse_frames/09_santa_rita_el_cobre_open_pit_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "10_dawson_opera_house_coal_ghost_town",
+      "primary_id": "AG-303",
+      "companion_ids": [],
+      "city": "Dawson",
+      "state": "New Mexico",
+      "lat": 36.66417,
+      "lon": -104.77472,
+      "plate_title": "Dawson, NM \u00b7 Phelps Dodge Opera House (1917-1950): From 5,000-Resident Coal Town to Ghost Grid",
+      "plate_subtitle": "Where Chihuahua & Zacatecas miners gathered between the 1913 and 1923 mine disasters\u2014until Phelps Dodge closed the mines in 1950 and sold every building for scrap.",
+      "plate_url": "docs/timelapse_plates/plate_10_dawson_opera_house_coal_ghost_town.jpg",
+      "eras": [
+        {
+          "year": 1955,
+          "year_label": "1955 Post-Closure Quad",
+          "source_label": "USGS 1:62,500 Cimarron Survey",
+          "width_m": 3200,
+          "clue": "Vermejo River coal canyon, Southern Pacific / El Paso & Southwestern rail spur, and Dawson townsite recorded right after the 1950 dismantling.",
+          "image_url": "docs/timelapse_frames/10_dawson_opera_house_coal_ghost_town_era1_1955.jpg"
+        },
+        {
+          "year": 1987,
+          "year_label": "1987 Ghost-Site Quad",
+          "source_label": "USGS 1:24,000 Dawson Tank Survey",
+          "width_m": 1700,
+          "clue": "Labels 'Dawson (Site)', ruined 'Coke Ovens', and the National Register miners' cemetery holding 368 white iron crosses.",
+          "image_url": "docs/timelapse_frames/10_dawson_opera_house_coal_ghost_town_era2_1987.jpg"
+        },
+        {
+          "year": 2014,
+          "year_label": "2014 Archival Satellite",
+          "source_label": "Esri Wayback Early Release",
+          "width_m": 950,
+          "clue": "Tree-lined ghost avenues and concrete foundations of the company store, Mercantile, and Opera House still legible in the valley floor.",
+          "image_url": "docs/timelapse_frames/10_dawson_opera_house_coal_ghost_town_era3_2014.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z18)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 650,
+          "clue": "Empty rangeland and cottonwood rows mark the civic center where Mexican films played for multi-ethnic coal families through April 1950.",
+          "image_url": "docs/timelapse_frames/10_dawson_opera_house_coal_ghost_town_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "11_chicago_teatro_tampico",
+      "primary_id": "AG-240",
+      "companion_ids": [
+        "AG-235",
+        "AG-241"
+      ],
+      "city": "Chicago",
+      "state": "Illinois",
+      "lat": 41.86677,
+      "lon": -87.66673,
+      "plate_title": "Chicago, IL \u00b7 Teatro Tampico (1613 W. Roosevelt Rd., 1952): Rail-Barrio Cinema to Medical Campus",
+      "plate_subtitle": "Tracing Near West Side / Pilsen's Mexican moviegoing anchor from 1901 streetcar expansion and 1953 peak industrial density to 1998 & 2026 medical-district clearance.",
+      "plate_url": "docs/timelapse_plates/plate_11_chicago_teatro_tampico.jpg",
+      "eras": [
+        {
+          "year": 1901,
+          "year_label": "1901 Turn-of-Century",
+          "source_label": "USGS 1:62,500 Chicago Survey",
+          "width_m": 2800,
+          "clue": "Dense streetcar & rail-freight grid along 12th St. (Roosevelt Rd.), Ashland, and Blue Island Ave. before Mexican rail/steel recruitment.",
+          "image_url": "docs/timelapse_frames/11_chicago_teatro_tampico_era1_1901.jpg"
+        },
+        {
+          "year": 1953,
+          "year_label": "1953 Barrio Peak Quad",
+          "source_label": "USGS 1:24,000 Englewood/Chicago",
+          "width_m": 1200,
+          "clue": "Mapped one year after entrepreneur Abraham Gomez launched Spanish-language films at Teatro Tampico (1613 W. Roosevelt Rd. near Paulina/Ashland).",
+          "image_url": "docs/timelapse_frames/11_chicago_teatro_tampico_era2_1953.jpg"
+        },
+        {
+          "year": 1998,
+          "year_label": "1998 Cook County Ortho",
+          "source_label": "Cook County Panchromatic Aerial",
+          "width_m": 420,
+          "clue": "Post-urban-renewal institutional superblocks and parking replace the demolished early-1900s brick commercial row along W. Roosevelt Rd.",
+          "image_url": "docs/timelapse_frames/11_chicago_teatro_tampico_era3_1998.jpg"
+        },
+        {
+          "year": 2026,
+          "year_label": "2026 Satellite (z19)",
+          "source_label": "Esri World Imagery Sub-Meter",
+          "width_m": 420,
+          "clue": "Modern Illinois Medical District / UIC corridor occupies the vanished storefront footprint while Mexican cultural life shifted south into Pilsen & 26th St.",
+          "image_url": "docs/timelapse_frames/11_chicago_teatro_tampico_era4_2026.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "12_nyc_harlem_teatro_hispano",
+      "primary_id": "AG-383",
+      "companion_ids": [
+        "AG-385",
+        "AG-372"
+      ],
+      "city": "New York",
+      "state": "New York",
+      "lat": 40.80076,
+      "lon": -73.94595,
+      "plate_title": "East Harlem, NY \u00b7 Teatro Hispano / Campoamor (1421 Fifth Ave.): 100 Years of Biplane & Ortho Aerials",
+      "plate_subtitle": "NYC aerials reveal a shock survival: in 1996 the entire surrounding Harlem block was razed to bare earth while the 1913 Beaux-Arts auditorium stood untouched!",
+      "plate_url": "docs/timelapse_plates/plate_12_nyc_harlem_teatro_hispano.jpg",
+      "eras": [
+        {
+          "year": 1924,
+          "year_label": "1924 Biplane Aerial",
+          "source_label": "NYC Official 1924 Municipal Flight",
+          "width_m": 320,
+          "clue": "Actual 1924 biplane photograph showing Hoppin & Koen's 1913 Mount Morris auditorium roof & stagehouse at 116th & Fifth Ave.!",
+          "image_url": "docs/timelapse_frames/12_nyc_harlem_teatro_hispano_era1_1924.jpg"
+        },
+        {
+          "year": 1951,
+          "year_label": "1951 Plane Aerial",
+          "source_label": "NYC Official 1951 Municipal Flight",
+          "width_m": 320,
+          "clue": "Captured at peak mambo-and-ranchera double bills (Cantinflas films + Tito Puente, Machito, Myrta Silva & Pedro Vargas live on stage)!",
+          "image_url": "docs/timelapse_frames/12_nyc_harlem_teatro_hispano_era2_1951.jpg"
+        },
+        {
+          "year": 1996,
+          "year_label": "1996 Municipal Ortho",
+          "source_label": "NYC 1996 Aerial Survey",
+          "width_m": 320,
+          "clue": "Smoking-gun aerial clue: every tenement around it was bulldozed to dirt, yet the 1913 theater auditorium shell stood alone as an Apostolic church!",
+          "image_url": "docs/timelapse_frames/12_nyc_harlem_teatro_hispano_era3_1996.jpg"
+        },
+        {
+          "year": 2024,
+          "year_label": "2024 6-Inch Ortho",
+          "source_label": "NYC Official 6-Inch True-Color Ortho",
+          "width_m": 320,
+          "clue": "The original 1913 Campoamor / Teatro Hispano auditorium roof still stands today at 1421 Fifth Ave., wrapped by modern East Harlem housing!",
+          "image_url": "docs/timelapse_frames/12_nyc_harlem_teatro_hispano_era4_2024.jpg"
+        }
+      ]
+    }
+  ]
+}

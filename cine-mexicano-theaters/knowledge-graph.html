@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartografía del Cine Mexicano · Obsidian-Style Historical Knowledge Constellation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #141821; color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; display: flex; flex-direction: column;
+    }
+    .topbar {
+      background: #0F141D; border-bottom: 2px solid #9E3B24;
+      padding: 11px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      z-index: 10;
+    }
+    .topbar-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; color: #F4EFE6; }
+    .topbar-nav { display: flex; gap: 9px; flex-wrap: wrap; }
+    .topbar-nav a, .topbar-nav button {
+      font-size: 12px; font-weight: 700; text-decoration: none; padding: 6px 12px;
+      border: 1px solid rgba(244,239,230,0.32); color: #F4EFE6; background: transparent; cursor: pointer;
+    }
+    .topbar-nav a.accent, .topbar-nav button.accent { background: #9E3B24; border-color: #9E3B24; }
+
+    .workspace { display: grid; grid-template-columns: 1fr 390px; flex: 1; min-height: 0; }
+    .canvas-pane { position: relative; background: radial-gradient(circle at center, #1B2434 0%, #10141D 100%); overflow: hidden; }
+    #graph-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    #graph-canvas:active { cursor: grabbing; }
+
+    .legend {
+      position: absolute; top: 16px; left: 16px; background: rgba(15, 20, 29, 0.9);
+      border: 1px solid rgba(244,239,230,0.2); padding: 12px 14px; font-size: 12px;
+    }
+    .legend-title { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #E7B95B; margin-bottom: 8px; }
+    .leg-item { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; cursor: pointer; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid #F4EFE6; }
+    .hint { position: absolute; bottom: 14px; left: 16px; font-size: 11.5px; color: rgba(244,239,230,0.65); background: rgba(15,20,29,0.78); padding: 6px 10px; }
+
+    .inspector {
+      background: #F4EFE6; color: #201E1B; border-left: 2px solid #9E3B24;
+      padding: 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .ins-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #9E3B24; }
+    .ins-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: #132540; line-height: 1.15; }
+    .ins-era { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C564D; }
+    .ins-summary { font-size: 14px; line-height: 1.58; color: #2A2621; background: #EBE4D6; padding: 12px 14px; border-left: 3px solid #132540; }
+    .ins-btn {
+      display: inline-block; text-align: center; background: #9E3B24; color: #F4EFE6;
+      text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px;
+    }
+    .conn-title { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; color: #132540; border-bottom: 1px solid #D2CABB; padding-bottom: 5px; margin-top: 4px; }
+    .conn-list { display: flex; flex-direction: column; gap: 7px; }
+    .conn-card {
+      background: #FAF7F2; border: 1px solid #D2CABB; padding: 8px 11px; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .conn-card:hover { background: #E5DEC9; }
+    .conn-rel { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #9E3B24; font-weight: 600; }
+    .conn-target { font-size: 13px; font-weight: 700; color: #132540; margin-top: 2px; }
+    .geek-box textarea {
+      width: 100%; padding: 8px; font-family: inherit; font-size: 12.5px; border: 1px solid #B8AE9E; background: #FAF7F2; margin-top: 6px;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 55vh 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Cine Mexicano (1900–2026) · Interactive Historical Knowledge Constellation</div>
+    <nav class="topbar-nav">
+      <a href="theater.html?batch=DEEP_FLAGSHIPS" class="accent">★ 12 Century Time-Lapse Dossiers</a>
+      <a href="index.html">872-Theater WebGIS</a>
+      <a href="studio-command-center.html">Research Hub</a>
+      <button type="button" id="btn-reset">Re-Center Graph</button>
+      <button type="button" id="btn-export-notes">Export Historian Notes</button>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <div class="canvas-pane">
+      <canvas id="graph-canvas"></canvas>
+      <div class="legend">
+        <div class="legend-title">Constellation Node Types (Click to Filter)</div>
+        <div class="leg-item" data-filter="ALL"><span class="dot" style="background:#F4EFE6;"></span> Show All Nodes (25)</div>
+        <div class="leg-item" data-filter="theater"><span class="dot" style="background:#C94A2E;"></span> 12 Deep-Time Flagship Theaters</div>
+        <div class="leg-item" data-filter="circuit"><span class="dot" style="background:#D99B26;"></span> Circuits &amp; Distributors (Azteca, Fouce, Benítez)</div>
+        <div class="leg-item" data-filter="person"><span class="dot" style="background:#2E8B57;"></span> Icons &amp; FSA Photographers (Tin Tan, Mendoza, Lee)</div>
+        <div class="leg-item" data-filter="phenomenon"><span class="dot" style="background:#4A78C2;"></span> Landscape &amp; Social Phenomena (Open Pits, Dams, EO 9066)</div>
+      </div>
+      <div class="hint">Click or drag any node · Scroll to zoom · Cross-connect theaters, circuits, performers &amp; 100-year landscape clues</div>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <div class="ins-eyebrow" id="i-type">Historical Knowledge Node</div>
+      <div class="ins-title" id="i-title">Loading Constellation...</div>
+      <div class="ins-era" id="i-era"></div>
+      <div class="ins-summary" id="i-summary"></div>
+      <a href="#" class="ins-btn" id="i-link" style="display:none;">Open 100-Year Time-Lapse &amp; Photo Dossier →</a>
+
+      <div class="conn-title">Cross-Connected Threads (<span id="i-conn-count">0</span>)</div>
+      <div class="conn-list" id="i-conns"></div>
+
+      <div class="geek-box">
+        <div class="conn-title">Historian Cross-Connection Note</div>
+        <textarea id="i-note" rows="3" placeholder="Add research hypothesis, newspaper lead, costume/photo clue, or oral-history link for this node..."></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const NOTE_KEY = "cine_mexicano_graph_notes_v1";
+      const COLORS = {
+        theater: "#C94A2E",
+        circuit: "#D99B26",
+        person: "#2E8B57",
+        phenomenon: "#4A78C2"
+      };
+      const canvas = document.getElementById("graph-canvas");
+      const ctx = canvas.getContext("2d");
+      let nodes = [], edges = [];
+      let selected = null, hovered = null, dragging = null;
+      let filterGroup = "ALL";
+      let camX = 0, camY = 0, camScale = 1;
+      let isPanning = false, panStartX = 0, panStartY = 0;
+
+      function getNotes() {
+        try { return JSON.parse(localStorage.getItem(NOTE_KEY) || "{}"); } catch { return {}; }
+      }
+      function saveNote(id, text) {
+        const n = getNotes();
+        n[id] = { text, updatedAt: new Date().toISOString() };
+        localStorage.setItem(NOTE_KEY, JSON.stringify(n));
+      }
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        canvas.width = r.width * window.devicePixelRatio;
+        canvas.height = r.height * window.devicePixelRatio;
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function layoutInitial() {
+        const w = canvas.width / window.devicePixelRatio;
+        const h = canvas.height / window.devicePixelRatio;
+        const cx = w / 2, cy = h / 2;
+        const theaters = nodes.filter((n) => n.group === "theater");
+        const inner = nodes.filter((n) => n.group !== "theater");
+        theaters.forEach((n, i) => {
+          const a = (i / theaters.length) * Math.PI * 2 - Math.PI / 2;
+          n.x = cx + Math.cos(a) * Math.min(w, h) * 0.37;
+          n.y = cy + Math.sin(a) * Math.min(w, h) * 0.35;
+          n.vx = 0; n.vy = 0;
+        });
+        inner.forEach((n, i) => {
+          const a = (i / inner.length) * Math.PI * 2;
+          const rad = (i % 2 === 0 ? 0.14 : 0.23) * Math.min(w, h);
+          n.x = cx + Math.cos(a) * rad;
+          n.y = cy + Math.sin(a) * rad;
+          n.vx = 0; n.vy = 0;
+        });
+      }
+
+      function stepPhysics() {
+        const w = canvas.width / window.devicePixelRatio;
+        const h = canvas.height / window.devicePixelRatio;
+        const cx = w / 2, cy = h / 2;
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            let dx = b.x - a.x, dy = b.y - a.y;
+            let d2 = dx * dx + dy * dy + 1;
+            let f = 2600 / d2;
+            let dist = Math.sqrt(d2);
+            a.vx -= (dx / dist) * f; a.vy -= (dy / dist) * f;
+            b.vx += (dx / dist) * f; b.vy += (dy / dist) * f;
+          }
+        }
+        edges.forEach((e) => {
+          const a = e.srcObj, b = e.tgtObj;
+          if (!a || !b) return;
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let dist = Math.sqrt(dx * dx + dy * dy) + 0.1;
+          let diff = (dist - 155) * 0.012;
+          a.vx += (dx / dist) * diff; a.vy += (dy / dist) * diff;
+          b.vx -= (dx / dist) * diff; b.vy -= (dy / dist) * diff;
+        });
+        nodes.forEach((n) => {
+          if (n === dragging) { n.vx = 0; n.vy = 0; return; }
+          n.vx += (cx - n.x) * 0.0018;
+          n.vy += (cy - n.y) * 0.0018;
+          n.vx *= 0.82; n.vy *= 0.82;
+          n.x += n.vx; n.y += n.vy;
+        });
+      }
+
+      function isVisible(n) {
+        if (filterGroup === "ALL") return true;
+        if (n.group === filterGroup) return true;
+        return edges.some((e) =>
+          (e.srcObj === n && e.tgtObj.group === filterGroup) ||
+          (e.tgtObj === n && e.srcObj.group === filterGroup)
+        );
+      }
+
+      function draw() {
+        stepPhysics();
+        const w = canvas.width / window.devicePixelRatio;
+        const h = canvas.height / window.devicePixelRatio;
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w / 2 + camX, h / 2 + camY);
+        ctx.scale(camScale, camScale);
+        ctx.translate(-w / 2, -h / 2);
+
+        const activeNode = hovered || selected;
+        const neighborIds = new Set();
+        if (activeNode) {
+          neighborIds.add(activeNode.id);
+          edges.forEach((e) => {
+            if (e.source === activeNode.id) neighborIds.add(e.target);
+            if (e.target === activeNode.id) neighborIds.add(e.source);
+          });
+        }
+
+        edges.forEach((e) => {
+          const a = e.srcObj, b = e.tgtObj;
+          if (!isVisible(a) || !isVisible(b)) return;
+          const hi = activeNode && (e.source === activeNode.id || e.target === activeNode.id);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = hi ? "rgba(231, 185, 91, 0.92)" : "rgba(244, 239, 230, 0.16)";
+          ctx.lineWidth = hi ? 2.2 : 1.0;
+          ctx.stroke();
+
+          if (hi) {
+            const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+            ctx.fillStyle = "#E7B95B";
+            ctx.textAlign = "center";
+            ctx.fillText(e.label, mx, my - 5);
+          }
+        });
+
+        nodes.forEach((n) => {
+          if (!isVisible(n)) return;
+          const dim = activeNode && !neighborIds.has(n.id);
+          const r = n.group === "theater" ? 13 : 11;
+          ctx.globalAlpha = dim ? 0.25 : 1.0;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n === selected ? r + 3 : r, 0, Math.PI * 2);
+          ctx.fillStyle = COLORS[n.group] || "#9E3B24";
+          ctx.fill();
+          ctx.lineWidth = n === selected ? 3 : 1.8;
+          ctx.strokeStyle = n === selected ? "#E7B95B" : "#F4EFE6";
+          ctx.stroke();
+
+          ctx.font = n.group === "theater" ? "700 12px 'Plus Jakarta Sans', sans-serif" : "600 11.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#F4EFE6";
+          ctx.textAlign = "center";
+          const shortLbl = n.label.length > 34 ? n.label.slice(0, 32) + "…" : n.label;
+          ctx.fillText(shortLbl, n.x, n.y + r + 14);
+          ctx.globalAlpha = 1.0;
+        });
+
+        ctx.restore();
+        requestAnimationFrame(draw);
+      }
+
+      function screenToWorld(sx, sy) {
+        const w = canvas.width / window.devicePixelRatio;
+        const h = canvas.height / window.devicePixelRatio;
+        return {
+          x: (sx - w / 2 - camX) / camScale + w / 2,
+          y: (sy - h / 2 - camY) / camScale + h / 2
+        };
+      }
+
+      function hitNode(sx, sy) {
+        const pt = screenToWorld(sx, sy);
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          if (!isVisible(n)) continue;
+          const dx = pt.x - n.x, dy = pt.y - n.y;
+          if (dx * dx + dy * dy <= 320) return n;
+        }
+        return null;
+      }
+
+      function selectNode(n) {
+        if (!n) return;
+        selected = n;
+        const typeNames = {
+          theater: "Deep-Time Flagship Theater",
+          circuit: "Exhibition Circuit / Film Distributor",
+          person: "Performer / Cultural Icon / FSA Photographer",
+          phenomenon: "100-Year Landscape / Historical Phenomenon"
+        };
+        document.getElementById("i-type").textContent = `${typeNames[n.group] || n.group} · ${n.id}`;
+        document.getElementById("i-title").textContent = n.label;
+        document.getElementById("i-era").textContent = `Active / Documented Era: ${n.era || "1900–2026"}`;
+        document.getElementById("i-summary").textContent = n.summary;
+
+        const linkEl = document.getElementById("i-link");
+        if (n.url) {
+          linkEl.style.display = "inline-block";
+          linkEl.href = n.url;
+        } else {
+          linkEl.style.display = "none";
+        }
+
+        const related = edges.filter((e) => e.source === n.id || e.target === n.id);
+        document.getElementById("i-conn-count").textContent = related.length;
+        const connBox = document.getElementById("i-conns");
+        connBox.innerHTML = "";
+        related.forEach((e) => {
+          const other = e.source === n.id ? e.tgtObj : e.srcObj;
+          const card = document.createElement("div");
+          card.className = "conn-card";
+          card.innerHTML = `<div class="conn-rel">${e.label}</div><div class="conn-target">${other.label}</div>`;
+          card.onclick = () => selectNode(other);
+          connBox.appendChild(card);
+        });
+
+        document.getElementById("i-note").value = (getNotes()[n.id] || {}).text || "";
+      }
+
+      canvas.addEventListener("mousedown", (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const hit = hitNode(ev.clientX - r.left, ev.clientY - r.top);
+        if (hit) {
+          dragging = hit;
+          selectNode(hit);
+        } else {
+          isPanning = true;
+          panStartX = ev.clientX - camX;
+          panStartY = ev.clientY - camY;
+        }
+      });
+      window.addEventListener("mousemove", (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const sx = ev.clientX - r.left, sy = ev.clientY - r.top;
+        if (dragging) {
+          const pt = screenToWorld(sx, sy);
+          dragging.x = pt.x; dragging.y = pt.y;
+        } else if (isPanning) {
+          camX = ev.clientX - panStartX;
+          camY = ev.clientY - panStartY;
+        } else {
+          hovered = hitNode(sx, sy);
+        }
+      });
+      window.addEventListener("mouseup", () => { dragging = null; isPanning = false; });
+      canvas.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        camScale = Math.max(0.55, Math.min(2.2, camScale * (ev.deltaY < 0 ? 1.08 : 0.92)));
+      }, { passive: false });
+
+      document.querySelectorAll(".leg-item").forEach((el) => {
+        el.addEventListener("click", () => { filterGroup = el.dataset.filter; });
+      });
+      document.getElementById("btn-reset").addEventListener("click", () => { camX = 0; camY = 0; camScale = 1; filterGroup = "ALL"; layoutInitial(); });
+      document.getElementById("i-note").addEventListener("input", (ev) => { if (selected) saveNote(selected.id, ev.target.value); });
+      document.getElementById("btn-export-notes").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(getNotes(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "cine_mexicano_knowledge_graph_notes.json";
+        a.click();
+      });
+
+      fetch("data/cine_knowledge_graph.json")
+        .then((r) => r.json())
+        .then((data) => {
+          nodes = data.nodes || [];
+          const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+          edges = (data.edges || []).map((e) => Object.assign({}, e, { srcObj: byId[e.source], tgtObj: byId[e.target] }));
+          layoutInitial();
+          const focusId = new URLSearchParams(window.location.search).get("focus") || "AG-668";
+          selectNode(byId[focusId] || nodes[0]);
+          requestAnimationFrame(draw);
+        });
+    })();
+  </script>
+</body>
+</html>

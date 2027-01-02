@@ -90,8 +90,9 @@
 
     <nav class="nav-strip">
       <a class="nav-link primary" href="index.html">Open Full 872-Theater WebGIS Workbench</a>
-      <a class="nav-link accent" href="embed.html" target="_blank">Open Clean Embeddable Map Release</a>
-      <a class="nav-link accent" href="theater.html" target="_blank">165-Theater Discovery Profiles (Batch 1)</a>
+      <a class="nav-link accent" href="theater.html?batch=DEEP_FLAGSHIPS" target="_blank">★ 12 Century Time-Lapse &amp; Photo Dossiers</a>
+      <a class="nav-link primary" href="knowledge-graph.html" target="_blank">✦ Obsidian-Style Knowledge Graph</a>
+      <a class="nav-link" href="embed.html" target="_blank">Clean Embed Map</a>
       <a class="nav-link" href="https://docs.google.com/spreadsheets/d/1ZUWnV5_WXDz7H2AvTzItRv--IEBofRTNaRHl0QRZmP0/edit" target="_blank" rel="noopener">René's Live Google Sheet (872 Rows)</a>
       <a class="nav-link" href="data/MexicanTheaters_872_Enriched_QGIS.csv" download>Download Enriched 872-Row CSV</a>
       <a class="nav-link" href="data/theaters_872_master.geojson" download>Download 872-Row WGS84 GeoJSON</a>
@@ -226,12 +227,85 @@
             <td>High-resolution visual corroboration comparing <em>Cine El Rey</em> (McAllen), <em>Fiesta Drive-In</em> (1972 fan-shaped speaker ramps vs. 2026 commercial footprint), and Edinburg's <em>Teatro Juárez</em> ("222 E. Harriman" solved on the 1963 USGS 1:24,000 quadrangle).</td>
           </tr>
           <tr>
-            <td><span class="tag-mono">BATCH 1 · 165 PROFILES</span></td>
-            <td><a href="docs/09_RENE_165_THEATER_PROFILE_BATCH_AND_DISCOVERY_BRIEFING.md"><strong>165-Theater Discovery Briefing for René</strong></a></td>
-            <td>Standardized 5-step lat/lon discovery protocol and historian approval package covering all 72 RGV theaters, 46 René-verified baseline pins (50%), and 52 unverified discovery sites (<a href="theater.html">Open Interactive 165-Profile Viewer →</a>).</td>
+            <td><span class="tag-mono">BATCH 1 · 171 PROFILES</span></td>
+            <td><a href="docs/09_RENE_165_THEATER_PROFILE_BATCH_AND_DISCOVERY_BRIEFING.md"><strong>171-Theater Discovery Briefing for René</strong></a></td>
+            <td>Standardized 5-step lat/lon discovery protocol and historian approval package covering all 72 RGV theaters, 46 René-verified baseline pins (50%), and 58 unverified discovery sites (<a href="theater.html">Open Interactive Profile Viewer →</a>).</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">100-YR DEEP FORENSICS</span></td>
+            <td><a href="docs/10_CENTURY_TIMELAPSE_AND_ARCHIVAL_RABBIT_HOLE_BRIEFING.md"><strong>12 Century Time-Lapses, 24 Archival Photos &amp; Knowledge Graph</strong></a></td>
+            <td>48 georegistered historical eras (1900–2026 USGS quads, 1924 NYC biplane aerials, 1939/1954 USDA plane aerials, 1996 drought lakebeds), 24 LoC FSA/HABS photos with period micro-clues, and an <a href="knowledge-graph.html"><strong>Interactive Obsidian-Style Knowledge Constellation →</strong></a>.</td>
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- SECTION 2B: 12 CENTURY TIME-LAPSE PLATES GALLERY -->
+    <section class="sec">
+      <h2>2B. Twelve 100-Year Aerial &amp; Topographic Time-Lapse Plates (1900 to 2026)</h2>
+      <p class="sec-lead">Click any flagship case below to open its interactive Before/After Century Wipe Slider, primary newspaper playbill log, Library of Congress FSA/HABS photographs, and period visual micro-clues (or explore how they all connect in the <a href="knowledge-graph.html" style="color:#9E3B24;font-weight:700;">Interactive Historical Knowledge Graph →</a>).</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+        <a href="theater.html?id=AG-668" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_01_mcallen_cine_el_rey.jpg" alt="McAllen Cine El Rey" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">1. McAllen, TX · Cine El Rey &amp; Azteca</strong>
+          <span style="font-size:12px; color:#5C564D;">1914 Survey → 1939 USDA → 1972 → 2026 Ortho</span>
+        </a>
+        <a href="theater.html?id=AG-669" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_02_mcallen_fiesta_drive_in.jpg" alt="McAllen Fiesta Drive-In" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">2. McAllen, TX · Fiesta Drive-In (400 Cars)</strong>
+          <span style="font-size:12px; color:#5C564D;">1939 Grove → 1954 Ramps → 2026 Surviving La Pulga Aisles!</span>
+        </a>
+        <a href="theater.html?id=AG-534" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_03_edinburg_teatro_juarez.jpg" alt="Edinburg Teatro Juarez" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">3. Edinburg, TX · Teatro Juárez &amp; Azteca</strong>
+          <span style="font-size:12px; color:#5C564D;">1939 &amp; 1954 USDA → 1963 'HARRIMAN' Quad → 2026</span>
+        </a>
+        <a href="theater.html?id=AG-777" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_04_san_antonio_nacional_alameda.jpg" alt="San Antonio Teatro Nacional" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">4. San Antonio, TX · Nacional &amp; Alameda</strong>
+          <span style="font-size:12px; color:#5C564D;">1953 Plaza del Zacate → Urban Renewal + 1939 Poster Photo</span>
+        </a>
+        <a href="theater.html?id=AG-541" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_05_el_paso_colon_alcazar.jpg" alt="El Paso Teatro Colon" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">5. El Paso, TX · Teatro Colón &amp; Alcázar</strong>
+          <span style="font-size:12px; color:#5C564D;">1908 Border Spine → 1941 Azteca Films Cradle → 2026</span>
+        </a>
+        <a href="theater.html?id=AG-866" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_06_old_zapata_teatro_rex_submerged.jpg" alt="Old Zapata Submerged Teatro Rex" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">6. Old Zapata, TX · Submerged Teatro Rex</strong>
+          <span style="font-size:12px; color:#5C564D;">1953 Falcon Dam Flood → 1996 Drought-Exposed Street Grid!</span>
+        </a>
+        <a href="theater.html?id=AG-087" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_07_los_angeles_fouce_california_mason.jpg" alt="Los Angeles Teatro California" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">7. Los Angeles, CA · Teatro California &amp; Mason</strong>
+          <span style="font-size:12px; color:#5C564D;">1900 → 1928 → 1953 Frank Fouce Caravans → 2026 Parking</span>
+        </a>
+        <a href="theater.html?id=AG-077" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_08_guadalupe_royal_theatre.jpg" alt="Guadalupe Royal Theatre" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">8. Guadalupe, CA · Royal Theatre (1940)</strong>
+          <span style="font-size:12px; color:#5C564D;">EO 9066 Japanese-to-Mexican History + 437→848 Renumbering</span>
+        </a>
+        <a href="theater.html?id=AG-353" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_09_santa_rita_el_cobre_open_pit.jpg" alt="Santa Rita El Cobre Open Pit" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">9. Santa Rita, NM · Teatro El Cobre</strong>
+          <span style="font-size:12px; color:#5C564D;">1937 Streets → 1951 Island → 2026 1,500-Ft Copper Crater!</span>
+        </a>
+        <a href="theater.html?id=AG-303" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_10_dawson_opera_house_coal_ghost_town.jpg" alt="Dawson Opera House" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">10. Dawson, NM · Coal-Camp Opera House</strong>
+          <span style="font-size:12px; color:#5C564D;">1913/1923 Disasters → 1950 Scrap Sale → 2026 Ghost Grid</span>
+        </a>
+        <a href="theater.html?id=AG-240" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_11_chicago_teatro_tampico.jpg" alt="Chicago Teatro Tampico" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">11. Chicago, IL · Teatro Tampico &amp; Globe</strong>
+          <span style="font-size:12px; color:#5C564D;">1901 Rail Yards → 1953 Barrio Peak → 1998 Medical Campus</span>
+        </a>
+        <a href="theater.html?id=AG-383" style="text-decoration:none; color:inherit; background:#FAF7F2; border:1px solid #D2CABB; padding:10px;">
+          <img src="docs/timelapse_plates/plate_12_nyc_harlem_teatro_hispano.jpg" alt="East Harlem Teatro Hispano" style="width:100%; height:175px; object-fit:cover; border:1px solid #132540;" />
+          <strong style="display:block; color:#132540; font-size:13.5px; margin-top:7px;">12. East Harlem, NY · Teatro Hispano</strong>
+          <span style="font-size:12px; color:#5C564D;">1924 Biplane → 1951 Mambo Era → 1996 Lone Surviving Shell!</span>
+        </a>
+      </div>
     </section>
 
     <!-- SECTION 3: ARCHIVAL METHODOLOGY & FUTURE BORDERLANDS HISTORICAL ATLAS IDEAS -->
