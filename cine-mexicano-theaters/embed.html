@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartografía del Cine Mexicano (1920-1960) · 872-Theater Embeddable Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: #141210; color: #F5EFE4; }
+    .embed-shell { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .embed-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; background: #181512; border-bottom: 1px solid rgba(217, 155, 38, 0.28); z-index: 600;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .brand h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 15.5px; font-weight: 700; color: #F6F0E4; white-space: nowrap; }
+    .brand span.badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D99B26;
+      border: 1px solid rgba(217,155,38,0.45); padding: 2px 7px;
+    }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .ctrl-input, .ctrl-select {
+      background: #221E1A; color: #F5EFE4; border: 1px solid rgba(245,239,228,0.22);
+      padding: 5px 8px; font-size: 12px; font-family: inherit; outline: none;
+    }
+    .ctrl-input { width: 175px; }
+    .ctrl-input:focus, .ctrl-select:focus { border-color: #D99B26; }
+    .base-pills { display: inline-flex; border: 1px solid rgba(245,239,228,0.22); }
+    .base-btn {
+      background: #221E1A; color: #CFC6B6; border: none; padding: 5px 9px; font-size: 11.5px;
+      cursor: pointer; font-weight: 600; border-right: 1px solid rgba(245,239,228,0.14);
+    }
+    .base-btn:last-child { border-right: none; }
+    .base-btn.is-active { background: #D99B26; color: #161310; }
+    #embed-map { flex: 1; width: 100%; height: 100%; background: #141210; }
+
+    .embed-legend {
+      position: absolute; left: 12px; bottom: 14px; z-index: 550;
+      background: rgba(22, 19, 16, 0.92); border: 1px solid rgba(217,155,38,0.32);
+      padding: 8px 11px; font-size: 11px; line-height: 1.55;
+    }
+    .leg-head { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #D99B26; margin-bottom: 3px; }
+    .leg-row { display: flex; align-items: center; gap: 7px; color: #E8E0D2; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1.5px solid #FFF8EB; }
+
+    .detail-drawer {
+      position: absolute; right: 12px; bottom: 14px; width: 336px; max-width: calc(100% - 24px);
+      background: rgba(22, 19, 16, 0.96); border: 1px solid rgba(217,155,38,0.48);
+      padding: 13px 15px; z-index: 580; display: none;
+    }
+    .detail-drawer.is-open { display: block; }
+    .d-top { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #D99B26; }
+    .d-close { background: none; border: none; color: #CFC6B6; font-size: 16px; cursor: pointer; line-height: 1; }
+    .d-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #FFF8EB; margin-top: 4px; line-height: 1.18; }
+    .d-loc { font-size: 12.5px; color: #D5CCB8; margin-top: 3px; }
+    .d-grid { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(245,239,228,0.14); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 11.5px; }
+    .d-lbl { color: #9E9484; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; }
+    .d-val { color: #F5EFE4; font-weight: 600; }
+    .d-note { margin-top: 8px; font-size: 11.5px; line-height: 1.42; color: #CFC6B6; max-height: 74px; overflow-y: auto; }
+    .d-actions { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .d-btn {
+      font-size: 11px; font-weight: 600; text-decoration: none; padding: 5px 8px; cursor: pointer;
+      border: 1px solid rgba(217,155,38,0.48); background: #262019; color: #F6E7C4;
+    }
+    .d-btn.primary { background: #D99B26; color: #161310; border-color: #D99B26; }
+    .full-link {
+      position: absolute; right: 12px; top: 54px; z-index: 540;
+      background: rgba(22,19,16,0.88); border: 1px solid rgba(245,239,228,0.22);
+      color: #E8E0D2; text-decoration: none; font-size: 11px; padding: 4px 8px;
+    }
+    @media (max-width: 640px) {
+      .embed-legend { display: none; }
+      .ctrl-input { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="embed-shell">
+    <header class="embed-bar">
+      <div class="brand">
+        <h1>Cartografía del Cine Mexicano (1920-1960)</h1>
+        <span class="badge" id="tally-badge">872 Theaters</span>
+      </div>
+      <div class="controls">
+        <input type="search" id="q-input" class="ctrl-input" placeholder="Search city, theater, owner..." aria-label="Search theaters" />
+        <select id="state-select" class="ctrl-select" aria-label="Filter by State">
+          <option value="all">All 26 States (872)</option>
+        </select>
+        <select id="tier-select" class="ctrl-select" aria-label="Filter by Verification Tier">
+          <option value="all">All Verification Tiers</option>
+          <option value="RENE_VERIFIED">René Hand-Verified (91)</option>
+          <option value="CORROBORATED">Corroborated Storefront / Address</option>
+          <option value="DRIVE_IN">Drive-In Theaters (40)</option>
+          <option value="GHOST_MINING">Ghost &amp; Mining Towns</option>
+          <option value="TOWN_BASELINE">Town Main St Baseline</option>
+        </select>
+        <div class="base-pills" role="group" aria-label="Basemap">
+          <button type="button" class="base-btn is-active" data-base="dark">Dark</button>
+          <button type="button" class="base-btn" data-base="paper">Paper</button>
+          <button type="button" class="base-btn" data-base="topo">USGS Topo</button>
+          <button type="button" class="base-btn" data-base="satellite">2026 Sat</button>
+        </div>
+      </div>
+    </header>
+
+    <a class="full-link" href="index.html" target="_blank" rel="noopener">Open Full QGIS Workbench &#8599;</a>
+    <div id="embed-map"></div>
+
+    <div class="embed-legend">
+      <div class="leg-head">Coordinate &amp; Venue Tier</div>
+      <div class="leg-row"><span class="dot" style="background:#D99B26;"></span><span>René Hand-Verified (<span id="c-rene">0</span>)</span></div>
+      <div class="leg-row"><span class="dot" style="background:#2A9D8F;"></span><span>Corroborated Address (<span id="c-corr">0</span>)</span></div>
+      <div class="leg-row"><span class="dot" style="background:#E76F51;"></span><span>Drive-In Clearing (<span id="c-drive">0</span>)</span></div>
+      <div class="leg-row"><span class="dot" style="background:#8E9AAF;"></span><span>Town Main St Baseline (<span id="c-base">0</span>)</span></div>
+    </div>
+
+    <aside class="detail-drawer" id="drawer">
+      <div class="d-top">
+        <span id="d-id">AG-001 · RENE_VERIFIED</span>
+        <button type="button" class="d-close" id="d-close" aria-label="Close">&times;</button>
+      </div>
+      <h2 class="d-title" id="d-title">Teatro</h2>
+      <p class="d-loc" id="d-loc"></p>
+      <div class="d-grid">
+        <div><div class="d-lbl">Owner / Circuit</div><div class="d-val" id="d-owner"></div></div>
+        <div><div class="d-lbl">Mexican Films Since</div><div class="d-val" id="d-since"></div></div>
+        <div><div class="d-lbl">Capacity</div><div class="d-val" id="d-cap"></div></div>
+        <div><div class="d-lbl">WGS84 Coords</div><div class="d-val" id="d-ll" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;"></div></div>
+      </div>
+      <p class="d-note" id="d-note"></p>
+      <div class="d-actions">
+        <button type="button" class="d-btn primary" id="d-sat">z19 Rooftop Sat</button>
+        <a href="#" target="_blank" rel="noopener" class="d-btn" id="d-sv">Street View</a>
+        <a href="#" target="_blank" rel="noopener" class="d-btn" id="d-ct">Cinema Treasures</a>
+        <a href="#" target="_blank" rel="noopener" class="d-btn" id="d-sanborn">LOC Sanborn</a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data/theaters_872_master.js"></script>
+  <script>
+    (function () {
+      const fc = window.CINE_872_MASTER || { features: [] };
+      const features = fc.features || [];
+      const params = new URLSearchParams(window.location.search);
+
+      const renderer = L.canvas({ padding: 0.5 });
+      const map = L.map("embed-map", {
+        center: [32.8, -99.2],
+        zoom: 5,
+        maxZoom: 19,
+        minZoom: 3,
+        preferCanvas: true
+      });
+
+      const layers = {
+        dark: L.layerGroup([
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 16, attribution: "Esri" }),
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 16 })
+        ]),
+        paper: L.layerGroup([
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 16, attribution: "Esri" }),
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 16 })
+        ]),
+        topo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Esri / USGS" }),
+        satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 19, attribution: "Esri World Imagery" })
+      };
+
+      let currentBase = params.get("basemap") || "dark";
+      if (!layers[currentBase]) currentBase = "dark";
+      layers[currentBase].addTo(map);
+
+      function setBasemap(k) {
+        if (!layers[k]) return;
+        Object.values(layers).forEach((l) => { if (map.hasLayer(l)) map.removeLayer(l); });
+        layers[k].addTo(map);
+        currentBase = k;
+        document.querySelectorAll(".base-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.base === k));
+      }
+      setBasemap(currentBase);
+      document.querySelectorAll(".base-btn").forEach((b) => b.addEventListener("click", () => setBasemap(b.dataset.base)));
+
+      // Populate state selector
+      const stateCounts = {};
+      features.forEach((f) => {
+        const st = f.properties.state || "Unknown";
+        stateCounts[st] = (stateCounts[st] || 0) + 1;
+      });
+      const stSel = document.getElementById("state-select");
+      Object.keys(stateCounts).sort().forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = `${st} (${stateCounts[st]})`;
+        stSel.appendChild(opt);
+      });
+
+      const qInput = document.getElementById("q-input");
+      const tierSel = document.getElementById("tier-select");
+      if (params.get("state")) stSel.value = params.get("state");
+      if (params.get("q")) qInput.value = params.get("q");
+      if (params.get("tier")) tierSel.value = params.get("tier");
+
+      const markerGroup = L.layerGroup().addTo(map);
+      let activeFeature = null;
+
+      function colorFor(p) {
+        if (p.is_drive_in) return "#E76F51";
+        if (p.precision_tier === "RENE_VERIFIED") return "#D99B26";
+        if (p.precision_tier === "AI_STOREFRONT_CORROBORATED" || p.precision_tier === "STREET_ADDRESS_GEOCODED") return "#2A9D8F";
+        return "#8E9AAF";
+      }
+
+      function openDrawer(f) {
+        activeFeature = f;
+        const p = f.properties;
+        document.getElementById("d-id").textContent = `ROW #${p.row_id} · ${p.precision_tier}`;
+        document.getElementById("d-title").textContent = p.theater_name;
+        document.getElementById("d-loc").textContent = [p.address, p.city, p.state].filter(Boolean).join(", ");
+        document.getElementById("d-owner").textContent = p.owner || "Independent / Unlisted";
+        document.getElementById("d-since").textContent = p.showing_mexican_films_since || "1920-1960 Era";
+        document.getElementById("d-cap").textContent = p.number_of_seats ? `${p.number_of_seats} ${p.seats_or_cars || "seats"}` : (p.seats_or_cars || "Unlisted");
+        document.getElementById("d-ll").textContent = `${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}`;
+        document.getElementById("d-note").textContent = p.historical_notes || p.geocode_method || "";
+
+        document.getElementById("d-sv").href = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lon}`;
+        const ctLink = p.reference && p.reference.startsWith("http")
+          ? p.reference
+          : `https://cinematreasures.org/theaters?q=${encodeURIComponent(p.theater_name + " " + p.city)}`;
+        const ctBtn = document.getElementById("d-ct");
+        ctBtn.href = ctLink;
+        ctBtn.textContent = p.reference && p.reference.startsWith("http") ? "Cinema Treasures ✓" : "Search Cinema Treasures";
+        document.getElementById("d-sanborn").href = `https://www.loc.gov/maps/?q=${encodeURIComponent("sanborn " + p.city + " " + p.state)}`;
+        document.getElementById("drawer").classList.add("is-open");
+      }
+
+      document.getElementById("d-close").addEventListener("click", () => {
+        document.getElementById("drawer").classList.remove("is-open");
+      });
+      document.getElementById("d-sat").addEventListener("click", () => {
+        if (!activeFeature) return;
+        setBasemap("satellite");
+        map.flyTo([activeFeature.properties.lat, activeFeature.properties.lon], 19, { duration: 0.85 });
+      });
+
+      function render(fit) {
+        const q = qInput.value.trim().toLowerCase();
+        const st = stSel.value;
+        const tier = tierSel.value;
+        const rgvParam = params.get("region");
+
+        let cRene = 0, cCorr = 0, cDrive = 0, cBase = 0;
+        const shown = features.filter((f) => {
+          const p = f.properties;
+          if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return false;
+          if (rgvParam === "rgv" && !p.is_rgv) return false;
+          if (st !== "all" && p.state !== st) return false;
+          if (tier === "RENE_VERIFIED" && p.precision_tier !== "RENE_VERIFIED") return false;
+          if (tier === "CORROBORATED" && !["AI_STOREFRONT_CORROBORATED", "STREET_ADDRESS_GEOCODED"].includes(p.precision_tier)) return false;
+          if (tier === "DRIVE_IN" && !p.is_drive_in) return false;
+          if (tier === "GHOST_MINING" && !p.is_ghost_or_mining_town) return false;
+          if (tier === "TOWN_BASELINE" && p.precision_tier !== "TOWN_MAIN_ST_BASELINE") return false;
+          if (q) {
+            const blob = `${p.theater_name} ${p.city} ${p.state} ${p.address} ${p.owner} ${p.historical_notes || ""}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          if (p.is_drive_in) cDrive++;
+          else if (p.precision_tier === "RENE_VERIFIED") cRene++;
+          else if (["AI_STOREFRONT_CORROBORATED", "STREET_ADDRESS_GEOCODED"].includes(p.precision_tier)) cCorr++;
+          else cBase++;
+          return true;
+        });
+
+        markerGroup.clearLayers();
+        shown.forEach((f) => {
+          const p = f.properties;
+          const m = L.circleMarker([p.lat, p.lon], {
+            renderer,
+            radius: p.precision_tier === "RENE_VERIFIED" ? 6.5 : 5.5,
+            fillColor: colorFor(p),
+            fillOpacity: 0.9,
+            color: "#FFF8EB",
+            weight: p.precision_tier === "RENE_VERIFIED" ? 1.8 : 1.1
+          });
+          m.bindTooltip(`<strong>${p.theater_name}</strong><br>${p.city}, ${p.state}${p.showing_mexican_films_since ? " · Since " + p.showing_mexican_films_since : ""}`);
+          m.on("click", () => openDrawer(f));
+          m.addTo(markerGroup);
+        });
+
+        document.getElementById("tally-badge").textContent = `${shown.length} / ${features.length} Theaters`;
+        document.getElementById("c-rene").textContent = cRene;
+        document.getElementById("c-corr").textContent = cCorr;
+        document.getElementById("c-drive").textContent = cDrive;
+        document.getElementById("c-base").textContent = cBase;
+
+        if (fit && shown.length > 0) {
+          const b = L.latLngBounds(shown.map((f) => [f.properties.lat, f.properties.lon]));
+          map.fitBounds(b, { padding: [36, 36], maxZoom: 13 });
+        }
+      }
+
+      qInput.addEventListener("input", () => render(false));
+      stSel.addEventListener("change", () => render(true));
+      tierSel.addEventListener("change", () => render(true));
+      render(Boolean(params.get("state") || params.get("region") || params.get("tier")));
+    })();
+  </script>
+</body>
+</html>

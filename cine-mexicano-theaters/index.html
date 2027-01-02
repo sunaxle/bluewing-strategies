@@ -33,7 +33,9 @@
       </div>
     </div>
     <div class="masthead-actions">
-      <span class="archive-tally" id="header-tally" title="Loaded benchmark & imported theaters toward the 840-theater directory">42 / 840 Seeded</span>
+      <span class="archive-tally" id="header-tally" title="Complete 872-theater Agrasánchez directory loaded">872 / 872 Loaded</span>
+      <a href="embed.html" target="_blank" rel="noopener" class="btn-masthead" style="text-decoration:none;">Website Embed</a>
+      <a href="studio-command-center.html" class="btn-masthead" style="text-decoration:none;">Studio Roadmap</a>
       <button type="button" class="btn-masthead" id="btn-copy-link">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
@@ -142,20 +144,20 @@
         <!-- 840-Theater Progress Bullet Strip -->
         <div class="progress-strip">
           <div class="progress-header">
-            <span class="progress-label">Agrasánchez (2006) Directory Target</span>
-            <span class="progress-figures"><strong id="progress-mapped-total">142</strong> / 840 theaters</span>
+            <span class="progress-label">Agrasánchez (2006) Complete Directory (v2.0)</span>
+            <span class="progress-figures"><strong id="progress-mapped-total">872</strong> / 872 theaters</span>
           </div>
-          <div class="progress-track" aria-label="Mapping progress toward 840 theaters">
-            <span class="progress-seg seg-rene" id="seg-rene" style="width: 11.9%" title="~100 mapped by René Ballesteros"></span>
-            <span class="progress-seg seg-seed" id="seg-seed" style="width: 5.0%" title="42 benchmark seeds ready to merge"></span>
-            <span class="progress-seg seg-imported" id="seg-imported" style="width: 0%" title="Imported user QGIS features"></span>
+          <div class="progress-track" aria-label="Mapping progress across all 872 theaters">
+            <span class="progress-seg seg-rene" id="seg-rene" style="width: 10.4%" title="91 hand-verified by René Ballesteros"></span>
+            <span class="progress-seg seg-seed" id="seg-seed" style="width: 35.0%" title="Corroborated street &amp; storefront coordinates"></span>
+            <span class="progress-seg seg-imported" id="seg-imported" style="width: 54.6%" title="Town Main St &amp; Ghost-Town baselines ready for storefront check"></span>
           </div>
           <div class="progress-caption">
-            <span>~100 mapped by René Ballesteros</span>
+            <span id="cap-rene">91 René verified</span>
             <span>·</span>
-            <span>42 benchmark seeds</span>
+            <span id="cap-corr">Corroborated addresses</span>
             <span>·</span>
-            <span id="progress-queued-label">~698 queued for OCR</span>
+            <span id="progress-queued-label">26 U.S. states · 40 drive-ins</span>
           </div>
         </div>
 
@@ -169,21 +171,28 @@
             <input type="search" id="filter-search" placeholder="Search theater, city, circuit, or street..." aria-label="Search theaters" />
           </div>
           <div class="filter-grid">
-            <select id="filter-status" aria-label="Filter by 2026 Building Status">
-              <option value="all">All 2026 Statuses</option>
-              <option value="Standing - Active Venue">Standing - Active Venue</option>
-              <option value="Standing - Restored / Repurposed">Standing - Restored / Repurposed</option>
-              <option value="Demolished / Lost">Demolished / Lost</option>
-              <option value="Needs Aerial / Field Verification">Needs Aerial / Field Verification</option>
+            <select id="filter-status" aria-label="Filter by Coordinate Verification Tier">
+              <option value="all">All 872 Theaters (All Tiers)</option>
+              <option value="TIER:RENE_VERIFIED">René Hand-Verified (91)</option>
+              <option value="TIER:CORROBORATED">Corroborated Storefront / Street</option>
+              <option value="TIER:DRIVE_IN">Drive-In Clearings (40)</option>
+              <option value="TIER:GHOST_MINING">Ghost &amp; Historic Mining Towns</option>
+              <option value="TIER:BASELINE">Town Main St Baseline (Needs Check)</option>
+              <option value="Standing - Active Venue">2026: Standing - Active</option>
+              <option value="Standing - Restored / Repurposed">2026: Restored / Repurposed</option>
+              <option value="Demolished / Lost">2026: Demolished / Lost</option>
             </select>
-            <select id="filter-distributor" aria-label="Filter by Distributor or Circuit">
-              <option value="all">All Distributors &amp; Circuits</option>
-              <option value="Clasa-Mohme">Clasa-Mohme</option>
-              <option value="Azteca Films">Azteca Films</option>
-              <option value="Ruenes">Ruenes Circuit</option>
-              <option value="Benítez">Benítez Circuit</option>
-              <option value="Lucchese">Lucchese Circuit</option>
-              <option value="Fouce">Frank Fouce Circuit</option>
+            <select id="filter-distributor" aria-label="Filter by Owner or Circuit">
+              <option value="all">All Owners &amp; Circuits</option>
+              <option value="Griffith">R.E. Griffith Circuit</option>
+              <option value="Benítez">Miguel Benítez Circuit (RGV)</option>
+              <option value="Fouce">Frank Fouce Circuit (LA)</option>
+              <option value="Ansell">Jeanne Ansell Circuit (NY)</option>
+              <option value="Harris">Harry Harris Circuit (NY)</option>
+              <option value="Interstate">Interstate Circuit (TX)</option>
+              <option value="Wallace">Wallace Theaters (West TX)</option>
+              <option value="Long">Long Theaters</option>
+              <option value="Drive">Drive-In Venues</option>
             </select>
             <select id="filter-era" aria-label="Filter by Decade Opened">
               <option value="all">All Eras (1903–1960)</option>
@@ -274,12 +283,13 @@
               <span>Zoom to 2026 Rooftop Satellite (z18)</span>
             </button>
             <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-dossier" id="btn-street-view">
-              <span>Open Google Street View</span>
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
+              <span>Google Street View</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-dossier" id="btn-cinema-treasures">
+              <span id="ct-btn-label">Cinema Treasures</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-dossier" id="btn-sanborn">
+              <span>LOC Sanborn Maps</span>
             </a>
           </div>
         </article>

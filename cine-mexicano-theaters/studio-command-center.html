@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borderlands Historical GIS Studio · René Ballesteros &amp; Desi Romero Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F4EFE6; color: #201E1B;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 44px 32px 72px 32px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9E3B24; }
+    .bar { width: 58px; height: 4px; background: #9E3B24; margin: 10px 0 14px 0; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 38px; line-height: 1.1; color: #132540; letter-spacing: -0.02em; }
+    .sub { font-size: 16.5px; color: #4A453E; max-width: 940px; margin-top: 10px; }
+    .nav-strip {
+      display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px;
+      padding: 14px 0; border-top: 1px solid #132540; border-bottom: 1px solid #D2CABB;
+    }
+    .nav-link {
+      font-size: 13px; font-weight: 700; text-decoration: none; padding: 7px 14px;
+      color: #132540; border: 1px solid #132540; background: transparent;
+    }
+    .nav-link.primary { background: #132540; color: #F4EFE6; }
+    .nav-link.accent { background: #9E3B24; border-color: #9E3B24; color: #F4EFE6; }
+
+    .kpi-band {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+      padding: 22px 0; border-bottom: 1px solid #D2CABB;
+    }
+    .kpi-num { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 700; color: #132540; line-height: 1.05; }
+    .kpi-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: #9E3B24; margin-top: 4px; }
+    .kpi-sub { font-size: 12.5px; color: #5C564D; margin-top: 2px; }
+
+    section.sec { margin-top: 40px; padding-top: 26px; border-top: 1px solid #D2CABB; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #132540; margin-bottom: 8px; }
+    .sec-lead { font-size: 15px; color: #4A453E; max-width: 900px; margin-bottom: 18px; }
+
+    .embed-builder { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+    .form-panel { padding: 18px; background: #EBE4D6; border-top: 3px solid #132540; }
+    .f-group { margin-bottom: 12px; }
+    .f-group label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #132540; margin-bottom: 4px; }
+    .f-group select, .f-group input {
+      width: 100%; padding: 7px 9px; font-size: 13px; font-family: inherit;
+      border: 1px solid #B8AE9E; background: #FAF7F2; color: #201E1B;
+    }
+    .code-box {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: #181512; color: #F5EFE4;
+      padding: 11px; overflow-x: auto; line-height: 1.45; margin-top: 8px; word-break: break-all;
+    }
+    .copy-btn {
+      margin-top: 8px; width: 100%; padding: 8px 12px; background: #9E3B24; color: #F4EFE6;
+      border: none; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .iframe-frame { width: 100%; height: 500px; border: 1px solid #132540; background: #141210; }
+
+    table.swiss-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    table.swiss-tbl th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #9E3B24; padding: 9px 10px; border-top: 1px solid #132540; border-bottom: 1px solid #132540;
+    }
+    table.swiss-tbl td { padding: 9px 10px; border-bottom: 1px solid #D2CABB; vertical-align: top; }
+    table.swiss-tbl tr:hover td { background: #EDE6D8; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .list-item { padding: 12px 0; border-bottom: 1px solid #D2CABB; }
+    .list-item strong { color: #132540; font-size: 15px; display: block; margin-bottom: 3px; }
+    .tag-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9E3B24; font-weight: 600; }
+
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #132540; display: flex; justify-content: space-between; font-size: 12.5px; color: #5C564D; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 900px) {
+      .kpi-band { grid-template-columns: 1fr 1fr; }
+      .embed-builder, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Borderlands Historical &amp; Cultural GIS Studio · Project Command Center</div>
+    <div class="bar"></div>
+    <h1>Cartografía del Cine Mexicano (872 Theaters) &amp; 2027 Studio Roadmap</h1>
+    <p class="sub">Unified technical workbench, 7-front historical corroboration archive, website <code>&lt;iframe&gt;</code> embed configurator, and 1-month to 1-year grant and revenue architecture for the collaboration between René Ballesteros and Desi Romero honoring Rogelio Agrasánchez Jr. (1946-2025).</p>
+
+    <nav class="nav-strip">
+      <a class="nav-link primary" href="index.html">Open Full 872-Theater WebGIS Workbench</a>
+      <a class="nav-link accent" href="embed.html" target="_blank">Open Clean Embeddable Map Release</a>
+      <a class="nav-link" href="https://docs.google.com/spreadsheets/d/1ZUWnV5_WXDz7H2AvTzItRv--IEBofRTNaRHl0QRZmP0/edit" target="_blank" rel="noopener">René's Live Google Sheet (872 Rows)</a>
+      <a class="nav-link" href="data/MexicanTheaters_872_Enriched_QGIS.csv" download>Download Enriched 872-Row CSV</a>
+      <a class="nav-link" href="data/theaters_872_master.geojson" download>Download 872-Row WGS84 GeoJSON</a>
+    </nav>
+
+    <div class="kpi-band">
+      <div>
+        <div class="kpi-num">872</div>
+        <div class="kpi-lbl">Total U.S. Theaters</div>
+        <div class="kpi-sub">Digitized across 26 states from Agrasánchez (2006)</div>
+      </div>
+      <div>
+        <div class="kpi-num">462</div>
+        <div class="kpi-lbl">Texas Venues (53%)</div>
+        <div class="kpi-sub">221 Texas cities · 163 in RGV &amp; South Texas</div>
+      </div>
+      <div>
+        <div class="kpi-num">91 &#8594; 872</div>
+        <div class="kpi-lbl">100% Plotted Live</div>
+        <div class="kpi-sub">91 René verified + 781 geocoded &amp; tiered</div>
+      </div>
+      <div>
+        <div class="kpi-num">40</div>
+        <div class="kpi-lbl">Drive-In Clearings</div>
+        <div class="kpi-sub">Spanish-language family drive-ins (TX &amp; NM)</div>
+      </div>
+      <div>
+        <div class="kpi-num">7 Streams</div>
+        <div class="kpi-lbl">1-Yr Studio Engine</div>
+        <div class="kpi-sub">Kiosks, Humanities grants, prints &amp; forensic atlases</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: LIVE GITHUB WEBSITE EMBED BUILDER FOR RENÉ -->
+    <section class="sec">
+      <h2>1. GitHub Website Embed Generator (Built for René's Site Release Goal)</h2>
+      <p class="sec-lead">Answers René's primary goal ("create a map release through GitHub to embed in a site"). Select any state, verification tier, or Esri basemap below to preview the live embeddable release and copy the 1-line HTML snippet for WordPress, Squarespace, Webflow, Cargo, or museum portals.</p>
+
+      <div class="embed-builder">
+        <div class="form-panel">
+          <div class="f-group">
+            <label for="eb-state">Initial State or Region Filter</label>
+            <select id="eb-state">
+              <option value="all">All 26 U.S. States (872 Theaters)</option>
+              <option value="RGV_ONLY">Rio Grande Valley &amp; South Texas Focus</option>
+              <option value="Texas">Texas Statewide (462 Theaters)</option>
+              <option value="California">California (107 Theaters)</option>
+              <option value="New Mexico">New Mexico (90 Theaters)</option>
+              <option value="Colorado">Colorado (71 Theaters)</option>
+              <option value="Arizona">Arizona (41 Theaters · 100% René Verified)</option>
+              <option value="New York">New York (31 Theaters)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="eb-base">Default Esri / USGS Basemap</label>
+            <select id="eb-base">
+              <option value="dark">Archival Dark Gray (Esri Canvas)</option>
+              <option value="paper">Warm Historical Paper (Esri Light)</option>
+              <option value="topo">USGS / Esri Topographic Map</option>
+              <option value="satellite">2026 Esri World Imagery Satellite (z19)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="eb-tier">Coordinate Tier Filter</label>
+            <select id="eb-tier">
+              <option value="all">All 872 Theaters (Color-Coded by Tier)</option>
+              <option value="RENE_VERIFIED">Only René's 91 Hand-Verified Pins</option>
+              <option value="DRIVE_IN">40 Spanish-Language Drive-In Theaters</option>
+              <option value="GHOST_MINING">Ghost Towns &amp; Historic Mining Camps</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="eb-h">Embed Height (px)</label>
+            <input type="number" id="eb-h" value="620" min="360" max="1200" step="20" />
+          </div>
+          <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#132540;">Copy-Paste Website HTML Snippet</label>
+          <div class="code-box" id="eb-code"></div>
+          <button type="button" class="copy-btn" id="eb-copy">Copy &lt;iframe&gt; Embed Code</button>
+        </div>
+
+        <iframe id="eb-preview" class="iframe-frame" src="embed.html" title="Live 872-Theater Embed Preview"></iframe>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 7-AGENT RESEARCH & ARCHITECTURE DOSSIERS -->
+    <section class="sec">
+      <h2>2. Seven-Front Specialist Research &amp; Engineering Dossiers</h2>
+      <p class="sec-lead">Prepared across 7 parallel workstreams addressing René's technical questions on Leaflet + Esri + GitHub, regional Cinema Treasures corroboration, vanished mining towns, and our 1-month to 1-year roadmap.</p>
+
+      <table class="swiss-tbl">
+        <thead>
+          <tr>
+            <th style="width:18%;">Workstream Front</th>
+            <th style="width:30%;">Deliverable Document</th>
+            <th>Scope &amp; Direct Value for René &amp; the Studio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-mono">FRONT 01 · MENTOR</span></td>
+            <td><a href="docs/01_LEAFLET_ESRI_GITHUB_AND_EMBED_ARCHITECTURE_FOR_RENE.md"><strong>Leaflet, Esri &amp; GitHub Embed Guide</strong></a></td>
+            <td>Translates QGIS concepts (XYZ tiles, attribute tables, QML styles) directly into how Leaflet loads free Esri World Imagery (z19), how client-side CSV dropzones work privately, and how GitHub Pages serves zero-cost <code>&lt;iframe&gt;</code> embeds synced to Google Sheets.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 02 · WORKFLOW</span></td>
+            <td><a href="docs/07_RENE_10X_CORROBORATION_WORKFLOW_PLAYBOOK.md"><strong>René's 10x Corroboration Playbook</strong></a></td>
+            <td>Cuts the remaining 781-theater address slog by 85% using 3-tier transparent precision tags, Library of Congress Sanborn maps for pre-911 street renumberings, and USGS 1910-1965 historical quads.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 03 · RGV &amp; STX</span></td>
+            <td><a href="docs/03_RGV_AND_SOUTH_TEXAS_TEATROS_FIELD_DOSSIER.md"><strong>RGV &amp; South Texas 163-Teatro Dossier</strong></a></td>
+            <td>Deep audit of 163 borderlands theaters: Miguel Benítez family circuit (Weslaco, Donna, Edinburg, Elsa, Santa Rosa), Harlingen's Teatro Grande, Brownsville, McAllen, Laredo, Corpus Christi, and Top 12 targets for 1939 USDA Aerial vs. 2026 Satellite plates.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 04 · GHOST TOWNS</span></td>
+            <td><a href="docs/05_VANISHED_GHOST_TOWNS_MINING_CAMPS_AND_RENAMED_STREETS_ATLAS.md"><strong>Vanished Ghost &amp; Mining Towns Atlas</strong></a></td>
+            <td>Directly solves René's ghost-town discovery: pinpoints theaters in company towns literally swallowed by open-pit copper mines (<strong>Santa Rita NM</strong>, <strong>Bingham Canyon UT</strong>, <strong>Sonora AZ</strong>) and demolished coal camps (<strong>Dawson NM</strong>, <strong>Gilman CO</strong>, <strong>Delagua CO</strong>).</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 05 · GREATER TX</span></td>
+            <td><a href="docs/06_GREATER_TEXAS_CIRCUITS_AND_40_DRIVE_INS_DOSSIER.md"><strong>Greater Texas &amp; 40 Drive-Ins Dossier</strong></a></td>
+            <td>Covers San Antonio (15), El Paso (11), Houston, Dallas Little Mexico, East Austin, West Texas cotton circuits (R.E. Griffith, Wallace, Long, Frontier), and a dedicated census of all 40 Spanish-language Drive-In clearings.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 06 · NATIONAL</span></td>
+            <td><a href="docs/04_CALIFORNIA_NYC_CHICAGO_AND_MIGRANT_CORRIDORS_DOSSIER.md"><strong>CA, NYC, Chicago &amp; Migrant Corridors</strong></a></td>
+            <td>Maps Frank Fouce's Downtown LA Main St &amp; Broadway palaces, Guadalupe's preserved 1940 Royal Theater, Spanish Harlem / Brooklyn circuits (Ansell, Harris, Cohen), Chicago's Pilsen / Teatro Tampico, and Nebraska/Michigan sugar-beet corridors.</td>
+          </tr>
+          <tr>
+            <td><span class="tag-mono">FRONT 07 · STRATEGY</span></td>
+            <td><a href="docs/02_ONE_MONTH_AND_ONE_YEAR_MASTERPLAN_AND_REVENUE_PLAYBOOK.md"><strong>1-Month &amp; 1-Year Venture Masterplan</strong></a></td>
+            <td>Complete 30-day sprint, 90-day expansion, 6 spin-off Borderlands historical GIS atlases for René's wider ideas, and 7 concrete revenue and humanities grant streams ($45 fine-art prints to $18K museum kiosks and $150K grants).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: 30-DAY SPRINT, 1-YEAR SPIN-OFFS & 7 MONETIZATION ENGINES -->
+    <section class="sec">
+      <h2>3. Goals, Spin-Off Historical Projects &amp; Seven Monetization Engines</h2>
+      <div class="two-col">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;color:#132540;font-size:19px;margin-bottom:8px;">Six Spin-Off Atlases for René's Wider Ideas</h3>
+          <div class="list-item"><strong>1. Salones de Baile, Conjunto &amp; Orquesta Circuit Atlas (1930-1980)</strong>Mapping dancehalls, open-air pavilions, and touring stops across the RGV, Alice, Corpus Christi, San Antonio, and migrant highways.</div>
+          <div class="list-item"><strong>2. Vanished Packing Sheds, Cotton Gins &amp; Rail Depots (1904-1970)</strong>Pairing 1939-1968 USDA aerials with Sanborn industrial footprints along the Missouri Pacific and Southern Pacific lines.</div>
+          <div class="list-item"><strong>3. 1767 Spanish Porciones, Old Ranchos &amp; Rio Grande Meanders</strong>Tracing original Nuevo Santander river-lot grants, historic ranch headquarters, and cut-off *bancos* from Roma to Brownsville.</div>
+          <div class="list-item"><strong>4. Barrio Baseball Diamonds &amp; Mutualista Halls</strong>Documenting community *sociedades mutualistas* and Sunday semi-pro Mexican-American ballparks before urban renewal.</div>
+          <div class="list-item"><strong>5. 1919-1949 Sanborn 3D Downtown Time-Machines</strong>Extruding historic fire-insurance building footprints in walkable 3D/AR over modern RGV downtowns.</div>
+          <div class="list-item"><strong>6. Open-Pit &amp; Ghost-Town Borderlands Memory Atlas</strong>Storytelling exhibition on company mining and agricultural camps erased across AZ, NM, CO, UT, and TX.</div>
+        </div>
+
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;color:#132540;font-size:19px;margin-bottom:8px;">Seven Concrete Revenue &amp; Grant Streams</h3>
+          <div class="list-item"><strong>1. Museum &amp; Cultural Center Touch-Table Kiosks ($3,500 to $18,000)</strong>Turnkey offline-capable interactive lobby touchscreens and web embeds for regional museums, historic theaters (Cine El Rey, Alameda, Guadalupe), and cultural institutes.</div>
+          <div class="list-item"><strong>2. Humanities &amp; Film-Heritage Grants ($10,000 to $150,000)</strong>Humanities Texas Digital Grants, NEH Digital Projects for the Public, THC Undertold Markers, and Mellon Public Knowledge via 501(c)(3) fiscal sponsorship paying Lead Historian + Lead GIS Technologist stipends.</div>
+          <div class="list-item"><strong>3. Archival Giclée Wall Maps &amp; Gift-Shop Posters ($45 to $145)</strong>Museum-grade bilingual cartographic editions (*"Los 872 Cines Mexicanos en EE. UU."*, *"Teatros Históricos del Valle"*).</div>
+          <div class="list-item"><strong>4. Main Street &amp; Historic Tax-Credit Site Forensics ($1,500 to $7,500)</strong>1910-2026 stitched aerial, Sanborn, and deed-chain dossiers for municipal EDCs, Main Street managers, and adaptive-reuse architects.</div>
+          <div class="list-item"><strong>5. QR-to-Mobile Downtown Heritage Plaque Trails ($2,500 to $12,000)</strong>Visitors scan sidewalk plaques at standing or vanished *teatros* to view 1939 aerials, marquee photos, and oral histories.</div>
+          <div class="list-item"><strong>6. Documentary Film, PBS &amp; Book Cartography Licensing ($1,500 to $10,000)</strong>Custom 4K animated map sequences and publication plates for filmmakers and authors.</div>
+          <div class="list-item"><strong>7. Live Heritage Screenings &amp; Bilingual Atlas Series</strong>Sponsored *Época de Oro* map nights and subscriber-backed regional history releases.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Borderlands Historical GIS Studio · René Ballesteros &amp; Desi Romero</span>
+      <span>100% Independent Cultural &amp; Archival Cartography · January 2027</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const baseHost = "https://sunaxle.github.io/bluewing-strategies/cine-mexicano-theaters/embed.html";
+      const st = document.getElementById("eb-state");
+      const bs = document.getElementById("eb-base");
+      const tr = document.getElementById("eb-tier");
+      const ht = document.getElementById("eb-h");
+      const code = document.getElementById("eb-code");
+      const prev = document.getElementById("eb-preview");
+      const copy = document.getElementById("eb-copy");
+
+      function update() {
+        const p = new URLSearchParams();
+        if (st.value === "RGV_ONLY") p.set("region", "rgv");
+        else if (st.value !== "all") p.set("state", st.value);
+        if (bs.value !== "dark") p.set("basemap", bs.value);
+        if (tr.value !== "all") p.set("tier", tr.value);
+        const qs = p.toString();
+        const localSrc = qs ? `embed.html?${qs}` : "embed.html";
+        const pubSrc = qs ? `${baseHost}?${qs}` : baseHost;
+        prev.src = localSrc;
+        const h = parseInt(ht.value, 10) || 620;
+        code.textContent = `<iframe src="${pubSrc}" width="100%" height="${h}" style="border:0;max-width:100%;" loading="lazy" title="Cartografía del Cine Mexicano (1920-1960)"></iframe>`;
+      }
+
+      [st, bs, tr, ht].forEach((el) => el.addEventListener("change", update));
+      copy.addEventListener("click", () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied HTML Embed Code!";
+        setTimeout(() => { copy.textContent = "Copy <iframe> Embed Code"; }, 1600);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

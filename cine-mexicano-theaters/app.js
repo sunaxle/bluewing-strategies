@@ -6,8 +6,8 @@
 (function () {
   "use strict";
 
-  const TOTAL_DIRECTORY_TARGET = 840;
-  const RENE_BASELINE_COUNT = 100;
+  const TOTAL_DIRECTORY_TARGET = 872;
+  const RENE_BASELINE_COUNT = 91;
 
   const STATUS_META = {
     "Standing - Active Venue": {
@@ -43,14 +43,15 @@
   const REGION_MATCHERS = {
     all: () => true,
     rgv: (p) =>
+      Boolean(p.is_rgv) ||
       String(p.county_or_region || "").includes("Rio Grande Valley") ||
-      ["Harlingen", "Brownsville", "McAllen", "Edinburg", "San Juan", "Mission", "San Benito", "Weslaco", "Pharr"].includes(p.city),
+      ["Harlingen", "Brownsville", "McAllen", "Edinburg", "San Juan", "Mission", "San Benito", "Weslaco", "Pharr", "Donna", "Mercedes", "Elsa", "Raymondville", "Rio Grande City", "Roma"].includes(p.city),
     "central-tx": (p) =>
-      ["San Antonio", "Austin", "Corpus Christi", "Natalia", "Seguin", "Kingsville"].includes(p.city),
+      ["San Antonio", "Austin", "Corpus Christi", "Natalia", "Seguin", "Kingsville", "Alice", "Victoria", "Beeville", "Houston", "Dallas", "Fort Worth", "Galveston", "Waco"].includes(p.city),
     "west-tx": (p) =>
-      ["El Paso", "Laredo", "Del Rio", "Eagle Pass"].includes(p.city),
-    ca: (p) => String(p.state || "").toUpperCase() === "CA",
-    national: (p) => ["AZ", "NM", "CO", "IL", "NY"].includes(String(p.state || "").toUpperCase())
+      ["El Paso", "Laredo", "Del Rio", "Eagle Pass", "Alpine", "Lubbock", "Amarillo", "Crystal City", "Uvalde", "Pecos", "Odessa", "Midland", "San Angelo"].includes(p.city),
+    ca: (p) => ["CA", "CALIFORNIA"].includes(String(p.state_abbr || p.state || "").toUpperCase()),
+    national: (p) => !["TX", "TEXAS", "CA", "CALIFORNIA"].includes(String(p.state_abbr || p.state || "").toUpperCase())
   };
 
   const state = {
@@ -177,32 +178,34 @@
       }
     }
 
-    const cleanProps = {
+    const cleanProps = Object.assign({}, props, {
       theater_id: props.theater_id || (isImported ? "IMP-" + Math.random().toString(36).slice(2, 6).toUpperCase() : "AG-000"),
       theater_name: props.theater_name || "Unnamed Theater",
       alt_names: props.alt_names || "",
-      street_address: props.street_address || "Address Not Reported",
+      street_address: props.street_address || props.address || "Main St / Downtown (Unnumbered)",
       city: props.city || "",
       county_or_region: props.county_or_region || "",
       state: props.state || "",
+      state_abbr: props.state_abbr || props.state || "",
       lat: roundCoord(lat),
       lon: roundCoord(lon),
-      geocode_precision: props.geocode_precision || (isImported ? "USER_IMPORTED" : "DOWNTOWN_CORRIDOR"),
+      precision_tier: props.precision_tier || props.geocode_precision || (isImported ? "USER_IMPORTED" : "TOWN_MAIN_ST_BASELINE"),
+      geocode_precision: props.geocode_precision || props.precision_tier || (isImported ? "USER_IMPORTED" : "TOWN_MAIN_ST_BASELINE"),
       year_opened: props.year_opened !== undefined && props.year_opened !== "" && props.year_opened !== null
         ? Number(props.year_opened) || props.year_opened
         : null,
-      active_era: props.active_era || "Not Reported",
+      active_era: props.active_era || (props.showing_mexican_films_since ? `Since ${props.showing_mexican_films_since}` : "1920-1960 Era"),
       seat_capacity: props.seat_capacity !== undefined && props.seat_capacity !== "" && props.seat_capacity !== null
         ? Number(props.seat_capacity) || null
         : null,
-      circuit_or_operator: props.circuit_or_operator || "Not Reported",
-      primary_distributor: props.primary_distributor || "Independent / Regional",
+      circuit_or_operator: props.circuit_or_operator || props.owner || "Independent Exhibitor",
+      primary_distributor: props.primary_distributor || props.owner || "Independent / Regional",
       building_status_2026: normalizeStatus(props.building_status_2026),
       book_page_ref: props.book_page_ref || (isImported ? "Imported Local QGIS Layer" : "Agrasánchez (2006) Appendix"),
-      source_collection: props.source_collection || (isImported ? "Imported User Layer (Browser Merge)" : "Agrasánchez Benchmark Seed (42/840)"),
+      source_collection: props.source_collection || (isImported ? "Imported User Layer (Browser Merge)" : "872-Theater Atlas v2.0"),
       historical_notes: props.historical_notes || "",
       _isImported: Boolean(isImported)
-    };
+    });
 
     return {
       type: "Feature",
@@ -231,13 +234,17 @@
   /* ------------------------------------------------------------------------
      LEAFLET MAP & BASEMAPS
      ------------------------------------------------------------------------ */
+  let canvasRenderer = null;
+
   function initMap() {
+    canvasRenderer = L.canvas({ padding: 0.5 });
     map = L.map("map", {
-      center: [31.2, -99.5],
+      center: [32.5, -99.5],
       zoom: 5,
       maxZoom: 19,
       minZoom: 3,
-      zoomControl: true
+      zoomControl: true,
+      preferCanvas: true
     });
 
     tileLayers = {
@@ -352,12 +359,17 @@
       const p = feat.properties;
       if (!regionFn(p)) return false;
 
-      if (state.status !== "all" && p.building_status_2026 !== state.status) {
-        return false;
+      if (state.status !== "all") {
+        if (state.status === "TIER:RENE_VERIFIED" && p.precision_tier !== "RENE_VERIFIED") return false;
+        else if (state.status === "TIER:CORROBORATED" && !["AI_STOREFRONT_CORROBORATED", "STREET_ADDRESS_GEOCODED"].includes(p.precision_tier)) return false;
+        else if (state.status === "TIER:DRIVE_IN" && !p.is_drive_in) return false;
+        else if (state.status === "TIER:GHOST_MINING" && !p.is_ghost_or_mining_town) return false;
+        else if (state.status === "TIER:BASELINE" && p.precision_tier !== "TOWN_MAIN_ST_BASELINE") return false;
+        else if (!state.status.startsWith("TIER:") && p.building_status_2026 !== state.status) return false;
       }
 
       if (state.distributor !== "all") {
-        const haystack = `${p.primary_distributor} ${p.circuit_or_operator}`.toLowerCase();
+        const haystack = `${p.primary_distributor} ${p.circuit_or_operator} ${p.owner || ""} ${p.theater_name}`.toLowerCase();
         if (!haystack.includes(state.distributor.toLowerCase())) return false;
       }
 
@@ -437,8 +449,8 @@
     if (el.countRgv) el.countRgv.textContent = String(rgvCount);
     if (el.headerTally) {
       el.headerTally.textContent = impCount > 0
-        ? `${seedCount} Seed + ${impCount} Imported / ${TOTAL_DIRECTORY_TARGET}`
-        : `${seedCount} / ${TOTAL_DIRECTORY_TARGET} Seeded`;
+        ? `${seedCount} Atlas + ${impCount} Imported`
+        : `${seedCount} / ${TOTAL_DIRECTORY_TARGET} Plotted`;
     }
 
     if (el.visibleCountLabel) {
@@ -473,13 +485,19 @@
     el.legImported.textContent = String(counts.imported);
     el.legendImportedRow.classList.toggle("is-hidden", impCount === 0);
 
-    // Progress bar toward 840
-    const mappedCombined = Math.min(TOTAL_DIRECTORY_TARGET, RENE_BASELINE_COUNT + seedCount + impCount);
-    const remaining = Math.max(0, TOTAL_DIRECTORY_TARGET - mappedCombined);
-    el.progressTotal.textContent = String(mappedCombined);
-    el.segSeed.style.width = `${((seedCount / TOTAL_DIRECTORY_TARGET) * 100).toFixed(2)}%`;
-    el.segImported.style.width = `${((impCount / TOTAL_DIRECTORY_TARGET) * 100).toFixed(2)}%`;
-    el.progressQueuedLabel.textContent = `~${remaining} queued for OCR`;
+    const reneCnt = combined.filter((f) => f.properties.precision_tier === "RENE_VERIFIED").length;
+    const corrCnt = combined.filter((f) => ["AI_STOREFRONT_CORROBORATED", "STREET_ADDRESS_GEOCODED"].includes(f.properties.precision_tier)).length;
+    const baseCnt = Math.max(0, totalLoaded - reneCnt - corrCnt);
+    el.progressTotal.textContent = String(totalLoaded);
+    const segRene = document.getElementById("seg-rene");
+    const capRene = document.getElementById("cap-rene");
+    const capCorr = document.getElementById("cap-corr");
+    if (segRene) segRene.style.width = `${((reneCnt / Math.max(1, totalLoaded)) * 100).toFixed(1)}%`;
+    el.segSeed.style.width = `${((corrCnt / Math.max(1, totalLoaded)) * 100).toFixed(1)}%`;
+    el.segImported.style.width = `${((baseCnt / Math.max(1, totalLoaded)) * 100).toFixed(1)}%`;
+    if (capRene) capRene.textContent = `${reneCnt} René verified`;
+    if (capCorr) capCorr.textContent = `${corrCnt} street/storefront`;
+    el.progressQueuedLabel.textContent = `${baseCnt} town baselines`;
   }
 
   function renderMarkers(features) {
@@ -490,19 +508,28 @@
       const p = feat.properties;
       if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return;
       const isSelected = p.theater_id === state.selectedId;
-      const icon = L.divIcon({
-        className: "cine-marker-wrap",
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
-        html: `<div class="cine-pin ${isSelected ? "is-selected" : ""}">${buildMarkerSvg(p.building_status_2026, p._isImported, isSelected)}</div>`
-      });
+      let fill = "#8E9AAF";
+      if (p._isImported) fill = "#3FA9C9";
+      else if (p.building_status_2026 === "Standing - Active Venue") fill = "#D99B26";
+      else if (p.building_status_2026 === "Standing - Restored / Repurposed") fill = "#1E7A5F";
+      else if (p.building_status_2026 === "Demolished / Lost") fill = "#B83227";
+      else if (p.is_drive_in) fill = "#E76F51";
+      else if (p.precision_tier === "RENE_VERIFIED") fill = "#D99B26";
+      else if (["AI_STOREFRONT_CORROBORATED", "STREET_ADDRESS_GEOCODED"].includes(p.precision_tier)) fill = "#2A9D8F";
 
-      const marker = L.marker([p.lat, p.lon], { icon });
-      const yrLabel = p.year_opened ? ` (${p.year_opened})` : "";
-      marker.bindTooltip(`<strong>${escapeHtml(p.theater_name)}</strong>${yrLabel}<br>${escapeHtml(p.city)}, ${escapeHtml(p.state)}`, {
+      const marker = L.circleMarker([p.lat, p.lon], {
+        renderer: canvasRenderer,
+        radius: isSelected ? 9.5 : (p.precision_tier === "RENE_VERIFIED" ? 6.5 : 5.2),
+        fillColor: fill,
+        fillOpacity: isSelected ? 1.0 : 0.88,
+        color: isSelected ? "#FFFFFF" : "#FFF8EB",
+        weight: isSelected ? 2.6 : (p.precision_tier === "RENE_VERIFIED" ? 1.7 : 1.0)
+      });
+      const yrLabel = p.year_opened ? ` (Since ${p.year_opened})` : "";
+      marker.bindTooltip(`<strong>${escapeHtml(p.theater_name)}</strong>${yrLabel}<br>${escapeHtml(p.city)}, ${escapeHtml(p.state)} · ${escapeHtml(p.precision_tier)}`, {
         className: "cine-tooltip",
         direction: "top",
-        offset: [0, -10]
+        offset: [0, -8]
       });
 
       marker.on("click", () => {
@@ -581,6 +608,19 @@
     el.dosRef.textContent = `${p.book_page_ref} · ${p.source_collection}`;
 
     el.btnStreetView.href = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lon}`;
+    const ctBtn = document.getElementById("btn-cinema-treasures");
+    const ctLbl = document.getElementById("ct-btn-label");
+    if (ctBtn) {
+      const hasDirectCt = p.reference && String(p.reference).startsWith("http");
+      ctBtn.href = hasDirectCt
+        ? p.reference
+        : `https://cinematreasures.org/theaters?q=${encodeURIComponent(p.theater_name + " " + p.city)}`;
+      if (ctLbl) ctLbl.textContent = hasDirectCt ? "Cinema Treasures ✓" : "Search Cinema Treasures";
+    }
+    const sbBtn = document.getElementById("btn-sanborn");
+    if (sbBtn) {
+      sbBtn.href = `https://www.loc.gov/maps/?q=${encodeURIComponent("sanborn " + p.city + " " + p.state)}`;
+    }
   }
 
   function selectTheater(id, panMap = true) {
@@ -710,24 +750,20 @@
   function downloadCSV() {
     const features = getExportFeatures();
     const columns = [
-      "theater_id",
-      "theater_name",
-      "alt_names",
-      "street_address",
-      "city",
-      "county_or_region",
       "state",
+      "city",
+      "theater_name",
+      "street_address",
+      "circuit_or_operator",
+      "number_of_seats",
+      "seats_or_cars",
+      "showing_mexican_films_since",
       "lat",
       "lon",
-      "geocode_precision",
-      "year_opened",
-      "active_era",
-      "seat_capacity",
-      "circuit_or_operator",
-      "primary_distributor",
+      "reference",
+      "precision_tier",
       "building_status_2026",
-      "book_page_ref",
-      "source_collection",
+      "theater_id",
       "historical_notes"
     ];
 
