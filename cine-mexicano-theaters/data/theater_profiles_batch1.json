@@ -5475,26 +5475,26 @@
       "state_abbr": "TX",
       "county_or_region": "Rio Grande Valley",
       "raw_address": "",
-      "modern_address": "New Zapata town grid (relocated 1953 due to Falcon Dam), Zapata, TX 78076",
-      "historical_address": "Old Zapata (pre-1953) / W. 13th Ave. corridor (relocated Zapata), TX",
+      "modern_address": "Submerged Old Zapata Plaza (26.87750, -99.31420) · Relocated Jan 1954 to New Zapata, TX",
+      "historical_address": "State Loop (LS) / Old U.S. Hwy 83 Downtown Plaza, Old Zapata (Carrizo), TX",
       "owner": "Humberto González",
       "circuit_or_operator": "Humberto González",
       "seat_capacity": 300,
       "seats_or_cars": "seats",
-      "showing_mexican_films_since": "1944",
-      "lat": 26.915,
-      "lon": -99.267,
+      "showing_mexican_films_since": "1940 / 1944",
+      "lat": 26.8775,
+      "lon": -99.3142,
       "precision_tier": "STREET_ADDRESS_GEOCODED",
       "geocode_method": "Historical Corroboration (MAIN_ST_INTERSECTION)",
-      "building_status_2026": "Needs Aerial / Field Verification",
+      "building_status_2026": "Townsite Submerged Oct 1953 (Frame Building Moved to New Zapata Jan 1954)",
       "is_rgv": true,
       "is_drive_in": false,
       "is_ghost_or_mining_town": false,
       "book_page_ref": "Agrasánchez (2006) Appendix · Row 866",
-      "historical_notes": "Opened prior to 1941 by Humberto González (300 seats; Mexican films from 1944). Original townsite inundated by Falcon Dam reservoir in 1953; town and cinema operations relocated to higher ground.",
+      "historical_notes": "Pin corrected 4.1 km SW from post-1953 New Zapata (26.915, -99.267) to the exact drowned Courthouse & State Loop (LS) commercial plaza of Old Zapata (26.87750, -99.31420), verified by 1-for-1 alignment between the 1943/1950 NARA Highway/Census building survey (NARA 51435258) and exposed concrete foundation slabs on the 1996 & 2014 (6-inch) Falcon Reservoir drought orthophotos.",
       "street_or_name_change_note": "Opened prior to 1941 by Humberto González (300 seats; Mexican films from 1944). Original townsite inundated by Falcon Dam reservoir in 1953; town and cinema operations relocated to higher ground.",
       "corroboration_source": "Cinema Treasures search + Zapata relocated town grid geocode",
-      "photo_status": "2 Archival Photos + 4-Era Century Time-Lapse",
+      "photo_status": "6 Forensic Plates & Archival Photos (1936 HABS, 1943 NARA Building Map, 1953 Flood, 1996/2014 Lakebed Slabs)",
       "plate08_featured": false,
       "links": {
         "cinema_treasures": "https://cinematreasures.org/theaters?q=Rex+Zapata",
@@ -5537,56 +5537,112 @@
         "title": "Teatro Rex (Old Zapata / Submerged Townsite)",
         "city": "Zapata (Old Zapata)",
         "state": "Texas",
-        "true_historic_lat": 26.886,
-        "true_historic_lon": -99.318,
-        "coordinate_forensic_discovery": "Master GeoJSON currently places Teatro Rex (AG-866) at 26.915, -99.267, which is New Zapata—the upland relocation townsite built in 1953 along relocated U.S. 83 (corroborated by HMDB Marker #3837 at 26.9014, -99.2666 on the modern courthouse plaza). However, Humberto González's original 300-seat Rex Theatre & Rex Hall operated prior to 1941 through 1953 in Old Zapata (historically founded 1770 as Habitación / Carrizo, renamed Zapata in 1898), which stood on the east bank of the Rio Grande roughly 5.8 kilometers west-southwest at ~26.886, -99.318 before being condemned, bulldozed by the IBWC, and submerged beneath Falcon International Reservoir in October 1953. Across the river at ~26.7777, -99.3391 lay sister colonial town Guerrero Viejo (Old Guerrero, Tamaulipas), whose stone structures still surface during severe droughts.",
-        "century_transformation_narrative": "In the 1910s through 1930s, Old Zapata—originally settled in 1770 as Habitación and long known as Carrizo before taking the name Zapata in 1898—was a tightly knit sandstone-and-adobe riverine county seat perched along the Rio Grande valley floor, linked closely by kinship and commerce to colonial Guerrero Viejo across the river in Tamaulipas. Prior to 1941, local community life gained a permanent cinema landmark when the González family established the 300-seat Rex Theatre and adjacent Rex Hall along Main Street; by 1944, Humberto González (and family members including Jaime González) operated Teatro Rex primarily screening Mexican films for ranchers, vaqueros, and town families.\n\nEverything changed under the U.S.–Mexico Water Treaty of 1944, which authorized the International Boundary and Water Commission (IBWC) to build Falcon Dam downstream. Construction began in 1950, and in 1953 sudden Rio Grande floodwaters accelerated inundation before the new upland townsite was finished, forcing roughly 2,500 residents of Old Zapata to evacuate prematurely—many temporarily into tents—before President Dwight D. Eisenhower and Mexican President Adolfo Ruiz Cortines dedicated Falcon Dam in October 1953. While Mexico left the stone plazas and the 18th-century church of Nuestra Señora del Refugio intact in Guerrero Viejo as waters rose, the IBWC systematically leveled, bulldozed, and dynamited U.S.-side buildings in Old Zapata—including the Rex Theatre and Rex Hall—to clear navigation hazards, while the National Park Service (NPS) conducted emergency HABS salvage surveys of Zapata County's disappearing sandstone ranchos.\n\nFollowing relocation to higher ground, Humberto González rebuilt cinema operations in New Zapata—where directories still recorded the Rex Theatre in 1957 and later a drive-in—yet Old Zapata itself remains underwater in 2026 beneath Falcon International Reservoir. Only during severe multi-year droughts, when Falcon Lake drops drastically, do sandstone foundations, bridge piers, and rubble from Old Zapata's drowned streets briefly re-emerge alongside the roofless colonial skyline of Guerrero Viejo.",
+        "true_historic_lat": 26.8775,
+        "true_historic_lon": -99.3142,
+        "coordinate_forensic_discovery": "Pin corrected 4.1 km SW from post-1953 New Zapata (26.915, -99.267) to the exact drowned Courthouse & State Loop (LS) commercial plaza of Old Zapata (26.87750, -99.31420), verified by 1-for-1 alignment between the 1943/1950 NARA Highway/Census building survey (NARA 51435258) and exposed concrete foundation slabs on the 1996 & 2014 (6-inch) Falcon Reservoir drought orthophotos.",
+        "century_transformation_narrative": "Founded in 1770 by settlers from Guerrero (Revilla) as Habitación del Carrizo—renamed Bellville in 1858 and Zapata in 1898—Old Zapata sat on an alluvial terrace above the east bank of the Rio Grande (centered at 26.8775, -99.3142, roughly 3.8 miles west-southwest of modern Zapata). Far from an isolated outpost, its 45-degree Spanish-colonial grid surrounded an open Town Plaza and kiosko, the 1901 two-story stone Zapata County Courthouse, Our Lady of Lourdes Catholic Church, an active Post Office, and fourteen downtown businesses clustered along the bituminous State Loop (LS) off Old U.S. Highway 83.\n\nAt the heart of that social world stood Humberto González (1898–1959). Raised downriver in Lopeño and Ramireño—the son of Manuel González and Guerrero-born María del Refugio Pepi—Humberto made history in 1927 as the first Hispanic graduate in the inaugural class of South Texas State Teachers College in Kingsville. Returning home as an educator, Chamber of Commerce secretary, and civic builder, he opened the 300-seat Teatro Rex and its adjoining ballroom, Rex Hall, by 1940–1941. As County Attorney Judge Leo Buckley told the Laredo Rotary Club on October 16, 1941, Humberto González had 'brought Hollywood and the whole world to us several times a week while the beautiful spacious ball room is the very heart and soul of the social life of the community.' Throughout the 1940s and early 1950s, Boxoffice and The Exhibitor repeatedly logged Humberto and his wife June González visiting San Antonio's Azteca Films and Clasa-Mohme exchanges to book Mexican Golden Age features for Old Zapata (and a sister Rex Theatre upstream in San Ygnacio), while hosting Zapata High School graduation banquets and dances inside Rex Hall.\n\nBetween 1949 and October 1953, the construction of Falcon International Dam triggered an agonizing federal eminent-domain crisis. While heavy sandstone sillar homes and the 1901 Courthouse were abandoned or dynamited before floodwaters submerged the plaza in August–October 1953—leaving paved streets and bright-white concrete foundation slabs that still emerge razor-sharp in 1996 and 2014 6-inch drought aerials—trade dispatches in The Exhibitor and Billboard (January 1954) reveal an extraordinary act of resilience: Humberto González physically hauled the timber-frame Rex Theatre building up out of Old Zapata onto higher ground in New Zapata, planning an expansion to 750 seats while simultaneously opening the new Zapata Drive-In.",
         "newspaper_and_archival_mentions": [
           {
-            "date": "Pre-1941 & 1944",
-            "source": "Cinema Treasures ('Rex Theatre, Zapata') & Agrasánchez Ledger (Row 866)",
-            "detail": "Opened prior to 1941 in Old Zapata (300 seats); by 1944 operated by Humberto González screening Mexican motion pictures for the riverine community."
+            "date": "1941-10-16",
+            "source": "Laredo Times (p. 9, Col. 4 — Judge Leo Buckley to Laredo Rotary Club)",
+            "detail": "\"By building the Rex theatre in Zapata, Humberto Gonzalez has brought Hollywood and the whole world to us several times a week while the beautiful spacious ball room [Rex Hall] is the very heart and soul of the social life of the community.\""
           },
           {
-            "date": "1944-02-03 & 1950–1953-10",
-            "source": "U.S.–Mexico Water Treaty (1944) & IBWC / Texas Archive Relocation Records",
-            "detail": "Under the 1944 treaty, IBWC built Falcon Dam (1950–Oct 1953), condemning and demolishing Old Zapata structures and displacing ~2,500 residents to New Zapata; Old Guerrero (Tamaulipas) was simultaneously flooded."
+            "date": "1940–1956",
+            "source": "Film Daily Year Book of Motion Pictures (Annual Directories)",
+            "detail": "Lists 'ZAPATA: Rex' continuously from 1940 (pre-dating the 1944 appendix benchmark!) through 1956—recording 250 seats in 1946–47 and 300 seats (town pop. 1,041) in 1949–50."
           },
           {
-            "date": "1952 & 1961",
-            "source": "HABS Survey TEX 253-RAMIR 1 (National Park Service Mission 66 Salvage Survey)",
-            "detail": "NPS architects Joe Cason (measured 1952) and W. Eugene George Jr. (drawn 1961) documented Zapata County architecture prior to inundation and mapped the pre-1953 Rio Grande channel vs. the post-impoundment shoreline of Falcon Lake."
+            "date": "1947–1953",
+            "source": "Boxoffice (May 29 & June 5, 1948) & The Exhibitor (Apr 1947 – Jul 1953)",
+            "detail": "More than a dozen trade dispatches track Humberto González (often accompanied by his wife June González) traveling to San Antonio's Azteca Films and Clasa-Mohme exchanges to book Spanish-language features for the Rex Theatre in Old Zapata—and by May 1952, for a sister Rex Theatre in San Ygnacio, TX!"
           },
           {
-            "date": "1957 & 2000s Drought Oral Histories",
-            "source": "Cinema Treasures & San Antonio Express-News Oral History (Humberto & Jaime Gonzalez)",
-            "detail": "Rex Theatre remained listed in 1957 after town relocation; retired principal Humberto Gonzalez and brother Jaime Gonzalez recounted the family's Rex Theatre and Rex Hall in Old Zapata and the premature 1953 flood evacuation."
+            "date": "1949-01-11 & 1949-04-06",
+            "source": "Laredo Times (Jan 11, 1949) & The Exhibitor (Apr 6, 1949)",
+            "detail": "González serves as Zapata County Chamber of Commerce manager/secretary and water-rights committee member alongside Rafael San Miguel; three months later, The Exhibitor publishes the first national trade alert that González's Rex Theatre faces displacement by Falcon Dam."
+          },
+          {
+            "date": "1950-06-12",
+            "source": "Laredo Times (p. 1 — Front-Page Community Dispatch)",
+            "detail": "Humberto and June González host all ~35 graduates of the Zapata High School Class of 1950 at Rex Hall for a special motion-picture screening, formal dance, and addresses by González and Rafael San Miguel."
+          },
+          {
+            "date": "1953-06-14 to 1953-10-19",
+            "source": "San Antonio Express (June 14, Aug 18, Oct 12 & Oct 19, 1953)",
+            "detail": "Chronicles Fr. Eduardo Bastien ('Fighting Father of Zapata' at Our Lady of Lourdes Church) battling IBWC appraisals, his final Mass in Old Zapata on Oct 11, merchants operating in both towns while hauling frame buildings uphill, and protest signs ('We lost our homes to the Falcon Dam') at the Oct 19 dedication."
+          },
+          {
+            "date": "1954-01 (Late Jan) & 1954-01-30",
+            "source": "The Exhibitor (Vol. 51) & Billboard Magazine (Jan 30, 1954)",
+            "detail": "Breakthrough survival proof: \"Humberto Gonzales moved the Rex building from the old town of Zapata to the new town of Zapata, Tex. He plans to increase the seating capacity from 400 to 750 and install new equipment. Gonzales also recently opened a new drive-in at Zapata.\" (Also uncovers two previously uncataloged Zapata drive-ins: Adrian Ramírez / E. Bustamante's 1950 Estrella Drive-In and Felix Ramos's 1953 200-car Ramos Drive-In!)"
+          },
+          {
+            "date": "2017-07-07",
+            "source": "San Antonio Express-News Retrospective (Humberto Jr. & Jaime González)",
+            "detail": "Interviews Humberto González's sons—retired Zapata principal & bank vice-chairman Humberto González Jr. and brother Jaime González (who rushed home from Fort Bliss Army training during the Aug 1953 flood and preserved family photographs of Old Zapata, Rex Hall, and the Rex Theatre)."
           }
         ],
         "visual_micro_clues": [
-          "On HABS sheet TEX,253-RAMIR,1- (Sheet 1 of 4, surveyed 1952 / drawn 1961), the 'LOCATION PLAN — ZAPATA CO., TEXAS' explicitly contrasts the sinuous pre-dam 'RIO GRANDE' meander and 'OLD RAMIRREÑO ROAD' against the jagged flooded contour labeled 'PRESENT SHORELINE OF FALCON LAKE' and relocated 'U.S. HWY 83'.",
-          "The 1952–1961 HABS architectural title block notes the survey was executed as an 'ARCHAEOLOGICAL SALVAGE PROGRAM PRIOR TO INUNDATION BY THE FALCON RESERVOIR IN 1953,' preserving dimensional evidence of Zapata County's drowned built environment.",
-          "In Arthur W. Stewart's June 24, 1936 HABS photograph of Zapata County's San Bartolo Ranch buildings at the Falcon Reservoir site (HABS TEX,253-ZAP.V,1--1), thick lime-plastered sandstone blocks, low flat parapets, pitched gable roofs, and heavy timber plank doors with rough stone porch steps exemplify the pre-dam masonry vernacular of Old Zapata prior to 1953 IBWC demolition.",
-          "Note the small HABS survey placard 'TEX-3-113' resting on the dusty scrub foreground in the 1936 plate—an early depression-era documentation tag for border architecture later lost to the reservoir."
+          "1943/1950 NARA 166-Megapixel Town Inset (NARA 51435258): Decodes 14 solid-black L-shaped 'BUSINESS ESTABLISHMENT' symbols clustering along Old Zapata's paved State Loop (LS) commercial spine right beside the County Seat bullseye—matching the exact paved street intersections and white concrete slabs exposed on the 1996 Falcon Lake drought floor at 26.8775, -99.3142!",
+          "Timber-Frame vs. Sandstone Sillar Survival Clue: Why couldn't stone landmarks be saved while the Rex survived? January 1954 trade reports ('moved the Rex building from the old town of Zapata to the new town') prove Teatro Rex / Rex Hall had a movable pier-and-beam structural frame capable of being winched onto house-moving trailers ahead of the October 1953 inundation.",
+          "Four Uncataloged Sister Venues Uncovered in Trade Press: Digging through 1950–1956 issues of The Exhibitor and Billboard uncovered Humberto González's second Rex Theatre in San Ygnacio (1952–1955), his post-relocation Zapata Drive-In (Jan 1954), Adrian Ramírez & E. Bustamante's Estrella Drive-In (1950), and Felix Ramos's 200-car Ramos Drive-In (Oct 1953–1958).",
+          "Surviving Ground-Level Photograph Lead (July 7, 2017 San Antonio Express-News): Humberto González's sons, Humberto González Jr. and Jaime González, preserved private family snapshots of Old Zapata, Rex Hall, and the Rex Theatre taken before the October 1953 flood."
         ],
         "archival_photos": [
           {
-            "image_url": "docs/archival_photos/AG-866_zapata_falcon_san_bartolo_1936_habs.jpg",
+            "image_url": "docs/timelapse_plates/plate_06c_old_zapata_1943_buildings_vs_1996_drought_slabs.jpg",
             "exists": true,
-            "title": "San Bartolo Ranch Buildings, Falcon Reservoir Site, Zapata, Zapata County, TX (West Elevation)",
-            "date": "1936-06-24",
-            "archive": "Arthur W. Stewart, Photographer (HABS, Library of Congress), Call No. HABS TEX,253-ZAP.V,1--1",
-            "source_url": "https://www.loc.gov/pictures/item/tx0289.photos.156526p/",
-            "caption": "June 24, 1936 HABS elevation of lime-washed sandstone and timber-shuttered buildings at the Falcon Reservoir site in Zapata County, documenting the border architectural fabric demolished and submerged during the 1953 inundation."
+            "title": "1943 NARA Building Survey vs. 1996 Drought Lakebed Concrete Slabs (1-for-1 Match)",
+            "date": "1943 / 1950 vs. 1996",
+            "archive": "National Archives NARA 51435258 × TxGIO 1996 DOQQ (1.0m)",
+            "source_url": "https://commons.wikimedia.org/wiki/File:1950_Census_Enumeration_District_Maps_-_Texas_(TX)_-_Zapata_County_-_Zapata_County_-_ED_253-1_to_6_-_NARA_-_51435258_(page_1).jpg",
+            "caption": "Side-by-side archaeological match at 26.8775, -99.3142: maps all 14 L-shaped 'Business Establishments' along Old Zapata's bituminous State Loop (LS) commercial spine (site of Humberto González's Teatro Rex & Rex Hall) directly onto bright-white paved street intersections and concrete foundation slabs exposed during the 1996 Falcon Lake drought!"
           },
           {
-            "image_url": "docs/archival_photos/AG-866_zapata_falcon_ramirez_house_habs.jpg",
+            "image_url": "docs/timelapse_plates/plate_06b_old_zapata_drowned_plaza_forensics.jpg",
             "exists": true,
-            "title": "Jose Ramirez House, Falcon Reservoir Site, Falcon, Zapata County, TX (Sheet 1 of 4: Location Plan)",
-            "date": "1952 / 1961",
-            "archive": "Joe Cason & W. Eugene George Jr., NPS Mission 66 Salvage Survey (HABS, Library of Congress), Call No. HABS TEX,253-RAMIR,1- (Sheet 1)",
-            "source_url": "https://www.loc.gov/pictures/item/tx0356.sheet.00001a/",
-            "caption": "NPS salvage survey sheet measured in 1952 prior to inundation, featuring a detailed Zapata County location plan that maps the drowned pre-1953 Rio Grande corridor against the post-dam shoreline of Falcon Lake and relocated U.S. 83."
+            "title": "6-Era Old Zapata Downtown Plaza & 2014 6-Inch Sillar Stone Loupe (1956–2026)",
+            "date": "1956–2026",
+            "archive": "USGS HTMC × TxGIO NHAP/DOQQ/NAIP/6-Inch Aircraft Ortho",
+            "source_url": "https://imagery.geographic.texas.gov/",
+            "caption": "Tracks the drowned 18-block downtown grid across 70 years, including 2014 6-inch (0.15m) aircraft photography capturing individual cut sandstone (sillar) rubble walls on every corner lot."
+          },
+          {
+            "image_url": "docs/archival_photos/old_zapata/11_nara_1943_1950_old_zapata_buildings_inset_hires.jpg",
+            "exists": true,
+            "title": "Pre-Inundation Old Zapata Building-by-Building Inset (166-MP Master Crop)",
+            "date": "1936 / Mar 1943 / 1950",
+            "archive": "U.S. Bureau of the Census / Texas State Highway Dept. (NARA 51435258)",
+            "source_url": "https://commons.wikimedia.org/wiki/File:1950_Census_Enumeration_District_Maps_-_Texas_(TX)_-_Zapata_County_-_Zapata_County_-_ED_253-1_to_6_-_NARA_-_51435258_(page_1).jpg",
+            "caption": "Plots every active structure in Old Zapata prior to flooding: 14 L-shaped Business Establishments along the State Loop (LS) & US-83, 1901 County Courthouse, Post Office (P.O.), School, Our Lady of Lourdes Catholic Church, and open Town Plaza."
+          },
+          {
+            "image_url": "docs/archival_photos/old_zapata/06_loc_manuel_ramirez_family_relocation_c1952.jpg",
+            "exists": true,
+            "title": "Manuel Ramírez & Family Before Falcon Dam Homestead Relocation",
+            "date": "ca. 1952",
+            "archive": "Library of Congress Prints & Photographs, LOT 6464 (LC-DIG-ppmsca-17378)",
+            "source_url": "https://www.loc.gov/pictures/item/2008677250/",
+            "caption": "Zapata County family standing beside horse-drawn plows, a Ford 8N tractor, and a mesquite-post brush ramada before IBWC reservoir clearing."
+          },
+          {
+            "image_url": "docs/archival_photos/old_zapata/09_loc_falcon_dam_airview_oct15_1953.jpg",
+            "exists": true,
+            "title": "Aerial View of Closing Falcon Dam & Rising Reservoir Waters (Oct 15, 1953)",
+            "date": "1953-10-15",
+            "archive": "Library of Congress NYWTS Collection (LC-DIG-ppmsca-17245)",
+            "source_url": "https://www.loc.gov/pictures/item/2008675526/",
+            "caption": "Photographed four days after Fr. Eduardo Bastien's final Mass in Old Zapata (Oct 11) and four days before the Oct 19 Eisenhower–Ruiz Cortines dedication as floodwaters swallowed Old Zapata."
+          },
+          {
+            "image_url": "docs/archival_photos/old_zapata/01_habs_san_bartolo_bldg1_south_1936.jpg",
+            "exists": true,
+            "title": "Coursed Sandstone Sillar Masonry in the Falcon Inundation Zone (San Bartolo)",
+            "date": "1936-06-24",
+            "archive": "Library of Congress HABS TEX,253-ZAP.V,1--3 (Arthur W. Stewart)",
+            "source_url": "https://www.loc.gov/pictures/item/tx0289.photos.156528p/",
+            "caption": "Documents the lime-plastered sandstone sillar blockwork, roof canales, and timber framing characteristic of pre-1953 Old Zapata river architecture."
           }
         ],
         "timelapse": {
@@ -5636,8 +5692,8 @@
           ]
         }
       },
-      "true_historic_lat": 26.886,
-      "true_historic_lon": -99.318
+      "true_historic_lat": 26.8775,
+      "true_historic_lon": -99.3142
     },
     {
       "theater_id": "AG-002",
