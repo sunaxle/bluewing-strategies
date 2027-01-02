@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartografía del Cine Mexicano · Standardized Theater Discovery Profiles (Batch 1: 165 Sites)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F4EFE6; color: #201E1B;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #132540; color: #F4EFE6; padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      border-bottom: 3px solid #9E3B24;
+    }
+    .topbar-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; }
+    .topbar-nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .topbar-nav a, .topbar-nav button {
+      font-size: 12px; font-weight: 700; text-decoration: none; padding: 6px 12px;
+      border: 1px solid rgba(244,239,230,0.4); color: #F4EFE6; background: transparent; cursor: pointer;
+    }
+    .topbar-nav button.accent { background: #9E3B24; border-color: #9E3B24; }
+
+    .layout { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 56px); }
+    .sidebar {
+      background: #EBE4D6; border-right: 1px solid #C8BFB0;
+      display: flex; flex-direction: column; height: calc(100vh - 56px); position: sticky; top: 0;
+    }
+    .sb-head { padding: 14px; border-bottom: 1px solid #C8BFB0; }
+    .sb-search {
+      width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #B8AE9E;
+      background: #FAF7F2; color: #201E1B; margin-bottom: 8px;
+    }
+    .sb-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .f-btn {
+      font-size: 11px; font-weight: 700; padding: 5px 6px; border: 1px solid #132540;
+      background: #FAF7F2; color: #132540; cursor: pointer; text-align: left;
+    }
+    .f-btn.active { background: #132540; color: #F4EFE6; }
+    .sb-count { font-size: 11.5px; color: #5C564D; margin-top: 8px; font-weight: 600; }
+    .sb-list { overflow-y: auto; flex: 1; }
+    .t-item {
+      padding: 10px 14px; border-bottom: 1px solid #D2CABB; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .t-item:hover { background: #E3DAC8; }
+    .t-item.active { background: #132540; color: #F4EFE6; }
+    .t-item-name { font-weight: 700; font-size: 13.5px; }
+    .t-item-sub { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+    .t-item-tag {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      margin-top: 4px; padding: 1px 5px; border: 1px solid currentColor; opacity: 0.9;
+    }
+
+    .main { padding: 28px 36px 64px 36px; max-width: 1040px; }
+    .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9E3B24; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; color: #132540; line-height: 1.12; margin: 6px 0; }
+    .subline { font-size: 15px; color: #4A453E; margin-bottom: 16px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border: 1px solid #132540; color: #132540; background: #FAF7F2;
+    }
+    .badge.verified { background: #1F5E3B; border-color: #1F5E3B; color: #F4EFE6; }
+    .badge.pending { background: #9E3B24; border-color: #9E3B24; color: #F4EFE6; }
+
+    .review-bar {
+      background: #EBE4D6; border-left: 4px solid #132540; padding: 14px 16px;
+      margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .review-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rev-btn {
+      padding: 6px 12px; font-size: 12px; font-weight: 700; border: 1px solid #132540;
+      background: #FAF7F2; color: #132540; cursor: pointer;
+    }
+    .rev-btn.is-approved { background: #1F5E3B; border-color: #1F5E3B; color: #fff; }
+    .rev-btn.is-adjust { background: #B86B11; border-color: #B86B11; color: #fff; }
+    .rev-btn.is-flag { background: #9E3B24; border-color: #9E3B24; color: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-bottom: 24px; }
+    .card { background: #FAF7F2; border: 1px solid #D2CABB; padding: 16px; }
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #132540;
+      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #D2CABB;
+    }
+    .kv { display: grid; grid-template-columns: 135px 1fr; gap: 6px 10px; font-size: 13px; }
+    .kv dt { font-weight: 700; color: #5C564D; }
+    .kv dd { color: #201E1B; word-break: break-word; }
+
+    #mini-map { width: 100%; height: 270px; border: 1px solid #132540; margin-bottom: 10px; }
+    .map-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-link {
+      font-size: 11.5px; font-weight: 700; text-decoration: none; padding: 5px 10px;
+      border: 1px solid #132540; color: #132540; background: #F4EFE6;
+    }
+    .tool-link:hover { background: #132540; color: #F4EFE6; }
+
+    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    .step-card { border-left: 3px solid #9E3B24; padding: 8px 12px; background: #F4EFE6; }
+    .step-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; color: #132540; }
+    .step-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9E3B24; }
+    .step-detail { font-size: 13px; color: #3A352F; margin-top: 4px; }
+
+    .note-box { font-size: 13.5px; color: #2A2621; line-height: 1.55; }
+    .note-input {
+      width: 100%; margin-top: 10px; padding: 8px; font-family: inherit; font-size: 12.5px;
+      border: 1px solid #B8AE9E; background: #fff;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { height: 340px; position: static; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .main { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Cartografía del Cine Mexicano · Standardized Theater Discovery Profiles (Batch 1)</div>
+    <nav class="topbar-nav">
+      <a href="index.html">← 872-Theater WebGIS</a>
+      <a href="studio-command-center.html">Research Hub &amp; Embeds</a>
+      <a href="docs/09_RENE_165_THEATER_PROFILE_BATCH_AND_DISCOVERY_BRIEFING.md">René Briefing Doc</a>
+      <button type="button" class="accent" id="btn-export-reviews">Export René Review Log (JSON)</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-head">
+        <input id="sb-search" class="sb-search" type="search" placeholder="Search city, theater, owner, ID..." />
+        <div class="sb-filters">
+          <button type="button" class="f-btn active" data-batch="ALL">All Batch 1 (165)</button>
+          <button type="button" class="f-btn" data-batch="ALL_RGV">All RGV (72)</button>
+          <button type="button" class="f-btn" data-batch="RENE_VERIFIED_SAMPLE">René Verified (46)</button>
+          <button type="button" class="f-btn" data-batch="UNVERIFIED_DISCOVERY">Discovery Queue (52)</button>
+        </div>
+        <div class="sb-count" id="sb-count">Loading 165 profiles...</div>
+      </div>
+      <div class="sb-list" id="sb-list"></div>
+    </aside>
+
+    <main class="main" id="main-dossier">
+      <div class="eyebrow" id="d-eyebrow">Loading Standardized Protocol...</div>
+      <h1 id="d-title">Select a Theater</h1>
+      <div class="subline" id="d-sub"></div>
+      <div class="badge-row" id="d-badges"></div>
+
+      <div class="review-bar">
+        <div>
+          <strong style="font-size:13px; color:#132540;">Historian Review Status (René Ballesteros):</strong>
+          <div id="d-rev-label" style="font-size:12px; color:#4A453E;">Not yet reviewed in browser</div>
+        </div>
+        <div class="review-actions">
+          <button type="button" class="rev-btn" data-rev="APPROVED">✓ Approve Pin &amp; Profile</button>
+          <button type="button" class="rev-btn" data-rev="ADJUST_PIN">✎ Adjust Lat/Lon</button>
+          <button type="button" class="rev-btn" data-rev="FLAG_STORY">⚑ Needs Story/Photo</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Identity, Lineage &amp; Spatial Metadata</h2>
+          <dl class="kv" id="d-kv"></dl>
+        </div>
+
+        <div class="card">
+          <h2>2. z19 Esri Satellite &amp; Street Verification</h2>
+          <div id="mini-map"></div>
+          <div class="map-tools" id="d-tools"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <h2>3. Standardized 5-Step Lat/Long Discovery &amp; Corroboration Protocol</h2>
+        <div class="step-list" id="d-steps"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. Historical Context, Stories &amp; Visual Evidence</h2>
+        <div class="note-box" id="d-history"></div>
+        <textarea id="d-historian-note" class="note-input" rows="2" placeholder="Optional René review note (e.g., corrected street number, oral history, or photo lead)..."></textarea>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "cine_mexicano_rene_reviews_v1";
+      let allProfiles = [];
+      let filtered = [];
+      let activeBatch = "ALL";
+      let currentId = null;
+      let miniMap = null;
+      let miniMarker = null;
+
+      function getReviews() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+      }
+      function saveReview(id, patch) {
+        const all = getReviews();
+        all[id] = Object.assign({}, all[id] || {}, patch, { updatedAt: new Date().toISOString() });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      }
+
+      function initMap() {
+        miniMap = L.map("mini-map", { zoomControl: true }).setView([26.2034, -98.23], 17);
+        const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 19, attribution: "Esri World Imagery"
+        }).addTo(miniMap);
+        const topo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 19, attribution: "Esri / USGS Topo"
+        });
+        L.control.layers({ "Esri Satellite (z19)": sat, "Esri / USGS Topo": topo }, null, { position: "topright" }).addTo(miniMap);
+      }
+
+      function applyFilter() {
+        const q = document.getElementById("sb-search").value.trim().toLowerCase();
+        filtered = allProfiles.filter((p) => {
+          if (activeBatch === "ALL_RGV" && !p.is_rgv) return false;
+          if (activeBatch === "RENE_VERIFIED_SAMPLE" && p.precision_tier !== "RENE_VERIFIED") return false;
+          if (activeBatch === "UNVERIFIED_DISCOVERY" && p.batch_group !== "UNVERIFIED_DISCOVERY") return false;
+          if (!q) return true;
+          return [p.theater_id, p.theater_name, p.city, p.state, p.owner, p.precision_tier].join(" ").toLowerCase().includes(q);
+        });
+        document.getElementById("sb-count").textContent = `Showing ${filtered.length} of ${allProfiles.length} profiled theaters`;
+        renderSidebar();
+      }
+
+      function renderSidebar() {
+        const list = document.getElementById("sb-list");
+        const reviews = getReviews();
+        list.innerHTML = "";
+        filtered.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "t-item" + (p.theater_id === currentId ? " active" : "");
+          const rev = reviews[p.theater_id];
+          const revTag = rev && rev.status ? ` · ${rev.status}` : "";
+          div.innerHTML = `
+            <div class="t-item-name">${p.theater_name}</div>
+            <div class="t-item-sub">${p.city}, ${p.state_abbr} · ${p.theater_id}</div>
+            <span class="t-item-tag">${p.precision_tier}${revTag}</span>
+          `;
+          div.onclick = () => selectProfile(p.theater_id, true);
+          list.appendChild(div);
+        });
+      }
+
+      function selectProfile(id, pushUrl) {
+        const p = allProfiles.find((x) => x.theater_id === id) || filtered[0] || allProfiles[0];
+        if (!p) return;
+        currentId = p.theater_id;
+        if (pushUrl) {
+          const u = new URL(window.location.href);
+          u.searchParams.set("id", p.theater_id);
+          window.history.replaceState({}, "", u.toString());
+        }
+        renderSidebar();
+        renderDossier(p);
+      }
+
+      function renderDossier(p) {
+        const batchLabel = p.is_rgv && p.precision_tier === "RENE_VERIFIED"
+          ? "Batch A + B · All RGV & René Verified"
+          : p.batch_group === "ALL_RGV"
+            ? "Batch A · All Rio Grande Valley (72)"
+            : p.precision_tier === "RENE_VERIFIED"
+              ? "Batch B · René Verified 50% Sample (46)"
+              : "Batch C · Unverified Discovery Showcase (52)";
+
+        document.getElementById("d-eyebrow").textContent = `${p.theater_id} · ${p.book_page_ref} · ${batchLabel}`;
+        document.getElementById("d-title").textContent = `${p.theater_name} (${p.city}, ${p.state_abbr})`;
+        document.getElementById("d-sub").textContent = p.modern_address || p.historical_address || `${p.city}, ${p.state}`;
+
+        const tierClass = p.precision_tier === "RENE_VERIFIED" ? "verified" : "pending";
+        document.getElementById("d-badges").innerHTML = `
+          <span class="badge ${tierClass}">${p.precision_tier}</span>
+          <span class="badge">${p.building_status_2026}</span>
+          ${p.is_rgv ? '<span class="badge">Rio Grande Valley</span>' : ""}
+          ${p.is_drive_in ? '<span class="badge">Drive-In</span>' : ""}
+          ${p.is_ghost_or_mining_town ? '<span class="badge">Ghost / Mining Town</span>' : ""}
+        `;
+
+        const cap = p.seat_capacity ? `${p.seat_capacity.toLocaleString()} ${p.seats_or_cars}` : "Not reported in appendix";
+        document.getElementById("d-kv").innerHTML = `
+          <dt>Google Sheet Row</dt><dd>Row ${p.gsheet_row} (ID ${p.theater_id})</dd>
+          <dt>Appendix Address</dt><dd>${p.raw_address || "None listed"}</dd>
+          <dt>Resolved Address</dt><dd>${p.modern_address || p.historical_address || "Pending"}</dd>
+          <dt>Owner / Circuit</dt><dd>${p.owner || p.circuit_or_operator || "Not listed"}</dd>
+          <dt>Capacity</dt><dd>${cap}</dd>
+          <dt>Mexican Films Since</dt><dd>${p.showing_mexican_films_since || "Not reported"}</dd>
+          <dt>WGS84 Coordinates</dt><dd><code>${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</code></dd>
+          <dt>Geocode Method</dt><dd>${p.geocode_method}</dd>
+        `;
+
+        if (miniMap) {
+          miniMap.setView([p.lat, p.lon], p.is_drive_in ? 17 : 18);
+          if (miniMarker) miniMap.removeLayer(miniMarker);
+          miniMarker = L.circleMarker([p.lat, p.lon], {
+            radius: 9, color: "#FAF7F2", weight: 2,
+            fillColor: p.precision_tier === "RENE_VERIFIED" ? "#1F5E3B" : "#9E3B24", fillOpacity: 0.92
+          }).addTo(miniMap).bindPopup(`<strong>${p.theater_name}</strong><br>${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);
+        }
+
+        document.getElementById("d-tools").innerHTML = `
+          <a class="tool-link" href="${p.links.street_view}" target="_blank" rel="noopener">Google Street View ↗</a>
+          <a class="tool-link" href="${p.links.cinema_treasures}" target="_blank" rel="noopener">${p.links.cinema_treasures_direct ? "Cinema Treasures ✓" : "Search Cinema Treasures"} ↗</a>
+          <a class="tool-link" href="${p.links.sanborn_loc}" target="_blank" rel="noopener">LoC Sanborn Maps ↗</a>
+          <a class="tool-link" href="${p.links.esri_z19}" target="_blank" rel="noopener">Esri z19 Viewer ↗</a>
+          <a class="tool-link" href="index.html?theater=${encodeURIComponent(p.theater_id)}">Open on Main Map</a>
+        `;
+
+        document.getElementById("d-steps").innerHTML = p.discovery_workflow.map((s) => `
+          <div class="step-card">
+            <div class="step-head"><span>${s.step}</span><span class="step-status">${s.status}</span></div>
+            <div class="step-detail">${s.detail}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("d-history").innerHTML = `
+          <p><strong>Archival Narrative &amp; Notes:</strong> ${p.historical_notes}</p>
+          ${p.street_or_name_change_note ? `<p style="margin-top:8px;"><strong>Street / Name Change Forensics:</strong> ${p.street_or_name_change_note}</p>` : ""}
+          <p style="margin-top:8px;"><strong>Corroboration Sources:</strong> ${p.corroboration_source}</p>
+          <p style="margin-top:8px;"><strong>Photo &amp; Visual Evidence:</strong> ${p.photo_status}${p.plate08_featured ? ' — <a href="docs/08_rgv_historic_teatros_aerial_vs_2026_satellite_proof.png" target="_blank">View Plate 08 Aerial Comparison ↗</a>' : ""}</p>
+        `;
+
+        // Sync review UI
+        const rev = getReviews()[p.theater_id] || {};
+        document.getElementById("d-rev-label").textContent = rev.status
+          ? `${rev.status} (saved locally ${new Date(rev.updatedAt).toLocaleDateString()})`
+          : (p.precision_tier === "RENE_VERIFIED" ? "Locked René Baseline (ready to confirm)" : "Awaiting René review");
+        document.querySelectorAll(".rev-btn").forEach((b) => {
+          b.classList.remove("is-approved", "is-adjust", "is-flag");
+          if (b.dataset.rev === rev.status) {
+            if (rev.status === "APPROVED") b.classList.add("is-approved");
+            if (rev.status === "ADJUST_PIN") b.classList.add("is-adjust");
+            if (rev.status === "FLAG_STORY") b.classList.add("is-flag");
+          }
+        });
+        document.getElementById("d-historian-note").value = rev.note || "";
+      }
+
+      document.querySelectorAll(".f-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".f-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          activeBatch = btn.dataset.batch;
+          applyFilter();
+        });
+      });
+
+      document.getElementById("sb-search").addEventListener("input", applyFilter);
+
+      document.querySelectorAll(".rev-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!currentId) return;
+          saveReview(currentId, { status: btn.dataset.rev });
+          const p = allProfiles.find((x) => x.theater_id === currentId);
+          if (p) { renderSidebar(); renderDossier(p); }
+        });
+      });
+
+      document.getElementById("d-historian-note").addEventListener("input", (e) => {
+        if (!currentId) return;
+        saveReview(currentId, { note: e.target.value });
+      });
+
+      document.getElementById("btn-export-reviews").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(getReviews(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "rene_batch1_165_review_decisions.json";
+        a.click();
+      });
+
+      initMap();
+      fetch("data/theater_profiles_batch1.json")
+        .then((r) => r.json())
+        .then((data) => {
+          allProfiles = data.profiles || [];
+          const params = new URLSearchParams(window.location.search);
+          const reqId = params.get("id") || "AG-595";
+          applyFilter();
+          selectProfile(reqId, false);
+        });
+    })();
+  </script>
+</body>
+</html>

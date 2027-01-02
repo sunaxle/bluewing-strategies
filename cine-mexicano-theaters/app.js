@@ -621,6 +621,10 @@
     if (sbBtn) {
       sbBtn.href = `https://www.loc.gov/maps/?q=${encodeURIComponent("sanborn " + p.city + " " + p.state)}`;
     }
+    const fdBtn = document.getElementById("btn-full-dossier");
+    if (fdBtn) {
+      fdBtn.href = `theater.html?id=${encodeURIComponent(p.theater_id)}`;
+    }
   }
 
   function selectTheater(id, panMap = true) {
