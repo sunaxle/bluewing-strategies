@@ -472,6 +472,7 @@
           <span class="badge ${tierClass}">${p.precision_tier}</span>
           <span class="badge">${p.building_status_2026}</span>
           ${p.is_deep_flagship ? `<a class="badge graph-link" href="knowledge-graph.html?focus=${encodeURIComponent(graphFocus)}">✦ View in Knowledge Graph →</a>` : ""}
+          ${p.theater_id === "AG-866" ? '<a class="badge pending" href="old-zapata-history.html">★ Open 275-Yr Pre-Zapata &amp; Carrizo Visual Exhibition (1750–1957) →</a>' : ""}
         `;
 
         renderDeepSections(p);

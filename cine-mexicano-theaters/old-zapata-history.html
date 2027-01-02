@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before Old Zapata (1750–1957) · Carrizo, Bellville, Guerrero Viejo &amp; Teatro Rex Deep Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F4EFE6; color: #201E1B; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    .topbar { background: #132540; color: #F4EFE6; padding: 12px 24px; border-bottom: 3px solid #9E3B24; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 20; }
+    .topbar-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; }
+    .topbar-nav { display: flex; gap: 9px; flex-wrap: wrap; }
+    .topbar-nav a { font-size: 12px; font-weight: 700; text-decoration: none; padding: 6px 12px; border: 1px solid rgba(244,239,230,0.38); color: #F4EFE6; }
+    .topbar-nav a.accent { background: #9E3B24; border-color: #9E3B24; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 28px 80px 28px; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9E3B24; }
+    .bar { width: 64px; height: 4px; background: #9E3B24; margin: 10px 0 14px 0; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 40px; color: #132540; line-height: 1.1; max-width: 1040px; }
+    .lead { font-size: 16.5px; color: #3F3A34; max-width: 980px; margin-top: 12px; }
+
+    .era-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0 34px 0; padding: 18px 0; border-top: 2px solid #132540; border-bottom: 1px solid #D2CABB; }
+    .era-box { background: #EBE4D6; padding: 12px 14px; border-left: 3px solid #9E3B24; }
+    .era-yr { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #9E3B24; }
+    .era-nm { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: #132540; margin: 2px 0 4px 0; }
+    .era-ds { font-size: 12.5px; color: #4A453E; }
+
+    h2.sec-h { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; color: #132540; margin: 38px 0 8px 0; padding-top: 24px; border-top: 1px solid #132540; }
+    .sec-sub { font-size: 14.5px; color: #4A453E; margin-bottom: 18px; max-width: 940px; }
+
+    .plate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .v-card { background: #FAF7F2; border: 1px solid #C8BFB0; display: flex; flex-direction: column; }
+    .v-card img { width: 100%; height: 255px; object-fit: cover; background: #181512; border-bottom: 1px solid #132540; display: block; }
+    .plate-grid .v-card img { height: 340px; object-fit: contain; background: #EBE4D6; }
+    .v-body { padding: 13px 15px; }
+    .v-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #9E3B24; text-transform: uppercase; }
+    .v-title { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; color: #132540; margin: 3px 0 4px 0; line-height: 1.22; }
+    .v-src { font-size: 11.5px; color: #6A6358; margin-bottom: 7px; font-weight: 600; }
+    .v-clues { font-size: 12.8px; color: #2B2722; line-height: 1.5; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .f-pill { padding: 7px 13px; font-size: 12.5px; font-weight: 700; border: 1px solid #132540; background: #FAF7F2; color: #132540; cursor: pointer; }
+    .f-pill.active { background: #132540; color: #F4EFE6; }
+
+    .r-list { display: flex; flex-direction: column; gap: 12px; }
+    .r-card { background: #FAF7F2; border: 1px solid #D2CABB; border-left: 4px solid #132540; padding: 14px 18px; }
+    .r-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .r-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #9E3B24; }
+    .r-src { font-size: 12px; font-weight: 700; color: #5C564D; }
+    .r-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; color: #132540; margin-bottom: 5px; }
+    .r-body { font-size: 13.8px; color: #23201C; }
+    .r-quote { margin-top: 8px; padding: 8px 12px; background: #EBE4D6; border-left: 3px solid #9E3B24; font-family: Georgia, serif; font-style: italic; font-size: 13.8px; color: #1D1A16; }
+
+    @media (max-width: 960px) {
+      .era-strip, .plate-grid, .photo-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Before Old Zapata (1750–1957) · 275-Year River-Bend Visual &amp; Newspaper Exhibition</div>
+    <nav class="topbar-nav">
+      <a href="theater.html?id=AG-866" class="accent">← Teatro Rex Interactive Wipe Dossier</a>
+      <a href="knowledge-graph.html?focus=AG-866">✦ Knowledge Graph</a>
+      <a href="studio-command-center.html">Research Hub</a>
+      <a href="index.html">872-Theater WebGIS</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <div class="eyebrow">Nuevo Santander Porción 36 · Habitación del Carrizo · Bellville · Old Zapata · Guerrero Viejo</div>
+    <div class="bar"></div>
+    <h1>Five Names on One River Terrace: 275 Years of Maps, Photographs &amp; Newspapers Before and Inside Old Zapata (1750–1957)</h1>
+    <p class="lead">Long before Falcon Dam drowned Humberto González's 300-seat <em>Teatro Rex</em> and <em>Rex Hall</em> in October 1953, the sandstone river terrace at <code>26.8775, -99.3142</code> lived through two centuries of Spanish royal land grants, the Republic of the Rio Grande, Civil War border revolts, 19th-century customhouses, and cross-river kinship with sister city <em>Villa de Revilla</em> (Guerrero Viejo).</p>
+
+    <div class="era-strip">
+      <div class="era-box">
+        <div class="era-yr">1750 – 1838</div>
+        <div class="era-nm">1. Revilla &amp; El Carrizo</div>
+        <div class="era-ds">Dolores &amp; Villa de Revilla founded (1750); Royal <em>Porción 36</em> granted to Joaquín Cuéllar (1767); <em>Habitación del Carrizo</em> settled (~1770).</div>
+      </div>
+      <div class="era-box">
+        <div class="era-yr">1839 – 1897</div>
+        <div class="era-nm">2. Bellville &amp; Carrizo</div>
+        <div class="era-ds">Col. Antonio Zapata executed (1840); Zapata County created (1858) with seat mapped as both <em>Bellville</em> &amp; <em>Carrizo</em>; 1861 Clareño Unionist Revolt.</div>
+      </div>
+      <div class="era-box">
+        <div class="era-yr">1898 – 1939</div>
+        <div class="era-nm">3. Early Old Zapata</div>
+        <div class="era-ds">Post office renamed <em>Zapata</em> (1898/1901); 1901 stone Courthouse; 1914 Guerrero battles; 1922 <em>Los Tequileros</em>; 1928 suspension toll bridge.</div>
+      </div>
+      <div class="era-box">
+        <div class="era-yr">1940 – 1957</div>
+        <div class="era-nm">4. Teatro Rex &amp; The Flood</div>
+        <div class="era-ds">Humberto &amp; June González open <em>Teatro Rex</em> &amp; <em>Rex Hall</em> (1940–41); Oct 1953 Falcon inundation; frame theater hauled uphill to New Zapata (Jan 1954)!</div>
+      </div>
+    </div>
+
+    <h2 class="sec-h">1. Four Forensic GIS &amp; 1767 Spanish Land-Grant Plates</h2>
+    <p class="sec-sub">Click any plate to open full Retina resolution (<code>1920px</code>). Cross-registers 1767 General Land Office Spanish <em>Porciones</em>, the 166-megapixel 1943/1950 National Archives building survey, and 1996/2014 drought-exposed concrete slabs.</p>
+    <div class="plate-grid">
+      
+            <article class="v-card">
+              <a href="docs/timelapse_plates/plate_06d_1767_spanish_porciones_over_old_zapata_and_falcon_lake.jpg" target="_blank" rel="noopener">
+                <img src="docs/timelapse_plates/plate_06d_1767_spanish_porciones_over_old_zapata_and_falcon_lake.jpg" alt="1750–1767 Spanish Royal Porciones Underlying Carrizo, Old Zapata &amp; Lopeño" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1767 → 1953 → 2026</div>
+                <h3 class="v-title">1750–1767 Spanish Royal Porciones Underlying Carrizo, Old Zapata &amp; Lopeño</h3>
+                <div class="v-src">Texas General Land Office (OTLS) × Esri World Imagery</div>
+                <p class="v-clues">Proves that 1770 Habitación del Carrizo / 1858 Bellville / Old Zapata sat at the riverfront foot of Porción 36 (Joaquín Cuéllar, Abstract A-21) and in Oct 1953 moved 3.8 miles uphill inside the exact same 1767 Spanish grant ribbon!</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/timelapse_plates/plate_06c_old_zapata_1943_buildings_vs_1996_drought_slabs.jpg" target="_blank" rel="noopener">
+                <img src="docs/timelapse_plates/plate_06c_old_zapata_1943_buildings_vs_1996_drought_slabs.jpg" alt="1943 Highway/Census Building Survey vs. 1996 Drought Lakebed Slabs (1-for-1 Match)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936/1943/1950 vs. 1996</div>
+                <h3 class="v-title">1943 Highway/Census Building Survey vs. 1996 Drought Lakebed Slabs (1-for-1 Match)</h3>
+                <div class="v-src">NARA ID 51435258 (166-MP Master) × TxGIO 1996 DOQQ (1.0m)</div>
+                <p class="v-clues">Aligns all 14 L-shaped Business Establishments on Old Zapata&#x27;s State Loop (LS) commercial spine (Teatro Rex &amp; Rex Hall) directly against bright-white paved intersections and concrete slabs on the dry lakebed at 26.8775, -99.3142.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/timelapse_plates/plate_06b_old_zapata_drowned_plaza_forensics.jpg" target="_blank" rel="noopener">
+                <img src="docs/timelapse_plates/plate_06b_old_zapata_drowned_plaza_forensics.jpg" alt="6-Era Drowned Downtown Plaza &amp; 2014 6-Inch Sillar Masonry Rubble Loupe" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1956 → 1981 → 1996 → 2004 → 2014 → 2026</div>
+                <h3 class="v-title">6-Era Drowned Downtown Plaza &amp; 2014 6-Inch Sillar Masonry Rubble Loupe</h3>
+                <div class="v-src">USGS HTMC × TxGIO NHAP / DOQQ / NAIP / 2014 6-Inch Aircraft Ortho</div>
+                <p class="v-clues">Sub-foot 6-inch (0.15m) aircraft photography after the 2011–13 drought resolves individual gray-white cut sandstone (sillar) rubble mounds on every corner lot of drowned Old Zapata.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/timelapse_plates/plate_06_old_zapata_teatro_rex_submerged.jpg" target="_blank" rel="noopener">
+                <img src="docs/timelapse_plates/plate_06_old_zapata_teatro_rex_submerged.jpg" alt="Regional Inundation &amp; Drought Exposure Chronology of Old Zapata" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1956–2026</div>
+                <h3 class="v-title">Regional Inundation &amp; Drought Exposure Chronology of Old Zapata</h3>
+                <div class="v-src">USGS 1:62.5k &amp; 1:24k Zapata Quads × 1996 DOQQ × 2026 Satellite</div>
+                <p class="v-clues">Shows how standard geocoders drop Teatro Rex 4.1 km inland into post-1953 New Zapata while historic quads and drought drawdowns recover the drowned riverfront county seat.</p>
+              </div>
+            </article>
+    </div>
+
+    <h2 class="sec-h">2. Pre-Zapata Colonial Maps, 1859–1876 'Carrizo / Bellville' Maps &amp; 1910 Guerrero Viejo (12 Archival Plates)</h2>
+    <p class="sec-sub">Authentic 18th- and 19th-century cartography proving when Old Zapata was mapped as <em>De Revilla</em> (c. 1775), <em>Carrizo</em> (1859, 1876), and <em>Bellville</em> (1861, 1862, 1876), alongside the remarkable 1910 balcony photograph of sister city Ciudad Guerrero (Revilla) and 1781/1867 HABS <em>sillar</em> ranch surveys.</p>
+    <div class="photo-grid">
+      
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/01_map_de_haro_nuevo_santander_c1775.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/01_map_de_haro_nuevo_santander_c1775.jpg" alt="Este Mapa comprehende todas las villas y lugares de espanoles asi como las Misiones de indios y presidios existentes en la Provincia de Nuevo Santander (Fray Joseph de Haro Manuscript Map)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">ca. 1770–1800</div>
+                <h3 class="v-title">Este Mapa comprehende todas las villas y lugares de espanoles asi como las Misiones de indios y presidios existentes en la Provincia de Nuevo Santander (Fray Joseph de Haro Manuscript Map)</h3>
+                <div class="v-src">UT Arlington Special Collections (UTA) / Wikimedia Commons: De Haro Nuevo Santander, Mexico c. 1770-1800 UTA.jpg · <a href="https://commons.wikimedia.org/wiki/File:De_Haro_Nuevo_Santander,_Mexico_c._1770-1800_UTA.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Hand-illuminated baroque acanthus-leaf border in red, blue, and ochre framing a Franciscan cartographic scroll cartouche; along the upper-left &#x27;RIO GRANDE DEL NORTE&#x27;, miniature red-roofed church icons mark &#x27;Laredo&#x27; and &#x27;Dolores&#x27; (Jose Vasquez Borrego&#x27;s 1750 Hacienda de Dolores), followed downstream by &#x27;Paso de Jacinto&#x27;, &#x27;Poblado&#x27;, &#x27;Revilla&#x27; (founded 1750, later Ciudad Guerrero / Guerrero Viejo) on the south bank near the &#x27;Rio Sabinas/Salado&#x27; confluence, and &#x27;De Revilla&#x27; written directly across on the Texas bank denoting Revilla&#x27;s 1767 Spanish royal porciones that later formed Old Zapata, Ramirreno, and Lopeno.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/02_engraving_emory_1857_roma_texas_bluffs.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/02_engraving_emory_1857_roma_texas_bluffs.jpg" alt="&quot;Roma, Texas.&quot; — Woodcut Engraving from Report on the United States and Mexican Boundary Survey, Vol. 1, p. 64" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1857</div>
+                <h3 class="v-title">&quot;Roma, Texas.&quot; — Woodcut Engraving from Report on the United States and Mexican Boundary Survey, Vol. 1, p. 64</h3>
+                <div class="v-src">34th Congress, 1st Session, House Ex. Doc. No. 135, Vol. I, p. 64 (Internet Archive: reportonuniteds01integoog, leaf 64) · <a href="https://archive.org/details/reportonuniteds01integoog/page/n64/mode/2up" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Fine 1857 woodcut engraving signed &#x27;LOUDERBACH-HOFFMANN SC.&#x27; at lower right; depicts sheer sandstone river bluffs rising above the Rio Bravo with two riders descending the ferry/steamboat landing cut at left, a tall flagstaff flying above two-story flat-roofed sillar masonry merchant buildings and a square church belfry on the bluff crest, and split-rail fencing along the foreground riverbank; accompanying text on p. 64 recounts Emory&#x27;s astronomical horizon trembling at night from passing contraband mule trains and notes on p. 67 that Guerrero lies four miles up the clear Rio Salado.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/03_map_richardson_1859_zapata_carrizo_guerrero_detail.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/03_map_richardson_1859_zapata_carrizo_guerrero_detail.jpg" alt="Richardson&#x27;s New Map of the State of Texas, Including Part of Mexico (1859) — Detail of Zapata County, Carrizo, Guerrero, S. Ignacio &amp; Arroyo de Dolores" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1859</div>
+                <h3 class="v-title">Richardson&#x27;s New Map of the State of Texas, Including Part of Mexico (1859) — Detail of Zapata County, Carrizo, Guerrero, S. Ignacio &amp; Arroyo de Dolores</h3>
+                <div class="v-src">Library of Congress Geography and Map Division LCCN 86691331 (Wikimedia Commons: Richardsons new map of the state of Texas, including part of Mexico. LOC 86691331.jpg) · <a href="https://commons.wikimedia.org/wiki/File:Richardsons_new_map_of_the_state_of_Texas,_including_part_of_Mexico._LOC_86691331.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Hand-tinted peach boundary outline of &#x27;ZAPATA&#x27; county drawn just one year after its 1858 legislative creation; explicitly prints &#x27;Carrizo&#x27; (pre-1898 name of Old Zapata) on the Texas bank directly opposite &#x27;Guerrero&#x27; on the Tamaulipas/Coahuila side; plots &#x27;Arroyo de Dolores&#x27;, &#x27;Corralitas&#x27;, and &#x27;S. Ignacio&#x27; upstream toward &#x27;Ft. McIntosh / Laredo&#x27;, and &#x27;Clareno R.&#x27;, &#x27;Alamo&#x27;, &#x27;Roma&#x27;, and &#x27;Rio Grande City / Ringgold Barracks&#x27; downstream; annotates &#x27;LIGNITE&#x27; outcrops along the Rio Grande valley and &#x27;Wild Horses and Cattle&#x27; across the brush interior.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/04_map_uhde_1861_bellville_1850_guerrero_1750_detail.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/04_map_uhde_1861_bellville_1850_guerrero_1750_detail.jpg" alt="Karte von Texas, Tamaulipas, Nuevo Leon &amp; Cohahuila im Jahre 1861 von A. Uhde — Detail Showing Bellville (1850) Opposite Guerrero (1750)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1861</div>
+                <h3 class="v-title">Karte von Texas, Tamaulipas, Nuevo Leon &amp; Cohahuila im Jahre 1861 von A. Uhde — Detail Showing Bellville (1850) Opposite Guerrero (1750)</h3>
+                <div class="v-src">British Library Mechanical Curator Collection 11061297785 (Wikimedia Commons) · <a href="https://commons.wikimedia.org/wiki/File:Image_taken_from_page_449_of_%27Die_L%C3%A4nder_am_untern_Rio_bravo_del_Norte._Geschichtliches_und_Erlebtes_..._Mit_einer_Uebersichtskarte%27_(11061297785).jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">German copperplate lithography recording exact settlement founding dates beneath each town symbol (&#x27;Die Zahlen bedeuten das Jahr der Gruendung&#x27;); clearly pairs &#x27;Guerrero 1750&#x27; at the Rio Salado junction on the west bank with &#x27;Bellville 1850&#x27; (Henry Redmond&#x27;s early Anglo-era post office/county-seat name for Carrizo/Old Zapata) on the Texas bank; also marks &#x27;Laredo 1748&#x27;, &#x27;Laredo nuevo 1849&#x27;, &#x27;Fort McIntosh 1849&#x27;, &#x27;Roma 1847&#x27;, &#x27;Mier 1750&#x27;, &#x27;Camargo 1761&#x27;, and &#x27;Fort Ringold / Riogrande city&#x27;.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/05_map_pressler_1862_glo_bellville_revilla_detail.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/05_map_pressler_1862_glo_bellville_revilla_detail.jpg" alt="Pressler&#x27;s Map of the State of Texas, Compiled from the Records of the General Land Office (1862) — Detail of Zapata County: BELLVILLE, GUERRERO / Revilla, San Ygnacio, Vela &amp; Las Lajas" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1862</div>
+                <h3 class="v-title">Pressler&#x27;s Map of the State of Texas, Compiled from the Records of the General Land Office (1862) — Detail of Zapata County: BELLVILLE, GUERRERO / Revilla, San Ygnacio, Vela &amp; Las Lajas</h3>
+                <div class="v-src">Library of Congress Geography and Map Division LCCN 2003629174 (Wikimedia Commons: Pressler&#x27;s map of the state of Texas LOC 2003629174.jpg) · <a href="https://commons.wikimedia.org/wiki/File:Pressler%27s_map_of_the_state_of_Texas_LOC_2003629174.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Compiled directly from Texas General Land Office survey records during the Civil War era; marks &#x27;GUERRERO&#x27; and &#x27;Revilla&#x27; together at the Rio Salado mouth directly facing &#x27;BELLVILLE&#x27; on the Texas bank; plots individual historic ranchos and arroyos along the Zapata reach including &#x27;Coralitos&#x27;, &#x27;San Ygnacio&#x27;, &#x27;Vela&#x27;, &#x27;Las Lajas / A. de Leon&#x27;, &#x27;Clareno / Cabaceno&#x27;, &#x27;Arroyo del Tigre&#x27;, &#x27;Arroyo de los Materos&#x27;, &#x27;Salineno&#x27;, &#x27;Paso de los Arrieros&#x27;, &#x27;Charco Fandango&#x27;, and &#x27;La Sierra&#x27; ridge; upstream shows &#x27;LAREDO / NUEVA MONTEREY&#x27;, &#x27;Fort McIntosh&#x27;, and &#x27;Palafox (abandone el Rancho)&#x27;.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/06_map_us_gov_1876_lower_rio_grande_bellville_revilla_detail.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/06_map_us_gov_1876_lower_rio_grande_bellville_revilla_detail.jpg" alt="Map of the Lower Rio Grande, Accompanying Report of the Special Committee on Texas Frontier Troubles (U.S. House of Representatives, Jan. 6, 1876) — Detail of Zapata County &amp; Guerrero (Revilla)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1876-01-06</div>
+                <h3 class="v-title">Map of the Lower Rio Grande, Accompanying Report of the Special Committee on Texas Frontier Troubles (U.S. House of Representatives, Jan. 6, 1876) — Detail of Zapata County &amp; Guerrero (Revilla)</h3>
+                <div class="v-src">UT Arlington Perry-Castaneda / Texas Historic Maps Collection (Wikimedia Commons: U.S. Government Map of the Lower Rio Grande 1876 UTA.jpg) · <a href="https://commons.wikimedia.org/wiki/File:U.S._Government_Map_of_the_Lower_Rio_Grande_1876_UTA.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Extraordinarily granular 1876 military/congressional reconnaissance map labeling &#x27;Guerrero&#x27; with &#x27;(Revilla)&#x27; directly beneath it in parentheses, facing &#x27;Bellville&#x27; and &#x27;Las Lajas&#x27; across the river; delineates the &#x27;Brownsville Road&#x27; curving down through &#x27;Ft. McIntosh / Laredo&#x27;, &#x27;Canada de San Andro&#x27;, &#x27;Coralitos&#x27;, &#x27;San Ignacio&#x27;, &#x27;Vela&#x27;, &#x27;Ranches&#x27;, &#x27;Bellville&#x27;, &#x27;A. de Leon&#x27;, &#x27;Clareno&#x27;, &#x27;Cabaceno&#x27;, &#x27;Arr. del Tigre&#x27;, &#x27;Arr. de los Moros&#x27;, and &#x27;Paso de los Arrieros - good ford&#x27; before reaching &#x27;Alamo&#x27; and &#x27;Roma&#x27;; also notes &#x27;Mesquite timber to this line - say at the River &amp; gen...&#x27; in manuscript hachure legend at lower right.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/07_map_roessler_1876_zapata_san_bartolo_carrizo_detail.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/07_map_roessler_1876_zapata_san_bartolo_carrizo_detail.jpg" alt="New Map of the State of Texas, Prepared and Published for Albert Hanford&#x27;s Texas State Register for 1876 by A.R. Roessler — Detail Showing ZAPATA, SAN BARTOLO &amp; CARRIZO" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1876</div>
+                <h3 class="v-title">New Map of the State of Texas, Prepared and Published for Albert Hanford&#x27;s Texas State Register for 1876 by A.R. Roessler — Detail Showing ZAPATA, SAN BARTOLO &amp; CARRIZO</h3>
+                <div class="v-src">UT Arlington Special Collections (Wikimedia Commons: Roessler New Map of Texas 1876 UTA.jpg) · <a href="https://commons.wikimedia.org/wiki/File:Roessler_New_Map_of_Texas_1876_UTA.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Rare 1876 cartographic pairing of &#x27;SAN BARTOLO&#x27; (the 1867–1876 stone ranch documented by HABS in 1936) right beside &#x27;CARRIZO&#x27; (Old Zapata) inside green-tinted &#x27;ZAPATA&#x27; county, with diagonal cursive inscription &#x27;Heavily timbered with Mesquite&#x27; sweeping across the county interior and dashed projected rail lines converging on &#x27;LAREDO&#x27; and &#x27;RIO GRANDE CITY&#x27;.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/08_photo_guerrero_viejo_oficina_postal_1910.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/08_photo_guerrero_viejo_oficina_postal_1910.jpg" alt="Oficina Postal de Ciudad Guerrero, Tamaulipas (1910) — Pre-Inundation Photograph of Guerrero Viejo" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1910</div>
+                <h3 class="v-title">Oficina Postal de Ciudad Guerrero, Tamaulipas (1910) — Pre-Inundation Photograph of Guerrero Viejo</h3>
+                <div class="v-src">Archivo Fotografico del Palacio Postal (Wikimedia Commons: Oficina Postal de Ciudad Guerrero, Tamaulipas 1910.jpg) · <a href="https://commons.wikimedia.org/wiki/File:Oficina_Postal_de_Ciudad_Guerrero,_Tamaulipas_1910.jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Grand two-story corner Porfirian-frontier masonry building housing the Ciudad Guerrero post office and &#x27;F. M. FLORES&#x27; commercial storefront along its cornice frieze; crowned by a louvered wooden pyramidal corner cupola, wrought-iron roof cresting, and pitched dormer vents; upper-story wrought-iron balconies crowded with women and children looking down at the street; a dozen townsmen in wide-brimmed sombreros, vests, and suspenders (one leaning on an early safety bicycle) assembled along the unpaved street front beside leafy shade trees and barber-pole stripe trim; handwritten archival pencil &#x27;1910&#x27; at lower left and blue ink &#x27;Cd. Guerrero, Tams.&#x27; beneath the Palacio Postal ink stamp at lower right.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/09_habs_san_bartolo_east_bldg321_1936.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/09_habs_san_bartolo_east_bldg321_1936.jpg" alt="East Elevation Showing Buildings 3, 2 and 1 — San Bartolo Ranch Buildings, Falcon Reservoir Site, Zapata, Zapata County, TX" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936-06-24</div>
+                <h3 class="v-title">East Elevation Showing Buildings 3, 2 and 1 — San Bartolo Ranch Buildings, Falcon Reservoir Site, Zapata, Zapata County, TX</h3>
+                <div class="v-src">HABS TEX,253-ZAP.V,1--2 (Survey No. HABS TX-3113) · <a href="https://www.loc.gov/pictures/item/tx0289.photos.156527p/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Wide east-facing ranch compound panorama showing all three 1867–1876 vernacular structures aligned behind a hand-split mesquite/cedar-post barbed-wire ranch fence; two vintage 1920s–1930s open-cab ranch trucks/Model T pickups parked in the sandy yard before the flat-roofed sandstone sillar parapet blockhouse and adjoining wood-shingle gable roofs; &#x27;TEX-3-113&#x27; wooden HABS survey placard set on the ground beside the fence gate.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/10_habs_jose_ramirez_house_sheet2_floorplan_1952_1961.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/10_habs_jose_ramirez_house_sheet2_floorplan_1952_1961.jpg" alt="Jose Ramirez House, Ramirreno / Falcon, Zapata County, TX — Sheet 2 of 4: Floor Plan" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1952 (measured during pre-inundation salvage) / 1961 (delineated by W. Eugene George, Jr., A.I.A.)</div>
+                <h3 class="v-title">Jose Ramirez House, Ramirreno / Falcon, Zapata County, TX — Sheet 2 of 4: Floor Plan</h3>
+                <div class="v-src">HABS TEX,253-RAMIR,1- (sheet 2 of 4) (Survey No. HABS TX-3130) · <a href="https://www.loc.gov/pictures/item/tx0356.sheet.00002a/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Measured architectural floor plan (33&#x27;-0&quot; x 17&#x27;-7&quot; exterior footprint) revealing massive coursed sandstone sillar walls pierced by deeply splayed defensive loopholes (troneras) on all four sides; callouts note &#x27;SANDSTONE FLOOR&#x27;, &#x27;FUNCTION OF CURVED WOOD MEMBERS UNKNOWN&#x27; embedded in the southwest masonry corner, double-leaf doors on north and south walls, Section X-X and Y-Y cut lines, and triple graphical scales in FEET, METERS, and Spanish VARAS.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/11_habs_jose_ramirez_house_sheet4_sections_1952_1961.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/11_habs_jose_ramirez_house_sheet4_sections_1952_1961.jpg" alt="Jose Ramirez House, Ramirreno / Falcon, Zapata County, TX — Sheet 4 of 4: Sections X-X &amp; Y-Y" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1952 (measured during pre-inundation salvage) / 1961 (delineated by W. Eugene George, Jr., A.I.A.)</div>
+                <h3 class="v-title">Jose Ramirez House, Ramirreno / Falcon, Zapata County, TX — Sheet 4 of 4: Sections X-X &amp; Y-Y</h3>
+                <div class="v-src">HABS TEX,253-RAMIR,1- (sheet 4 of 4) (Survey No. HABS TX-3130) · <a href="https://www.loc.gov/pictures/item/tx0356.sheet.00004a/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Longitudinal Section X-X and transverse Section Y-Y detailing traditional Rio Grande frontier construction: &#x27;MORTAR COPING&#x27; atop a 4&#x27;-0&quot; &#x27;SANDSTONE&#x27; defensive roof parapet, &#x27;CHIPICHIL CONCRETE ON SAWN PLANKS&#x27; supported by heavy &#x27;MESQUITE BEAMS (6&quot; TO 7 1/2&quot; WIDTH BY 6&quot; TO 7&quot; DEPTH)&#x27; spaced 12&quot; to 16&quot; on centers, projecting &#x27;MESQUITE GARGOLA&#x27; rainwater scupper, interior &#x27;PLASTER&#x27; wall finish, &#x27;MESQUITE LINTEL&#x27; above doorway, and splayed &#x27;TRONERA&#x27; gunport profile.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/pre_zapata/12_habs_san_ygnacio_sheet1_floorplan_1936.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/pre_zapata/12_habs_san_ygnacio_sheet1_floorplan_1936.jpg" alt="San Ygnacio Ranch House (Trevino-Uribe Rancho, 1851–1871), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX — Sheet 1 of 5: Floor Plan &amp; General Notes" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936 (WPA Official Project No. 65-1715)</div>
+                <h3 class="v-title">San Ygnacio Ranch House (Trevino-Uribe Rancho, 1851–1871), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX — Sheet 1 of 5: Floor Plan &amp; General Notes</h3>
+                <div class="v-src">HABS TEX,253-SANYG,1- (sheet 1 of 5) (Survey No. HABS TX-3112) · <a href="https://www.loc.gov/pictures/item/tx0227.sheet.00001a/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">127&#x27;-9&quot; x 84&#x27;-4&quot; fortified compound floor plan with extensive inscribed &#x27;GENERAL NOTES&#x27; documenting construction phases: &#x27;ENTIRE HOUSE &amp; COURTYARD WALLS CONSTRUCTED OF STONE (TAKEN FROM BED OF RIO GRANDE RIVER) ADOBE PLASTERED&#x27;, &#x27;THE COURT YARD WALL AND THE ENTIRE WEST PORTION OF HOUSE WAS BUILT IN 1851, THE SOUTH AND EAST PART OF KITCHEN #2 &amp; STORAGE BUILT IN 1854, AND THE SOUTH AND WEST PART OF PARLOR BUILT IN 1871&#x27;, &#x27;FLOOR OF NATIVE CONCRETE (CHIPICHIL)&#x27;, and &#x27;EXPOSED BEAMS WITH TOOLED EDGES&#x27;; marks &#x27;8&#x27;-0&quot; COURTYARD WALL&#x27;, &#x27;FLAGSTONE WALK&#x27;, and &#x27;INDICATES LOOP HOLES&#x27; lining the north and west exterior defenses.</p>
+              </div>
+            </article>
+    </div>
+
+    <h2 class="sec-h">3. Pre-Inundation Old Zapata, HABS Salvage &amp; 1952–1953 Falcon Evacuation (10 Archival Plates)</h2>
+    <p class="sec-sub">Library of Congress HABS architectural surveys (1936 &amp; 1952), the 1950 Census Enumeration District map, Zapata County families before relocation, and the October 15, 1953 aerial of Falcon Dam closing.</p>
+    <div class="photo-grid">
+      
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/01_habs_san_bartolo_bldg1_south_1936.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/01_habs_san_bartolo_bldg1_south_1936.jpg" alt="Building #1, South Elevation — San Bartolo Ranch Buildings, Falcon Reservoir Site, Zapata, Zapata County, TX" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936-06-24</div>
+                <h3 class="v-title">Building #1, South Elevation — San Bartolo Ranch Buildings, Falcon Reservoir Site, Zapata, Zapata County, TX</h3>
+                <div class="v-src">HABS TEX,253-ZAP.V,1--3 (Survey No. HABS TX-3113) · <a href="https://www.loc.gov/pictures/item/tx0289.photos.156528p/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">HABS wooden placard &#x27;TEX-3-113&#x27; propped near foreground dry-stacked sandstone sillar rubble heap; battered exterior stone chimney buttressing the right gable end of a vertical board-and-batten timber wing with hand-split wood shingle roof; adjoining lime-plastered sandstone sillar wall with recessed plank doorway; flat-roofed sandstone sillar blockhouse at left rear featuring parapet roof and projecting roof drainage canales (waterspouts); scattered early-20th-century tin cans in lower-right sandy ground.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/02_habs_jose_ramirez_house_sheet3_1952_1961.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/02_habs_jose_ramirez_house_sheet3_1952_1961.jpg" alt="Jose Ramirez House, Falcon Reservoir Site, Falcon (Ramirreno), Zapata County, TX — Sheet 3 of 4 (North, East, West &amp; South Elevations)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1952 (measured during pre-inundation salvage by Joe Cason) / 1961-07 to 1961-09 (drawn by W. Eugene George, Jr., A.I.A.)</div>
+                <h3 class="v-title">Jose Ramirez House, Falcon Reservoir Site, Falcon (Ramirreno), Zapata County, TX — Sheet 3 of 4 (North, East, West &amp; South Elevations)</h3>
+                <div class="v-src">HABS TEX,253-RAMIR,1- (sheet 3 of 4) (Survey No. HABS TX-3130) · <a href="https://www.loc.gov/pictures/item/tx0356.sheet.00003a/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Measured architectural elevation sheet showing coursed sandstone sillar masonry rising 15 ft 8 in total (11 ft 8 in to roof line plus 4 ft 0 in defensive parapet); explicit callouts for &#x27;HOLLOWED MESQUITE GARGOLAS&#x27; (projecting roof scuppers), &#x27;TRONERA&#x27; (splayed defensive gunports/loopholes in the thick stone walls), &#x27;MESQUITE LINTEL&#x27; above double-leaf &#x27;CYPRESS DOORS&#x27;; triple graphical scale bars calibrated in FEET, METERS, and Spanish colonial VARAS.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/03_habs_san_ygnacio_street_west_1936.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/03_habs_san_ygnacio_street_west_1936.jpg" alt="General Street Scene, Looking West — San Ygnacio Ranch Buildings (Trevino-Uribe Rancho), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936-06-23</div>
+                <h3 class="v-title">General Street Scene, Looking West — San Ygnacio Ranch Buildings (Trevino-Uribe Rancho), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX</h3>
+                <div class="v-src">HABS TEX,253-SANYG,1--1 (Survey No. HABS TX-3112) · <a href="https://www.loc.gov/pictures/item/tx0227.photos.156509p/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Unpaved caliche roadway bordered by continuous flat-roofed lime-plastered sandstone sillar row houses flush with narrow stone banqueta sidewalks; prominent two-story corner structure at right with corrugated metal hipped roof, cantilevered upper-story timber balcony with vertical wood/iron balustrade, and deep-set louvered wooden shutters; rough-hewn mesquite-post wire fence at right corner; T-crossarm wooden utility poles carrying early rural electrical/telephone lines; two residents standing in shade along the street wall.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/04_habs_san_ygnacio_courtyard_portal_1936.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/04_habs_san_ygnacio_courtyard_portal_1936.jpg" alt="Main Courtyard Entrance, North Elevation — San Ygnacio Ranch Buildings (Trevino-Uribe Rancho), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1936-06-23</div>
+                <h3 class="v-title">Main Courtyard Entrance, North Elevation — San Ygnacio Ranch Buildings (Trevino-Uribe Rancho), Uribe &amp; Trevino Streets, San Ygnacio, Zapata County, TX</h3>
+                <div class="v-src">HABS TEX,253-SANYG,1--7 (Survey No. HABS TX-3112) · <a href="https://www.loc.gov/pictures/item/tx0227.photos.156515p/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Semicircular arched masonry portal parapet crowned by the iconic carved stone sundial (reloj de sol) with Roman numerals and &#x27;NORTE&#x27; inscribed on its plaster pedestal; hand-hewn mesquite timber lintel spanning recessed portal jambs; heavy paneled double cypress doors (left leaf propped with HABS black-and-white survey scale rod, right leaf open to sunlit interior courtyard and rear stone parapet wall); &#x27;TEX-3-112&#x27; survey card resting on worn sandstone threshold flagstones.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/05_nara_1950_old_zapata_census_ed_map.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/05_nara_1950_old_zapata_census_ed_map.jpg" alt="1950 Census Enumeration District Maps — Texas — Zapata County — ED 253-1 to 6 (Southern Half &amp; Old Zapata Townsite Inset)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1950 (overprint on 1936 Texas State Highway Dept. base partially revised to March 1943)</div>
+                <h3 class="v-title">1950 Census Enumeration District Maps — Texas — Zapata County — ED 253-1 to 6 (Southern Half &amp; Old Zapata Townsite Inset)</h3>
+                <div class="v-src">NARA 51435258 (page 1 of 2), ED 253-1, 253-2, 253-5, 253-6 · <a href="https://commons.wikimedia.org/wiki/File:1950_Census_Enumeration_District_Maps_-_Texas_(TX)_-_Zapata_County_-_Zapata_County_-_ED_253-1_to_6_-_NARA_-_51435258_(page_1).jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Circular detailed street-grid inset of Old Zapata prior to the 1953 Falcon Reservoir submergence, plotting individual structures, courthouse/civic block, church symbol, and Old U.S. Highway 83 curving SE through town; main map marks &#x27;TOLL BRIDGE&#x27; and &#x27;To Monterrey&#x27; crossing the Rio Grande at the NW edge of Old Zapata, &#x27;ED 253-1&#x27; boundary in red/orange pencil, and downstream river communities soon to be inundated.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/06_loc_manuel_ramirez_family_relocation_c1952.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/06_loc_manuel_ramirez_family_relocation_c1952.jpg" alt="[Manuel Ramirez and members of his family in front of their home in Texas that will be relocated as a result of the joint U.S.-Mexico Falcon Dam construction project on the Rio Grande River]" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1951–1954 (ca. 1952, negative/caption #52-2323P)</div>
+                <h3 class="v-title">[Manuel Ramirez and members of his family in front of their home in Texas that will be relocated as a result of the joint U.S.-Mexico Falcon Dam construction project on the Rio Grande River]</h3>
+                <div class="v-src">LOT 6464 [item] [P&amp;P], LC-DIG-ppmsca-17378 · <a href="https://www.loc.gov/pictures/item/2008676652/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Vertical board-and-batten timber homestead with standing-seam/corrugated metal gable roof and rustic brush-and-pole ramada shade porch on forked mesquite posts (horcones); late-1940s/early-1950s Ford 8N/9N utility tractor parked under the right wing; horse-drawn and tractor-towed moldboard plows, fresno earth-scraper, and disc implement beside mesquite-post barbed-wire fencing; laundry drying on propped clothesline at left; Manuel Ramirez in light snap-brim cowboy hat, tucked work shirt, and rolled-cuff denim jeans with two women in rolled-sleeve blouses/dark slacks and three young children (two barefoot, patched jeans) plus a small kitten walking at right.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/07_loc_falcon_survey_engineers_c1952.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/07_loc_falcon_survey_engineers_c1952.jpg" alt="[Engineers R.D. Collons, of the United States (left), Antonio Benavides (center) and Enrique Medina looking through transit-level, Falcon Dam construction site]" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1951–1954 (ca. 1952)</div>
+                <h3 class="v-title">[Engineers R.D. Collons, of the United States (left), Antonio Benavides (center) and Enrique Medina looking through transit-level, Falcon Dam construction site]</h3>
+                <div class="v-src">LOT 6464 [item] [P&amp;P], LC-DIG-ppmsca-17379 · <a href="https://www.loc.gov/pictures/item/2008676651/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Binational survey team atop raw earthen excavation above the poured concrete spillway chutes: U.S. engineer R.D. Collons at left in felt Stetson hat, zip-up canvas field jacket, and pleated trousers pointing toward the instrument; Antonio Benavides at center in metal hard hat holding open a large spiral field survey ledger; Enrique Medina at right in safety helmet and bomber-style work jacket sighting through a brass optical transit-theodolite on a wooden tripod; concrete batching plant with inclined aggregate conveyor at upper left, wooden utility poles, crane boom, and sloped spillway concrete slabs in background.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/08_loc_new_zapata_relocation_homes_c1952.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/08_loc_new_zapata_relocation_homes_c1952.jpg" alt="[Modern homes being constructed in new communities and housing developments for residents of towns and villages that will be inundated by Falcon Dam reservoir]" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1951–1954 (ca. 1952)</div>
+                <h3 class="v-title">[Modern homes being constructed in new communities and housing developments for residents of towns and villages that will be inundated by Falcon Dam reservoir]</h3>
+                <div class="v-src">LOT 6464 [item] [P&amp;P], LC-DIG-ppmsca-17377 · <a href="https://www.loc.gov/pictures/item/2008676653/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">Row of flat-roofed 1950s modern stucco-and-concrete-block residences replacing traditional sandstone sillar architecture: wide cantilevered eaves, glass-block clerestory strip above carport/patio wall, multi-pane steel-casement corner windows, louvered/screened patio door propped open, low stuccoed porch planters with angled timber/pipe posts; crews working atop the flat roofs, stacked concrete masonry units, lumber scrap, and freshly graded caliche earth berm in foreground.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/09_loc_falcon_dam_airview_oct15_1953.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/09_loc_falcon_dam_airview_oct15_1953.jpg" alt="Airview of new dam (Falcon Dam, Texas-Mexico)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">1953-10-15</div>
+                <h3 class="v-title">Airview of new dam (Falcon Dam, Texas-Mexico)</h3>
+                <div class="v-src">NYWTS - SUBJ/GEOG--Dams--Falcon Dam--Texas-Mexico [item] [P&amp;P], LC-DIG-ppmsca-17245 · <a href="https://www.loc.gov/pictures/item/2008675629/" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">High-oblique aerial view showing both twin hydroelectric powerhouses (Mexican powerhouse at left, U.S. powerhouse at center-right) flanking the central island tailrace; four-bay gated concrete spillway discharging water into the stepped chute and stilling basin at right; two-lane highway running along the five-mile earthfill dam crest; expansive newly impounded reservoir water spreading across former river terraces in the upper frame with inundated roadbed alignments visible on the emerging desert peninsula at upper right.</p>
+              </div>
+            </article>
+
+            <article class="v-card">
+              <a href="docs/archival_photos/old_zapata/10_nasa_2022_drought_falcon_reservoir_aster.jpg" target="_blank" rel="noopener">
+                <img src="docs/archival_photos/old_zapata/10_nasa_2022_drought_falcon_reservoir_aster.jpg" alt="Falcon International Reservoir, US-Mexico — Severe Drought Low-Water Exposure (NASA ASTER False-Color Satellite Image)" loading="lazy" />
+              </a>
+              <div class="v-body">
+                <div class="v-date">2022-07-31</div>
+                <h3 class="v-title">Falcon International Reservoir, US-Mexico — Severe Drought Low-Water Exposure (NASA ASTER False-Color Satellite Image)</h3>
+                <div class="v-src">NASA/JPL ASTER Photo ID: falconreservoir (2022-07-31) · <a href="https://commons.wikimedia.org/wiki/File:2022falcon_(ASTER).jpg" target="_blank" rel="noopener" style="color:#9E3B24;">Archive Source ↗</a></div>
+                <p class="v-clues">False-color infrared satellite view captured during extreme 2022 drought when Falcon Lake dropped to historic lows: deep blue water channel shrunk away from bright pale-cyan exposed lakebed silt flats along the western and northern reservoir margins where Old Zapata and Guerrero Viejo ruins re-emerge; New Zapata&#x27;s gridded road network visible near the upper river bend (top left-center) above the narrowed Rio Grande channel, with Falcon Dam spillway at the bottom edge.</p>
+              </div>
+            </article>
+    </div>
+
+    <h2 class="sec-h">4. Primary Newspaper, Statute &amp; Trade-Press Ledger (66 Verified Chronicles, 1750–1958)</h2>
+    <p class="sec-sub">Filter across three centuries of verbatim Texas and borderlands newspaper dispatches, colonial <em>Visita General</em> acts, Civil War battle reports, and 1940–1956 motion-picture trade logs.</p>
+    <div class="filter-bar">
+      <button type="button" class="f-pill active" data-era="ALL">All Chronicles (66)</button>
+      <button type="button" class="f-pill" data-era="ERA1_COLONIAL">1750–1838 Colonial &amp; Porciones</button>
+      <button type="button" class="f-pill" data-era="ERA2_CARRIZO">1839–1897 Col. Zapata, Bellville &amp; Carrizo</button>
+      <button type="button" class="f-pill" data-era="ERA3_EARLY_ZAPATA">1898–1939 Early Old Zapata</button>
+      <button type="button" class="f-pill" data-era="ERA4_REX_FALCON">1940–1958 Teatro Rex &amp; Falcon Dam</button>
+    </div>
+    <div class="r-list" id="rec-list">
+      
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1750-08-22</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Founding of Hacienda de Nuestra Señora de los Dolores</div>
+              <p class="r-body">On August 22, 1750, Col. José de Escandón allotted 50 sitios of land on the north bank of the Rio Grande near Dolores Creek to wealthy Coahuila rancher José Vázquez Borrego, establishing Hacienda de Nuestra Señora de los Dolores—the first Spanish colonial settlement on the north bank of the Rio Grande. Borrego brought 13 families from Coahuila and agreed to maintain a public ferry crossing.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1750-10-10</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Founding of Villa de Revilla (Guerrero Viejo)</div>
+              <p class="r-body">On October 10, 1750, Escandón dispatched Capt. Vicente Guerra with approximately 39–40 families to establish Villa de Nuestra Señora de los Dolores de Revilla near the confluence of the Río Salado and the Rio Grande. Revilla served as the parent villa whose ecclesiastical and civil jurisdiction extended across the river into present-day Zapata County.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1757-07</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">José Tienda de Cuervo Inspection and Census of Dolores and Revilla</div>
+              <p class="r-body">Executed in July 1757 by Capt. José Tienda de Cuervo and engineer Agustín López de la Cámara Alta. Reported Hacienda de Dolores had grown to 25 Spanish families (over 100–122 settlers) alongside Carrizo Indigenous ranch workers, thousands of head of livestock, and an active river ferry. Villa de Revilla tallied 58 families (60 census entries, 300 total inhabitants) under Capt. José Báez Benavides and Misión de San Francisco Solano de Ampuero.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1767-07</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Visita General of Villa de Revilla: Royal Porciones 34–38 and Lopeño (Señor San José)</div>
+              <p class="r-body">Under order of Viceroy Marqués de Croix, royal commissioners Juan Fernando de Palacio and José de Ossorio y Llamas surveyed Revilla&#x27;s river-fronting porciones across both banks of the Rio Grande in July 1767, marking the start of private titled landownership. Key north-bank Revilla titles in Zapata County included Porción 34 (Pedro Vela), Porción 35 (Joaquín Cuéllar, swapped with brother Jacinto Cuéllar; later site of Old Zapata/Carrizo), Porción 36 (Bartolomé Jacinto Cuéllar), Porción 37 (Bartolomé de Lizarraras y Cuéllar, Capitaneño), Porción 38 (José Cayetano Canales), and the Señor San José title at Lopeño (Doña Ysabel María Sánchez). Porciones 39 and 40 were left unadjudicated in 1767.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1770</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Establishment of Habitación del Carrizo by Settlers from Revilla</div>
+              <p class="r-body">Around 1770, colonists from Villa de Revilla settled on the north bank of the Rio Grande at a bend named Habitación (later Habitación del Carrizo and Carrizo), derived from the carrizo (reed/cane) jacales of local Coahuiltecan bands known in Spanish archives as Carrizos. This settlement became Carrizo, briefly Bellville, and finally Old Zapata.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA1_COLONIAL">
+              <div class="r-head">
+                <span class="r-date">1784-11</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Royal Adjudication of Porción 5 (Old Ramireño) to José Luis Ramírez</div>
+              <p class="r-body">Left unallocated during the 1767 Visita General because of severe Comanche and Apache incursions, Porción 5 in the Revilla-Zapata corridor was formally titled in November 1784 under Gov. Diego de Lasaga to Don José Luis Ramírez (married to María Basilia Martínez), establishing the nucleus of Old Ramireño.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1840-03-03</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Republic of the Rio Grande Federalist Convention and Col. Antonio Zapata&#x27;s Cavalry</div>
+              <p class="r-body">Following the January 1840 Federalist convention at Laredo, Guerrero, and Casa Blanca establishing a provisional northern Mexican government under President Jesús de Cárdenas and Gen. Antonio Canales Rosillo—with Guerrero/Revilla ranchero Col. Antonio Zapata commanding the cavalry—the Houston Morning Star published dispatches and commentary (including letters from George Fisher) popularizing the &#x27;Republic of the Rio Grande&#x27; designation in the Texas press.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1840-03-29</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Capture at Santa Rita de Morelos, Execution of Col. Antonio Zapata, and Display of Severed Head in Guerrero</div>
+              <p class="r-body">After Centralist Gen. Mariano Arista defeated Canales and Col. Antonio Zapata at Santa Rita de Morelos, Coahuila (March 24–25, 1840), Zapata was captured, court-martialed for treason, refused to renounce the Federalist cause, and was executed by firing squad on March 29, 1840 (cited in TSHA as Monclova). Centralist authorities decapitated Zapata, preserved his head in a cask of brandy/mescal, transported it via Laredo to Guerrero, and impaled it on a pike in the plaza across from Carrizo for three days.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1840-04-29</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Gen. Mariano Arista&#x27;s Official Battle Report of Morelos Published in Houston</div>
+              <p class="r-body">Published English translations of Gen. Mariano Arista&#x27;s March 26, 1840 military reports from Morelos detailing the rout of Canales&#x27;s Federalist force, Texian volunteers, and Carrizo allies; the capture of an 8-pounder, two 4-pounders, ammunition (parque), and flags; over 150 Federalist dead; and Col. Antonio Zapata&#x27;s parley request and subsequent capture.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1840-05-17</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Acta de Despronunciamiento de Ciudad Guerrero</div>
+              <p class="r-body">Formal act of submission drawn up in Ciudad Guerrero (formerly Revilla) on May 17, 1840, recording the municipality&#x27;s renunciation of the Federalist uprising in the wake of the Morelos defeat and Col. Antonio Zapata&#x27;s execution.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1854-01-16</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">First U.S. Post Office Established at Carrizo under Postmaster Henry Redmond</div>
+              <p class="r-body">On January 16, 1854, the U.S. Post Office Department established the first post office at Carrizo, appointing pioneer English-born merchant and rancher Henry Redmond (Redmond&#x27;s Ranch, married into the Cuéllar family) as its first postmaster. Redmond was later reappointed Confederate postmaster on July 12, 1861, and post-war U.S. postmaster on February 4, 1867.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1858-01-22</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Act Creating Zapata County and Designating Carreso (Carrizo) / Bellville as County Seat</div>
+              <p class="r-body">An Act approved January 22, 1858 carved Zapata County out of Webb and Starr counties and named it in honor of Col. Antonio Zapata. While the printed statute explicitly names &#x27;Carreso&#x27; (Carrizo) as the county seat, TSHA and Redmond-era histories record that the county seat was also briefly known as &#x27;Bellville&#x27; (after Gov. Peter Hansborough Bell) upon county organization in April 1858 under first Chief Justice Henry Redmond before reverting to Carrizo.</p>
+              <blockquote class="r-quote">“Sec. 2. The following limits, to wit: Beginning at the South lower line of the ancient jurisdiction of the town of Laredo, thence down the Rio Grande with its meanders to a point called &#x27;La Noche Buena,&#x27; being the ancient co-terminus line of jurisdiction of the towns of Guerrero and Mier; thence North 54 degrees and 15 minutes east, four leagues or twelve miles; thence in a line parallel with the present lines of Starr and Webb counties to the North east line of Starr county; thence with said North east line of Starr county till it strikes the lower line of Webb county; thence in a direct line to the beginning, shall constitute the county of Zapata, named in honor of Col. Antonio Zapata, deceased. The town of Carreso, shall be the county seat of said county; the Chief Justice of Webb county shall be authorized to organize said county in accordance with the provisions of this Act.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1861-04-12</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Carrizo Confrontation and Rancho El Clareño Zapata County Revolt</div>
+              <p class="r-body">On April 12, 1861, pro-Union Tejanos led by Antonio Ochoa marched armed to Carrizo to confront County Judge Isidro Vela, stop county officials from taking Confederate loyalty oaths, and issue a formal anti-Confederate pronouncement to be forwarded to the United States. Judge Vela initially persuaded Ochoa&#x27;s band to disperse, then summoned Capt. Santos Benavides&#x27;s Confederate cavalry from Laredo and issued arrest warrants, culminating in a bloody clash at Rancho El Clareño (~15 miles south of Carrizo) where Ochoa&#x27;s followers and civilians were killed.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1861-05-22</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Battle of Carrizo (Second Cortina War) and Capt. Santos Benavides&#x27;s Official Report</div>
+              <p class="r-body">In retaliation for the El Clareño crackdown, Juan Nepomuceno Cortina crossed the Rio Grande on May 22, 1861 with roughly 30 Cortinistas and sacked Carrizo. Capt. Santos Benavides—reinforced by brother Refugio Benavides from Laredo—defeated Cortina in a 40-minute battle, executing roughly 11 prisoners and driving the survivors back into Mexico. In 1862, pro-Union raiders under Octaviano Zapata executed Judge Isidro Vela; Benavides later pursued and killed Octaviano Zapata near Mier in Sept. 1863 (documented in War of the Rebellion Official Records).</p>
+              <blockquote class="r-quote">“Before attacking Cortina, I particularly ordered my men not to arrest any of the bandits, but to kill all that fell into their hands. Consequently I have no prisoners.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1867</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">The Texas Almanac (1867) Profile of Zapata County and &#x27;Carriza&#x27;</div>
+              <p class="r-body">Contemporary state almanac survey describing Webb and Zapata counties immediately above the alluvial lower valley and identifying the county seat as &#x27;Carriza [Carrizo], of Zapata.&#x27;</p>
+              <blockquote class="r-quote">“fine grazing counties, and perhaps the best sheep region in the State, and here are to be found large flocks of native breed.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA2_CARRIZO">
+              <div class="r-head">
+                <span class="r-date">1871 to 1874</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">San Bartolo Postal Shift, Customhouse Operations, and Fifteenth Judicial District</div>
+              <p class="r-body">During Reconstruction (1871), the post office and local administrative designation shifted from Carrizo to San Bartolo—the site of Henry Redmond&#x27;s ranch and store, where Redmond served as collector of customs while John D. Mussett served as deputy collector of customs at Carrizo—before reverting back to Carrizo in 1874. Gammel&#x27;s Laws (Vol. VIII, 1870s) concurrently set Fifteenth Judicial District court sessions in Zapata County alongside Laredo-to-Rio Grande City mail stagecoach and Zona Libre customs surveillance.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1898 / 1901-05-02 / 1901-06-29</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Renaming of Carrizo to Zapata to End Mail Confusion with Carrizo Springs</div>
+              <p class="r-body">Local civic authorities adopted the name Zapata in 1898 to honor Col. Antonio Zapata and end decades of mail and freight confusion between Carrizo (Zapata County) and Carrizo Springs (Dimmit County). The U.S. Post Office Department finalized the postal renaming effective May 2, 1901, as reported in The Brownsville Daily Herald on June 29, 1901.</p>
+              <blockquote class="r-quote">“the name of the post office at Carrizo, Zapata county, has been changed to Zapata...”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1901</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Completion of the Two-Story Stone and Stucco Zapata County Courthouse</div>
+              <p class="r-body">Completed in 1901 in Old Zapata (formerly Carrizo), Zapata County&#x27;s second courthouse was a two-story stone and stucco building blending Spanish Colonial Revival and Greek Revival details. It anchored Old Zapata&#x27;s civic plaza for over half a century until replaced on higher ground in 1953 and submerged beneath Falcon Reservoir.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1903-09-25</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Zapata County Judge &amp; Postmaster Request Quarantine Guards Along 300-Mile River Cordon</div>
+              <p class="r-body">Amid a September 1903 yellow fever / dengue epidemic in Nuevo Laredo, federal health officer Hamilton in Laredo relayed urgent telegrams from the Zapata County judge and postmaster requesting river guards to patrol skiffs and fords across Zapata and Webb counties.</p>
+              <blockquote class="r-quote">“Laredo, Tex., September 18, 1903. Wyman, Washington: County judge and postmaster Zapata County telegraphs this morning: &#x27;People from Laredo, Mexico, attempting to cross at various points. Need at least four more guards for few days.&#x27; Request authority to employ guards. Hamilton. ... Laredo, Tex., September 21, 1903. Wyman, Washington: ... guard line covers about 300 miles river. On duty, Bureau guards, Zapata, 10; Webb, 18; Texas guards, 8; city Laredo, 3; Webb County, 2; Zapata County, 12; the customs officer, 10 for night and day; about 50 skiffs and 50 fords in territory guarded.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1914-02-27</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Huertista Federal Column Advances Toward Ciudad Guerrero Across from Zapata</div>
+              <p class="r-body">Reported that Federal troops under Brig. Gen. Gustavo Guardiola Aguirre captured Carrancista headquarters at Palo Blanco and marched toward Ciudad Guerrero across the Rio Grande from Zapata County, anticipating heavy fighting.</p>
+              <blockquote class="r-quote">“...the Federal forces commanded by brigadier Gustavo Guardiola Aguirre which captured the Carrancista headquarters in Palo Blanco Wednesday morning continued their advance yesterday toward Ciudad Guerrero, an important town in Tamaulipas located near the Bravo River, according to information given out last night at the ministry of war. Reports received from the North yesterday are to the effect that numerous Carrancista bands have been concentrating in Ciudad Guerrero for the last few days to make an attempt to check the advance of the government troops. On account of this, heavy fighting in the vicinity of Guerrero is anticipated...”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1914-03-22</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Federal Forces Reach Guerrero After Torching San Ignacio Across the River</div>
+              <p class="r-body">Reported that Gen. Guardiola&#x27;s federal detachment evacuated and burned San Ignacio across the river before joining reinforcements from Nuevo Laredo and entering Ciudad Guerrero opposite Zapata.</p>
+              <blockquote class="r-quote">“Federal Forces Reach Guerrero in Mexican Advance. Advices from Laredo report Mexican federal forces under General Guardiola marching south along the Rio Grande slow and reaching Guerrero yesterday morning. The detachment that left San Ignacio Sunday joins a reinforcing small force from Nuevo Laredo now in Guerrero.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1914-03-29</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Fierce Battle Near Guerrero Triggers Cross-River Refugee Movements into Zapata County</div>
+              <p class="r-body">Reported artillery duels and entrenched combat near Ciudad Guerrero between roughly 1,200 federal troops under Gen. Guardiola and 2,000 Constitutionalists under Gen. Manuel Villarreal, driving Mexican families and noncombatants across the Rio Grande into Zapata County.</p>
+              <blockquote class="r-quote">“Fierce Battle Reported Near Guerrero. Wires from Guerrero say General Guardiola with about 1200 federal troops and General Manuel Villareal with about 2000 constitutionalists clashed near Guerrero. Artillery duels and entrenched fighting marked the day as both sides held positions with reports of a federal retreat or possible rout toward Nuevo Laredo, though wireless confirmation is unavailable.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1916-06-15</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Raid on San Ygnacio, Zapata County Repulsed by 14th U.S. Cavalry</div>
+              <p class="r-body">During the 1915–1916 Bandit War / Plan of San Diego border clashes, raiders crossed the Rio Grande and attacked a U.S. cavalry detachment at San Ygnacio in Zapata County at 2 a.m.; Maj. Alonzo Gray&#x27;s 14th Cavalry repulsed the attack.</p>
+              <blockquote class="r-quote">“Reports from Fort McIntosh say Mexicans attacked American border patrol near San Ignacio at 2 am. Fourteenth Cavalry under Major Alonzo Gray repulsed the raid, with six Mexicans killed and 42 horses captured. One American soldier died, and pursuit continued along the river.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1920-09-12</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Early Zapata Oil Boom: Grayburg Oil Co. Contracts Webb-Zapata Output</div>
+              <p class="r-body">Documented early petroleum commercialization in Zapata County as San Antonio&#x27;s Grayburg Oil Company contracted to acquire and refine all crude produced by the Webb-Zapata Oil Company (followed in the 1930s by regular Laredo Times Friday &#x27;Weekly Review of Oil Activities Around Laredo&#x27; columns and San Antonio Express March 10, 1935, p. 32 drilling roundups).</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1922-12-18</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Prohibition-Era Ambush of Tequileros in Zapata County</div>
+              <p class="r-body">During Prohibition (1920–1933), Zapata County&#x27;s river crossings and brush trails served as major corridors for tequileros hauling Mexican tequila on pack mules. On December 18, 1922, Texas Rangers under Capt. William L. Wright and mounted U.S. Customs officers ambushed and killed three suspected tequileros in Zapata County—including Guerrero billiard-hall operator Leandro Villarreal—an episode preserved in Texas Ranger archives and the corrido &#x27;Los Tequileros.&#x27;</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1928 to 1931</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Zapata–Guerrero International Suspension Toll Bridge</div>
+              <p class="r-body">Replacing flat-boat ferries between Old Zapata, TX and Ciudad Guerrero, Tamaulipas, a three-span steel wire-cable suspension toll bridge (main span ~165 m / 541 ft) was built across the Rio Grande—logged as completed in 1928 in Bridgemeister structural inventories and recorded in TSHA as completed in 1931. It carried international highway and pedestrian traffic until submerged by Falcon Reservoir in 1953–1954.</p>
+              <blockquote class="r-quote">“A toll bridge between Zapata and Guerrero, Tamaulipas, was completed in 1931.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1929-03-19</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Paving the Brownsville–Zapata–Laredo Highway Corridor (Old Hwy 83)</div>
+              <p class="r-body">Reported the imminent completion of hard-surfaced highway links connecting Starr, Zapata, and Webb counties into a continuous Brownsville–Laredo border artery through Old Zapata.</p>
+              <blockquote class="r-quote">“THE STARR COUNTY highway will be completed to the Zapata county line, and it is understood the Zapata county highway will be completed to a connection with the Webb county paved highway system. Which indicates that within a few months Brownsville and Laredo will be joined by a surfaced, all weather highway.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1932-09-05</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">1932 Rio Grande Flood: River Surges to 47 Feet at Zapata</div>
+              <p class="r-body">Front-line coverage of the catastrophic September 1932 Rio Grande flood cresting at 47 feet at Old Zapata on Sunday, September 4, washing out highways, threatening evacuations, and prompting 12th Cavalry relief preparations at Fort Ringgold and subsequent International Boundary Commission floodway plans.</p>
+              <blockquote class="r-quote">“Grande Reaches 47 Feet at Zapata. The [Rio] river surged Sunday afternoon washing out highways and connections as floodwaters climbed to 47 feet at Zapata. Survey teams monitored the river&#x27;s path while residents prepared for continued high water and possible evacuations.”</blockquote>
+            </div>
+
+            <div class="r-card" data-era="ERA3_EARLY_ZAPATA">
+              <div class="r-head">
+                <span class="r-date">1910s to 1939</span>
+                <span class="r-src"></span>
+              </div>
+              <div class="r-title">Pre-Teatro Rex Border Performance Culture: Carpas, Fiestas Patrias, and Portable Silent/Sound Projectors</div>
+              <p class="r-body">Prior to Humberto González (1927 inaugural-class graduate of South Texas State Teachers College and Old Zapata educator) opening the permanent Teatro Rex / Rex Hall in Old Zapata by 1939–1940, rural Rio Grande towns between Laredo and Rio Grande City relied on touring Mexican carpas (canvas tent theaters such as Carpa García and Carpa Cubana advertised in San Antonio&#x27;s El Regidor and La Prensa), community Dieciséis de Septiembre and Cinco de Mayo plaza fiestas, and itinerant portable-projector exhibitors screening silent westerns and early Spanish-language features. Note: no Zapata-specific pre-1940 carpa handbill or newspaper advertisement was surfaced in open-web indexes.</p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1940 (Annual)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1940)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1940-07-25</span>
+                <span class="r-src">The Laredo Times</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1941 (Annual)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1941)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1941-10-16</span>
+                <span class="r-src">The Laredo Times</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1942 (Annual)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1942)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1942-10</span>
+                <span class="r-src">The Laredo Times</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1943–1945 (Annuals)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1943, 1944, 1945)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1946–1947 (Annuals)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1946, 1947)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1947-04-19</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1948-05-29</span>
+                <span class="r-src">Boxoffice</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1948-06-05</span>
+                <span class="r-src">Boxoffice</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1948 (May–Aug volume)</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1949-01-11</span>
+                <span class="r-src">The Laredo Times</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1949-04-06</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1949–1950 (Annuals)</span>
+                <span class="r-src">The Film Daily Year Book of Motion Pictures (1949, 1950)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1950-05-17</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1950-06-12</span>
+                <span class="r-src">The Laredo Times</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1950-07-19</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1950-10-11</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1950-10-25</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1951-05-23</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1951-11-07</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1952-05-21</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1952-07-16</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-03-11</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-06-14</span>
+                <span class="r-src">San Antonio Express</span>
+              </div>
+              <div class="r-title">Fighting Father of Zapata battles for property rights</div>
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-08-18</span>
+                <span class="r-src">San Antonio Express</span>
+              </div>
+              <div class="r-title">U.S. to Probe Appraisals at Falcon Dam</div>
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-08-25</span>
+                <span class="r-src">Texas State Historical Association / Express-News historical retrospective</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-09-09</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-10-12</span>
+                <span class="r-src">San Antonio Express</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-10-19</span>
+                <span class="r-src">Falcon Dam Dedication / Resident Protests</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1953-10-21</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1954-01 (late Jan 1954 issue in Nov 1953–Jan 1954 vol.)</span>
+                <span class="r-src">The Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1954-01-30</span>
+                <span class="r-src">Billboard</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1955 (Feb–Apr volume)</span>
+                <span class="r-src">Motion Picture Exhibitor</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">1955–1958 (Annuals)</span>
+                <span class="r-src">Film Daily Year Book (1955, 1956, 1958) &amp; Theatre Catalog (1955–56)</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+
+            <div class="r-card" data-era="ERA4_REX_FALCON">
+              <div class="r-head">
+                <span class="r-date">2017-07-07</span>
+                <span class="r-src">San Antonio Express-News</span>
+              </div>
+              
+              <p class="r-body"></p>
+              
+            </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.f-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.f-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const era = btn.dataset.era;
+        document.querySelectorAll('.r-card').forEach((c) => {
+          c.style.display = (era === 'ALL' || c.dataset.era === era) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
